@@ -20,5 +20,6 @@ namespace SalesERP.DataAccess.Concrete
         public DbSet<StockMovement> StockMovements { get; set; }
         public DbSet<Invoice> Invoices { get; set; }
         public DbSet<Payment> Payments { get; set; }
+        public DbSet<Installment> Installments { get; set; }
     }
 }

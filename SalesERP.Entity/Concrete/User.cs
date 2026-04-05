@@ -1,7 +1,9 @@
 ﻿
+using SalesERP.Entity.Abstract;
+
 namespace SalesERP.Entity.Concrete
 {
-    public class User
+    public class User:IDeletable
     {
         public int UserId { get; set; }
         public string FullName { get; set; }

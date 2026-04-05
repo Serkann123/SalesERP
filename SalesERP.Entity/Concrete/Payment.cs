@@ -1,7 +1,9 @@
 ﻿
+using SalesERP.Entity.Abstract;
+
 namespace SalesERP.Entity.Concrete
 {
-    public class Payment
+    public class Payment : IDeletable
     {
         public int PaymentId { get; set; }
         public int InvoiceId { get; set; }

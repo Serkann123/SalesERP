@@ -1,13 +1,16 @@
-﻿namespace SalesERP.Entity.Concrete
+﻿using SalesERP.Entity.Abstract;
+
+namespace SalesERP.Entity.Concrete
 {
-    public class Order
+    public class Order : IDeletable
     {
         public int OrderId { get; set; }
         public int CustomerId { get; set; }
         public int UserId { get; set; }
         public DateTime OrderDate { get; set; }
         public decimal TotalAmount { get; set; }
-        public string Status { get; set; } = "Pending";
+        public string OrderStatus { get; set; } = "Pending";
+        public bool Status { get; set; }
 
         public string Description { get; set; }
         public string DeliveryAddress { get; set; }

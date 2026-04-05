@@ -1,7 +1,9 @@
 ﻿
+using SalesERP.Entity.Abstract;
+
 namespace SalesERP.Entity.Concrete
 {
-    public class Product
+    public class Product : IDeletable
     {
         public int ProductId { get; set; }
         public string Name { get; set; }
