@@ -7,5 +7,6 @@ namespace SalesERP.DTO.InstallmentDto
         public decimal Amount { get; set; }
         public DateTime DueDate { get; set; }
         public bool IsPaid { get; set; }
+        public bool Status { get; set; }
     }
 }
