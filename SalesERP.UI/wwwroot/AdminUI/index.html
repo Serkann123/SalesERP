@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReservaAdmin — Dashboard</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <div class="navbar-brand-logo border-bottom border-end bg-card">
+        <div class="logo-icon rounded-3 text-white fw-bold">
+            <i class="bi bi-building"></i>
+        </div>
+        <span class="logo-text">ReservaAdmin</span>
+    </div>
+
+    <nav class="admin-navbar bg-card border-bottom shadow-sm">
+        <div class="navbar-search">
+            <div class="search-wrap">
+                <input type="text" placeholder="Search ..." />
+                <i class="bi bi-search"></i>
+            </div>
+        </div>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <button class="nav-icon-btn border-0 bg-transparent rounded-3 text-muted position-relative" title="Mesajlar">
+                <i class="bi bi-envelope"></i>
+            </button>
+
+            <button class="nav-icon-btn border-0 bg-transparent rounded-3 text-muted position-relative" title="Bildirimler">
+                <i class="bi bi-bell"></i>
+                <span class="badge-count position-absolute rounded-pill text-white fw-bold d-flex align-items-center justify-content-center">3</span>
+            </button>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-avatar-wrap position-relative">
+                <button class="nav-avatar-btn bg-transparent border-0 p-0" id="avatarBtn">
+                    <img src="images/admin.jpg" class="nav-avatar rounded-circle object-fit-cover" alt="Admin" />
+                    <span class="nav-avatar-name fw-medium text-main">Ahmet Bey</span>
+                    <i class="bi bi-chevron-down nav-avatar-arrow text-muted"></i>
+                </button>
+
+                <div class="profile-dropdown position-absolute bg-card border rounded-3" id="profileDropdown">
+                    <div class="dropdown-profile-header border-bottom">
+                        <img src="images/admin.jpg" class="dropdown-avatar rounded-3 object-fit-cover flex-shrink-0" alt="" />
+                        <div class="dropdown-profile-info">
+                            <strong class="text-main fw-semibold">Ahmet Bey</strong>
+                            <span class="text-muted">ahmet@reservaadmin.com</span>
+                        </div>
+                    </div>
+                    <a href="#" class="dropdown-view-btn">View Profile</a>
+
+                    <div class="dropdown-menu-list border-top">
+                        <a href="#" class="dropdown-menu-item">My Profile</a>
+                        <a href="#" class="dropdown-menu-item">My Balance</a>
+                        <a href="#" class="dropdown-menu-item">Inbox</a>
+                        <a href="#" class="dropdown-menu-item">Account Setting</a>
+                        <a href="#" class="dropdown-menu-item logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <aside class="admin-sidebar border-end">
+        <div class="sidebar-user border-bottom">
+            <img src="images/admin.jpg" class="sidebar-user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="Admin" />
+            <div class="sidebar-user-info">
+                <strong class="text-main fw-semibold lh-sm">Ahmet Bey</strong>
+                <span class="text-muted fw-medium">Administrator</span>
+            </div>
+        </div>
+
+        <span class="sidebar-section-label">Ana Menü</span>
+        <a href="#" class="sidebar-link active"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-calendar-check"></i> Rezervasyonlar
+            <span class="sidebar-badge text-white fw-bold rounded-pill">14</span>
+        </a>
+        <a href="#" class="sidebar-link"><i class="bi bi-people"></i> Misafirler</a>
+        <a href="#" class="sidebar-link"><i class="bi bi-door-open"></i> Odalar</a>
+        <a href="#" class="sidebar-link"><i class="bi bi-house-heart"></i> Tesisler</a>
+
+        <span class="sidebar-section-label mt-2">Operasyon</span>
+        <a href="#" class="sidebar-link"><i class="bi bi-cash-coin"></i> Ödemeler</a>
+        <a href="#" class="sidebar-link"><i class="bi bi-bar-chart-line"></i> Raporlar</a>
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-stars"></i> Değerlendirmeler
+            <span class="sidebar-badge text-white fw-bold rounded-pill">3</span>
+        </a>
+        <a href="#" class="sidebar-link"><i class="bi bi-megaphone"></i> Kampanyalar</a>
+
+        <span class="sidebar-section-label mt-2">Sistem</span>
+        <a href="#" class="sidebar-link"><i class="bi bi-people-fill"></i> Kullanıcılar</a>
+        <a href="#" class="sidebar-link"><i class="bi bi-shield-check"></i> Roller & İzinler</a>
+        <a href="#" class="sidebar-link"><i class="bi bi-gear-wide-connected"></i> Ayarlar</a>
+        <a href="#" class="sidebar-link mt-auto" style="color: #f43f5e">
+            <i class="bi bi-box-arrow-left"></i> Çıkış
+        </a>
+    </aside>
+    <main class="admin-main">
+        <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+            <div>
+                <h1 class="page-title text-main mb-1 lh-1">Dashboard</h1>
+                <p class="text-muted mb-0">Hoşgeldiniz, Ahmet Bey &nbsp;·&nbsp; Pazar, 15 Mart 2026</p>
+            </div>
+            <button class="btn-gold text-white fw-semibold border-0 rounded-3 d-flex align-items-center gap-2 px-4 py-2">
+                <i class="bi bi-plus-lg"></i> Yeni Rezervasyon
+            </button>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="stat-card c-green text-white">
+                    <div class="stat-icon rounded-3 mb-3"><i class="bi bi-calendar2-check"></i></div>
+                    <div class="stat-value lh-1">348</div>
+                    <div class="stat-label mt-1">Toplam Rezervasyon</div>
+                    <div class="stat-change mt-2 rounded-pill px-2 py-1 fw-semibold">
+                        <i class="bi bi-arrow-up-short"></i> +12% bu ay
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="stat-card c-blue text-white">
+                    <div class="stat-icon rounded-3 mb-3"><i class="bi bi-door-closed"></i></div>
+                    <div class="stat-value lh-1">86<span class="opacity-75 fs-6">%</span></div>
+                    <div class="stat-label mt-1">Doluluk Oranı</div>
+                    <div class="stat-change mt-2 rounded-pill px-2 py-1 fw-semibold">
+                        <i class="bi bi-arrow-up-short"></i> +4% geçen hafta
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="stat-card c-pink text-white">
+                    <div class="stat-icon rounded-3 mb-3"><i class="bi bi-people"></i></div>
+                    <div class="stat-value lh-1">1,204</div>
+                    <div class="stat-label mt-1">Kayıtlı Misafir</div>
+                    <div class="stat-change mt-2 rounded-pill px-2 py-1 fw-semibold">
+                        <i class="bi bi-arrow-up-short"></i> +38 bu hafta
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="stat-card c-purple text-white">
+                    <div class="stat-icon rounded-3 mb-3"><i class="bi bi-currency-dollar"></i></div>
+                    <div class="stat-value lh-1">₺284K</div>
+                    <div class="stat-label mt-1">Aylık Gelir</div>
+                    <div class="stat-change mt-2 rounded-pill px-2 py-1 fw-semibold">
+                        <i class="bi bi-arrow-down-short"></i> -3% geçen ay
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-8 d-flex flex-column gap-4">
+                <div class="dash-card bg-card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="dash-card-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold text-main">Haftalık Rezervasyon</span>
+                        <div class="filter-tabs d-flex gap-1">
+                            <button class="filter-tab active bg-transparent border rounded-2 px-3 py-1 text-muted">Hafta</button>
+                            <button class="filter-tab bg-transparent border rounded-2 px-3 py-1 text-muted">Ay</button>
+                            <button class="filter-tab bg-transparent border rounded-2 px-3 py-1 text-muted">Yıl</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="chart-wrap d-flex align-items-end gap-2">
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 55%"></div>
+                                <span class="bar-label text-muted">Pzt</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 72%"></div>
+                                <span class="bar-label text-muted">Sal</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 48%"></div>
+                                <span class="bar-label text-muted">Çar</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 90%"></div>
+                                <span class="bar-label text-muted">Per</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar highlight w-100" style="height: 100%"></div>
+                                <span class="bar-label fw-bold" style="color: var(--accent)">Cum</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 82%"></div>
+                                <span class="bar-label text-muted">Cmt</span>
+                            </div>
+                            <div class="bar-col flex-grow-1 d-flex flex-column align-items-center gap-1">
+                                <div class="bar w-100" style="height: 65%"></div>
+                                <span class="bar-label text-muted">Paz</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card bg-card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="dash-card-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold text-main">Son Rezervasyonlar</span>
+                        <a href="#" class="text-accent text-decoration-none fw-medium">Tümünü Gör →</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="res-table table mb-0 border-0">
+                            <thead class="bg-light text-uppercase text-muted">
+                                <tr>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Misafir</th>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Oda</th>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Giriş</th>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Çıkış</th>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Tutar</th>
+                                    <th class="border-bottom py-3 px-4 fw-semibold">Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-main">
+                                <tr>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="images/zenyep.jpg" class="guest-avatar rounded-circle object-fit-cover flex-shrink-0" alt="" />
+                                            Zeynep Kaya
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 align-middle border-bottom">Deluxe Suite 302</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">15 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">18 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">₺4,200</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <span class="status-pill confirmed rounded-pill fw-semibold px-3 py-1">Onaylandı</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="images/mert.jpg" class="guest-avatar rounded-circle object-fit-cover flex-shrink-0" alt="" />
+                                            Mert Arslan
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 align-middle border-bottom">Standart Oda 118</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">16 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">17 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">₺980</td>
+                                    <td class="py-3 px-4 align-middle border-bottom"><span class="status-pill pending rounded-pill fw-semibold px-3 py-1">Beklemede</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="images/ayse.jpg" class="guest-avatar rounded-circle object-fit-cover flex-shrink-0" alt="" />
+                                            Ayşe Demir
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 align-middle border-bottom">Family Room 215</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">20 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">25 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">₺7,500</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <span class="status-pill confirmed rounded-pill fw-semibold px-3 py-1">Onaylandı</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 align-middle border-bottom">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="images/kemal.jpg" class="guest-avatar rounded-circle object-fit-cover flex-shrink-0" alt="" />
+                                            Kemal Yıldız
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 align-middle border-bottom">Sea View 401</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">22 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">24 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom">₺3,100</td>
+                                    <td class="py-3 px-4 align-middle border-bottom"><span class="status-pill cancelled rounded-pill fw-semibold px-3 py-1">İptal</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="images/selin.jpg" class="guest-avatar rounded-circle object-fit-cover flex-shrink-0" alt="" />
+                                            Selin Çelik
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">Penthouse 501</td>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">28 Mar</td>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">02 Nis</td>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">₺18,500</td>
+                                    <td class="py-3 px-4 align-middle border-bottom border-0">
+                                        <span class="status-pill confirmed rounded-pill fw-semibold px-3 py-1">Onaylandı</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+                <div class="dash-card bg-card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="dash-card-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold text-main">Doluluk Dağılımı</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="donut-wrap d-flex flex-column align-items-center gap-4 py-3">
+                            <div class="donut-svg position-relative" style="width: 160px; height: 160px;">
+                                <svg viewBox="0 0 160 160" width="160" height="160">
+                                    <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="18" />
+                                    <circle cx="80" cy="80" r="62" fill="none" stroke="#2c6e49" stroke-width="18" stroke-dasharray="219 390" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 80 80)" />
+                                    <circle cx="80" cy="80" r="62" fill="none" stroke="#0ea5e9" stroke-width="18" stroke-dasharray="117 390" stroke-dashoffset="-219" stroke-linecap="round" transform="rotate(-90 80 80)" />
+                                    <circle cx="80" cy="80" r="62" fill="none" stroke="#f43f5e" stroke-width="18" stroke-dasharray="55 390" stroke-dashoffset="-336" stroke-linecap="round" transform="rotate(-90 80 80)" />
+                                </svg>
+                                <div class="donut-center position-absolute top-50 start-50 translate-middle text-center">
+                                    <span class="d-block">86%</span>
+                                    <span class="d-block text-muted">Doluluk</span>
+                                </div>
+                            </div>
+                            <div class="donut-legend d-flex gap-4">
+                                <div class="legend-item d-flex align-items-center gap-2 text-muted">
+                                    <div class="legend-dot rounded-circle" style="width:8px; height:8px; background: #2c6e49"></div> Onaylı
+                                </div>
+                                <div class="legend-item d-flex align-items-center gap-2 text-muted">
+                                    <div class="legend-dot rounded-circle" style="width:8px; height:8px; background: #0ea5e9"></div> Bekliyor
+                                </div>
+                                <div class="legend-item d-flex align-items-center gap-2 text-muted">
+                                    <div class="legend-dot rounded-circle" style="width:8px; height:8px; background: #f43f5e"></div> İptal
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card bg-card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="dash-card-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold text-main">En İyi Odalar</span>
+                        <a href="#" class="text-accent text-decoration-none fw-medium">Tümü →</a>
+                    </div>
+                    <div class="p-4">
+                        <div class="d-flex flex-column gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="images/room-1.jpg" class="room-img rounded-3 object-fit-cover flex-shrink-0" style="width:48px; height:48px;" alt="" />
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main">Penthouse 501</strong>
+                                    <span class="d-block text-muted" style="font-size:0.75rem;">Panoramik · 3 Yatak</span>
+                                    <div class="progress-thin w-100 rounded-pill overflow-hidden mt-1" style="height:4px; background:var(--border);">
+                                        <div class="progress-thin-bar h-100 rounded-pill" style="width: 94%; background:var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div class="fw-bold text-accent text-nowrap">₺18.5K</div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="images/room-2.jpg" class="room-img rounded-3 object-fit-cover flex-shrink-0" style="width:48px; height:48px;" alt="" />
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main">Deluxe Suite 302</strong>
+                                    <span class="d-block text-muted" style="font-size:0.75rem;">Deniz Manzarası · 2 Yatak</span>
+                                    <div class="progress-thin w-100 rounded-pill overflow-hidden mt-1" style="height:4px; background:var(--border);">
+                                        <div class="progress-thin-bar h-100 rounded-pill" style="width: 78%; background:var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div class="fw-bold text-accent text-nowrap">₺12.1K</div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="images/room-3.jpg" class="room-img rounded-3 object-fit-cover flex-shrink-0" style="width:48px; height:48px;" alt="" />
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main">Family Room 215</strong>
+                                    <span class="d-block text-muted" style="font-size:0.75rem;">Bahçe · 4 Kişilik</span>
+                                    <div class="progress-thin w-100 rounded-pill overflow-hidden mt-1" style="height:4px; background:var(--border);">
+                                        <div class="progress-thin-bar h-100 rounded-pill" style="width: 65%; background:var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div class="fw-bold text-accent text-nowrap">₺9.4K</div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="images/room-4.jpg" class="room-img rounded-3 object-fit-cover flex-shrink-0" style="width:48px; height:48px;" alt="" />
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main">Sea View 401</strong>
+                                    <span class="d-block text-muted" style="font-size:0.75rem;">Balkon · Standart</span>
+                                    <div class="progress-thin w-100 rounded-pill overflow-hidden mt-1" style="height:4px; background:var(--border);">
+                                        <div class="progress-thin-bar h-100 rounded-pill" style="width: 51%; background:var(--accent);"></div>
+                                    </div>
+                                </div>
+                                <div class="fw-bold text-accent text-nowrap">₺6.2K</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card bg-card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="dash-card-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold text-main">Son Aktiviteler</span>
+                    </div>
+                    <div class="p-4">
+                        <div class="d-flex flex-column gap-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="activity-dot flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-1" style="width:34px; height:34px; background:rgba(44,110,73,0.1); color:var(--accent);">
+                                    <i class="bi bi-calendar-plus"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main lh-sm">Yeni rezervasyon</strong>
+                                    <p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">Selin Çelik · Penthouse 501</p>
+                                </div>
+                                <div class="text-muted text-nowrap" style="font-size:0.7rem;">2 dk</div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="activity-dot flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-1" style="width:34px; height:34px; background:rgba(14,165,233,0.1); color:#0ea5e9;">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main lh-sm">Check-in tamamlandı</strong>
+                                    <p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">Zeynep Kaya · Deluxe Suite 302</p>
+                                </div>
+                                <div class="text-muted text-nowrap" style="font-size:0.7rem;">18 dk</div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="activity-dot flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-1" style="width:34px; height:34px; background:rgba(124,58,237,0.1); color:#7c3aed;">
+                                    <i class="bi bi-person-plus"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main lh-sm">Yeni misafir kaydı</strong>
+                                    <p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">Mert Arslan kayıt oldu</p>
+                                </div>
+                                <div class="text-muted text-nowrap" style="font-size:0.7rem;">1 sa</div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="activity-dot flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center mt-1" style="width:34px; height:34px; background:rgba(244,63,94,0.1); color:#f43f5e;">
+                                    <i class="bi bi-x-circle"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <strong class="d-block text-main lh-sm">Rezervasyon iptal</strong>
+                                    <p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">Kemal Yıldız · Sea View 401</p>
+                                </div>
+                                <div class="text-muted text-nowrap" style="font-size:0.7rem;">3 sa</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="admin-footer d-flex align-items-center justify-content-between flex-wrap gap-2 py-3 px-4 bg-card border-top text-muted">
+        <span style="font-size:0.78rem;">© 2026 ReservaAdmin · Tüm hakları saklıdır</span>
+        <div class="d-flex gap-4">
+            <a href="#" class="text-muted text-decoration-none hover-accent" style="font-size:0.78rem;">Gizlilik</a>
+            <a href="#" class="text-muted text-decoration-none hover-accent" style="font-size:0.78rem;">Destek</a>
+            <a href="#" class="text-muted text-decoration-none hover-accent" style="font-size:0.78rem;">Dökümanlar</a>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

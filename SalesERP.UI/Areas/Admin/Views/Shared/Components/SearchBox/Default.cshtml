@@ -1,0 +1,15 @@
+﻿@{
+    var currentRequest = ViewContext.ViewBag.CurrentRequest as BaseFilterRequest;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<form asp-controller="@currentController" asp-action="@currentAction" method="get" class="entity-search-box">
+    <i class="bi bi-search"></i>
+    <input type="text"
+           name="Search"
+           value="@currentRequest?.Search"
+           placeholder="Ara..."
+           id="searchInput">
+    <button type="submit" style="display:none;"></button>
+</form>

@@ -1,0 +1,70 @@
+﻿@model CreateCategoryDto
+
+@{
+    ViewData["Title"] = "Yeni Kategori Ekle";
+}
+
+<div class="entity-page">
+    <div class="entity-form-wrapper">
+        <div class="entity-form-header">
+            <div>
+                <h2 class="entity-form-title">Yeni Kategori Ekle</h2>
+                <p class="entity-form-subtitle">Kategori bilgilerini girerek yeni kayıt oluşturabilirsiniz.</p>
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="Category"
+               asp-action="Index"
+               class="entity-btn-toolbar"
+               style="text-decoration:none">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+        </div>
+
+        <form method="post" class="entity-form-body">
+            <div class="entity-form-grid">
+                <div class="entity-form-group full">
+                    <label asp-for="Name" class="entity-form-label">Kategori Adı</label>
+                    <input asp-for="Name" class="entity-form-input" placeholder="Örn: İçecekler" />
+                </div>
+
+                <div class="entity-form-group full">
+                    <label asp-for="Description" class="entity-form-label">Açıklama</label>
+                    <textarea asp-for="Description" class="entity-form-input" rows="3"
+                              placeholder="Kategori hakkında kısa bir bilgi yazın..."></textarea>
+                </div>
+
+                <div class="entity-form-group full">
+                    <label class="entity-form-label d-block">Durum</label>
+                    <div class="entity-switch-card">
+                        <div>
+                            <div class="entity-switch-title">Kategori aktif olsun mu?</div>
+                            <div class="entity-switch-desc">Aktif olursa listelerde görünür ve kullanılabilir olur.</div>
+                        </div>
+
+                        <label class="entity-switch">
+                            <input asp-for="Status" type="checkbox" checked />
+                            <span class="entity-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entity-form-footer">
+                <a asp-area="Admin"
+                   asp-controller="Category"
+                   asp-action="Index"
+                   class="entity-btn-toolbar"
+                   style="text-decoration:none">
+                    Vazgeç
+                </a>
+
+                <button class="entity-btn-toolbar entity-btn-primary">
+                    <i class="bi bi-check2-circle"></i> Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+

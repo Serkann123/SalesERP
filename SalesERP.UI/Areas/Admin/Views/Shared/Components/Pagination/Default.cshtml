@@ -1,0 +1,23 @@
+﻿@model IPagedList
+
+@Html.PagedListPager(
+    Model,page => Url.Action(ViewContext.RouteData.Values["action"]?.ToString(),
+        new
+        {
+            page = page,
+            search = Context.Request.Query["search"]
+        }
+    ),
+    new PagedListRenderOptions
+    {
+        DisplayLinkToFirstPage = PagedListDisplayMode.IfNeeded,
+        DisplayLinkToLastPage = PagedListDisplayMode.IfNeeded,
+        DisplayLinkToPreviousPage = PagedListDisplayMode.IfNeeded,
+        DisplayLinkToNextPage = PagedListDisplayMode.IfNeeded,
+        DisplayLinkToIndividualPages = true,
+        MaximumPageNumbersToDisplay = 5,
+        UlElementClasses = new[] { "custom-pagination" },
+        LiElementClasses = new[] { "custom-page-item" },
+        PageClasses = new[] { "custom-page-link" }
+    }
+)

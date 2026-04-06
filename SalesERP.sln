@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.Business", "SalesE
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.DTO", "SalesERP.DTO\SalesERP.DTO.csproj", "{F9D17AFA-5920-4812-82D4-0E1AFE037EF0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.UI", "SalesERP.UI\SalesERP.UI.csproj", "{B2C8303C-71C1-451A-A399-3B890171545F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{F9D17AFA-5920-4812-82D4-0E1AFE037EF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F9D17AFA-5920-4812-82D4-0E1AFE037EF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F9D17AFA-5920-4812-82D4-0E1AFE037EF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2C8303C-71C1-451A-A399-3B890171545F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2C8303C-71C1-451A-A399-3B890171545F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2C8303C-71C1-451A-A399-3B890171545F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2C8303C-71C1-451A-A399-3B890171545F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

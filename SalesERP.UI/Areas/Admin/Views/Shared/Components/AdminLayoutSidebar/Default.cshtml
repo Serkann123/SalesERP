@@ -1,0 +1,69 @@
+﻿<aside class="admin-sidebar border-end">
+    <div class="sidebar-user border-bottom">
+        <img src="/AdminUI/images/mert.jpg" class="sidebar-user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="Admin" />
+        <div class="sidebar-user-info">
+            <strong class="text-main fw-semibold lh-sm">Serkan Bey</strong>
+            <span class="text-muted fw-medium">Administrator</span>
+        </div>
+    </div>
+
+    <span class="sidebar-section-label">Satış & Stok Yönetimi</span>
+
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+
+    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-tags"></i> Kategoriler
+    </a>
+
+    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-box-seam"></i> Ürün Yönetimi
+    </a>
+
+    <a asp-area="Admin" asp-controller="Customer" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-people"></i> Müşteriler
+    </a>
+
+    <span class="sidebar-section-label">Finansal İşlemler</span>
+
+    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-cart-check"></i> Siparişler
+    </a>
+
+    <a asp-area="Admin" asp-controller="Invoice" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-file-earmark-spreadsheet"></i> Faturalar
+    </a>
+
+    <a asp-area="Admin" asp-controller="Payment" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-credit-card"></i> Ödemeler
+    </a>
+
+    <a asp-area="Admin" asp-controller="Installment" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-calendar3"></i> Taksit Takibi
+    </a>
+
+    <span class="sidebar-section-label">Depo & Lojistik</span>
+
+    <a asp-area="Admin" asp-controller="ProductEntry" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-arrow-down-left-square"></i> Stok Kabul
+    </a>
+
+    <a asp-area="Admin" asp-controller="StockMovement" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-arrow-left-right"></i> Stok Hareketleri
+    </a>
+
+    <span class="sidebar-section-label">Sistem</span>
+
+    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-person-gear"></i> Kullanıcılar & Roller
+    </a>
+
+    <a asp-area="Admin" asp-controller="Setting" asp-action="Index" class="sidebar-link">
+        <i class="bi bi-gear"></i> Ayarlar
+    </a>
+
+    <a asp-controller="Login" asp-action="Index" class="sidebar-link mt-auto" style="color: #f43f5e">
+        <i class="bi bi-box-arrow-left"></i> Çıkış Yap
+    </a>
+</aside>
