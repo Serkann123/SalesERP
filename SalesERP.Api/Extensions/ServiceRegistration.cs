@@ -16,9 +16,9 @@ namespace SalesERP.Api.Extensions
             services.AddScoped<IOrderDetailDal, EFOrderDetailDal>();
             services.AddScoped<IPaymentDal, EFPaymentDal>();
             services.AddScoped<IProductEntryDal, EFProductEntryDal>();
-            services.AddScoped<IRoleDal, EFRoleDal>();
+            services.AddScoped<IAppRoleDal, EFRoleDal>();
             services.AddScoped<IStockMovementDal, EFStockMovementDal>();
-            services.AddScoped<IUserDal, EFUserDal>();
+            services.AddScoped<IAppUserDal, EFUserDal>();
         }
     }
 }

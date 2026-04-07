@@ -1,0 +1,18 @@
+﻿@model TableListHeaderViewModel
+
+<div class="entity-table-toolbar">
+    <div class="entity-table-title">
+        @Model.Title
+        <span class="entity-count-badge" id="totalBadge">@Model.Count kayıt</span>
+    </div>
+
+    <div class="entity-toolbar-actions">
+        @await Component.InvokeAsync("SearchBox")
+
+        <a asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.ActionName"
+           class="entity-btn-toolbar entity-btn-primary" style="text-decoration:none">
+            <i class="bi bi-plus-lg"></i> @Model.ButtonText
+        </a>
+    </div>
+</div>
+

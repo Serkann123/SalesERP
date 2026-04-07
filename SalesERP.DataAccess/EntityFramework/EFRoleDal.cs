@@ -5,7 +5,7 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.EntityFramework
 {
-    public class EFRoleDal : GenericRepository<Role>, IRoleDal
+    public class EFRoleDal : GenericRepository<AppRole>, IAppRoleDal
     {
         public EFRoleDal(SalesERPContext context) : base(context)
         {

@@ -17,9 +17,9 @@ namespace SalesERP.Api.Extensions
             services.AddScoped<IPaymentService, PaymentManager>();
             services.AddScoped<IProductEntryService, ProductEntryManager>();
             services.AddScoped<IProductService, ProductManager>();
-            services.AddScoped<IRoleService, RoleManager>();
+            services.AddScoped<IAppRoleService, AppRoleManager>();
             services.AddScoped<IStockMovementService, StockMovementManager>();
-            services.AddScoped<IUserService, UserManager>();
+            services.AddScoped<IAppUserService, AppUserManager>();
         }
     }
 }

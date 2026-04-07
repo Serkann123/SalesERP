@@ -1,5 +1,9 @@
 ﻿@model IPagedList
 
+<div class="entity-footer-info">
+     <span id="footerInfo">Toplam @ViewBag.CurrentPageItemCount kayıt listeleniyor</span>
+</div>
+
 @Html.PagedListPager(
     Model,page => Url.Action(ViewContext.RouteData.Values["action"]?.ToString(),
         new

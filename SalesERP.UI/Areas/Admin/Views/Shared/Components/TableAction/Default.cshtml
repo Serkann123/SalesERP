@@ -1,0 +1,20 @@
+﻿@model TableActionViewModel
+
+<div class="entity-action-btns">
+    <a asp-area="Admin"
+       asp-controller="@Model.ControllerName"
+       asp-action="@Model.UpdateAction"
+       asp-route-id="@Model.RouteId"
+       class="entity-action-btn"
+       title="Düzenle">
+        <i class="bi bi-pencil"></i>
+    </a>
+
+    <form asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.DeleteAction"
+          asp-route-id="@Model.RouteId" method="post" style="display:inline;">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
+            <i class="bi bi-trash"></i>
+        </button>
+    </form>
+</div>

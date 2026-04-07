@@ -8,12 +8,12 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class RoleController : ControllerBase
+    public class AppRoleController : ControllerBase
     {
-        private readonly IRoleService _roleService;
+        private readonly IAppRoleService _roleService;
         private readonly IMapper _mapper;
 
-        public RoleController(IRoleService roleService, IMapper mapper)
+        public AppRoleController(IAppRoleService roleService, IMapper mapper)
         {
             _roleService = roleService;
             _mapper = mapper;
@@ -29,14 +29,14 @@ namespace SalesERP.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateRole(CreateRoleDto createRoleDto)
         {
-            await _roleService.TCreateAsync(_mapper.Map<Role>(createRoleDto));
+            await _roleService.TCreateAsync(_mapper.Map<AppRole>(createRoleDto));
             return Ok("Rol baþarýyla eklendi");
         }
 
         [HttpPut]
         public async Task<IActionResult> UpdateRole(UpdateRoleDto updateRoleDto)
         {
-            await _roleService.TUpdateAsync(_mapper.Map<Role>(updateRoleDto));
+            await _roleService.TUpdateAsync(_mapper.Map<AppRole>(updateRoleDto));
             return Ok("Rol baþarýyla güncellendi");
         }
 

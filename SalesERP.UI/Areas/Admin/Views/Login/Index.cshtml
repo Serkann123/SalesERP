@@ -1,0 +1,36 @@
+﻿@model LoginDto
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Giriş Yap";
+}
+
+
+<h1 class="register-title">Hoş geldiniz</h1>
+
+<form asp-area="Admin" asp-controller="Login" asp-action="Index" method="post">
+
+    <div class="mb-3">
+        <label for="UserName" class="form-label">Kullanıcı Adı</label>
+        <input type="text" id="UserName" asp-for="UserName" class="form-control" placeholder="Serkan" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label">Şifre</label>
+        <input type="password" id="Password" asp-for="Password" class="form-control" placeholder="••••••••" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-4 form-check">
+        <input type="checkbox" class="form-check-input" asp-for="RememberMe" id="rememberMe">
+        <label class="form-check-label small text-muted" for="rememberMe">Beni Hatırla</label>
+    </div>
+
+    <button type="submit" class="btn btn-register">Giriş Yap</button>
+</form>
+
+<div class="register-footer">
+    Henüz bir hesabınız yok mu?
+    <a asp-controller="Register" asp-action="CreateRegister">Hemen kaydolun</a>
+</div>

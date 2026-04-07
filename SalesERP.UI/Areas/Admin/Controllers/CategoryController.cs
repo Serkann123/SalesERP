@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.CategoryDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces;
@@ -7,6 +8,7 @@ using SalesERP.UI.ViewModel;
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
     public class CategoryController : Controller
     {
         private readonly ICategoryService _categoryService;
@@ -26,12 +28,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(pagedList);
         }
 
+        [Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         public IActionResult CreateCategory()
         {
             return View();
         }
 
+        [Authorize(Roles = "Admin,Manager")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
@@ -47,6 +51,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createCategoryDto);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteCategory(int id)
@@ -59,6 +64,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         public async Task<IActionResult> UpdateCategory(int id)
         {
@@ -70,6 +76,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Roles = "Admin,Manager")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)

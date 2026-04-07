@@ -1,16 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Concrete
 {
-    public class SalesERPContext: DbContext
+    public class SalesERPContext : IdentityDbContext<AppUser, AppRole, int>
     {
         public SalesERPContext(DbContextOptions<SalesERPContext> options) : base(options)
         {
         }
 
-        public DbSet<User> Users { get; set; }
-        public DbSet<Role> Roles { get; set; }
+        public DbSet<AppUser> AppUsers { get; set; }
+        public DbSet<AppRole> AppRoles { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }

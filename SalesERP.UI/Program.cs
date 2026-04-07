@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using SalesERP.DataAccess.Concrete;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,13 +15,31 @@ builder.Services.AddHttpClient("SalesERPAPI", client =>
 
 builder.Services.AddServiceExtensions();
 
+builder.Services.AddDbContext<SalesERPContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<AppUser, AppRole>(options =>
+{
+    options.Password.RequiredLength = 6; // en az 8 karakter
+    options.Password.RequireUppercase = true; // küçük harf zorunlu
+    options.Password.RequireLowercase = true; // büyük harf zorunlu
+    options.Password.RequireDigit = true; // rakam zorunlu
+    options.Password.RequireNonAlphanumeric = true; // özel karakterler zorunlý
+})
+    .AddEntityFrameworkStores<SalesERPContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Admin/Login/Index"; // Sadece bunu tut
+    options.LogoutPath = "/Admin/Login/Logout"; // Varsa çýkýþ yolu
+    options.ExpireTimeSpan = TimeSpan.FromDays(30); // 30 gün sonra cookieler silinsin
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -26,6 +47,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

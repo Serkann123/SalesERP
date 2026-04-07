@@ -6,21 +6,13 @@
 
 <div class="entity-page">
     <div class="entity-table-wrapper">
-        <div class="entity-table-toolbar">
-            <div class="entity-table-title">
-                Kategori Listesi
-                <span class="entity-count-badge" id="totalBadge">@Model.Count kayıt</span>
-            </div>
 
-            <div class="entity-toolbar-actions">
-                @await Component.InvokeAsync("SearchBox")
-
-                <a asp-area="Admin" asp-controller="Category" asp-action="CreateCategory"
-                   class="entity-btn-toolbar entity-btn-primary" style="text-decoration:none">
-                    <i class="bi bi-plus-lg"></i> Yeni Kategori Ekle
-                </a>
-            </div>
-        </div>
+        @await Component.InvokeAsync("TableListHeader", new { model = new TableListHeaderViewModel
+        {
+            Title = "Kategori Listesi",
+                ButtonText = "Yeni Kategori Ekle",
+                Count = Model.Count
+                }})
 
         <div class="table-responsive">
             <table class="entity-table">
@@ -59,25 +51,7 @@
                                 }
                             </td>
                             <td>
-                                <div class="entity-action-btns">
-
-                                    <a asp-area="Admin"
-                                       asp-controller="Category"
-                                       asp-action="UpdateCategory"
-                                       asp-route-id="@item.CategoryId"
-                                       class="entity-action-btn"
-                                       title="Düzenle">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-
-                                    <form asp-area="Admin" asp-controller="Category" asp-action="DeleteCategory"
-                                          asp-route-id="@item.CategoryId" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
+                                @await Component.InvokeAsync("TableAction", new { id = item.CategoryId })
                             </td>
                         </tr>
                     }
@@ -86,11 +60,7 @@
         </div>
 
         <div class="entity-table-footer">
-            <div class="entity-footer-info">
-                <span id="footerInfo">Toplam @Model.Count kayıt listeleniyor</span>
-            </div>
-
-            @await Component.InvokeAsync("Pagination", new { model = Model })
+            @await Component.InvokeAsync("Pagination", new { model = Model, itemCount = Model.Count })
         </div>
     </div>
 </div>

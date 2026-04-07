@@ -7,23 +7,27 @@ namespace SalesERP.Business.Validators.UserValidators
     {
         public UpdateUserValidator()
         {
-            RuleFor(x => x.UserId)
-                .NotEmpty().WithMessage("Güncellenecek kullanıcı ID'si gereklidir.")
-                .GreaterThan(0).WithMessage("Geçersiz kullanıcı ID'si.");
+            RuleFor(x => x.Id)
+                .GreaterThan(0).WithMessage("Geçerli bir kullanıcı ID giriniz.");
 
-            RuleFor(x => x.FullName)
-                .NotEmpty().WithMessage("Ad Soyad boş bırakılamaz.")
-                .MaximumLength(100).WithMessage("Ad Soyad 100 karakteri geçemez.");
+            RuleFor(x => x.Name)
+                .NotEmpty().WithMessage("Ad alanı boş geçilemez.")
+                .MinimumLength(2).WithMessage("Ad en az 2 karakter olmalıdır.")
+                .MaximumLength(50).WithMessage("Ad en fazla 50 karakter olabilir.");
 
-            RuleFor(x => x.Email)
-                .NotEmpty().WithMessage("E-posta adresi boş bırakılamaz.")
-                .EmailAddress().WithMessage("Geçerli bir e-posta adresi giriniz.");
+            RuleFor(x => x.Surname)
+                .NotEmpty().WithMessage("Soyad alanı boş geçilemez.")
+                .MinimumLength(2).WithMessage("Soyad en az 2 karakter olmalıdır.")
+                .MaximumLength(50).WithMessage("Soyad en fazla 50 karakter olabilir.");
 
-            RuleFor(x => x.RoleId)
-                .GreaterThan(0).WithMessage("Geçerli bir rol ID'si belirtilmelidir.");
+            RuleFor(x => x.UserName)
+                .NotEmpty().WithMessage("Kullanıcı adı boş geçilemez.")
+                .MinimumLength(3).WithMessage("Kullanıcı adı en az 3 karakter olmalıdır.")
+                .MaximumLength(50).WithMessage("Kullanıcı adı en fazla 50 karakter olabilir.");
 
-            RuleFor(x => x.Status)
-                .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
+            RuleFor(x => x.PhoneNumber)
+                .MaximumLength(20).WithMessage("Telefon numarası 20 karakteri geçemez.")
+                .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber));
         }
     }
 }

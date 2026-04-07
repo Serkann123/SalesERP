@@ -8,12 +8,12 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UserController : ControllerBase
+    public class AppUserController : ControllerBase
     {
-        private readonly IUserService _userService;
+        private readonly IAppUserService _userService;
         private readonly IMapper _mapper;
 
-        public UserController(IUserService userService, IMapper mapper)
+        public AppUserController(IAppUserService userService, IMapper mapper)
         {
             _userService = userService;
             _mapper = mapper;
@@ -29,14 +29,14 @@ namespace SalesERP.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateUser(CreateUserDto createUserDto)
         {
-            await _userService.TCreateAsync(_mapper.Map<User>(createUserDto));
+            await _userService.TCreateAsync(_mapper.Map<AppUser>(createUserDto));
             return Ok("Kullanýcý baþarýyla eklendi");
         }
 
         [HttpPut]
         public async Task<IActionResult> UpdateUser(UpdateUserDto updateUserDto)
         {
-            await _userService.TUpdateAsync(_mapper.Map<User>(updateUserDto));
+            await _userService.TUpdateAsync(_mapper.Map<AppUser>(updateUserDto));
             return Ok("Kullanýcý baþarýyla güncellendi");
         }
 

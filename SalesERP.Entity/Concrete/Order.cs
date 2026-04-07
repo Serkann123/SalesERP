@@ -16,7 +16,7 @@ namespace SalesERP.Entity.Concrete
         public string DeliveryAddress { get; set; }
 
         public Customer Customer { get; set; }
-        public User User { get; set; }
+        public AppUser User { get; set; }
         public List<OrderDetail> OrderDetails { get; set; }
         public List<Invoice> Invoices { get; set; }
     }

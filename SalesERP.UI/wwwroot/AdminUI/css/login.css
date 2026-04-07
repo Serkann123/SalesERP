@@ -1,0 +1,123 @@
+﻿body {
+    background: #f5f5f7;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    padding: 2rem 1rem;
+}
+
+.register-card {
+    background: #fff;
+    border: 1px solid #e8e8ec;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.brand-logo {
+    width: 36px;
+    height: 36px;
+    background: #0d6efd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #111;
+}
+
+.register-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: #111;
+    margin-bottom: 1.8rem;
+}
+
+.form-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #888;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    background: #f8f8fa !important;
+    border: 1px solid #e2e2e8 !important;
+    border-radius: 10px !important;
+    color: #111 !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 13px;
+}
+
+    .form-control::placeholder {
+        color: #bbb;
+    }
+
+    .form-control:focus {
+        border-color: var(--clr-accent) !important;
+        background: #f3f2fd !important;
+        box-shadow: none !important;
+    }
+
+.btn-register {
+    width: 100%;
+    background: #0d6efd !important;
+    color: #fff !important;
+    border: none;
+    border-radius: 11px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 6px;
+}
+
+    .btn-register:active {
+        transform: scale(0.98);
+    }
+
+.register-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #f0f0f4;
+}
+
+    .register-footer a {
+        color: #0d6efd;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+.invalid-feedback {
+    font-size: 12px;
+}
+
+.text-danger {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
