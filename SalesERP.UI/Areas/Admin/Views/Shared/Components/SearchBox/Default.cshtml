@@ -1,15 +1,63 @@
-﻿@{
+﻿@model List<FilterColumnViewModel>
+
+@{
     var currentRequest = ViewContext.ViewBag.CurrentRequest as BaseFilterRequest;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 
-<form asp-controller="@currentController" asp-action="@currentAction" method="get" class="entity-search-box">
-    <i class="bi bi-search"></i>
-    <input type="text"
-           name="Search"
-           value="@currentRequest?.Search"
-           placeholder="Ara..."
-           id="searchInput">
-    <button type="submit" style="display:none;"></button>
-</form>
+<div class="search-filter-container">
+
+    <form asp-controller="@currentController" asp-action="@currentAction" method="get">
+        <div class=" input-group custom-search-group">
+            <div class="search-icon-wrapper">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <input type="text"
+                   name="Search"
+                   value="@currentRequest?.Search"
+                   class="form-control"
+                   placeholder="Ara..."
+                   id="searchInput">
+
+            <div class="dropdown">
+
+                <button  type="button" class="btn btn-filter dropdown-toggle h-100" 
+                data-bs-toggle="dropdown" data-bs-auto-close="outside">
+
+                    <i class="bi bi-funnel-fill me-1"></i> Filtrele
+                </button>
+
+                <ul class="dropdown-menu">
+                    <li>
+                        <h6 class="dropdown-header ps-0">Aranacak Sutünlar</h6>
+                    </li>
+
+                    @foreach (var item in Model)
+                    {
+                        bool isChecked = currentRequest?.SearchFields != null && currentRequest.SearchFields.Contains(item.PropertyName);
+
+                        <li>
+                            <div class="custom-check-item">
+
+                                <input type="checkbox" class="form-check-input" name="SearchFields"
+                                 value="@item.PropertyName" id="@item.PropertyName"
+                                 @(isChecked ? "checked" : "")>
+
+                                <label class="form-check-label" for="@item.PropertyName">@item.DisplayName</label>
+                            </div>
+                        </li>
+                    }
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <button class="btn btn-primary btn-apply w-100">Filtreyi Uygula</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </form>
+</div>
+

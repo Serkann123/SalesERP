@@ -9,7 +9,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
     [Authorize]
-    public class CategoryController : Controller
+    public class CategoryController : BaseController
     {
         private readonly ICategoryService _categoryService;
 
@@ -20,24 +20,29 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
-            var values = await _categoryService.GetAllAsync();
 
-            var pagedList = values.ToFilteredPagedList(this, req,
-                (x, search) => x.Name.Contains(search, StringComparison.OrdinalIgnoreCase));
+            var pagedList = await _categoryService.GetFilteredAsync(req);
+
+            ViewBag.CurrentRequest = req;
+
+            SetTableHeader("Category Listesi", "Category Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            {
+                new FilterColumnViewModel{ PropertyName="Name",DisplayName="Kategori Adı"},
+                new FilterColumnViewModel { PropertyName="Description", DisplayName="Açıklama"}
+            });
 
             return View(pagedList);
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        //[Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         public IActionResult CreateCategory()
         {
             return View();
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        //[Authorize(Roles = "Admin,Manager")]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
             var result = await _categoryService.CreateAsync(createCategoryDto);
@@ -51,9 +56,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createCategoryDto);
         }
 
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteCategory(int id)
         {
             var result = await _categoryService.DeleteAsync(id);
@@ -64,7 +68,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        //[Authorize(Roles = "Admin,Manager")]
         [HttpGet]
         public async Task<IActionResult> UpdateCategory(int id)
         {
@@ -76,9 +80,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Roles = "Admin,Manager")]
+        //[Authorize(Roles = "Admin,Manager")]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
         {
             var result = await _categoryService.UpdateAsync(updateCategoryDto);

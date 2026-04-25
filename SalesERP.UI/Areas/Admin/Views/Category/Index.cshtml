@@ -7,12 +7,7 @@
 <div class="entity-page">
     <div class="entity-table-wrapper">
 
-        @await Component.InvokeAsync("TableListHeader", new { model = new TableListHeaderViewModel
-        {
-            Title = "Kategori Listesi",
-                ButtonText = "Yeni Kategori Ekle",
-                Count = Model.Count
-                }})
+        @await Component.InvokeAsync("TableListHeader", ViewBag.headerConfing)
 
         <div class="table-responsive">
             <table class="entity-table">

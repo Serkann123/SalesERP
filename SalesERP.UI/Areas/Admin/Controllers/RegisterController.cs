@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.IdentityDto;
@@ -35,8 +34,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 Name = dto.Name,
                 Surname = dto.Surname,
                 PhoneNumber = dto.PhoneNumber,
-                Email = dto.Email,
-                Status = true
+                Email = dto.Email
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);

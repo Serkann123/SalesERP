@@ -1,68 +1,23 @@
-﻿<div class="navbar-brand-logo border-bottom border-end bg-card">
-    <div class="logo-icon rounded-3 text-white fw-bold">
-        <i class="bi bi-building"></i>
-    </div>
-    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="logo-text text-decoration-none">ReservaAdmin</a>
-</div>
+﻿<header class="admin-topbar bg-card border-bottom">
 
-<nav class="admin-navbar bg-card border-bottom shadow-sm">
-    <div class="navbar-search">
-        <div class="search-wrap">
-            <input type="text" placeholder="Ara..." />
-            <i class="bi bi-search"></i>
+    <div class="navbar-brand-logo">
+
+        <div class="logo-icon rounded-3 text-white fw-bold">
+            <i class="bi bi-building"></i>
         </div>
+
+        <a asp-area="Admin"
+           asp-controller="Dashboard"
+           asp-action="Index"
+           class="logo-text text-decoration-none">
+            SalesERP
+        </a>
     </div>
 
-    <div class="ms-auto d-flex align-items-center gap-3">
+    <button class="sidebar-toggle-btn d-md-none" id="sidebar-toggle">
+        <i class="bi bi-layout-sidebar"></i>
+    </button>
+</header>
 
-        <button class="nav-icon-btn border-0 bg-transparent rounded-3 text-muted position-relative" title="Mesajlar">
-            <i class="bi bi-envelope"></i>
-        </button>
-
-        <button class="nav-icon-btn border-0 bg-transparent rounded-3 text-muted position-relative" title="Bildirimler">
-            <i class="bi bi-bell"></i>
-            <span class="badge-count position-absolute rounded-pill text-white fw-bold d-flex align-items-center justify-content-center">3</span>
-        </button>
-
-        <div class="nav-divider"></div>
-
-        <div class="nav-avatar-wrap position-relative">
-            <button class="nav-avatar-btn bg-transparent border-0 p-0" id="avatarBtn">
-                <img src="~/AdminUI/images/mert.jpg" class="nav-avatar rounded-circle object-fit-cover" alt="Admin" />
-                <span class="nav-avatar-name fw-medium text-main">Serkan</span>
-                <i class="bi bi-chevron-down nav-avatar-arrow text-muted"></i>
-            </button>
-
-            <div class="profile-dropdown position-absolute bg-card border rounded-3" id="profileDropdown">
-                <div class="dropdown-profile-header border-bottom">
-                    <img src="~/AdminUI/images/mert.jpg" class="dropdown-avatar rounded-3 object-fit-cover flex-shrink-0" alt="" />
-                    <div class="dropdown-profile-info">
-                        <strong class="text-main fw-semibold">Serkan</strong>
-                        <span class="text-muted">serkan@reservaadmin.com</span>
-                    </div>
-                </div>
-                <a href="#" class="dropdown-view-btn">Menüyü Gör</a>
-
-                <div class="dropdown-menu-list border-top">
-
-                    <a href="/Admin/Product/Index" class="dropdown-menu-item">
-                        <i class="bi bi-box-seam me-2"></i> Menü
-                    </a>
-
-                    <a href="/Admin/Booking/Index" class="dropdown-menu-item">
-                        <i class="bi bi-calendar-check me-2"></i> Rezervasyonlar
-                    </a>
-
-                    <a href="/Admin/Dashboard/Index" class="dropdown-menu-item">
-                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
-                    </a>
-
-                    <a asp-controller="Login" asp-action="Logout" class="dropdown-menu-item logout">
-                        <i class="bi bi-box-arrow-right me-2"></i> Çıkış Yap
-                    </a>
-
-                </div>
-            </div>
-        </div>
-    </div>
+<nav class="admin-navbar shadow-sm">
 </nav>

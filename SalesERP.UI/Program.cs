@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
+using SalesERP.UI.Mappings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,10 @@ builder.Services.AddServiceExtensions();
 
 builder.Services.AddDbContext<SalesERPContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+builder.Services.AddAutoMapper(typeof(UserMapiing).Assembly);
+
 
 builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {

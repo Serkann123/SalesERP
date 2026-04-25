@@ -1,0 +1,87 @@
+﻿@model CreateUserDto
+
+@{
+    ViewData["Title"] = "Kullanıcı Ekle";
+}
+
+<div class="entity-page">
+    <div class="entity-form-wrapper">
+        <div class="entity-form-header">
+            <div>
+                <h2 class="entity-form-title">Kullanıcı Ekle</h2>
+                <p class="entity-form-subtitle">Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.</p>
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="Users"
+               asp-action="Index"
+               class="entity-btn-toolbar"
+               style="text-decoration:none">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+        </div>
+
+        <form method="post" class="entity-form-body">
+            <div class="entity-form-stack">
+
+                <div class="entity-form-group">
+                    <label for="Name" class="entity-form-label">Ad</label>
+                    <input asp-for="Name" class="entity-form-input" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="Surname" class="entity-form-label">Soyad</label>
+                    <input asp-for="Surname" class="entity-form-input" />
+                    <span asp-validation-for="Surname" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="UserName" class="entity-form-label">Kullanıcı Adı</label>
+                    <input asp-for="UserName" class="entity-form-input" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label class="entity-form-label">Rol</label>
+
+                    <select asp-for="RoleName" asp-items="ViewBag.Roles" class="entity-form-input">
+                        <option value="">Rol seçiniz</option>
+                    </select>
+
+                    <span asp-validation-for="RoleName" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="Email" class="entity-form-label">Email</label>
+                    <input asp-for="Email" class="entity-form-input" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="Password" class="entity-form-label">Şifre</label>
+                    <input asp-for="Password" class="entity-form-input" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="PhoneNumber" class="entity-form-label">Telefon Numarası</label>
+                    <input asp-for="PhoneNumber" class="entity-form-input" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="entity-form-group">
+                    <label for="ImageUrl" class="entity-form-label">Profil Fotoğrafı (URL)</label>
+                    <input asp-for="ImageUrl" class="entity-form-input" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="entity-form-footer">
+                <button class="entity-btn-toolbar entity-btn-primary">
+                    <i class="bi bi-check2-circle"></i> Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

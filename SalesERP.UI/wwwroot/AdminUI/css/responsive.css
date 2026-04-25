@@ -1,0 +1,54 @@
+﻿/* Admin Table */
+@media (max-width: 768px) {
+    .entity-page .entity-search-box input {
+        width: 100%;
+        min-width: 180px;
+    }
+
+    .entity-page .entity-table-toolbar,
+    .entity-page .entity-table-footer {
+        align-items: stretch;
+    }
+
+    .entity-page .entity-toolbar-actions {
+        width: 100%;
+    }
+
+    .entity-page .entity-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .entity-page .entity-form-header,
+    .entity-page .entity-form-footer {
+        align-items: stretch;
+    }
+
+    .entity-page .entity-switch-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* AdminUI */
+    :root {
+        --sidebar-w: 0px;
+    }
+
+    .admin-sidebar {
+        width: 260px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .admin-sidebar-open{
+        transform:translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .admin-navbar {
+        padding-left: 1.5rem;
+    }
+}

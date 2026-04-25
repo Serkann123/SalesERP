@@ -12,7 +12,7 @@
 
     <form asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.DeleteAction"
           asp-route-id="@Model.RouteId" method="post" style="display:inline;">
-        @Html.AntiForgeryToken()
+
         <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
             <i class="bi bi-trash"></i>
         </button>

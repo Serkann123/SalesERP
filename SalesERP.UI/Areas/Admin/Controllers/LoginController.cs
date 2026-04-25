@@ -51,7 +51,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
-            return RedirectToAction("Index","Login",new {area="Admin"});
+            return RedirectToAction("Index", "Login", new { area = "Admin" });
         }
     }
 }

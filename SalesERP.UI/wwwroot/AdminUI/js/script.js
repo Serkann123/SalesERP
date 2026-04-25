@@ -10,3 +10,14 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
         this.classList.add("active");
     });
 });
+
+//Mobil Görünümde sidebar açma / kapatma yapan buton
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+    const sidebar = document.querySelector(".admin-sidebar");
+
+    sidebarToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("admin-sidebar-open");
+    });
+});

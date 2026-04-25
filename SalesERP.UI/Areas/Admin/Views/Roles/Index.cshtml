@@ -1,0 +1,53 @@
+﻿@model IPagedList<ResultRoleDto>
+
+@{
+    ViewData["Title"] = "Roller";
+}
+
+<div class="entity-page">
+    <div class="entity-table-wrapper">
+
+        @await Component.InvokeAsync("TableListHeader", ViewBag.headerConfing)
+
+        <div class="table-responsive">
+            <table class="entity-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Rol Adı</th>
+                        <th>Açıklama</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="font-weight:600; color:var(--entity-muted)">
+                                @item.Id
+                            </td>
+
+                            <td>@item.Name</td>
+
+                            <td>
+                                <span class="text-muted small">
+                                    @(string.IsNullOrEmpty(item.Description) ? "Açıklama yok" : item.Description)
+                                </span>
+                            </td>
+
+                            <td class="text-end">
+                                @await Component.InvokeAsync("TableAction", new { id = item.Id })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="entity-table-footer">
+            @await Component.InvokeAsync("Pagination", new { model = Model, itemCount = Model.TotalItemCount })
+        </div>
+
+    </div>
+</div>

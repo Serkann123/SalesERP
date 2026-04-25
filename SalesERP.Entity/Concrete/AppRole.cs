@@ -3,9 +3,8 @@ using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class AppRole : IdentityRole<int>, IDeletable
+    public class AppRole : IdentityRole<int>
     {
         public string Description { get; set; }
-        public bool Status { get; set; }
     }
 }

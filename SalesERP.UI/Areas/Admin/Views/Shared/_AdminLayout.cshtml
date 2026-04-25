@@ -7,9 +7,8 @@
     <title>@ViewData["Title"]</title>
 
     @await Component.InvokeAsync("AdminLayoutHead")
-    @RenderSection("Styles", false)
 </head>
-<body style="display:flex; flex-direction:column; min-height:100vh;">
+<body class="admin-layout">
 
     @await Component.InvokeAsync("AdminLayoutNavbar")
 

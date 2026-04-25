@@ -1,7 +1,11 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.CategoryDto;
+using SalesERP.DTO.FilterDto;
 using SalesERP.Entity.Concrete;
 
 namespace SalesERP.Api.Controllers
@@ -12,11 +16,13 @@ namespace SalesERP.Api.Controllers
     {
         private readonly ICategoryService _categoryService;
         private readonly IMapper _mapper;
+        private readonly SalesERPContext _context;
 
-        public CategoryController(ICategoryService categoryService, IMapper mapper)
+        public CategoryController(ICategoryService categoryService, IMapper mapper, SalesERPContext context)
         {
             _categoryService = categoryService;
             _mapper = mapper;
+            _context = context;
         }
 
         [HttpGet]
@@ -53,6 +59,15 @@ namespace SalesERP.Api.Controllers
         {
             var value = await _categoryService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetCategoryDto>(value));
+        }
+
+        [HttpGet("GetCategoriesFilter")]
+        public async Task<IActionResult> GetCategoriesFilter([FromQuery] BaseFilterRequestDto filterDto)
+        {
+            var result =  await FilterHelper.GetFilteredPagedAsync<Category, ResultCategoryDto>
+                (_context.Categories.AsQueryable(), filterDto, _mapper);
+
+            return Ok(result);
         }
     }
 }

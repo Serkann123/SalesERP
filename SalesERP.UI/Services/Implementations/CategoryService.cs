@@ -1,15 +1,14 @@
 ﻿using SalesERP.UI.Dtos.CategoryDto;
 using SalesERP.UI.Services.Interfaces;
+using SalesERP.UI.ViewModel;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations
 {
-    public class CategoryService : ICategoryService
+    public class CategoryService : BaseService, ICategoryService
     {
-        private readonly HttpClient _httpClient;
-
-        public CategoryService(IHttpClientFactory httpClientFactory)
+        public CategoryService(IHttpClientFactory httpClientFactory) : base(httpClientFactory)
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
         public async Task<bool> CreateAsync(CreateCategoryDto createCategoryDto)
@@ -33,6 +32,11 @@ namespace SalesERP.UI.Services.Implementations
         public async Task<UpdateCategoryDto?> GetByIdAsync(int id)
         {
             return await _httpClient.GetFromJsonAsync<UpdateCategoryDto>($"Category/{id}");
+        }
+
+        public async Task<IPagedList<ResultCategoryDto>> GetFilteredAsync(BaseFilterRequest req)
+        {
+            return await GetPagedListAsync<ResultCategoryDto>("Category/GetCategoriesFilter", req);
         }
 
         public async Task<bool> UpdateAsync(UpdateCategoryDto updateCategoryDto)
