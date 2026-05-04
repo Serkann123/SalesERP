@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Extensions;
@@ -8,7 +9,7 @@ using SalesERP.UI.ViewModel;
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Authorize(Policy = "SuperAdminOnly")]
     public class UsersController : BaseController
     {
         private readonly IUserService _userService;
@@ -39,9 +40,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpGet]
         public async Task<IActionResult> CreateUsers()
         {
-            var roles = await _roleService.GetAllAsync();
-
-            ViewBag.Roles = roles.ToSelectList(x => x.Name, x => x.Name);
+            await LoadRolesAsync();
             return View();
         }
 
@@ -50,9 +49,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                var roles = await _roleService.GetAllAsync();
-                ViewBag.Roles = roles.ToSelectList(x => x.Name, x => x.Name, createUserDto.RoleName);
-
+                await LoadRolesAsync();
                 return View(createUserDto);
             }
 
@@ -60,11 +57,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result.Succeeded)
             {
+                this.AddToast("Kullanıcı başarıyla oluşturuldu.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
-            result.AddToModelState<CreateUserDto>(ModelState);
-
+            await LoadUserErrorsAsync<CreateUserDto>(result, "Kullanıcı oluşturulurken bir hata oluştu!");
             return View(createUserDto);
         }
 
@@ -73,10 +70,10 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _userService.DeleteAsync(id);
 
-            if (result.Succeeded)
-                return RedirectToAction("Index");
+            this.AddToast(result.Succeeded ? "Kullanıcı silme işlemi başarılı" : "Kullanıcı silinemedi!",
+           result.Succeeded ? ToastType.Success : ToastType.Error);
 
-            return View();
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
@@ -87,10 +84,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (user == null)
                 return NotFound();
 
-            var roles = await _roleService.GetAllAsync();
-
-            ViewBag.Roles = roles.ToSelectList(x => x.Name, x => x.Name, user.RoleName);
-
+            await LoadRolesAsync();
             return View(user);
         }
 
@@ -99,9 +93,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                var roles = await _roleService.GetAllAsync();
-                ViewBag.Roles = roles.ToSelectList(x => x.Name, x => x.Name, updateUserDto.RoleName);
-
+                await LoadRolesAsync();
                 return View(updateUserDto);
             }
 
@@ -109,13 +101,25 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result.Succeeded)
             {
+                this.AddToast("Kullanıcı başarıyla güncellendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
-            result.AddToModelState<UpdateUserDto>(ModelState);
-
+            await LoadUserErrorsAsync<UpdateUserDto>(result, "Güncelleme işlemi başarısız oldu!");
             return View(updateUserDto);
+        }
+
+        private async Task LoadRolesAsync()
+        {
+            var roles = await _roleService.GetAllAsync();
+            ViewBag.Roles = roles.ToSelectList(x => x.Name, x => x.Name);
+        }
+
+        private async Task LoadUserErrorsAsync<TModel>(IdentityResult result, string toastMessage)
+        {
+            await LoadRolesAsync();
+            result.AddToModelState<TModel>(ModelState);
+            this.AddToast(toastMessage, ToastType.Error);
         }
     }
 }
-

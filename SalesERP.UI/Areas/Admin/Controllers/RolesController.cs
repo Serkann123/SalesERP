@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Extensions;
@@ -8,7 +9,7 @@ using SalesERP.UI.ViewModel;
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize]
+    [Authorize(Policy = "SuperAdminOnly")]
     public class RolesController : BaseController
     {
         private readonly IRoleService _roleService;
@@ -48,10 +49,13 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             var result = await _roleService.CreateAsync(createRoleDto);
 
             if (result.Succeeded)
+            {
+                this.AddToast("Yeni rol başarıyla eklendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
 
-            result.AddToModelState<CreateRoleDto>(ModelState);
+            }
 
+            await LoadRoleErrorsAsync<UpdateRoleDto>(result, "Rol oluşturulurken bir hata oluştu!");
             return View(createRoleDto);
         }
 
@@ -60,8 +64,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _roleService.DeleteAsync(id);
 
-            if (result.Succeeded)
-                return RedirectToAction(nameof(Index));
+            this.AddToast(result.Succeeded ? "Rol silme işlemi başarılı" : "Rol silinemedi!",
+           result.Succeeded ? ToastType.Success : ToastType.Error);
 
             return RedirectToAction(nameof(Index));
         }
@@ -86,11 +90,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             var result = await _roleService.UpdateAsync(updateRoleDto);
 
             if (result.Succeeded)
+            {
+                this.AddToast("Rol ismi başarıyla güncellendi.", ToastType.Warning);
                 return RedirectToAction(nameof(Index));
+            }
 
-            result.AddToModelState<UpdateRoleDto>(ModelState);
-
+            await LoadRoleErrorsAsync<UpdateRoleDto>(result, "Güncelleme işlemi sırasında hata oluştu.");
             return View(updateRoleDto);
+        }
+
+        private async Task LoadRoleErrorsAsync<TModel>(IdentityResult result, string toastMessage)
+        {
+            result.AddToModelState<TModel>(ModelState);
+            this.AddToast(toastMessage, ToastType.Error);
         }
     }
 }

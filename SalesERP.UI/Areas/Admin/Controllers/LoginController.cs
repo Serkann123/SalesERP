@@ -15,6 +15,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _signInManager = signInManager;
         }
 
+        [HttpGet]
         public IActionResult Index()
         {
             return View();

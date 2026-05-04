@@ -1,12 +1,14 @@
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Mappings;
+using SalesERP.UI.Validators.CategoryValidator;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient("SalesERPAPI", client =>
@@ -18,6 +20,10 @@ builder.Services.AddServiceExtensions();
 
 builder.Services.AddDbContext<SalesERPContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationClientsideAdapters();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
 
 builder.Services.AddAutoMapper(typeof(UserMapiing).Assembly);
@@ -39,6 +45,23 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Admin/Login/Logout"; // Varsa çýkýþ yolu
     options.ExpireTimeSpan = TimeSpan.FromDays(30); // 30 gün sonra cookieler silinsin
 });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOrManager", policy =>
+    {
+        policy.RequireRole("Admin", "Manager");
+    });
+
+    options.AddPolicy("OnlyAdmin", policy =>
+    {
+        policy.RequireRole("Admin");
+    });
+
+    options.AddPolicy("SuperAdminOnly", policy =>
+        policy.RequireRole("Admin"));
+});
+
 
 var app = builder.Build();
 

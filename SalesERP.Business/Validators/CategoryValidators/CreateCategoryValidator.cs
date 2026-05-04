@@ -14,6 +14,7 @@ namespace SalesERP.Business.Validators.CategoryValidators
                .MaximumLength(50).WithMessage("Kategori adı en fazla 50 karakter olabilir.");
 
             RuleFor(x => x.Description)
+                     .NotEmpty().WithMessage("Açıklama boş geçilemez.")
                     .MaximumLength(200).WithMessage("Açıklama 200 karakterden fazla olamaz.");
 
             RuleFor(x => x.Status)

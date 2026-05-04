@@ -319,6 +319,19 @@ body {
     height: 42px;
 }
 
+.sidebar-user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #6366f1;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
 .sidebar-user-info strong {
     font-size: 0.875rem;
     display: block;
@@ -599,4 +612,3 @@ body {
 .admin-footer {
     margin-left: var(--sidebar-w);
 }
-

@@ -65,7 +65,7 @@ namespace SalesERP.UI.Services.Implementations
 
         public async Task<IPagedList<ResultUserDto>> GetFilteredAsync(BaseFilterRequest req)
         {
-            return await GetPagedListAsync<ResultUserDto>("Users/GetUsersFilter", req);
+            return await GetPagedListAsync<ResultUserDto>("Users/Filter", req);
         }
 
         public async Task<IdentityResult> UpdateAsync(UpdateUserDto updateUserDto)

@@ -4,13 +4,12 @@ namespace SalesERP.UI.Extensions
 {
     public static class SelectListExtensions
     {
-        public static List<SelectListItem> ToSelectList<T>(this IEnumerable<T> list, Func<T,string> valueSelector, Func<T,string> TextSelector, string? selectedValue=null)
+        public static List<SelectListItem> ToSelectList<T>(this IEnumerable<T> list, Func<T,object> valueSelector, Func<T,string> textSelector)
         {
             return list.Select(x => new SelectListItem
             {
-                Value = valueSelector(x),
-                Text = TextSelector(x),
-                Selected = valueSelector(x) == selectedValue
+                Value = valueSelector(x)?.ToString(),
+                Text = textSelector(x)
             }).ToList();
         }
     }

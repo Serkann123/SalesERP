@@ -65,7 +65,7 @@ namespace SalesERP.UI.Services.Implementations
 
         public async Task<IPagedList<ResultRoleDto>> GetFilteredAsync(BaseFilterRequest req)
         {
-            return await GetPagedListAsync<ResultRoleDto>("Roles/GetRolesFilter", req);
+            return await GetPagedListAsync<ResultRoleDto>("Roles/Filter", req);
         }
     }
 }

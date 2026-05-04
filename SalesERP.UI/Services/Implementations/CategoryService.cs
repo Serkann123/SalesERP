@@ -11,10 +11,13 @@ namespace SalesERP.UI.Services.Implementations
         {
         }
 
-        public async Task<bool> CreateAsync(CreateCategoryDto createCategoryDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateCategoryDto createCategoryDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Category", createCategoryDto);
-            return response.IsSuccessStatusCode;
+            if (response.IsSuccessStatusCode)
+                return (true, null);
+
+            return (false, response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -36,13 +39,16 @@ namespace SalesERP.UI.Services.Implementations
 
         public async Task<IPagedList<ResultCategoryDto>> GetFilteredAsync(BaseFilterRequest req)
         {
-            return await GetPagedListAsync<ResultCategoryDto>("Category/GetCategoriesFilter", req);
+            return await GetPagedListAsync<ResultCategoryDto>("Category/Filter", req);
         }
 
-        public async Task<bool> UpdateAsync(UpdateCategoryDto updateCategoryDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateCategoryDto updateCategoryDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Category", updateCategoryDto);
-            return response.IsSuccessStatusCode;
+            if (response.IsSuccessStatusCode)
+                return (true, null);
+
+            return (false, response);
         }
     }
 }

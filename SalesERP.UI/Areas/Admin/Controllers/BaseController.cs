@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Extensions;
 using SalesERP.UI.ViewModel;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
@@ -15,6 +16,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 FilterColumns = filters
             };
             ViewBag.headerConfing = headerModel;
+        }
+
+        protected async Task ApplyApiErrorsAsync(HttpResponseMessage response, string toastMessage)
+        {
+            await this.AddApiErrorsToModelStateAsync(response);
+            this.AddToast(toastMessage, ToastType.Error);
         }
     }
 }

@@ -21,6 +21,7 @@ namespace SalesERP.Business.Validators.ProductValidators
                 .GreaterThan(0).WithMessage("Lütfen geçerli bir kategori seçiniz.");
 
             RuleFor(x => x.ImageUrl)
+                .NotEmpty().WithMessage("Görsel linki boş olamaz.")
                 .MaximumLength(500).WithMessage("Görsel linki çok uzun.");
 
             RuleFor(x => x.Description)

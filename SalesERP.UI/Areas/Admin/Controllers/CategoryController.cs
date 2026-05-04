@@ -25,7 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Category Listesi", "Category Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, new List<FilterColumnViewModel>
             {
                 new FilterColumnViewModel{ PropertyName="Name",DisplayName="Kategori Adı"},
                 new FilterColumnViewModel { PropertyName="Description", DisplayName="Açıklama"}
@@ -34,41 +34,47 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(pagedList);
         }
 
-        //[Authorize(Roles = "Admin,Manager")]
+        [Authorize(Policy = "AdminOrManager")]
         [HttpGet]
         public IActionResult CreateCategory()
         {
             return View();
         }
 
-        //[Authorize(Roles = "Admin,Manager")]
+        [Authorize(Policy = "AdminOrManager")]
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
-            var result = await _categoryService.CreateAsync(createCategoryDto);
+            if (!ModelState.IsValid)
+            {
+                return View(createCategoryDto);
+            }
+
+            var (result, response) = await _categoryService.CreateAsync(createCategoryDto);
+
             if (result)
             {
-                this.AddToast("Kategori başarıyla eklendi.", ToastType.Success);
+                this.AddToast("Kategori başarıyla eklendi", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
-            this.AddToast("Kategori eklenirken bir hata oluştu!", ToastType.Error);
+            await ApplyApiErrorsAsync(response, "Kategori eklenirken bir hata oluştu!");
             return View(createCategoryDto);
         }
 
-        //[Authorize(Roles = "Admin")]
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteCategory(int id)
         {
             var result = await _categoryService.DeleteAsync(id);
 
-            this.AddToast(result ? "Kategori silme işlemi başarılı" : "Kategori silinemedi. Sistem hatası!",
+            this.AddToast(result ? "Kategori silme işlemi başarılı" : "Kategori silinemedi!",
                result ? ToastType.Success : ToastType.Error);
 
             return RedirectToAction(nameof(Index));
         }
 
-        //[Authorize(Roles = "Admin,Manager")]
+        [Authorize(Policy = "AdminOrManager")]
         [HttpGet]
         public async Task<IActionResult> UpdateCategory(int id)
         {
@@ -80,18 +86,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        //[Authorize(Roles = "Admin,Manager")]
+        [Authorize(Policy = "AdminOrManager")]
         [HttpPost]
         public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
         {
-            var result = await _categoryService.UpdateAsync(updateCategoryDto);
+            if (!ModelState.IsValid)
+            {
+                return View(updateCategoryDto);
+            }
+
+            var (result, response) = await _categoryService.UpdateAsync(updateCategoryDto);
+
             if (result)
             {
                 this.AddToast("Kategori bilgileri güncellendi.", ToastType.Warning);
                 return RedirectToAction(nameof(Index));
             }
 
-            this.AddToast("Güncelleme sırasında bir hata meydana geldi.", ToastType.Error);
+            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
             return View(updateCategoryDto);
         }
     }

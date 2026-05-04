@@ -65,6 +65,7 @@
         color: var(--entity-text);
         cursor: pointer;
         transition: all 0.15s;
+        text-decoration:none;
     }
 
         .entity-page .entity-btn-toolbar:hover {
@@ -242,6 +243,10 @@
         align-items: center;
         gap: 4px;
         justify-content: flex-end;
+    }
+
+    .entity-page .entity-action-btns > :first-child:last-child {
+        margin-right: 20px !important;
     }
 
     .entity-page .entity-action-btn {
@@ -560,6 +565,7 @@
     border-top: 1px solid var(--entity-border);
     display: flex;
     justify-content: flex-end;
+    gap: 10px;
     flex-wrap: wrap;
 }
 

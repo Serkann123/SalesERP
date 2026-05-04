@@ -21,6 +21,10 @@ namespace SalesERP.Business.Validators.ProductValidators
             RuleFor(x => x.StockQuantity)
                 .GreaterThanOrEqualTo(0).WithMessage("Stok miktarı negatif olamaz.");
 
+            RuleFor(x => x.ImageUrl)
+                .NotEmpty().WithMessage("Görsel linki boş olamaz.")
+                .MaximumLength(500).WithMessage("Görsel linki çok uzun.");
+
             RuleFor(x => x.CategoryId)
                 .GreaterThan(0).WithMessage("Geçerli bir kategori ID'si belirtilmelidir.");
 

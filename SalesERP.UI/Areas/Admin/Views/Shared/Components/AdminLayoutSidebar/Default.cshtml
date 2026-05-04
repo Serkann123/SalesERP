@@ -1,9 +1,39 @@
-﻿<aside class="admin-sidebar border-end">
+﻿@model SidebarUserViewModel
+
+@{
+
+    var initials = "";
+
+    if (!string.IsNullOrEmpty(Model.Name) && !string.IsNullOrEmpty(Model.Surname))
+    {
+        initials = $"{Model.Name[0]}{Model.Surname[0]}";
+    }
+    else if (!string.IsNullOrEmpty(Model.Name))
+    {
+        initials = $"{Model.Name[0]}";
+    }
+}
+
+<aside class="admin-sidebar border-end">
     <div class="sidebar-user border-bottom">
-        <img src="/AdminUI/images/mert.jpg" class="sidebar-user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="Admin" />
+
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="sidebar-user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="Admin" />
+        }
+
+        else
+        {
+            <div class="sidebar-user-avatar">
+                @initials.ToUpper()
+            </div>
+        }
+
+
         <div class="sidebar-user-info">
-            <strong class="text-main fw-semibold lh-sm">Serkan Bey</strong>
-            <span class="text-muted fw-medium">Administrator</span>
+            <strong class="text-main fw-semibold lh-sm">@Model.UserName</strong>
+            <span class="text-muted fw-medium">@Model.Role</span>
         </div>
     </div>
 

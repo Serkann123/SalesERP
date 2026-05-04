@@ -40,6 +40,13 @@
             </div>
 
             <div class="entity-form-footer">
+                <a asp-area="Admin"
+                   asp-controller="Roles"
+                   asp-action="Index"
+                   class="entity-btn-toolbar">
+                    Vazgeç
+                </a>
+
                 <button class="entity-btn-toolbar entity-btn-primary">
                     <i class="bi bi-check2-circle"></i> Güncelle
                 </button>
@@ -47,3 +54,7 @@
         </form>
     </div>
 </div>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

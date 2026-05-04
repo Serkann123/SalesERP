@@ -1,6 +1,8 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.ProductDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +10,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductController : ControllerBase
+    public class ProductController : BaseFilterController<Product, ResultProductsWithCategory>
     {
         private readonly IProductService _productService;
-        private readonly IMapper _mapper;
 
-        public ProductController(IProductService productService, IMapper mapper)
+        public ProductController(IProductService productService, SalesERPContext context, IMapper mapper)
+          : base(context, mapper)
         {
             _productService = productService;
-            _mapper = mapper;
         }
 
         [HttpGet]
@@ -53,6 +54,18 @@ namespace SalesERP.Api.Controllers
         {
             var value = await _productService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetProductDto>(value));
+        }
+
+        [HttpGet("WithCategory")]
+        public async Task<IActionResult> GetProductsWithCategory()
+        {
+            var values = await _productService.TGetProductsWithCategoryAsync();
+            return Ok(_mapper.Map<List<ResultProductsWithCategory>>(values));
+        }
+
+        protected override IQueryable<Product> GetQuery()
+        {
+            return _context.Products.Include(x => x.Category).AsQueryable();
         }
     }
 }

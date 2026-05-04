@@ -31,6 +31,11 @@ namespace SalesERP.Business.Concrete
             return await _productDal.GetByIdAsync(id);
         }
 
+        public async Task<List<Product>> TGetProductsWithCategoryAsync()
+        {
+            return await _productDal.GetProductsWithCategoryAsync();
+        }
+
         public async Task TUpdateAsync(Product entity)
         {
             await _productDal.UpdateAsync(entity);

@@ -1,4 +1,7 @@
-﻿@model TableActionViewModel
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@model TableActionViewModel
 
 <div class="entity-action-btns">
     <a asp-area="Admin"
@@ -10,11 +13,14 @@
         <i class="bi bi-pencil"></i>
     </a>
 
-    <form asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.DeleteAction"
-          asp-route-id="@Model.RouteId" method="post" style="display:inline;">
+    @if ((await AuthorizationService.AuthorizeAsync(User, "SuperAdminOnly")).Succeeded)
+    {
+        <form asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.DeleteAction"
+              asp-route-id="@Model.RouteId" method="post" style="display:inline;">
 
-        <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
-            <i class="bi bi-trash"></i>
-        </button>
-    </form>
+            <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
+                <i class="bi bi-trash"></i>
+            </button>
+        </form>
+    }
 </div>
