@@ -21,9 +21,12 @@
             </a>
         </div>
 
-        <form method="post" class="entity-form-body">
-            <div class="entity-form-stack">
+        <form method="post" enctype="multipart/form-data" class="entity-form-body">
 
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="ImageUrl" type="hidden" />
+
+            <div class="entity-form-stack">
                 <div class="entity-form-group">
                     <label for="Name" class="entity-form-label">Ad</label>
                     <input asp-for="Name" class="entity-form-input" />
@@ -71,9 +74,25 @@
                 </div>
 
                 <div class="entity-form-group">
-                    <label for="ImageUrl" class="entity-form-label">Profil Fotoğrafı (URL)</label>
-                    <input asp-for="ImageUrl" class="entity-form-input" />
-                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    <label class="entity-form-label">Profil Fotoğrafı</label>
+
+                    <div class="image-drop-area" onclick="document.getElementById('ImageFile').click()">
+                        <input asp-for="ImageFile" type="file" id="ImageFile" accept="image/*" hidden />
+
+                        <div class="image-drop-icon">
+                            <i class="bi bi-cloud-arrow-up-fill"></i>
+                        </div>
+
+                        <h4>Resminizi Sürükleyip Bırakın</h4>
+
+                        <p>veya <span>dosya seçin</span></p>
+
+                        <small>İzin verilen türler: JPG, PNG, WEBP. Maksimum boyut: 10 MB.</small>
+
+                        <div id="file-name" class="image-file-name">Dosya seçilmedi</div>
+                    </div>
+
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
                 </div>
             </div>
 
@@ -94,5 +113,13 @@
 </div>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("ImageFile")?.addEventListener("change", function () {
+                const fileName = this.files.length > 0 ? this.files[0].name : "Dosya seçilmedi";
+                document.getElementById("file-name").textContent = fileName;
+            });
+    </script>
 }

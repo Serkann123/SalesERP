@@ -7,7 +7,7 @@ namespace SalesERP.Api.Extensions
 {
     public static class FilterHelper
     {
-        public static async Task<object> GetFilteredPagedAsync<TEntity, TDto>(IQueryable<TEntity> query,
+        public static async Task<PagedResultDto<TDto>> GetFilteredPagedAsync<TEntity, TDto>(IQueryable<TEntity> query,
             BaseFilterRequestDto filterDto, IMapper mapper)
         {
             if (typeof(IDeletable).IsAssignableFrom(typeof(TEntity)))
@@ -23,7 +23,11 @@ namespace SalesERP.Api.Extensions
 
             var mappedData = mapper.Map<List<TDto>>(data);
 
-            return new { TotalCount = totalCount, Data = mappedData };
+            return new PagedResultDto<TDto>
+            {
+                TotalCount = totalCount,
+                Data = mappedData
+            };
         }
     }
 }

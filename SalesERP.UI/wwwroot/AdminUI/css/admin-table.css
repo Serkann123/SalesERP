@@ -65,7 +65,7 @@
         color: var(--entity-text);
         cursor: pointer;
         transition: all 0.15s;
-        text-decoration:none;
+        text-decoration: none;
     }
 
         .entity-page .entity-btn-toolbar:hover {
@@ -245,9 +245,9 @@
         justify-content: flex-end;
     }
 
-    .entity-page .entity-action-btns > :first-child:last-child {
-        margin-right: 20px !important;
-    }
+        .entity-page .entity-action-btns > :first-child:last-child {
+            margin-right: 20px !important;
+        }
 
     .entity-page .entity-action-btn {
         width: 28px;
@@ -729,3 +729,18 @@
     margin-top: 10px;
     font-size: 0.8rem;
 }
+
+.role-item {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+    .role-item:hover {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+        padding-left: 18px !important;
+    }
+
+        .role-item:hover i {
+            color: #3b82f6 !important;
+        }

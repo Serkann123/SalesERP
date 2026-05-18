@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] — FieldSales</title>
+    @await Component.InvokeAsync("FieldSalesLayoutHead")
+</head>
+<body>
+    @await Component.InvokeAsync("FieldSalesLayoutNavbar")
+
+    <div class="layout">
+        <main class="main">
+            <div class="page-body">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    @await Component.InvokeAsync("FieldSalesLayoutScript")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -17,14 +17,32 @@ namespace SalesERP.UI.Validators.ProductValidator
             RuleFor(x => x.Price)
                 .GreaterThan(0).WithMessage("Fiyat 0'dan büyük olmalıdır.");
 
-            RuleFor(x => x.ImageUrl)
-                .NotEmpty().WithMessage("Görsel linki boş olamaz.")
-                .MaximumLength(500).WithMessage("Görsel linki çok uzun.")
-                .Must(url => string.IsNullOrWhiteSpace(url) || Uri.TryCreate(url, UriKind.Absolute, out _))
-                .WithMessage("Geçerli bir URL giriniz.");
+            RuleFor(x => x.ImageFile)
+              .Must(file =>
+              {
+                  if (file == null)
+                      return true;
+
+                  var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+
+                  var extension = Path.GetExtension(file.FileName).ToLower();
+
+                  return allowedExtensions.Contains(extension);
+              })
+              .WithMessage("Sadece .jpg, .jpeg, .png, .webp formatları desteklenir.");
+
+            RuleFor(x => x.ImageFile)
+                .Must(file =>
+                {
+                    if (file == null)
+                        return true;
+
+                    return file.Length <= 10 * 1024 * 1024;
+                })
+                .WithMessage("Dosya boyutu en fazla 10 MB olabilir.");
 
             RuleFor(x => x.CategoryId)
-                .GreaterThan(0).WithMessage("Kategori seçmek zorunludur.");
+                    .GreaterThan(0).WithMessage("Kategori seçmek zorunludur.");
 
             RuleFor(x => x.StockQuantity)
                 .GreaterThanOrEqualTo(0).WithMessage("Stok miktarı negatif olamaz.");

@@ -5,6 +5,7 @@ using SalesERP.Api.Extensions;
 using SalesERP.Api.Mappings;
 using SalesERP.Business.Validators.CategoryValidators;
 using SalesERP.DataAccess.Concrete;
+using SalesERP.Entity.Concrete;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,10 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddIdentityCore<AppUser>()
+    .AddRoles<AppRole>()
+    .AddEntityFrameworkStores<SalesERPContext>();
 
 var app = builder.Build();
 

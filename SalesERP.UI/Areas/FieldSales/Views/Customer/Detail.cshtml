@@ -1,0 +1,150 @@
+﻿@{
+    ViewData["Title"] = "Müşteri Detayı";
+}
+
+<div class="layout">
+    <main class="main">
+        <div class="page-body">
+
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Müşteri Detayı</h1>
+                    <p class="page-subtitle">
+                        Müşteri bilgilerini, sipariş geçmişini ve satış durumunu görüntüleyin
+                    </p>
+                </div>
+
+                <button class="btn-order" onclick="startOrder(5)">
+                    Sipariş Başlat
+                </button>
+            </div>
+
+            <div class="checkout-layout">
+
+                <section>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Müşteri Bilgileri</div>
+                                <div class="panel-subtitle">Seçilen müşterinin temel bilgileri</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="customer-card">
+                                <div class="customer-avatar">AM</div>
+
+                                <div>
+                                    <div class="customer-name">ABC Market</div>
+                                    <div class="customer-meta">
+                                        Telefon: 0532 111 00 01<br />
+                                        Konum: İstanbul / Kadıköy<br />
+                                        Adres: Atatürk Mah. Bağdat Cad. No:5<br />
+                                        Durum: Aktif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Son Siparişler</div>
+                                <div class="panel-subtitle">Bu müşteriye ait son sipariş kayıtları</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="cart-item">
+                                <div>
+                                    <div class="item-name">Sipariş #1024</div>
+                                    <div class="item-code">12.05.2026</div>
+                                    <div class="item-price">Durum: Bekliyor</div>
+                                </div>
+
+                                <div class="item-total">
+                                    <strong>₺4.250,00</strong>
+                                </div>
+                            </div>
+
+                            <div class="cart-item">
+                                <div>
+                                    <div class="item-name">Sipariş #1018</div>
+                                    <div class="item-code">08.05.2026</div>
+                                    <div class="item-price">Durum: Teslim Edildi</div>
+                                </div>
+
+                                <div class="item-total">
+                                    <strong>₺2.780,00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Satış Özeti</div>
+                                <div class="panel-subtitle">Müşteriye ait genel durum</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="summary-row">
+                                <span>Toplam Sipariş</span>
+                                <strong>12</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Bekleyen Sipariş</span>
+                                <strong>2</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Teslim Edilen</span>
+                                <strong>10</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Tahsilat Bekleyen</span>
+                                <strong>₺1.450,00</strong>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span>Toplam Satış</span>
+                                <strong>₺18.750,00</strong>
+                            </div>
+
+                            <button class="btn-submit" onclick="startOrder(5)">
+                                Bu Müşteriye Sipariş Başlat
+                            </button>
+
+                            <button class="btn-secondary" onclick="goBack()">
+                                Müşterilere Dön
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="~/js/fieldsales-core.js"></script>
+
+    <script>
+        function startOrder(customerId) {
+            window.location.href = "/FieldSales/Catalog/Index?customerId=" + customerId;
+        }
+
+        function goBack() {
+            window.location.href = "/FieldSales/Customer/Index";
+        }
+    </script>
+}

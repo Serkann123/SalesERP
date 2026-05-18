@@ -89,13 +89,17 @@
     font-size: 15px;
     font-weight: 500;
     font-family: 'DM Sans', sans-serif;
-    transition: opacity 0.2s, transform 0.15s;
     margin-top: 6px;
+    transition: background-color 0.3s ease;
 }
 
-    .btn-register:active {
-        transform: scale(0.98);
-    }
+.btn-register:hover {
+    background-color: #1d4ed8 !important;
+}
+
+.btn-register:active {
+    transform: scale(0.98);
+}
 
 .register-footer {
     text-align: center;
@@ -121,3 +125,25 @@
     margin-top: 5px;
     display: block;
 }
+
+.validation-summary-errors {
+    background-color: #fff5f5;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+    .validation-summary-errors ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .validation-summary-errors li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }

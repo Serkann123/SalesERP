@@ -9,10 +9,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class LoginController : Controller
     {
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly UserManager<AppUser> _userManager;
 
-        public LoginController(SignInManager<AppUser> signInManager)
+        public LoginController(SignInManager<AppUser> signInManager, UserManager<AppUser> userManager)
         {
             _signInManager = signInManager;
+            _userManager = userManager;
         }
 
         [HttpGet]
@@ -29,22 +31,28 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return View(loginDto);
             }
 
-            var result = await _signInManager.PasswordSignInAsync(loginDto.UserName, loginDto.Password, loginDto.RememberMe, false);
+            var result = await _signInManager.PasswordSignInAsync(
+                loginDto.UserName, loginDto.Password, loginDto.RememberMe, false);
+
             if (result.Succeeded)
             {
-                return RedirectToAction("Index", "Category", new { area = "Admin" });
+                var user = await _userManager.FindByNameAsync(loginDto.UserName);
+
+                if (user != null)
+                {
+                    if (await _userManager.IsInRoleAsync(user, "Admin"))
+                    {
+                        return RedirectToAction("Index", "Category", new { area = "Admin" });
+                    }
+
+                    if (await _userManager.IsInRoleAsync(user, "SalesRepresentative"))
+                    {
+                        return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
+                    }
+                }
             }
 
-            if (result.IsLockedOut)
-            {
-                ModelState.AddModelError("", "Hesabınız Kitlendi.");
-            }
-
-            else
-            {
-                ModelState.AddModelError("", "Geçersiz Email veya şifre.");
-            }
-
+            ModelState.AddModelError("", "Geçersiz Email veya şifre.");
             return View(loginDto);
         }
 

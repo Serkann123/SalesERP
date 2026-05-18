@@ -16,6 +16,7 @@
                         <th>#</th>
                         <th>Kullanıcı Bilgileri</th>
                         <th>Kullanıcı Adı</th>
+                        <th>Roller</th>
                         <th>E-Posta</th>
                         <th>Telefon</th>
                         <th class="text-end">İşlemler</th>
@@ -53,6 +54,41 @@
 
                             <td>
                                 <span class="text-muted small">@item.UserName</span>
+                            </td>
+
+                            <td>
+                                @if (item.Roles != null && item.Roles.Any())
+                                {
+                                    @if (item.Roles.Count == 1)
+                                    {
+                                        <span class="badge bg-light text-dark border">@item.Roles.First()</span>
+                                    }
+                                    else
+                                    {
+                                        <details class="role-details position-relative d-inline-block text-start" style="cursor: pointer;">
+                                            <summary class="list-unstyled d-flex align-items-center gap-1 badge bg-primary">
+                                                <span>@item.Roles.First()</span>
+                                                <i class="fa fa-chevron-circle-down small" title="Diğer rolleri gör"></i>
+                                                <span class="badge bg-white text-primary small ms-1">+@(item.Roles.Count - 1)</span>
+                                            </summary>
+                                            <div class="position-absolute p-1 bg-white border rounded shadow-sm" style="z-index: 1050; min-width: 160px; margin-top: 5px;">
+                                                <ul class="list-unstyled m-0 small">
+                                                    @foreach (var role in item.Roles)
+                                                    {
+                                                        <li class="role-item py-1.5 px-3 rounded text-dark d-flex align-items-center">
+                                                            <i class="fa fa-shield text-muted me-2 small"></i>
+                                                            <span>@role</span>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </details>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted small"><em>Rol Atanmadı</em></span>
+                                }
                             </td>
 
                             <td>

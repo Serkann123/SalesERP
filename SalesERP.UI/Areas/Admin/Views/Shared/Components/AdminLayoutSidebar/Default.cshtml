@@ -1,4 +1,7 @@
-﻿@model SidebarUserViewModel
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@model SidebarUserViewModel
 
 @{
 
@@ -42,6 +45,13 @@
     <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
         <i class="bi bi-speedometer2"></i> Dashboard
     </a>
+
+    @if ((await AuthorizationService.AuthorizeAsync(User, "OnlyAdmin")).Succeeded)
+    {
+        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="sidebar-link">
+            <i class="bi bi-people"></i> Saha Ekibi Paneli
+        </a>
+    }
 
     <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-link">
         <i class="bi bi-tags"></i> Kategoriler

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces;
@@ -14,11 +15,15 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     {
         private readonly IUserService _userService;
         private readonly IRoleService _roleService;
+        private readonly IFileService _fileService;
+        private readonly FileUploadOptions _fileUploadOptions;
 
-        public UsersController(IUserService userService, IRoleService RoleService)
+        public UsersController(IUserService userService, IRoleService roleService, IFileService fileService, IOptions<FileUploadOptions> fileUploadOptions)
         {
             _userService = userService;
-            _roleService = RoleService;
+            _roleService = roleService;
+            _fileService = fileService;
+            _fileUploadOptions = fileUploadOptions.Value;
         }
 
         public async Task<IActionResult> Index(BaseFilterRequest req)
@@ -47,7 +52,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateUsers(CreateUserDto createUserDto)
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || !await TryUploadUserImageAsync(createUserDto))
             {
                 await LoadRolesAsync();
                 return View(createUserDto);
@@ -68,10 +73,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> DeleteUsers(int id)
         {
+            var user = await _userService.GetByIdAsync(id);
+
             var result = await _userService.DeleteAsync(id);
 
+            if (result.Succeeded && user != null && !string.IsNullOrWhiteSpace(user.ImageUrl))
+            {
+                _fileService.Delete(user.ImageUrl);
+            }
+
             this.AddToast(result.Succeeded ? "Kullanıcı silme işlemi başarılı" : "Kullanıcı silinemedi!",
-           result.Succeeded ? ToastType.Success : ToastType.Error);
+            result.Succeeded ? ToastType.Success : ToastType.Error);
 
             return RedirectToAction("Index");
         }
@@ -91,7 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateUsers(UpdateUserDto updateUserDto)
         {
-            if (!ModelState.IsValid)
+            if (!ModelState.IsValid || !await TryUpdateUserImageAsync(updateUserDto))
             {
                 await LoadRolesAsync();
                 return View(updateUserDto);
@@ -105,7 +117,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            await LoadUserErrorsAsync<UpdateUserDto>(result, "Güncelleme işlemi başarısız oldu!");
+            await LoadUserErrorsAsync<UpdateUserDto>(
+                result,
+                "Güncelleme işlemi başarısız oldu!"
+            );
+
             return View(updateUserDto);
         }
 
@@ -120,6 +136,38 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             await LoadRolesAsync();
             result.AddToModelState<TModel>(ModelState);
             this.AddToast(toastMessage, ToastType.Error);
+        }
+
+        private async Task<bool> TryUploadUserImageAsync(CreateUserDto dto)
+        {
+            if (dto.ImageFile == null) return true;
+
+            try
+            {
+                dto.ImageUrl = await _fileService.UploadAsync(dto.ImageFile, _fileUploadOptions.UserImagePath);
+                return true;
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError("ImageFile", ex.Message);
+                return false;
+            }
+        }
+
+        private async Task<bool> TryUpdateUserImageAsync(UpdateUserDto dto)
+        {
+            if (dto.ImageFile == null) return true;
+
+            try
+            {
+                dto.ImageUrl = await _fileService.UpdateAsync(dto.ImageFile, dto.ImageUrl, _fileUploadOptions.UserImagePath);
+                return true;
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError("ImageFile", ex.Message);
+                return false;
+            }
         }
     }
 }

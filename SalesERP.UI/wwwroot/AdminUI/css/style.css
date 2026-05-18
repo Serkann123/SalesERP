@@ -84,29 +84,6 @@ body {
     flex-shrink: 0;
 }
 
-.navbar-brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.logo-icon {
-    width: 36px;
-    height: 36px;
-    background: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-}
-
-.logo-text {
-    font-family: "Playfair Display", serif;
-    font-size: 1.15rem;
-    color: var(--accent);
-    letter-spacing: 0.03em;
-}
 
 /* ── SEARCH (Arama Çubuğu) ──────────────── */
 .navbar-search {
@@ -611,4 +588,102 @@ body {
 
 .admin-footer {
     margin-left: var(--sidebar-w);
+}
+
+
+/* Dosya Yükleme Görünümü */
+
+.image-drop-area {
+    border: 2px dashed #3b82f6;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    background: rgba(59, 130, 246, 0.06);
+    cursor: pointer;
+    transition: .2s;
+}
+
+    .image-drop-area:hover {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: #2563eb;
+    }
+
+.image-drop-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.14);
+    color: #2563eb;
+    font-size: 34px;
+}
+
+.image-drop-area h4 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.image-drop-area p {
+    margin: 0 0 12px;
+    color: #374151;
+    font-size: 16px;
+}
+
+    .image-drop-area p span {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+.image-drop-area small {
+    display: block;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.image-file-name {
+    margin-top: 16px;
+    color: #111827;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.image-drop-area.drag-active {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: #60a5fa;
+}
+
+
+.navbar-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #1e293b;
+}
+
+.company-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
 }

@@ -1,0 +1,85 @@
+﻿@model SidebarUserViewModel
+
+@{
+    // Kullanıcının baş harflerini oluşturma mantığı
+    var initials = "";
+    if (!string.IsNullOrEmpty(Model.Name) && !string.IsNullOrEmpty(Model.Surname))
+    {
+        initials = $"{Model.Name[0]}{Model.Surname[0]}";
+    }
+    else if (!string.IsNullOrEmpty(Model.Name))
+    {
+        initials = $"{Model.Name[0]}";
+    }
+    else if (!string.IsNullOrEmpty(Model.UserName))
+    {
+        initials = $"{Model.UserName[0]}";
+    }
+}
+
+<header class="navbar">
+    <a asp-area="FieldSales" asp-controller="Dashboard" asp-action="Index" class="navbar-brand-link">
+        <div class="navbar-brand">
+            <div class="logo-mark">
+                <img src="~/images/logo.png" alt="FieldSales Logo" class="logo-img" />
+            </div>
+            <div>
+                <div class="logo-text">FieldSales</div>
+                <div class="logo-sub">Saha Satış Paneli</div>
+            </div>
+        </div>
+    </a>
+
+    <div class="navbar-user-wrapper">
+        <div class="navbar-user" id="userMenuToggle" onclick="toggleUserDropdown(event)">
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="User" style="width: 36px; height: 36px;" />
+            }
+            else
+            {
+                <div class="user-avatar">
+                    @initials.ToUpper()
+                </div>
+            }
+
+            <div class="user-info">
+                <div class="user-name">@Model.UserName</div>
+                <div class="user-role">@(Model.Role == "Admin" ? "Admin" : "Saha Temsilcisi")</div>
+            </div>
+            <svg class="menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+
+        <div class="user-dropdown" id="userDropdown">
+            <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="dropdown-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <span>Çıkış</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<script>
+    function toggleUserDropdown(event) {
+        event.stopPropagation(); // Tıklama olayının yukarı yayılmasını engeller
+        const dropdown = document.getElementById('userDropdown');
+        const toggle = document.getElementById('userMenuToggle');
+
+        dropdown.classList.toggle('show');
+        toggle.classList.toggle('active');
+    }
+
+    // Ekranın herhangi bir yerine tıklandığında menüyü kapatır
+    window.addEventListener('click', function(e) {
+        const dropdown = document.getElementById('userDropdown');
+        const toggle = document.getElementById('userMenuToggle');
+
+        if (dropdown && dropdown.classList.contains('show')) {
+            if (!dropdown.contains(e.target) && !toggle.contains(e.target)) {
+                dropdown.classList.remove('show');
+                toggle.classList.remove('active');
+            }
+        }
+    });
+</script>

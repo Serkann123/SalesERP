@@ -1,0 +1,304 @@
+﻿@{
+    ViewData["Title"] = "Sepet ve Sipariş Onayı";
+}
+
+<div class="layout">
+    <main class="main">
+        <div class="page-body">
+
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Sepet / Sipariş Oluştur</h1>
+                    <p class="page-subtitle">
+                        Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin
+                    </p>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+
+                <section>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Seçilen Müşteri</div>
+                                <div class="panel-subtitle">Sipariş bu müşteri için oluşturulacak</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="customer-card">
+                                <div class="customer-avatar">AM</div>
+                                <div>
+                                    <div class="customer-name">ABC Market</div>
+                                    <div class="customer-meta">
+                                        0532 111 00 01<br />
+                                        İstanbul / Kadıköy<br />
+                                        Atatürk Mah. Bağdat Cad. No:5
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Sepetteki Ürünler</div>
+                                <div class="panel-subtitle">Miktarları buradan artırıp azaltabilirsiniz</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body" id="cartItems"></div>
+                    </div>
+                </section>
+
+                <aside>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Teslimat ve Açıklama</div>
+                                <div class="panel-subtitle">Merkeze gönderilecek sipariş bilgileri</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label class="form-label" for="deliveryAddress">
+                                    Teslimat Adresi
+                                </label>
+
+                                <textarea id="deliveryAddress"
+                                          class="form-textarea">Atatürk Mah. Bağdat Cad. No:5 Kadıköy / İstanbul</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="orderNote">
+                                    Sipariş Açıklaması
+                                </label>
+
+                                <textarea id="orderNote"
+                                          class="form-textarea"
+                                          placeholder="Örn: Teslimat öğleden sonra yapılsın."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <div class="panel-title">Sipariş Özeti</div>
+                                <div class="panel-subtitle">Ara toplam ve genel toplam</div>
+                            </div>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="summary-row">
+                                <span>Ürün Sayısı</span>
+                                <strong id="summaryCount">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Ara Toplam</span>
+                                <strong id="summarySubtotal">₺0,00</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>KDV (%20)</span>
+                                <strong id="summaryTax">₺0,00</strong>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span>Genel Toplam</span>
+                                <strong id="summaryTotal">₺0,00</strong>
+                            </div>
+
+                            <button class="btn-submit" onclick="sendOrder()">
+                                Siparişi Merkeze Gönder
+                            </button>
+
+                            <button class="btn-secondary" onclick="continueShopping()">
+                                Ürün Kataloğuna Dön
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script src="~/js/fieldsales-core.js"></script>
+
+    <script>
+        let cartItemsData = [
+            {
+                id: 1,
+                code: "PRD-1001",
+                name: "Coca-Cola 1L",
+                price: 35.00,
+                quantity: 4,
+                image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300"
+            },
+            {
+                id: 3,
+                code: "PRD-2001",
+                name: "Patates Cipsi",
+                price: 42.90,
+                quantity: 2,
+                image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300"
+            }
+        ];
+
+        function renderCart() {
+            const container = document.getElementById("cartItems");
+
+            if (cartItemsData.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <strong>Sepetiniz boş</strong>
+                        Ürün kataloğuna dönerek sepete ürün ekleyebilirsiniz.
+                    </div>
+                `;
+
+                calculateSummary();
+                return;
+            }
+
+            container.innerHTML = cartItemsData.map(item => `
+                <div class="cart-item">
+                    <img class="item-img" src="${item.image}" alt="${item.name}">
+
+                    <div>
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-code">${item.code}</div>
+                        <div class="item-price">Birim: ${formatMoney(item.price)}</div>
+
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+                            <div class="qty-value">${item.quantity}</div>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item-total">
+                        <strong>${formatMoney(item.price * item.quantity)}</strong>
+                        <br />
+                        <button class="remove-btn" onclick="removeItem(${item.id})">Sil</button>
+                    </div>
+                </div>
+            `).join("");
+
+            calculateSummary();
+        }
+
+        function updateQty(id, change) {
+            const item = cartItemsData.find(x => x.id === id);
+
+            if (!item) {
+                return;
+            }
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                removeItem(id);
+                return;
+            }
+
+            renderCart();
+        }
+
+        function removeItem(id) {
+            cartItemsData = cartItemsData.filter(x => x.id !== id);
+            renderCart();
+
+            showToast(
+                "Ürün çıkarıldı",
+                "Sepet güncellendi",
+                "info"
+            );
+        }
+
+        function calculateSummary() {
+            const totalQty = cartItemsData.reduce((sum, item) => {
+                return sum + item.quantity;
+            }, 0);
+
+            const subtotal = cartItemsData.reduce((sum, item) => {
+                return sum + item.price * item.quantity;
+            }, 0);
+
+            const tax = subtotal * 0.20;
+            const total = subtotal + tax;
+
+            document.getElementById("summaryCount").innerText = totalQty;
+            document.getElementById("summarySubtotal").innerText = formatMoney(subtotal);
+            document.getElementById("summaryTax").innerText = formatMoney(tax);
+            document.getElementById("summaryTotal").innerText = formatMoney(total);
+        }
+
+        function sendOrder() {
+            if (cartItemsData.length === 0) {
+                showToast(
+                    "Sipariş gönderilemedi",
+                    "Sepetiniz boş",
+                    "error"
+                );
+                return;
+            }
+
+            const deliveryAddress = document
+                .getElementById("deliveryAddress")
+                .value
+                .trim();
+
+            const orderNote = document
+                .getElementById("orderNote")
+                .value
+                .trim();
+
+            if (!deliveryAddress) {
+                showToast(
+                    "Teslimat adresi gerekli",
+                    "Lütfen teslimat adresini girin",
+                    "error"
+                );
+                return;
+            }
+
+            const orderPayload = {
+                customer: {
+                    id: 5,
+                    name: "ABC Market"
+                },
+                deliveryAddress: deliveryAddress,
+                orderNote: orderNote,
+                items: cartItemsData,
+                summary: {
+                    totalQuantity: cartItemsData.reduce((sum, item) => sum + item.quantity, 0),
+                    subtotal: cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0),
+                    taxRate: 0.20
+                }
+            };
+
+            console.log("Sipariş Payload:", orderPayload);
+
+            showToast(
+                "Sipariş merkeze iletildi",
+                "Onay bekleniyor...",
+                "success"
+            );
+        }
+
+        function continueShopping() {
+            window.location.href = "/FieldSales/Catalog/Index";
+        }
+
+        renderCart();
+    </script>
+}

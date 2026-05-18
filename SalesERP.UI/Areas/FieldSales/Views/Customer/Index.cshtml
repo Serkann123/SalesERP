@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Müşteri Seç";
+}
+
+<div class="layout">
+    <div class="main">
+        <div class="page-body">
+            <div class="page-header">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="/FieldSales/Dashboard/Index" class="btn-back" title="Dashboard'a Dön" style="text-decoration: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </a>
+                    <div>
+                        <h1 class="page-title" style="margin: 0; font-size: 24px;">Müşteri Seç</h1>
+                        <p class="page-subtitle" style="margin: 4px 0 0 0; color: #64748b;">Sipariş oluşturmak için müşteriyi seçin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Müşteri adı, telefon veya adres ara..." oninput="filterCustomers()">
+                </div>
+                <div class="filter-sep"></div>
+                <select id="cityFilter" class="filter-select" onchange="filterCustomers()">
+                    <option value="">Tüm şehirler</option>
+                    <option value="İstanbul">İstanbul</option>
+                    <option value="Ankara">Ankara</option>
+                    <option value="İzmir">İzmir</option>
+                </select>
+                <select id="districtFilter" class="filter-select" onchange="filterCustomers()">
+                    <option value="">Tüm ilçeler</option>
+                    <option value="Kadıköy">Kadıköy</option>
+                    <option value="Çankaya">Çankaya</option>
+                    <option value="Bornova">Bornova</option>
+                </select>
+                <button class="btn-clear" onclick="clearFilters()">Temizle</button>
+            </div>
+
+            <div class="results-meta">
+                <p class="results-label" id="resultsLabel"></p>
+                <div class="view-toggle">
+                    <button class="view-btn active" id="viewGrid" onclick="toggleLayoutView('grid')">Grid</button>
+                    <button class="view-btn" id="viewList" onclick="toggleLayoutView('list')">Liste</button>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="cardGrid"></div>
+
+            <div class="table-wrap" id="tableWrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Müşteri</th><th>Telefon</th><th>Konum</th><th>Adres</th><th></th></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-title">Müşteri bulunamadı</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script>
+        // BACKEND GELDİĞİNDE BU VERİ SETİ VERİTABANINDAN (API/MODEL) GELECEK
+
+        const customers = [
+          { id:5,  name:"ABC Market",       phone:"0532 111 00 01", city:"İstanbul", district:"Kadıköy",   address:"Atatürk Mah. Bağdat Cad. No:5", status:"Aktif" },
+          { id:12, name:"Yılmaz Gıda",      phone:"0533 222 00 02", city:"Ankara",   district:"Çankaya",   address:"Lale Sokak No:12",               status:"Aktif" },
+          { id:18, name:"Marmara Bakkal",   phone:"0541 333 00 03", city:"İstanbul", district:"Şişli",     address:"Cumhuriyet Mah. Nişantaşı No:8", status:"Aktif" },
+          { id:23, name:"Ege Süpermarket",  phone:"0544 444 00 04", city:"İzmir",    district:"Bornova",   address:"Mimar Sinan Mah. No:21",          status:"Pasif" },
+          { id:31, name:"Çiçek Market",     phone:"0505 555 00 05", city:"Bursa",    district:"Nilüfer",   address:"Öğretmenler Cad. No:3",           status:"Aktif" },
+          { id:44, name:"Star Gıda",        phone:"0531 666 00 06", city:"Ankara",   district:"Keçiören",  address:"Tunalı Hilmi Cad. No:47",         status:"Aktif" },
+          { id:57, name:"Konak Market",     phone:"0546 777 00 07", city:"İzmir",    district:"Bornova",   address:"Konak Mah. Atatürk Bul. No:9",   status:"Aktif" },
+          { id:62, name:"Akdeniz Gıda",     phone:"0552 888 00 08", city:"Antalya",  district:"Muratpaşa", address:"Kazım Özalp Cad. No:14",         status:"Pasif" },
+        ];
+
+        function initials(name) { return name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2); }
+
+        function render(list) {
+            const grid = document.getElementById('cardGrid');
+            const table = document.getElementById('tableBody');
+            const empty = document.getElementById('emptyState');
+            const label = document.getElementById('resultsLabel');
+
+            label.innerHTML = `<strong>${list.length}</strong> müşteri listeleniyor`;
+
+            if (list.length === 0) {
+                grid.innerHTML = ''; table.innerHTML = ''; empty.style.display = 'block'; return;
+            }
+            empty.style.display = 'none';
+
+            const avColors = ['av-blue', 'av-green', 'av-amber', 'av-purple', 'av-coral'];
+            const barColors = ['', 'green', 'amber', 'purple', 'coral'];
+
+            grid.innerHTML = list.map((c, i) => `
+                <article class="customer-card" style="animation-delay:${i * 40}ms">
+                    <div class="card-accent-bar ${barColors[i % 5]}"></div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-avatar-wrap">
+                                <div class="card-avatar ${avColors[i % 5]}">${initials(c.name)}</div>
+                                <div><div class="card-name">${c.name}</div><div class="card-id">#${String(c.id).padStart(4, '0')}</div></div>
+                            </div>
+                        </div>
+                        <ul class="card-info-list">
+                            <li class="info-row"><span class="info-text">${c.phone}</span></li>
+                            <li class="info-row"><span class="info-text">${c.city} / ${c.district}</span></li>
+                            <li class="info-row"><span class="info-text muted">${c.address}</span></li>
+                        </ul>
+                        <div class="card-divider"></div>
+                        <div class="card-actions">
+
+                              <button class="btn-detail" onclick="goToDetail(${c.id})">
+                              Detay Gör
+                              </button>
+
+                            <button class="btn-order" onclick="startOrder(${c.id}, '${c.name}')">Sipariş Başlat</button>
+                        </div>
+                    </div>
+                </article>`).join('');
+
+            table.innerHTML = list.map((c, i) => `
+                <tr>
+                    <td><div style="display:flex;align-items:center;gap:10px"><div class="card-avatar ${avColors[i % 5]}" style="width:34px;height:34px;border-radius:8px;font-size:12px">${initials(c.name)}</div><div><div class="td-name">${c.name}</div></div></div></td>
+                    <td class="td-mono">${c.phone}</td>
+                    <td class="td-location">${c.city} / ${c.district}</td>
+                    <td>${c.address}</td>
+                            <td>
+            <button class="btn-detail" style="height:30px;font-size:12px" onclick="goToDetail(${c.id})">
+                Detay Gör
+            </button>
+
+            <button class="btn-order" style="height:30px;font-size:12px" onclick="startOrder(${c.id}, '${c.name}')">
+                Sipariş Başlat
+            </button>
+        </td>
+                </tr>`).join('');
+        }
+
+        function filterCustomers() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const city = document.getElementById('cityFilter').value;
+            const dist = document.getElementById('districtFilter').value;
+
+            const filtered = customers.filter(c => {
+                const mq = !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.address.toLowerCase().includes(q);
+                return mq && (!city || c.city === city) && (!dist || c.district === dist);
+            });
+            render(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('cityFilter').value = '';
+            document.getElementById('districtFilter').value = '';
+            render(customers);
+        }
+
+        function startOrder(id, name) {
+            showToast('Sipariş başlatıldı: ' + name, '/FieldSales/Catalog/Index?customerId=' + id, 'success');
+        }
+
+                function goToDetail(id) {
+            window.location.href = "/FieldSales/Customer/Detail/" + id;
+        }
+
+        render(customers);
+    </script>
+}
+
+

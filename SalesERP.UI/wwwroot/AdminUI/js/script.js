@@ -21,3 +21,15 @@ document.addEventListener("DOMContentLoaded", () => {
         sidebar.classList.toggle("admin-sidebar-open");
     });
 });
+
+
+// Kullanıcı sayfasındaki rollerin detaylarını gösteren kutuyu kapatmak için yazılan script
+document.addEventListener('click', function (e) {
+    const allDetails = document.querySelectorAll('details.role-details');
+
+    allDetails.forEach(details => {
+        if (!details.contains(e.target)) {
+            details.removeAttribute('open');
+        }
+    });
+});

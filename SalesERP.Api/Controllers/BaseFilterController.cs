@@ -24,7 +24,7 @@ namespace SalesERP.Api.Controllers
 
 
         [HttpGet("Filter")]
-        public async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
+        public virtual async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
         {
             var query = GetQuery();
 

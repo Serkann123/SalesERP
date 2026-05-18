@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Ürün Kataloğu";
+}
+
+<div class="layout">
+    <!-- Sidebar Aynı Kalıyor -->
+    <main class="main">
+        <div class="page-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Ürün Kataloğu</h1>
+                    <p class="page-subtitle">Müşteri için ürünleri sepetine ekleyin</p>
+                </div>
+                <div class="customer-pill">Müşteri: <span>ABC Market</span></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Ürün adı veya kod ara..." oninput="filterProducts()">
+                </div>
+                <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
+                    <option value="">Tüm kategoriler</option>
+                    <option value="İçecek">İçecek</option>
+                    <option value="Atıştırmalık">Atıştırmalık</option>
+                    <option value="Temel Gıda">Temel Gıda</option>
+                </select>
+                <button class="btn-clear" onclick="clearFilters()">Temizle</button>
+            </div>
+
+            <div class="results-meta">
+                <p class="results-label" id="resultsLabel"></p>
+                <div class="cart-summary">
+                    <span class="cart-total" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
+                    <button class="btn-cart" onclick="goToCart()">Sepete Git</button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="empty-state" id="emptyState">Ürün bulunamadı.</div>
+        </div>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script src="~/js/fieldsales-core.js"></script>
+    <script>
+        // BACKEND GELDİĞİNDE BU VERİ SETİ API VEYA DB'DEN GELECEK
+        const products = [
+            { id: 1, code: "PRD-1001", name: "Coca-Cola 1L", category: "İçecek", stock: 48, price: 35.00, image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300" },
+            { id: 2, code: "PRD-1002", name: "Fanta 1L", category: "İçecek", stock: 12, price: 32.50, image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=300" },
+            { id: 3, code: "PRD-2001", name: "Patates Cipsi", category: "Atıştırmalık", stock: 18, price: 42.90, image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300" },
+            { id: 4, code: "PRD-3001", name: "Pirinç 2.5 KG", category: "Temel Gıda", stock: 0, price: 129.90, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300" }
+        ];
+
+        let quantities = {};
+        let cart = [];
+
+        function renderProducts(list) {
+            const grid = document.getElementById("productsGrid");
+            const empty = document.getElementById("emptyState");
+            document.getElementById("resultsLabel").innerHTML = `<strong>${list.length}</strong> ürün listeleniyor`;
+
+            if (list.length === 0) { grid.innerHTML = ""; empty.style.display = "block"; return; }
+            empty.style.display = "none";
+
+            grid.innerHTML = list.map(p => {
+                const qty = quantities[p.id] || 1;
+                const isOut = p.stock <= 0;
+                return `
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="${p.image}">
+                        <span class="stock-badge ${isOut ? 'stock-out' : p.stock <= 10 ? 'stock-low' : 'stock-ok'}">${isOut ? 'Stok Yok' : 'Stokta'}</span>
+                    </div>
+                    <div class="product-body">
+                        <h3 class="product-name">${p.name}</h3>
+                        <div class="product-code">${p.code}</div>
+                        <div class="product-info"><div class="price">${formatMoney(p.price)}</div><div>Stok: ${p.stock}</div></div>
+                        <div class="quantity-row">
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="adjustQty(${p.id}, -1)" ${isOut ? 'disabled' : ''}>−</button>
+                                <div class="qty-value" id="qty-${p.id}">${qty}</div>
+                                <button class="qty-btn" onclick="adjustQty(${p.id}, 1)" ${isOut ? 'disabled' : ''}>+</button>
+                            </div>
+                            <button class="btn-add" onclick="addToCart(${p.id})" ${isOut ? 'disabled' : ''}>Sepete Ekle</button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function adjustQty(id, change) {
+            const p = products.find(x => x.id === id);
+            let current = quantities[id] || 1;
+            current += change;
+            if (current >= 1 && current <= p.stock) {
+                quantities[id] = current;
+                document.getElementById(`qty-${id}`).innerText = current;
+            }
+        }
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const qty = quantities[id] || 1;
+            const existing = cart.find(x => x.id === id);
+            if (existing) { existing.quantity += qty; } else { cart.push({ ...p, quantity: qty }); }
+            updateCartSummary();
+            showToast(`${p.name} eklendi`, `${qty} adet sepetinizde.`);
+        }
+
+        function updateCartSummary() {
+            const totalQty = cart.reduce((sum, i) => sum + i.quantity, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+            document.getElementById("cartTotal").innerText = `Sepet: ${totalQty} ürün / ${formatMoney(totalPrice)}`;
+        }
+
+        function filterProducts() {
+            const q = document.getElementById("searchInput").value.toLowerCase().trim();
+            const cat = document.getElementById("categoryFilter").value;
+            const filtered = products.filter(p => (!q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)) && (!cat || p.category === cat));
+            renderProducts(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById("searchInput").value = ""; document.getElementById("categoryFilter").value = "";
+            renderProducts(products);
+        }
+
+        function goToCart() { window.location.href = "/FieldSales/Cart/Index"; }
+
+        renderProducts(products);
+    </script>
+}

@@ -6,6 +6,7 @@ using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Mappings;
 using SalesERP.UI.Validators.CategoryValidator;
+using SalesERP.UI.ViewModel;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,8 +61,16 @@ builder.Services.AddAuthorization(options =>
 
     options.AddPolicy("SuperAdminOnly", policy =>
         policy.RequireRole("Admin"));
+
+    // Hem saha ekibi hem de yöneticiler FieldSales alanýna eriþebilir
+    options.AddPolicy("AdminOrFieldSales", policy =>
+    {
+        policy.RequireRole("Admin", "SalesRepresentative");
+    });
 });
 
+builder.Services.Configure<FileUploadOptions>(
+    builder.Configuration.GetSection("FileUpload"));
 
 var app = builder.Build();
 

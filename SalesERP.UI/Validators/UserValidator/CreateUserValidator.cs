@@ -43,9 +43,29 @@ namespace SalesERP.UI.Validators.UserValidator
                 .Matches(@"^\+?\d{10,15}$")
                 .WithMessage("Geçerli bir telefon numarası giriniz.");
 
-            RuleFor(x => x.ImageUrl)
-                .Must(url => string.IsNullOrWhiteSpace(url) || Uri.TryCreate(url, UriKind.Absolute, out _))
-                .WithMessage("Geçerli bir URL giriniz.");
+            RuleFor(x => x.ImageFile)
+                .Must(file =>
+                {
+                    if (file == null)
+                        return true;
+
+                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+
+                    var extension = Path.GetExtension(file.FileName).ToLower();
+
+                    return allowedExtensions.Contains(extension);
+                })
+                .WithMessage("Sadece .jpg, .jpeg, .png, .webp formatları desteklenir.");
+
+            RuleFor(x => x.ImageFile)
+                .Must(file =>
+                {
+                    if (file == null)
+                        return true;
+
+                    return file.Length <= 10 * 1024 * 1024;
+                })
+                .WithMessage("Dosya boyutu en fazla 10 MB olabilir.");
         }
     }
 }
