@@ -20,7 +20,8 @@ builder.Services.AddHttpClient("SalesERPAPI", client =>
 builder.Services.AddServiceExtensions();
 
 builder.Services.AddDbContext<SalesERPContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
+    .UseSnakeCaseNamingConvention());
 
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();

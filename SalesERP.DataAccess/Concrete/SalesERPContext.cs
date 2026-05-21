@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using SalesERP.DataAccess.Seeds;
 using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Concrete
@@ -22,5 +23,23 @@ namespace SalesERP.DataAccess.Concrete
         public DbSet<Invoice> Invoices { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Installment> Installments { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // SEEDS
+            ErpSeedData.Seed(modelBuilder);
+            CategorySeed.Seed(modelBuilder);
+            CustomerSeed.Seed(modelBuilder);
+            ProductSeed.Seed(modelBuilder);
+            ProductEntrySeed.Seed(modelBuilder);
+            OrderSeed.Seed(modelBuilder);
+            OrderDetailSeed.Seed(modelBuilder);
+            StockMovementSeed.Seed(modelBuilder);
+            InvoiceSeed.Seed(modelBuilder);
+            PaymentSeed.Seed(modelBuilder);
+            InstallmentSeed.Seed(modelBuilder);
+        }
     }
 }
