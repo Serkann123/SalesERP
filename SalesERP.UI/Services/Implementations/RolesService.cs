@@ -9,11 +9,11 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations
 {
-    public class RolesService : BaseService,IRoleService
+    public class RolesService : BaseService, IRoleService
     {
         private readonly RoleManager<AppRole> _roleManager;
         private readonly IMapper _mapper;
-        public RolesService(IHttpClientFactory httpClientFactory,RoleManager<AppRole> roleManager,IMapper mapper):base(httpClientFactory)
+        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager, IMapper mapper) : base(httpClientFactory)
         {
             _roleManager = roleManager;
             _mapper = mapper;
@@ -36,7 +36,7 @@ namespace SalesERP.UI.Services.Implementations
 
         public async Task<List<ResultRoleDto>> GetAllAsync()
         {
-            var roles = await _roleManager.Roles.ToListAsync();
+            var roles = await _roleManager.Roles.OrderBy(x => x.Id).ToListAsync();
             return _mapper.Map<List<ResultRoleDto>>(roles);
         }
 

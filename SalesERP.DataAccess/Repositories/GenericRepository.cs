@@ -29,7 +29,12 @@ namespace SalesERP.DataAccess.Repositories
 
         public async Task<List<T>> GetAllAsync()
         {
-            return await _dbSet.Where(x => x.Status == true).ToListAsync();
+            var entityType = _context.Model.FindEntityType(typeof(T));
+            var primaryKey = _context.Model
+            .FindEntityType(typeof(T))?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
+
+            return await _dbSet.Where(x => x.Status == true).OrderBy(e => EF.Property<object>(e, primaryKey))
+           .ToListAsync();
         }
 
         public async Task<T> GetByIdAsync(int id)

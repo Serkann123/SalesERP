@@ -1,135 +1,744 @@
-﻿@{
+﻿@model List<ResultProductsWithCategory>
+
+@{
     ViewData["Title"] = "Ürün Kataloğu";
 }
 
-<div class="layout">
-    <!-- Sidebar Aynı Kalıyor -->
-    <main class="main">
-        <div class="page-body">
-            <div class="page-header">
-                <div>
-                    <h1 class="page-title">Ürün Kataloğu</h1>
-                    <p class="page-subtitle">Müşteri için ürünleri sepetine ekleyin</p>
-                </div>
-                <div class="customer-pill">Müşteri: <span>ABC Market</span></div>
-            </div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-            <div class="toolbar">
-                <div class="search-wrap">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Ürün adı veya kod ara..." oninput="filterProducts()">
-                </div>
-                <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
-                    <option value="">Tüm kategoriler</option>
-                    <option value="İçecek">İçecek</option>
-                    <option value="Atıştırmalık">Atıştırmalık</option>
-                    <option value="Temel Gıda">Temel Gıda</option>
-                </select>
-                <button class="btn-clear" onclick="clearFilters()">Temizle</button>
-            </div>
+<style>
+    :root {
+        --primary-color: #f27a1a; /* Trendyol Turuncusu */
+        --primary-hover: #e56b0d;
+        --text-color: #333;
+        --muted-text: #666;
+        --light-bg: #fafafa;
+        --border-color: #e6e6e6;
+        --success-color: #27a568;
+        --danger-color: #f23a3a;
+    }
 
-            <div class="results-meta">
-                <p class="results-label" id="resultsLabel"></p>
-                <div class="cart-summary">
-                    <span class="cart-total" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
-                    <button class="btn-cart" onclick="goToCart()">Sepete Git</button>
-                </div>
-            </div>
+    * {
+        box-sizing: border-box;
+    }
 
-            <div class="products-grid" id="productsGrid"></div>
-            <div class="empty-state" id="emptyState">Ürün bulunamadı.</div>
+    /* Genel Layout Entegrasyonu */
+    .layout-catalog-container {
+        padding: 10px;
+        color: var(--text-color);
+    }
+
+    /* Başlık Alanı */
+    .page-header {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        color: #111;
+        font-weight: 600;
+    }
+
+    .page-subtitle {
+        font-size: 0.9rem;
+        color: var(--muted-text);
+        margin-top: 4px;
+    }
+
+    .customer-pill {
+        background: #eef4ff;
+        color: #2d74da;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+        .customer-pill span {
+            font-weight: 700;
+        }
+
+    /* Toolbar ve Filtreler */
+    .toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        align-items: center;
+    }
+
+    .search-wrap {
+        flex: 1;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 0.9rem;
+        outline: none;
+    }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+    .filter-select {
+        padding: 10px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 0.9rem;
+        background: #fff;
+        outline: none;
+        min-width: 200px;
+    }
+
+        .filter-select:focus {
+            border-color: var(--primary-color);
+        }
+
+    .btn-clear {
+        background: none;
+        border: 1px solid var(--border-color);
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+        .btn-clear:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+    /* Meta Alanı ve Sepet Özeti */
+    .results-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 0 5px;
+    }
+
+    .results-label {
+        font-size: 0.95rem;
+        color: #444;
+    }
+
+    .cart-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .cart-total {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .btn-cart {
+        background: #2d74da;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: background 0.2s;
+    }
+
+        .btn-cart:hover {
+            background: #1b5cbd;
+        }
+
+    /* Yenilenen Ürün Listesi Grid Yapısı (Trendyol Style) */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        position: relative;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+    .product-image {
+        width: 100%;
+        height: 280px;
+        background: #f9f9f9;
+        position: relative;
+    }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .stock-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: #fff;
+        z-index: 2;
+    }
+
+    .stock-ok {
+        background: var(--success-color);
+    }
+
+    .stock-low {
+        background: #f2a93a;
+    }
+
+    .stock-out {
+        background: var(--danger-color);
+    }
+
+    .product-body {
+        padding: 15px;
+    }
+
+    .product-brand {
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+        color: #111;
+    }
+
+    .product-name {
+        font-size: 0.85rem;
+        color: var(--muted-text);
+        margin-bottom: 8px;
+        height: 34px;
+        overflow: hidden;
+        line-height: 1.3;
+    }
+
+    .product-price {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+
+    .empty-state {
+        background: #fff;
+        padding: 40px;
+        text-align: center;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        color: var(--muted-text);
+        font-size: 1rem;
+        width: 100%;
+        grid-column: 1 / -1;
+    }
+
+    /* ================= SADELEŞTİRİLMİŞ ÜRÜN DETAY MODAL ================= */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+    .detail-container {
+        background: #fff;
+        width: 95%;
+        max-width: 950px;
+        height: 80vh;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        position: relative;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .detail-container {
+        transform: scale(1);
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 1.8rem;
+        color: #999;
+        cursor: pointer;
+        z-index: 10;
+        transition: color 0.2s;
+    }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+    /* Sol Panel - Görsel Alanı */
+    .detail-gallery {
+        flex: 1.1;
+        background: #fafafa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        border-right: 1px solid var(--border-color);
+    }
+
+        .detail-gallery img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+    /* Sağ Panel - Temiz Bilgi Alanı */
+    .detail-info {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .detail-brand {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #111;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .detail-title {
+        font-size: 1.25rem;
+        color: var(--muted-text);
+        font-weight: 400;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    /* Ortak Detay Etiket Bölümü */
+    .info-item {
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+        color: #444;
+    }
+
+        .info-item strong {
+            color: #111;
+        }
+
+    .detail-desc-box {
+        margin: 15px 0;
+        padding: 15px;
+        background: #fcfcfc;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        font-size: 0.9rem;
+        color: #555;
+        line-height: 1.5;
+        flex-grow: 1;
+    }
+
+    /* Fiyat Kutusu */
+    .detail-price-box {
+        background: #fffcf9;
+        border: 1px solid #ffe3cd;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .detail-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    /* Aksiyon Satırı */
+    .action-row {
+        display: flex;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+        align-items: center;
+    }
+
+    .qty-picker {
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+        height: 50px;
+        background: #fff;
+    }
+
+    .qty-btn {
+        background: #fff;
+        border: none;
+        width: 40px;
+        height: 100%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .qty-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .qty-btn:disabled {
+            background: #f9f9f9;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+
+    .qty-val {
+        width: 40px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+    .btn-add-to-cart {
+        flex: 1;
+        background: var(--primary-color);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.05rem;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.2s;
+        height: 50px;
+    }
+
+        .btn-add-to-cart:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-add-to-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+</style>
+
+<div class="layout-catalog-container">
+    <div class="page-body">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Ürün Kataloğu</h1>
+                <p class="page-subtitle">Müşteri için ürünleri sepetine ekleyin</p>
+            </div>
+            <div class="customer-pill">Müşteri: <span>@ViewBag.CustomerName</span></div>
         </div>
-    </main>
+
+        <div class="toolbar">
+            <div class="search-wrap">
+                <input type="text" id="searchInput" class="search-input" placeholder="Ürün adı ara..." oninput="filterProducts()">
+            </div>
+            <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
+                <option value="">Tüm kategoriler</option>
+                @foreach (var cat in Model.Select(m => m.CategoryName).Distinct())
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+            <button class="btn-clear" onclick="clearFilters()">Temizle</button>
+        </div>
+
+        <div class="results-meta">
+            <p class="results-label" id="resultsLabel"><strong>@Model.Count</strong> ürün listeleniyor</p>
+            <div class="cart-summary">
+                <span class="cart-total" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
+                <button class="btn-cart" onclick="goToCart()">Sepete Git</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            @foreach (var item in Model)
+            {
+                var isOut = item.StockQuantity <= 0;
+                var badgeClass = isOut ? "stock-out" : item.StockQuantity <= 10 ? "stock-low" : "stock-ok";
+                var badgeText = isOut ? "Stok Yok" : "Stokta";
+
+                <article class="product-card"
+                         onclick="openProductDetail(@item.ProductId)"
+                         data-id="@item.ProductId"
+                         data-name="@item.Name.ToLower()"
+                         data-category="@item.CategoryName"
+                         data-stock="@item.StockQuantity"
+                         data-price="@item.Price"
+                         data-brand="Ürün"
+                         data-desc="@item.Description"
+                         data-img="@item.ImageUrl">
+
+                    <div class="product-image">
+                        <img src="@item.ImageUrl" alt="@item.Name">
+                        <span class="stock-badge @badgeClass">@badgeText</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-brand">Ürün</div>
+                        <div class="product-name">@item.Name</div>
+                        <div class="product-price">@item.Price.ToString("C2")</div>
+                    </div>
+                </article>
+            }
+            <div class="empty-state" id="emptyState" style="display: none;">Ürün bulunamadı.</div>
+        </div>
+    </div>
 </div>
 
-<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="productDetailModal" onclick="closeProductDetail(event)">
+    <div class="detail-container" onclick="event.stopPropagation()">
+        <span class="close-modal" onclick="closeProductDetail(null)">&times;</span>
+
+        <div class="detail-gallery">
+            <img id="detailImg" src="" alt="Ürün Detay Görseli">
+        </div>
+
+        <div class="detail-info">
+            <div>
+                <span class="detail-brand" id="detailBrand">Ürün</span>
+                <span class="detail-title" id="detailTitle">Ürün Başlığı</span>
+            </div>
+
+            <div class="info-item"><strong>Kategori:</strong> <span id="detailCategory">-</span></div>
+            <div class="info-item"><strong>Stok Durumu:</strong> <span id="detailStockText">-</span></div>
+
+            <div class="detail-desc-box" id="detailDescription">
+                Ürün açıklaması burada yer alacaktır.
+            </div>
+
+            <div class="detail-price-box">
+                <div class="detail-price" id="detailPrice">₺0,00</div>
+            </div>
+
+            <div class="action-row">
+                <div class="qty-picker">
+                    <button class="qty-btn" id="btnQtyMinus" onclick="changeQty(-1)">-</button>
+                    <div class="qty-val" id="detailQty">1</div>
+                    <button class="qty-btn" id="btnQtyPlus" onclick="changeQty(1)">+</button>
+                </div>
+
+                <button class="btn-add-to-cart" id="btnAddToCart" onclick="triggerAddToCartFromModal()">
+                    <i class="fa-solid fa-basket-shopping"></i> Sepete Ekle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     <script src="~/js/fieldsales-core.js"></script>
     <script>
-        // BACKEND GELDİĞİNDE BU VERİ SETİ API VEYA DB'DEN GELECEK
-        const products = [
-            { id: 1, code: "PRD-1001", name: "Coca-Cola 1L", category: "İçecek", stock: 48, price: 35.00, image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300" },
-            { id: 2, code: "PRD-1002", name: "Fanta 1L", category: "İçecek", stock: 12, price: 32.50, image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=300" },
-            { id: 3, code: "PRD-2001", name: "Patates Cipsi", category: "Atıştırmalık", stock: 18, price: 42.90, image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300" },
-            { id: 4, code: "PRD-3001", name: "Pirinç 2.5 KG", category: "Temel Gıda", stock: 0, price: 129.90, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300" }
-        ];
-
         let quantities = {};
         let cart = [];
+        let currentModalProductId = null;
 
-        function renderProducts(list) {
-            const grid = document.getElementById("productsGrid");
-            const empty = document.getElementById("emptyState");
-            document.getElementById("resultsLabel").innerHTML = `<strong>${list.length}</strong> ürün listeleniyor`;
+        // --- MODAL DETAY YÖNETİMİ ---
+        function openProductDetail(productId) {
+            const card = document.querySelector(`.product-card[data-id="${productId}"]`);
+            if(!card) return;
 
-            if (list.length === 0) { grid.innerHTML = ""; empty.style.display = "block"; return; }
-            empty.style.display = "none";
+            currentModalProductId = productId;
 
-            grid.innerHTML = list.map(p => {
-                const qty = quantities[p.id] || 1;
-                const isOut = p.stock <= 0;
-                return `
-                <article class="product-card">
-                    <div class="product-image">
-                        <img src="${p.image}">
-                        <span class="stock-badge ${isOut ? 'stock-out' : p.stock <= 10 ? 'stock-low' : 'stock-ok'}">${isOut ? 'Stok Yok' : 'Stokta'}</span>
-                    </div>
-                    <div class="product-body">
-                        <h3 class="product-name">${p.name}</h3>
-                        <div class="product-code">${p.code}</div>
-                        <div class="product-info"><div class="price">${formatMoney(p.price)}</div><div>Stok: ${p.stock}</div></div>
-                        <div class="quantity-row">
-                            <div class="qty-control">
-                                <button class="qty-btn" onclick="adjustQty(${p.id}, -1)" ${isOut ? 'disabled' : ''}>−</button>
-                                <div class="qty-value" id="qty-${p.id}">${qty}</div>
-                                <button class="qty-btn" onclick="adjustQty(${p.id}, 1)" ${isOut ? 'disabled' : ''}>+</button>
-                            </div>
-                            <button class="btn-add" onclick="addToCart(${p.id})" ${isOut ? 'disabled' : ''}>Sepete Ekle</button>
-                        </div>
-                    </div>
-                </article>`;
-            }).join("");
+            // Kart üzerindeki data attributes değerlerini oku
+            const name = card.querySelector('.product-name').innerText;
+            const priceFormatted = card.querySelector('.product-price').innerText;
+            const category = card.dataset.category;
+            const stock = parseInt(card.dataset.stock);
+            const desc = card.dataset.desc || "Bu ürün için bir açıklama bulunmuyor.";
+            const img = card.dataset.img;
+            const brand = card.dataset.brand;
+
+            // Modala verileri bas (Data Binding)
+            document.getElementById('detailImg').src = img;
+            document.getElementById('detailBrand').innerText = brand;
+            document.getElementById('detailTitle').innerText = name;
+            document.getElementById('detailCategory').innerText = category;
+            document.getElementById('detailDescription').innerText = desc;
+            document.getElementById('detailPrice').innerText = priceFormatted;
+
+            // Stok durum kontrolü ve element yönetimi
+            const stockTextEl = document.getElementById('detailStockText');
+            const btnAdd = document.getElementById('btnAddToCart');
+            const btnMinus = document.getElementById('btnQtyMinus');
+            const btnPlus = document.getElementById('btnQtyPlus');
+
+            // Eğer daha önceden seçilmiş bir miktar varsa onu getir, yoksa 1 yap
+            let currentQty = quantities[productId] || 1;
+
+            if (stock <= 0) {
+                stockTextEl.innerHTML = `<span style="color:var(--danger-color); font-weight:bold;">Stok Yok</span>`;
+                document.getElementById('detailQty').innerText = "0";
+                btnAdd.disabled = true;
+                btnMinus.disabled = true;
+                btnPlus.disabled = true;
+                btnAdd.innerText = "Stokta Yok";
+            } else {
+                if(currentQty > stock) currentQty = stock; // Stok koruması
+                stockTextEl.innerHTML = `<span style="color:var(--success-color); font-weight:bold;">Stokta var (${stock} Adet)</span>`;
+                document.getElementById('detailQty').innerText = currentQty;
+                btnAdd.disabled = false;
+                btnMinus.disabled = false;
+                btnPlus.disabled = false;
+                btnAdd.innerHTML = `<i class="fa-solid fa-basket-shopping"></i> Sepete Ekle`;
+            }
+
+            quantities[productId] = currentQty;
+
+            // Modalı aktif et
+            document.getElementById('productDetailModal').classList.add('active');
         }
 
-        function adjustQty(id, change) {
-            const p = products.find(x => x.id === id);
-            let current = quantities[id] || 1;
-            current += change;
-            if (current >= 1 && current <= p.stock) {
-                quantities[id] = current;
-                document.getElementById(`qty-${id}`).innerText = current;
+        function closeProductDetail(event) {
+            document.getElementById('productDetailModal').classList.remove('active');
+        }
+
+        function changeQty(amount) {
+            if (!currentModalProductId) return;
+
+            const card = document.querySelector(`.product-card[data-id="${currentModalProductId}"]`);
+            const maxStock = parseInt(card.dataset.stock);
+
+            let current = quantities[currentModalProductId] || 1;
+            current += amount;
+
+            if (current >= 1 && current <= maxStock) {
+                quantities[currentModalProductId] = current;
+                document.getElementById('detailQty').innerText = current;
+
+                // Ana listedeki senkronizasyon için (opsiyonel)
+                const listQtyEl = document.getElementById(`qty-${currentModalProductId}`);
+                if(listQtyEl) listQtyEl.innerText = current;
             }
         }
 
+        function triggerAddToCartFromModal() {
+            if (currentModalProductId) {
+                addToCart(currentModalProductId);
+                closeProductDetail();
+            }
+        }
+
+        // --- MEVCUT SEPET VE FİLTRELEME MANTIĞI (KORUNDU & ENTEGRE EDİLDİ) ---
         function addToCart(id) {
-            const p = products.find(x => x.id === id);
+            const card = document.querySelector(`.product-card[data-id="${id}"]`);
+            const name = card.querySelector('.product-name').innerText;
+            const price = parseFloat(card.dataset.price);
             const qty = quantities[id] || 1;
+
             const existing = cart.find(x => x.id === id);
-            if (existing) { existing.quantity += qty; } else { cart.push({ ...p, quantity: qty }); }
+            if (existing) {
+                existing.quantity += qty;
+            } else {
+                cart.push({ id, name, price, quantity: qty });
+            }
+
             updateCartSummary();
-            showToast(`${p.name} eklendi`, `${qty} adet sepetinizde.`);
+            if (typeof showToast === 'function') {
+                showToast(`${name} eklendi`, `${qty} adet sepetinizde.`);
+            } else {
+                alert(`${name} ürünüden ${qty} adet sepete eklendi.`);
+            }
         }
 
         function updateCartSummary() {
             const totalQty = cart.reduce((sum, i) => sum + i.quantity, 0);
             const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-            document.getElementById("cartTotal").innerText = `Sepet: ${totalQty} ürün / ${formatMoney(totalPrice)}`;
+
+            const formattedPrice = typeof formatMoney === 'function' ? formatMoney(totalPrice) : '₺' + totalPrice.toFixed(2);
+            document.getElementById("cartTotal").innerText = `Sepet: ${totalQty} ürün / ${formattedPrice}`;
         }
 
         function filterProducts() {
             const q = document.getElementById("searchInput").value.toLowerCase().trim();
             const cat = document.getElementById("categoryFilter").value;
-            const filtered = products.filter(p => (!q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)) && (!cat || p.category === cat));
-            renderProducts(filtered);
+            const cards = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const name = card.dataset.name;
+                const category = card.dataset.category;
+
+                const matchesSearch = !q || name.includes(q);
+                const matchesCategory = !cat || category === cat;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("resultsLabel").innerHTML = `<strong>${visibleCount}</strong> ürün listeleniyor`;
+            document.getElementById("emptyState").style.display = visibleCount === 0 ? "block" : "none";
         }
 
         function clearFilters() {
-            document.getElementById("searchInput").value = ""; document.getElementById("categoryFilter").value = "";
-            renderProducts(products);
+            document.getElementById("searchInput").value = "";
+            document.getElementById("categoryFilter").value = "";
+            filterProducts();
         }
 
-        function goToCart() { window.location.href = "/FieldSales/Cart/Index"; }
-
-        renderProducts(products);
+        function goToCart() {
+            window.location.href = "/FieldSales/Cart/Index";
+        }
     </script>
 }

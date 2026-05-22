@@ -1,15 +1,14 @@
 using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Services.Interfaces;
+using SalesERP.UI.ViewModel;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations
 {
-    public class CustomerService : ICustomerService
+    public class CustomerService : BaseService,ICustomerService
     {
-        private readonly HttpClient _httpClient;
-
-        public CustomerService(IHttpClientFactory httpClientFactory)
+        public CustomerService(IHttpClientFactory httpClientFactory) : base(httpClientFactory)
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
         public async Task<bool> CreateAsync(CreateCustomerDto createCustomerDto)
@@ -33,6 +32,11 @@ namespace SalesERP.UI.Services.Implementations
         public async Task<UpdateCustomerDto?> GetByIdAsync(int id)
         {
             return await _httpClient.GetFromJsonAsync<UpdateCustomerDto>($"Customer/{id}");
+        }
+
+        public async Task<IPagedList<ResultCustomerDto>> GetFilteredAsync(FieldSalesFilterRequestDto req)
+        {
+            return await GetFieldSalesPagedListAsync<ResultCustomerDto>("Customer/Filter", req);
         }
 
         public async Task<bool> UpdateAsync(UpdateCustomerDto updateCustomerDto)

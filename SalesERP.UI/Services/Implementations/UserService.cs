@@ -45,7 +45,7 @@ namespace SalesERP.UI.Services.Implementations
 
         public async Task<List<ResultUserDto>> GetAllAsync()
         {
-            var users = await _userManager.Users.ToListAsync();
+            var users = await _userManager.Users.OrderBy(x => x.Id).ToListAsync();
             return _mapper.Map<List<ResultUserDto>>(users);
         }
 

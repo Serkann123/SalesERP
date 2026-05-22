@@ -1,0 +1,74 @@
+﻿@model FieldSalesFilterRequestDto
+
+<div class="toolbar">
+    <form id="filterForm" method="get" asp-area="FieldSales" asp-controller="Customer" asp-action="Index"
+          class="toolbar-form-layout">
+
+        <div class="search-wrap">
+            <input type="text" asp-for="Search" id="searchInput" class="search-input" placeholder="Müşteri ara.."
+                   value="@Model?.Search">
+        </div>
+
+        <div class="filter-sep"></div>
+
+        <select asp-for="City" id="cityFilter" class="filter-select" onchange="cityChanged()">
+            <option value="">Tüm şehirler</option>
+        </select>
+
+        <select asp-for="District" id="districtFilter" class="filter-select">
+            <option value="">Tüm ilçeler</option>
+        </select>
+
+        <button type="submit" class="btn-filter">Filtrele</button>
+        <button class="btn-clear" onclick="clearFilters()">Temizle</button>
+    </form>
+</div>
+
+
+<script>
+    let citiesData = [];
+
+    document.addEventListener('DOMContentLoaded', async function () {
+        const response = await fetch('/FieldSales/js/data/il-ilce.json');
+        citiesData = await response.json();
+        const cityFilter = document.getElementById('cityFilter');
+        const currentCity = '@Model?.City';
+        const currentDistrict = '@Model?.District';
+        citiesData.forEach(city => {
+            const option = document.createElement('option');
+            option.value = city.name;
+            option.textContent = city.name;
+            if (city.name === currentCity) option.selected = true;
+            cityFilter.appendChild(option);
+        });
+        if (currentCity) {
+            fillDistricts(currentCity, currentDistrict);
+        }
+    });
+
+    function fillDistricts(cityName, selectedDistrict = '') {
+        const districtFilter = document.getElementById('districtFilter');
+        districtFilter.innerHTML = '<option value="">Tüm ilçeler</option>';
+        const city = citiesData.find(c => c.name === cityName);
+        if (!city) return;
+        city.districts.forEach(district => {
+            const option = document.createElement('option');
+            option.value = district.name;
+            option.textContent = district.name;
+            if (district.name === selectedDistrict) option.selected = true;
+            districtFilter.appendChild(option);
+        });
+    }
+
+    function cityChanged() {
+        const cityName = document.getElementById('cityFilter').value;
+        fillDistricts(cityName);
+    }
+
+    function clearFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("cityFilter").value = "";
+        document.getElementById("districtFilter").innerHTML = '<option value="">Tüm ilçeler</option>';
+        document.getElementById("filterForm").submit();
+    }
+</script>

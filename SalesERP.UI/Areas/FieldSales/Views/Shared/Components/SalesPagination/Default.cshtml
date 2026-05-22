@@ -1,0 +1,31 @@
+﻿@model IPagedList
+
+<div class="entity-table-footer" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div class="entity-footer-info">
+        <span id="footerInfo">Toplam @Model.TotalItemCount kayıttan @ViewBag.CurrentPageItemCount tanesi listeleniyor</span>
+    </div>
+
+    @Html.PagedListPager(
+        Model,
+        page => Url.Action(ViewContext.RouteData.Values["action"]?.ToString(),
+            new
+            {
+                page = page,
+                search = Context.Request.Query["search"], 
+                code = Context.Request.Query["code"] 
+            }
+        ),
+        new PagedListRenderOptions
+        {
+            DisplayLinkToFirstPage = PagedListDisplayMode.IfNeeded,
+            DisplayLinkToLastPage = PagedListDisplayMode.IfNeeded,
+            DisplayLinkToPreviousPage = PagedListDisplayMode.IfNeeded,
+            DisplayLinkToNextPage = PagedListDisplayMode.IfNeeded,
+            DisplayLinkToIndividualPages = true,
+            MaximumPageNumbersToDisplay = 5,
+            UlElementClasses = new[] { "custom-pagination" },
+            LiElementClasses = new[] { "custom-page-item" },
+            PageClasses = new[] { "custom-page-link" }
+        }
+    )
+</div>

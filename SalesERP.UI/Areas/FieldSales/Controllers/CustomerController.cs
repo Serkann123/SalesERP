@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Services.Interfaces;
+using SalesERP.UI.ViewModel;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {
@@ -7,15 +9,23 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
     [Authorize(Policy = "AdminOrFieldSales")]
     public class CustomerController : Controller
     {
-        public IActionResult Index()
+        private readonly ICustomerService _customerService;
+
+        public CustomerController(ICustomerService customerService)
         {
-            return View();
+            _customerService = customerService;
         }
 
-        public IActionResult Detail(int id)
+        public async Task<IActionResult> Index(FieldSalesFilterRequestDto req)
         {
-            ViewBag.CustomerId = id;
-            return View();
+            req.SearchFields = new List<string> { "Name" };
+
+            req.PageSize = 12;
+
+            var pagedList = await _customerService.GetFilteredAsync(req);
+            ViewBag.CurrentRequest = req;
+
+            return View(pagedList);
         }
     }
 }

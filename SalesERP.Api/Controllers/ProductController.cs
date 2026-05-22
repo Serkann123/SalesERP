@@ -65,7 +65,8 @@ namespace SalesERP.Api.Controllers
 
         protected override IQueryable<Product> GetQuery()
         {
-            return _context.Products.Include(x => x.Category).AsQueryable();
+            var orderQuery = base.GetQuery();
+            return orderQuery.Include(x => x.Category);
         }
     }
 }

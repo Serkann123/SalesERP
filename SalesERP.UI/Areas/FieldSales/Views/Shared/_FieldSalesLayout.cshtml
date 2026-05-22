@@ -7,6 +7,15 @@
     @await Component.InvokeAsync("FieldSalesLayoutHead")
 </head>
 <body>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('fieldsales-dark-theme') === 'true') {
+                    document.body.classList.add('dark-theme');
+                }
+            } catch (e) { }
+        })();
+    </script>
     @await Component.InvokeAsync("FieldSalesLayoutNavbar")
 
     <div class="layout">

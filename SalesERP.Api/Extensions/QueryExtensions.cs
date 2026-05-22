@@ -19,9 +19,10 @@ namespace SalesERP.Api.Extensions
 
             Expression? combinedExpression = null;
 
-            var searchConstant = Expression.Constant(searchTerm);
+            var searchConstant = Expression.Constant(searchTerm.ToLower());
             var containsMethod = typeof(string).GetMethod("Contains", new[] { typeof(string) })!;
             var toStringMethod = typeof(object).GetMethod("ToString")!;
+            var toLowerMethod = typeof(string).GetMethod("ToLower", Type.EmptyTypes)!;
 
 
             foreach (var field in filterDto.SearchFields)
@@ -31,11 +32,16 @@ namespace SalesERP.Api.Extensions
                     // x => x.Category.FieldName
                     var property = Expression.Property(x, field);
 
-                    // x => x.Category.FieldName.ToString()
-                    var toStringCall = Expression.Call(property, toStringMethod);
+                    Expression targetExpression = property;
 
-                    // x.FieldName.ToString().Contains("aranan_kelime")
-                    var containsCall = Expression.Call(toStringCall, containsMethod, searchConstant);
+                    // Eğer alan zaten string ise ToString() çağrısı yapma, değilse yap
+                    if (property.Type != typeof(string))
+                    {
+                        targetExpression = Expression.Call(property, toStringMethod);
+                    }
+
+                    var toLowerCall = Expression.Call(targetExpression, toLowerMethod);
+                    var containsCall = Expression.Call(toLowerCall, containsMethod, searchConstant);
 
                     if (combinedExpression == null)
                     {

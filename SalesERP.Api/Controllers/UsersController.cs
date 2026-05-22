@@ -21,7 +21,6 @@ namespace SalesERP.Api.Controllers
             _userManager = userManager;
         }
 
-        [HttpGet("Filter")]
         public override async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
         {
             var query = GetQuery();
@@ -37,6 +36,10 @@ namespace SalesERP.Api.Controllers
                     userDto.Roles = roles.ToList();
                 }
             }
+
+            if (pagedResult.Data == null || !pagedResult.Data.Any())
+                return NotFound(new { Message = "Kayıt bulunamadı" });
+
             return Ok(pagedResult);
         }
     }

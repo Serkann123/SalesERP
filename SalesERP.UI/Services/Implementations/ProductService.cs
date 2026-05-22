@@ -32,6 +32,11 @@ namespace SalesERP.UI.Services.Implementations
                 ?? new List<ResultProductDto>();
         }
 
+        public async Task<List<ResultProductsWithCategory>> ResultProductsWithCategoryAsync()
+        {
+            return await _httpClient.GetFromJsonAsync<List<ResultProductsWithCategory>>("Product/WithCategory");
+        }
+
         public async Task<UpdateProductDto?> GetByIdAsync(int id)
         {
             return await _httpClient.GetFromJsonAsync<UpdateProductDto>($"Product/{id}");
@@ -49,6 +54,6 @@ namespace SalesERP.UI.Services.Implementations
                 return (true, null);
 
             return (false, response);
-        }
+        }     
     }
 }

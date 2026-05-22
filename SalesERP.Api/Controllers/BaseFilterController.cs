@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SalesERP.Api.Extensions;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.FilterDto;
@@ -19,9 +20,18 @@ namespace SalesERP.Api.Controllers
 
         protected virtual IQueryable<TEntity> GetQuery()
         {
-            return _context.Set<TEntity>().AsQueryable();
-        }
+            var query = _context.Set<TEntity>().AsQueryable();
 
+            var primaryKey = _context.Model
+            .FindEntityType(typeof(TEntity))?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
+
+            if (primaryKey != null)
+            {
+                query = query.OrderBy(e => EF.Property<object>(e, primaryKey));
+            }
+
+            return query;
+        }
 
         [HttpGet("Filter")]
         public virtual async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
@@ -29,6 +39,9 @@ namespace SalesERP.Api.Controllers
             var query = GetQuery();
 
             var result = await FilterHelper.GetFilteredPagedAsync<TEntity, TResultDto>(query, filterDto, _mapper);
+
+            if (result.Data == null || !result.Data.Any())
+                return NotFound(new { Message = "Kayıt bulunamadı" });
 
             return Ok(result);
         }

@@ -23,6 +23,7 @@
     <Folder Include="Areas\FieldSales\Data\" />
     <Folder Include="Areas\FieldSales\Models\" />
     <Folder Include="wwwroot\uploads\products\" />
+    <Folder Include="wwwroot\uploads\users\" />
   </ItemGroup>
 
   <ItemGroup>

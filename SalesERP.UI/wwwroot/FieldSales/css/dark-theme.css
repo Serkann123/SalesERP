@@ -1,0 +1,421 @@
+/* ==========================================================================
+   FieldSales — Global Dark Theme
+   ========================================================================== */
+
+/* Navbar: toggle + kullanıcı profili */
+.navbar-end {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+}
+
+/* Theme toggle switch */
+.theme-toggle-wrap {
+    flex-shrink: 0;
+}
+
+.theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.theme-toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.theme-toggle-track {
+    position: relative;
+    display: block;
+    width: 56px;
+    height: 30px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.theme-toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+}
+
+.theme-toggle-icon {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-icon--sun {
+    color: #f59e0b;
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.theme-toggle-icon--moon {
+    color: #6366f1;
+    opacity: 0;
+    transform: scale(0.6) rotate(-30deg);
+}
+
+.theme-toggle-input:checked + .theme-toggle-track {
+    background: #334155;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-thumb {
+    transform: translateX(26px);
+    background: #1e293b;
+}
+
+.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--sun {
+    opacity: 0;
+    transform: scale(0.6) rotate(30deg);
+}
+
+.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--moon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.theme-toggle-input:focus-visible + .theme-toggle-track {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme — CSS variables (fieldsales.css ile uyumlu)
+   -------------------------------------------------------------------------- */
+body.dark-theme {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #0f172a;
+    --border: #334155;
+    --border2: #475569;
+    --text-1: #f1f5f9;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --accent-lt: rgba(59, 130, 246, 0.18);
+    --green-lt: rgba(22, 163, 74, 0.15);
+    --amber-lt: rgba(180, 83, 9, 0.15);
+    --red-lt: rgba(220, 38, 38, 0.15);
+
+    background-color: #0f172a !important;
+    color: #e2e8f0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .layout,
+body.dark-theme .main,
+body.dark-theme .page-body {
+    background-color: #0f172a !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Navbar */
+body.dark-theme .navbar {
+    background-color: #1e293b;
+    border-bottom-color: #334155;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .logo-text {
+    color: #f1f5f9;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .logo-sub,
+body.dark-theme .user-role,
+body.dark-theme .menu-arrow {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .user-name {
+    color: #f1f5f9;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .navbar-user:hover,
+body.dark-theme .navbar-user.active {
+    background-color: #334155;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-theme .user-dropdown {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Page header & typography */
+body.dark-theme .page-title {
+    color: #f8fafc;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .page-subtitle,
+body.dark-theme .text-muted {
+    color: #94a3b8 !important;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .page-header a svg {
+    stroke: #94a3b8;
+    transition: stroke 0.3s ease;
+}
+
+body.dark-theme .page-header a:hover svg {
+    stroke: #e2e8f0;
+}
+
+/* Toolbar & form controls */
+body.dark-theme .toolbar {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark-theme .search-input,
+body.dark-theme .filter-select,
+body.dark-theme .toolbar input,
+body.dark-theme .toolbar select {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .search-input::placeholder {
+    color: #64748b;
+}
+
+body.dark-theme .search-input:focus,
+body.dark-theme .filter-select:focus,
+body.dark-theme .toolbar input:focus,
+body.dark-theme .toolbar select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+body.dark-theme .filter-sep {
+    background: #334155;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .btn-clear {
+    background: transparent;
+    border-color: #334155;
+    color: #94a3b8;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .btn-clear:hover {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+/* Results meta & view toggle */
+body.dark-theme .results-label {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .results-label strong {
+    color: #60a5fa;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .view-toggle {
+    background: #0f172a;
+    border-color: #334155;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .view-btn {
+    color: #64748b;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+body.dark-theme .view-btn.active {
+    background: #1e293b;
+    color: #60a5fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Customer cards (grid) */
+body.dark-theme .customer-card {
+    background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+    border-color: #334155;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark-theme .customer-card:hover {
+    border-color: #475569;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-theme .card-name,
+body.dark-theme .td-name {
+    color: #f1f5f9;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .card-id {
+    color: #64748b;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .info-text {
+    color: #cbd5e1;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .info-text.muted {
+    color: #94a3b8;
+}
+
+body.dark-theme .card-divider {
+    background: #334155;
+    transition: background 0.3s ease;
+}
+
+/* Data table (list view) */
+body.dark-theme .table-wrap {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .data-table thead {
+    background: #0f172a;
+    border-bottom-color: #334155;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .data-table th {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .data-table td {
+    color: #e2e8f0;
+    border-bottom-color: #334155;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .data-table tbody tr:hover {
+    background: #334155;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .td-mono,
+body.dark-theme .td-location {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+/* Entity table (pagination footer context) */
+body.dark-theme .entity-table {
+    background: #1e293b;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .entity-table thead tr {
+    background: #0f172a;
+    transition: background 0.3s ease;
+}
+
+body.dark-theme .entity-table thead th {
+    color: #94a3b8;
+    border-color: #334155;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .entity-table tbody tr {
+    border-color: #334155;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+body.dark-theme .entity-table tbody tr:hover {
+    background: #334155;
+}
+
+body.dark-theme .entity-table tbody td {
+    color: #e2e8f0;
+    border-color: #334155;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-theme .entity-table-footer,
+body.dark-theme .entity-footer-info {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme .entity-footer-info span {
+    color: #94a3b8;
+}
+
+/* Pagination */
+body.dark-theme .custom-pagination .custom-page-link {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme .custom-pagination .custom-page-link:hover {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-theme .custom-pagination .active .custom-page-link,
+body.dark-theme .custom-pagination .custom-page-item.active .custom-page-link {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+}
+
+body.dark-theme .custom-pagination .disabled .custom-page-link,
+body.dark-theme .custom-pagination .custom-page-item.disabled .custom-page-link {
+    background: #0f172a;
+    color: #475569;
+    border-color: #334155;
+}
+
+/* Empty state */
+body.dark-theme .empty-state,
+body.dark-theme .empty-title {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+}
+
