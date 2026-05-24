@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Extensions;
-using SalesERP.UI.Services.Implementations;
-using SalesERP.UI.Services.Interfaces;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel;
 
 namespace SalesERP.UI.Areas.Admin.Controllers

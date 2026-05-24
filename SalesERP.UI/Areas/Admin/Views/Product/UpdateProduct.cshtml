@@ -60,25 +60,12 @@
                     <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
 
-                <div class="entity-form-group">
-                    <label class="entity-form-label">Profil Fotoğrafı</label>
-
-                    <div class="image-drop-area" onclick="document.getElementById('ImageFile').click()">
-                        <input asp-for="ImageFile" type="file" id="ImageFile" accept="image/*" hidden />
-
-                        <div class="image-drop-icon">
-                            <i class="bi bi-cloud-arrow-up-fill"></i>
-                        </div>
-
-                        <h4>Resminizi Sürükleyip Bırakın</h4>
-                        <p>veya <span>dosya seçin</span></p>
-                        <small>İzin verilen türler: JPG, PNG, WEBP. Maksimum boyut: 10 MB.</small>
-                        <div id="file-name" class="image-file-name">Dosya seçilmedi</div>
-                    </div>
-
-                    <span asp-validation-for="ImageFile" class="text-danger"></span>
-                </div>
-
+                @await Component.InvokeAsync("ImageUpload", new ImageUploadViewModel
+                {
+                    LabelText = "Profil Fotoğrafı",
+                                ExistingImageUrl = Model.ImageUrl
+                                })
+        
                 <input type="hidden" asp-for="Status" value="true">
             </div>
 
@@ -99,13 +86,5 @@
 </div>
 
 @section Scripts {
-
     <partial name="_ValidationScriptsPartial" />
-
-    <script>
-        document.getElementById("ImageFile")?.addEventListener("change", function () {
-                const fileName = this.files.length > 0 ? this.files[0].name : "Dosya seçilmedi";
-                document.getElementById("file-name").textContent = fileName;
-            });
-    </script>
 }

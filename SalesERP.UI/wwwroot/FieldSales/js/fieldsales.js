@@ -32,7 +32,7 @@ function showToast(title, subtitle, type = 'success') {
     }, 2800);
 }
 
-// Müşteri Seç sayfasındaki görünüm değiştirme mekanizması (DOM Manipülasyonu)
+// Görünüm Değiştirme Mekanizması (Bootstrap d-none Uyumlu Güncellenmiş Hali)
 function toggleLayoutView(viewMode) {
     const grid = document.getElementById('cardGrid');
     const table = document.getElementById('tableWrap');
@@ -42,14 +42,39 @@ function toggleLayoutView(viewMode) {
     if (!grid || !table) return;
 
     if (viewMode === 'grid') {
-        grid.style.display = '';
-        table.style.display = 'none';
-        btnG.classList.add('active');
-        btnL.classList.remove('active');
+        // Bootstrap'in d-none sınıfını kaldırıp ekleyerek yönetiyoruz (display: block çakışmasını önler)
+        grid.classList.remove('d-none');
+        table.classList.add('d-none');
+
+        if (btnG && btnL) {
+            btnG.classList.add('active');
+            btnL.classList.remove('active');
+        }
     } else {
-        grid.style.display = 'none';
-        table.style.display = 'block';
-        btnG.classList.remove('active');
-        btnL.classList.add('active');
+        grid.classList.add('d-none');
+        table.classList.remove('d-none');
+
+        if (btnG && btnL) {
+            btnG.classList.remove('active');
+            btnL.classList.add('active');
+        }
+    }
+}
+
+// Global Filtre Temizleme Fonksiyonu
+function clearFilters() {
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const cityFilter = document.getElementById("cityFilter");
+    const districtFilter = document.getElementById("districtFilter");
+    const filterForm = document.getElementById("filterForm");
+
+    if (searchInput) searchInput.value = "";
+    if (categoryFilter) categoryFilter.value = "";
+    if (cityFilter) cityFilter.value = "";
+    if (districtFilter) districtFilter.innerHTML = '<option value="">Tüm ilçeler</option>';
+
+    if (filterForm) {
+        filterForm.submit();
     }
 }

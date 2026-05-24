@@ -1,4 +1,4 @@
-﻿using SalesERP.UI.Services.Interfaces;
+﻿using SalesERP.UI.Services.Interfaces.Business;
 
 namespace SalesERP.UI.Extensions
 {

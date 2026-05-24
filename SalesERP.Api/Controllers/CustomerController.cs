@@ -12,17 +12,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CustomerController : ControllerBase
+    public class CustomerController : BaseFilterController<Customer, ResultCustomerDto>
     {
         private readonly ICustomerService _customerService;
-        private readonly SalesERPContext _context;
-        private readonly IMapper _mapper;
 
         public CustomerController(ICustomerService customerService, IMapper mapper, SalesERPContext context)
+            :base(context, mapper)
         {
             _customerService = customerService;
-            _mapper = mapper;
-            _context = context;
         }
 
         [HttpGet]
@@ -61,8 +58,8 @@ namespace SalesERP.Api.Controllers
             return Ok(_mapper.Map<GetCustomerDto>(value));
         }
 
-        [HttpGet("Filter")]
-        public async Task<IActionResult> GetFiltered([FromQuery] FieldSalesFilterRequestDto filterDto)
+        [HttpGet("FieldSalesGetFiltered")]
+        public async Task<IActionResult> FieldSalesGetFiltered([FromQuery] FieldSalesCustomerFilterRequestDto filterDto)
         {
             var query = _context.Customers.AsQueryable();
 
@@ -72,15 +69,7 @@ namespace SalesERP.Api.Controllers
             if (!string.IsNullOrWhiteSpace(filterDto.District))
                 query = query.Where(x => EF.Functions.ILike(x.District, $"%{filterDto.District}%"));
 
-            var sortedQuery = query.OrderBy(x => x.CustomerId);
-
-            var result = await FilterHelper.GetFilteredPagedAsync<Customer, ResultCustomerDto>(
-                sortedQuery, filterDto, _mapper);
-
-            if (result.Data == null || !result.Data.Any())
-                return NotFound(new { Message = "Kayıt bulunamadı" });
-
-            return Ok(result);
+            return await GetFilteredResult(query, filterDto, x => x.CustomerId);
         }
     }
 }

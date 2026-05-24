@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SalesERP.Api.Extensions;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.FilterDto;
+using System.Linq.Expressions;
 
 namespace SalesERP.Api.Controllers
 {
@@ -39,6 +40,24 @@ namespace SalesERP.Api.Controllers
             var query = GetQuery();
 
             var result = await FilterHelper.GetFilteredPagedAsync<TEntity, TResultDto>(query, filterDto, _mapper);
+
+            if (result.Data == null || !result.Data.Any())
+                return NotFound(new { Message = "Kayıt bulunamadı" });
+
+            return Ok(result);
+        }
+
+
+        protected async Task<IActionResult> GetFilteredResult<TFilter>(
+          IQueryable<TEntity> query,
+          TFilter filterDto,
+          Expression<Func<TEntity, object>> orderBy)
+          where TFilter : BaseFilterRequestDto
+        {
+            var sortedQuery = query.OrderBy(orderBy);
+
+            var result = await FilterHelper.GetFilteredPagedAsync<TEntity, TResultDto>(
+            sortedQuery, filterDto, _mapper);
 
             if (result.Data == null || !result.Data.Any())
                 return NotFound(new { Message = "Kayıt bulunamadı" });

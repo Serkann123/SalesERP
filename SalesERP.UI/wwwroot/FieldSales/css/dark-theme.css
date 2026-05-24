@@ -1,8 +1,4 @@
-/* ==========================================================================
-   FieldSales — Global Dark Theme
-   ========================================================================== */
-
-/* Navbar: toggle + kullanıcı profili */
+/* Navbar: toggle + kullanıcı profili sarmalayıcısı */
 .navbar-end {
     display: flex;
     align-items: center;
@@ -10,7 +6,7 @@
     margin-left: auto;
 }
 
-/* Theme toggle switch */
+/* Theme toggle switch mekanizması */
 .theme-toggle-wrap {
     flex-shrink: 0;
 }
@@ -85,20 +81,20 @@
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
-.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-thumb {
-    transform: translateX(26px);
-    background: #1e293b;
-}
+    .theme-toggle-input:checked + .theme-toggle-track .theme-toggle-thumb {
+        transform: translateX(26px);
+        background: #1e293b;
+    }
 
-.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--sun {
-    opacity: 0;
-    transform: scale(0.6) rotate(30deg);
-}
+    .theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--sun {
+        opacity: 0;
+        transform: scale(0.6) rotate(30deg);
+    }
 
-.theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--moon {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-}
+    .theme-toggle-input:checked + .theme-toggle-track .theme-toggle-icon--moon {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
 
 .theme-toggle-input:focus-visible + .theme-toggle-track {
     outline: 2px solid #3b82f6;
@@ -106,9 +102,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   Dark theme — CSS variables (fieldsales.css ile uyumlu)
+   Dark Theme — CSS Değişkenleri & Gövde Yapısı
    -------------------------------------------------------------------------- */
-body.dark-theme {
+html.dark-theme {
     --bg: #0f172a;
     --surface: #1e293b;
     --surface2: #0f172a;
@@ -121,301 +117,478 @@ body.dark-theme {
     --green-lt: rgba(22, 163, 74, 0.15);
     --amber-lt: rgba(180, 83, 9, 0.15);
     --red-lt: rgba(220, 38, 38, 0.15);
-
     background-color: #0f172a !important;
     color: #e2e8f0;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body.dark-theme .layout,
-body.dark-theme .main,
-body.dark-theme .page-body {
-    background-color: #0f172a !important;
-    transition: background-color 0.3s ease;
-}
+    html.dark-theme body,
+    html.dark-theme .container-fluid,
+    html.dark-theme .main,
+    html.dark-theme .page-body {
+        background-color: #0f172a !important;
+        color: #e2e8f0;
+        transition: background-color 0.3s ease;
+    }
 
-/* Navbar */
-body.dark-theme .navbar {
-    background-color: #1e293b;
-    border-bottom-color: #334155;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
+    /* Navbar & Menü Öğeleri */
+    html.dark-theme .navbar {
+        background-color: #1e293b !important;
+        border-bottom-color: #334155 !important;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
 
-body.dark-theme .logo-text {
-    color: #f1f5f9;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .logo-text {
+        color: #f1f5f9 !important;
+    }
 
-body.dark-theme .logo-sub,
-body.dark-theme .user-role,
-body.dark-theme .menu-arrow {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .logo-sub,
+    html.dark-theme .user-role,
+    html.dark-theme .menu-arrow {
+        color: #94a3b8 !important;
+    }
 
-body.dark-theme .user-name {
-    color: #f1f5f9;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .user-name {
+        color: #f1f5f9 !important;
+    }
 
-body.dark-theme .navbar-user:hover,
-body.dark-theme .navbar-user.active {
-    background-color: #334155;
-    transition: background-color 0.3s ease;
-}
+    html.dark-theme #userMenuToggle:hover,
+    html.dark-theme #userMenuToggle[aria-expanded="true"] {
+        background-color: #334155 !important;
+    }
 
-body.dark-theme .user-dropdown {
-    background-color: #1e293b;
-    border-color: #334155;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .dropdown-menu {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    }
 
-/* Page header & typography */
-body.dark-theme .page-title {
-    color: #f8fafc;
-    transition: color 0.3s ease;
-}
+    /* Tipografi & Başlıklar */
+    html.dark-theme .page-title,
+    html.dark-theme h1 {
+        color: #f8fafc !important;
+    }
 
-body.dark-theme .page-subtitle,
-body.dark-theme .text-muted {
-    color: #94a3b8 !important;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .page-subtitle,
+    html.dark-theme .text-muted,
+    html.dark-theme .text-secondary {
+        color: #94a3b8 !important;
+    }
 
-body.dark-theme .page-header a svg {
-    stroke: #94a3b8;
-    transition: stroke 0.3s ease;
-}
+    html.dark-theme svg {
+        stroke: #94a3b8;
+    }
 
-body.dark-theme .page-header a:hover svg {
-    stroke: #e2e8f0;
-}
+    html.dark-theme a:hover svg {
+        stroke: #f1f5f9;
+    }
 
-/* Toolbar & form controls */
-body.dark-theme .toolbar {
-    background: #1e293b;
-    border-color: #334155;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
+    /* Toolbar & Bootstrap Standart Form Elemanları */
+    html.dark-theme .toolbar-custom {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2) !important;
+    }
 
-body.dark-theme .search-input,
-body.dark-theme .filter-select,
-body.dark-theme .toolbar input,
-body.dark-theme .toolbar select {
-    background-color: #0f172a;
-    border-color: #334155;
-    color: #e2e8f0;
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
+    html.dark-theme .form-control,
+    html.dark-theme .form-select {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
 
-body.dark-theme .search-input::placeholder {
-    color: #64748b;
-}
+        html.dark-theme .form-control::placeholder {
+            color: #64748b !important;
+        }
 
-body.dark-theme .search-input:focus,
-body.dark-theme .filter-select:focus,
-body.dark-theme .toolbar input:focus,
-body.dark-theme .toolbar select:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
-}
+        html.dark-theme .form-control:focus,
+        html.dark-theme .form-select:focus {
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+        }
 
-body.dark-theme .filter-sep {
-    background: #334155;
-    transition: background 0.3s ease;
-}
+    html.dark-theme .filter-sep-custom {
+        background: #334155 !important;
+    }
 
-body.dark-theme .btn-clear {
-    background: transparent;
-    border-color: #334155;
-    color: #94a3b8;
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
+    html.dark-theme .btn-light {
+        background-color: transparent !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
+    }
 
-body.dark-theme .btn-clear:hover {
-    background-color: #334155;
-    color: #e2e8f0;
-    border-color: #475569;
-}
+        html.dark-theme .btn-light:hover {
+            background-color: #334155 !important;
+            color: #e2e8f0 !important;
+            border-color: #475569 !important;
+        }
 
-/* Results meta & view toggle */
-body.dark-theme .results-label {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+    /* Metalar & Yeni Oval Görünüm Değiştirici (Custom Toggle) */
+    html.dark-theme .results-label strong {
+        color: #60a5fa !important;
+    }
 
-body.dark-theme .results-label strong {
-    color: #60a5fa;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .custom-view-toggle {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+    }
 
-body.dark-theme .view-toggle {
-    background: #0f172a;
-    border-color: #334155;
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .view-toggle-btn {
+        color: #64748b !important;
+    }
 
-body.dark-theme .view-btn {
-    color: #64748b;
-    transition: color 0.3s ease, background 0.3s ease;
-}
+        html.dark-theme .view-toggle-btn.active {
+            background-color: #334155 !important;
+            color: #60a5fa !important;
+        }
 
-body.dark-theme .view-btn.active {
-    background: #1e293b;
-    color: #60a5fa;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
+    /* Müşteri Kartları Düzeni (Grid) */
+    html.dark-theme .customer-card {
+        background: linear-gradient(180deg, #1e293b 0%, #172033 100%) !important;
+        border-color: #334155 !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25) !important;
+    }
 
-/* Customer cards (grid) */
-body.dark-theme .customer-card {
-    background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
-    border-color: #334155;
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
+        html.dark-theme .customer-card:hover {
+            border-color: #475569 !important;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35) !important;
+        }
 
-body.dark-theme .customer-card:hover {
-    border-color: #475569;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
-}
+    html.dark-theme .text-dark,
+    html.dark-theme .fw-bold {
+        color: #f1f5f9 !important;
+    }
 
-body.dark-theme .card-name,
-body.dark-theme .td-name {
-    color: #f1f5f9;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .card-divider,
+    html.dark-theme .border-top {
+        border-color: #334155 !important;
+    }
 
-body.dark-theme .card-id {
-    color: #64748b;
-    transition: color 0.3s ease;
-}
+    /* Tablo Görünümü (List) */
+    html.dark-theme .table-wrap-custom {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25) !important;
+    }
 
-body.dark-theme .info-text {
-    color: #cbd5e1;
-    transition: color 0.3s ease;
-}
+    html.dark-theme .table {
+        color: #e2e8f0 !important;
+    }
 
-body.dark-theme .info-text.muted {
-    color: #94a3b8;
-}
+        html.dark-theme .table th {
+            color: #94a3b8 !important;
+            border-color: #334155 !important;
+        }
 
-body.dark-theme .card-divider {
-    background: #334155;
-    transition: background 0.3s ease;
-}
+        html.dark-theme .table td {
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
 
-/* Data table (list view) */
-body.dark-theme .table-wrap {
-    background: #1e293b;
-    border-color: #334155;
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .table-hover tbody tr:hover {
+        background-color: #334155 !important;
+    }
 
-body.dark-theme .data-table thead {
-    background: #0f172a;
-    border-bottom-color: #334155;
-    transition: background 0.3s ease;
-}
+    /* Ürün Kataloğu Sayfası Ekleri */
+    html.dark-theme .product-card {
+        background: linear-gradient(180deg, #1e293b 0%, #172033 100%) !important;
+        border-color: #334155 !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25) !important;
+    }
 
-body.dark-theme .data-table th {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+        html.dark-theme .product-card:hover {
+            border-color: #475569 !important;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35) !important;
+        }
 
-body.dark-theme .data-table td {
-    color: #e2e8f0;
-    border-bottom-color: #334155;
-    transition: color 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .customer-pill {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #60a5fa !important;
+        /* İstediğin ideal padding ve oval hatlar */
+        padding: 8px 18px !important;
+        border-radius: 50px !important;
+        display: inline-flex;
+        align-items: center;
+        font-size: 14px;
+        letter-spacing: -0.2px;
+    }
 
-body.dark-theme .data-table tbody tr:hover {
-    background: #334155;
-    transition: background 0.3s ease;
-}
+        html.dark-theme .customer-pill span {
+            color: #ffffff !important;
+            font-weight: 700;
+            margin-left: 6px; /* "Müşteri:" yazısı ile firma adı arasına ufak boşluk */
+        }
 
-body.dark-theme .td-mono,
-body.dark-theme .td-location {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+    /* Cam Efektli (Glassmorphism) Stok Rozetleri */
+    html.dark-theme .stock-badge {
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    }
 
-/* Entity table (pagination footer context) */
-body.dark-theme .entity-table {
-    background: #1e293b;
-    transition: background 0.3s ease;
-}
+    html.dark-theme .stock-ok {
+        background-color: rgba(22, 163, 74, 0.3) !important; /* Yarı şeffaf koyu yeşil */
+        color: #4ade80 !important; /* Parlak yeşil yazı */
+    }
 
-body.dark-theme .entity-table thead tr {
-    background: #0f172a;
-    transition: background 0.3s ease;
-}
+    html.dark-theme .stock-low {
+        background-color: rgba(217, 119, 6, 0.3) !important;
+        color: #fbbf24 !important;
+    }
 
-body.dark-theme .entity-table thead th {
-    color: #94a3b8;
-    border-color: #334155;
-    transition: color 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .stock-out {
+        background-color: rgba(220, 38, 38, 0.3) !important;
+        color: #f87171 !important;
+    }
 
-body.dark-theme .entity-table tbody tr {
-    border-color: #334155;
-    transition: border-color 0.3s ease, background 0.3s ease;
-}
+    /* Detay Pop-Up Modalı Düzenlemeleri */
+    html.dark-theme .modal-overlay {
+        background: rgba(0, 0, 0, 0.75) !important;
+    }
 
-body.dark-theme .entity-table tbody tr:hover {
-    background: #334155;
-}
+    html.dark-theme .detail-container {
+        background-color: #1e293b !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+    }
 
-body.dark-theme .entity-table tbody td {
-    color: #e2e8f0;
-    border-color: #334155;
-    transition: color 0.3s ease, border-color 0.3s ease;
-}
+    html.dark-theme .close-modal {
+        color: #94a3b8 !important;
+    }
 
-body.dark-theme .entity-table-footer,
-body.dark-theme .entity-footer-info {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+        html.dark-theme .close-modal:hover {
+            color: #f1f5f9 !important;
+        }
 
-body.dark-theme .entity-footer-info span {
-    color: #94a3b8;
-}
+    html.dark-theme .bg-neutral-light,
+    html.dark-theme [style*="background: #fafafa"] {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+    }
 
-/* Pagination */
-body.dark-theme .custom-pagination .custom-page-link {
-    background: #1e293b;
-    border-color: #334155;
-    color: #cbd5e1;
-    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
+    html.dark-theme .bg-light {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+    }
 
-body.dark-theme .custom-pagination .custom-page-link:hover {
-    background: #334155;
-    border-color: #475569;
-    color: #f1f5f9;
-}
+    html.dark-theme #customPriceBox {
+        background-color: rgba(217, 119, 6, 0.12) !important;
+        border-color: rgba(217, 119, 6, 0.25) !important;
+    }
 
-body.dark-theme .custom-pagination .active .custom-page-link,
-body.dark-theme .custom-pagination .custom-page-item.active .custom-page-link {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: #fff;
-}
+    html.dark-theme #detailPrice {
+        color: #60a5fa !important;
+    }
 
-body.dark-theme .custom-pagination .disabled .custom-page-link,
-body.dark-theme .custom-pagination .custom-page-item.disabled .custom-page-link {
-    background: #0f172a;
-    color: #475569;
-    border-color: #334155;
-}
+    html.dark-theme .btn-white {
+        background-color: #0f172a !important;
+        color: #60a5fa !important;
+    }
 
-/* Empty state */
-body.dark-theme .empty-state,
-body.dark-theme .empty-title {
-    color: #94a3b8;
-    transition: color 0.3s ease;
-}
+        html.dark-theme .btn-white:hover {
+            background-color: #334155 !important;
+        }
 
+        html.dark-theme .btn-white:disabled {
+            background-color: #1e293b !important;
+            color: #475569 !important;
+        }
+
+    html.dark-theme #detailQty {
+        color: #f1f5f9 !important;
+    }
+
+    /* Sayfalama (Pagination) Alanı */
+    html.dark-theme .custom-pagination .custom-page-link {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #cbd5e1 !important;
+    }
+
+        html.dark-theme .custom-pagination .custom-page-link:hover {
+            background: #334155 !important;
+            border-color: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+
+    html.dark-theme .custom-pagination .active .custom-page-link,
+    html.dark-theme .custom-pagination .custom-page-item.active .custom-page-link {
+        background: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+        color: #fff !important;
+    }
+
+    html.dark-theme .custom-pagination .disabled .custom-page-link,
+    html.dark-theme .custom-pagination .custom-page-item.disabled .custom-page-link {
+        background: #0f172a !important;
+        color: #475569 !important;
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .table-wrap-custom {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+
+        html.dark-theme .table-wrap-custom .table {
+            background: transparent !important;
+            color: #e2e8f0 !important;
+        }
+
+            html.dark-theme .table-wrap-custom .table thead,
+            html.dark-theme .table-wrap-custom .table thead tr,
+            html.dark-theme .table-wrap-custom .table thead th {
+                background: #1e3a5f !important;
+                background-color: #1e3a5f !important;
+                color: #cbd5e1 !important;
+                border-color: #334155 !important;
+            }
+
+            html.dark-theme .table-wrap-custom .table tbody tr {
+                background: #1e293b !important;
+            }
+
+            html.dark-theme .table-wrap-custom .table tbody td {
+                background: #1e293b !important;
+                color: #f1f5f9 !important;
+                border-color: #334155 !important;
+            }
+
+    html.dark-theme .table-hover tbody tr:hover {
+        background: #2b3b52 !important;
+    }
+
+        html.dark-theme .table-hover tbody tr:hover td {
+            background: #2b3b52 !important;
+        }
+
+    /* Bootstrap'in !important'lı bg-white sınıfını karanlık modda etkisizleştirme */
+    html.dark-theme .bg-white,
+    html.dark-theme .detail-container.bg-white,
+    html.dark-theme .qty-picker.bg-white {
+        background-color: #1e293b !important; /* Beyazı zorlayan yerleri karanlık panel rengine çeker */
+        color: #f1f5f9 !important;
+    }
+
+
+
+
+    html.dark-theme .cart-product-item {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .cart-product-img {
+        border-color: #334155 !important;
+        background: #0f172a !important;
+    }
+
+    html.dark-theme .cart-qty {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .cart-qty-btn {
+        background: #0f172a !important;
+        color: #60a5fa !important;
+    }
+
+        html.dark-theme .cart-qty-btn:hover {
+            background: #334155 !important;
+            color: #bfdbfe !important;
+        }
+
+    html.dark-theme .cart-qty-value {
+        color: #f8fafc !important;
+        background: #1e293b !important;
+    }
+
+    html.dark-theme .fs-order-textarea {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
+
+
+
+/*    Card */
+
+    /* ==========================================================================
+       Sepet & Sipariş Onayı Sayfası Karanlık Tema Ekleri
+       ========================================================================== */
+
+    /* Bootstrap Card yapıları ve kart başlıkları */
+    html.dark-theme .card {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .card-header {
+        background-color: transparent !important;
+        border-bottom-color: #334155 !important;
+    }
+
+    /* Müşteri avatar sarmalayıcısı (AM Logosu) */
+    html.dark-theme .card-avatar.av-blue {
+        background-color: rgba(59, 130, 246, 0.2) !important;
+        color: #60a5fa !important;
+        border: 1px solid rgba(59, 130, 246, 0.3) !important;
+    }
+
+    /* Kart içi özel metin alanları (Adres, detaylar vb.) */
+    html.dark-theme .fs-customer-address {
+        color: #94a3b8 !important;
+    }
+
+    /* Ürün listesindeki her bir satır öğesi ve ayırıcı çizgiler */
+    html.dark-theme .cart-product-item,
+    html.dark-theme .border-light-subtle {
+        border-color: #334155 !important;
+    }
+
+    /* JavaScript tarafında basılan eski tasarıma ait dinamik sınıflar */
+    html.dark-theme .old-design-total {
+        color: #60a5fa !important; /* Dinamik fiyat rengini parlak maviye çeker */
+    }
+
+    html.dark-theme .old-design-btn-qty {
+        color: #60a5fa !important;
+        background-color: transparent !important;
+    }
+
+    html.dark-theme .old-design-qty-val {
+        color: #f1f5f9 !important;
+    }
+
+    /* Teslimat ve Sipariş Notu Textarea alanları */
+    html.dark-theme .fs-order-textarea {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
+
+        html.dark-theme .fs-order-textarea:focus {
+            border-color: #3b82f6 !important;
+            background-color: #0f172a !important;
+        }
+
+    /* Sağ panel: Sipariş Özeti ara çizgileri ve statik yazılar */
+    html.dark-theme .border-top {
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .card-body strong.text-dark {
+        color: #f1f5f9 !important;
+    }
+
+    /* Katalog listesine geri dönen pasif alt buton */
+    html.dark-theme .btn-light.text-secondary {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
+    }
+
+        html.dark-theme .btn-light.text-secondary:hover {
+            background-color: #2b3b52 !important;
+            color: #f1f5f9 !important;
+            border-color: #475569 !important;
+        }

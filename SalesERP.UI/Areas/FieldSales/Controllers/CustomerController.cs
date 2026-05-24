@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.Services.Interfaces;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
@@ -10,22 +11,31 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
     public class CustomerController : Controller
     {
         private readonly ICustomerService _customerService;
+        private readonly ILocationProvider _locationProvider;
 
-        public CustomerController(ICustomerService customerService)
+        public CustomerController(ICustomerService customerService, ILocationProvider locationProvider)
         {
             _customerService = customerService;
+            _locationProvider = locationProvider;
         }
 
-        public async Task<IActionResult> Index(FieldSalesFilterRequestDto req)
+        public async Task<IActionResult> Index(FieldSalesCustomerFilterRequestDto req)
         {
             req.SearchFields = new List<string> { "Name" };
 
             req.PageSize = 12;
 
-            var pagedList = await _customerService.GetFilteredAsync(req);
+            var pagedList = await _customerService.FieldSalesGetFiltered(req);
             ViewBag.CurrentRequest = req;
 
             return View(pagedList);
+        }
+
+        [HttpGet]
+        public IActionResult GetCities()
+        {
+            var cities = _locationProvider.GetCities();
+            return Json(cities);
         }
     }
 }

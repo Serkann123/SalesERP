@@ -34,7 +34,9 @@
                                 <div class="entity-info" style="display: flex; align-items: center; gap: 10px;">
                                     @if (!string.IsNullOrEmpty(item.ImageUrl))
                                     {
-                                        <img src="@item.ImageUrl" alt="user"
+                                        <img src="@item.ImageUrl"
+                                             alt="@item.Name @item.Surname"
+                                             class="zoomable-image"
                                              style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;" />
                                     }
                                     else
@@ -117,3 +119,5 @@
         </div>
     </div>
 </div>
+
+@await Component.InvokeAsync("ImagePreview")

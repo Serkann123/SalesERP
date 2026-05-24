@@ -5,6 +5,8 @@ using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Mappings;
+using SalesERP.UI.Services.Implementations.Infrastructure;
+using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.Validators.CategoryValidator;
 using SalesERP.UI.ViewModel;
 
@@ -30,6 +32,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
 builder.Services.AddAutoMapper(typeof(UserMapiing).Assembly);
 
+builder.Services.AddSingleton<ILocationProvider, LocationProvider>();
 
 builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {

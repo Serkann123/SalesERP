@@ -37,7 +37,7 @@
                                     @if (!string.IsNullOrEmpty(item.ImageUrl))
                                     {
                                         <img src="@item.ImageUrl"
-                                             class="entity-avatar object-fit-cover"
+                                             class="entity-avatar object-fit-cover zoomable-image"
                                              alt="@item.Name" />
                                     }
                                     else
@@ -83,7 +83,8 @@
         </div>
 
         <div class="entity-table-footer">
-            @await Component.InvokeAsync("Pagination", new { model = Model, itemCount = Model.Count })
+            @await Component.InvokeAsync("Pagination", new { model = Model})
         </div>
     </div>
 </div>
+@await Component.InvokeAsync("ImagePreview")

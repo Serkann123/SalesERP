@@ -11,14 +11,12 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
     });
 });
 
-//Mobil Görünümde sidebar açma / kapatma yapan buton
+// Sidebar Toggle
 document.addEventListener("DOMContentLoaded", () => {
-
     const sidebarToggle = document.getElementById("sidebar-toggle");
-    const sidebar = document.querySelector(".admin-sidebar");
 
     sidebarToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("admin-sidebar-open");
+        document.body.classList.toggle("sidebar-collapsed");
     });
 });
 
@@ -32,4 +30,27 @@ document.addEventListener('click', function (e) {
             details.removeAttribute('open');
         }
     });
+});
+
+
+// Navbardaki kullanıcının menüsünü açıp kapatmak için yazılan script
+function toggleUserDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('userDropdown');
+    const toggle = document.getElementById('userMenuToggle');
+
+    dropdown.classList.toggle('show');
+    toggle.classList.toggle('active');
+}
+
+window.addEventListener('click', function (e) {
+    const dropdown = document.getElementById('userDropdown');
+    const toggle = document.getElementById('userMenuToggle');
+
+    if (dropdown && dropdown.classList.contains('show')) {
+        if (!dropdown.contains(e.target) && !toggle.contains(e.target)) {
+            dropdown.classList.remove('show');
+            toggle.classList.remove('active');
+        }
+    }
 });

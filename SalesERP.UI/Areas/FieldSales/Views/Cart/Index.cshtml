@@ -1,135 +1,217 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
     ViewData["Title"] = "Sepet ve Sipariş Onayı";
 }
 
-<div class="layout">
-    <main class="main">
-        <div class="page-body">
+<style>
+    /* Tam tasarıma sadık kalmak için eklenen CSS güncellemeleri */
+    .old-design-total {
+        color: #0056b3 !important;
+        font-size: 1.25rem !important;
+    }
 
-            <div class="page-header">
-                <div>
-                    <h1 class="page-title">Sepet / Sipariş Oluştur</h1>
-                    <p class="page-subtitle">
-                        Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin
+    .old-design-btn-qty {
+        color: #0056b3 !important;
+        font-weight: bold;
+    }
+
+    .old-design-qty-val {
+        color: #000000 !important;
+        font-weight: bold;
+    }
+
+    .old-design-sil-bg {
+        background-color: #fce8e6 !important;
+        color: #a83232 !important;
+        padding: 4px 12px !important;
+        border-radius: 8px !important;
+    }
+    /* Sola kayma sorununu kökten çözen esnek genişlik kuralı */
+    .cart-info-block {
+        min-width: 0;
+        display: d-flex;
+        flex-direction: column;
+    }
+</style>
+
+<div class="container-fluid px-3 px-md-5 py-4">
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+
+        <a asp-area="FieldSales"
+           asp-controller="Catalog"
+           asp-action="Index"
+           title="Ürün kataloğuna dön"
+           class="text-decoration-none text-reset d-flex align-items-center flex-shrink-0">
+
+            <svg width="24"
+                 height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+
+            </svg>
+
+        </a>
+
+        <div>
+            <h1 class="h4 fw-extrabold text-dark m-0" style="font-size: 24px; letter-spacing: -.6px;">
+                Sepet / Sipariş Oluştur
+            </h1>
+
+            <p class="text-secondary m-0 mt-1"
+               style="font-size:14px;">
+                Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin
+            </p>
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-8">
+
+            <div class="card border border-light-subtle rounded-4 shadow-sm mb-4 bg-white">
+                <div class="card-header bg-transparent border-light-subtle py-3">
+                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
+                        Seçilen Müşteri
+                    </h5>
+                    <p class="text-secondary m-0" style="font-size:12.5px;">
+                        Sipariş bu müşteri için oluşturulacak
                     </p>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="card-avatar av-blue">AM</div>
+
+                        <div>
+                            <div class="fw-bold text-dark fs-5">
+                                ABC Market
+                            </div>
+
+                            <div class="text-secondary mt-1 fs-customer-address">
+                                0532 111 00 01<br />
+                                İstanbul / Kadıköy<br />
+                                Atatürk Mah. Bağdat Cad. No:5
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="checkout-layout">
+            <div class="card border border-light-subtle rounded-4 shadow-sm bg-white">
+                <div class="card-header bg-transparent border-light-subtle py-3">
+                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
+                        Sepetteki Ürünler
+                    </h5>
+                    <p class="text-secondary m-0" style="font-size:12.5px;">
+                        Miktarları buradan artırıp azaltabilirsiniz
+                    </p>
+                </div>
 
-                <section>
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <div class="panel-title">Seçilen Müşteri</div>
-                                <div class="panel-subtitle">Sipariş bu müşteri için oluşturulacak</div>
-                            </div>
-                        </div>
-
-                        <div class="panel-body">
-                            <div class="customer-card">
-                                <div class="customer-avatar">AM</div>
-                                <div>
-                                    <div class="customer-name">ABC Market</div>
-                                    <div class="customer-meta">
-                                        0532 111 00 01<br />
-                                        İstanbul / Kadıköy<br />
-                                        Atatürk Mah. Bağdat Cad. No:5
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <div class="panel-title">Sepetteki Ürünler</div>
-                                <div class="panel-subtitle">Miktarları buradan artırıp azaltabilirsiniz</div>
-                            </div>
-                        </div>
-
-                        <div class="panel-body" id="cartItems"></div>
-                    </div>
-                </section>
-
-                <aside>
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <div class="panel-title">Teslimat ve Açıklama</div>
-                                <div class="panel-subtitle">Merkeze gönderilecek sipariş bilgileri</div>
-                            </div>
-                        </div>
-
-                        <div class="panel-body">
-                            <div class="form-group">
-                                <label class="form-label" for="deliveryAddress">
-                                    Teslimat Adresi
-                                </label>
-
-                                <textarea id="deliveryAddress"
-                                          class="form-textarea">Atatürk Mah. Bağdat Cad. No:5 Kadıköy / İstanbul</textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="orderNote">
-                                    Sipariş Açıklaması
-                                </label>
-
-                                <textarea id="orderNote"
-                                          class="form-textarea"
-                                          placeholder="Örn: Teslimat öğleden sonra yapılsın."></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div>
-                                <div class="panel-title">Sipariş Özeti</div>
-                                <div class="panel-subtitle">Ara toplam ve genel toplam</div>
-                            </div>
-                        </div>
-
-                        <div class="panel-body">
-                            <div class="summary-row">
-                                <span>Ürün Sayısı</span>
-                                <strong id="summaryCount">0</strong>
-                            </div>
-
-                            <div class="summary-row">
-                                <span>Ara Toplam</span>
-                                <strong id="summarySubtotal">₺0,00</strong>
-                            </div>
-
-                            <div class="summary-row">
-                                <span>KDV (%20)</span>
-                                <strong id="summaryTax">₺0,00</strong>
-                            </div>
-
-                            <div class="summary-row total">
-                                <span>Genel Toplam</span>
-                                <strong id="summaryTotal">₺0,00</strong>
-                            </div>
-
-                            <button class="btn-submit" onclick="sendOrder()">
-                                Siparişi Merkeze Gönder
-                            </button>
-
-                            <button class="btn-secondary" onclick="continueShopping()">
-                                Ürün Kataloğuna Dön
-                            </button>
-                        </div>
-                    </div>
-                </aside>
-
+                <div class="card-body p-4 d-flex flex-column gap-4" id="cartItems">
+                </div>
             </div>
-        </div>
-    </main>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+
+            <div class="card border border-light-subtle rounded-4 shadow-sm mb-4 bg-white">
+                <div class="card-header bg-transparent border-light-subtle py-3">
+                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
+                        Teslimat ve Açıklama
+                    </h5>
+                    <p class="text-secondary m-0" style="font-size:12.5px;">
+                        Merkeze gönderilecek sipariş bilgileri
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium text-dark"
+                               for="deliveryAddress"
+                               style="font-size:13.5px;">
+                            Teslimat Adresi
+                        </label>
+
+                        <textarea id="deliveryAddress"
+                                  class="form-control rounded-3 text-secondary fs-order-textarea"
+                                  rows="4">Atatürk Mah. Bağdat Cad. No:5 Kadıköy / İstanbul</textarea>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label fw-medium text-dark"
+                               for="orderNote"
+                               style="font-size:13.5px;">
+                            Sipariş Açıklaması
+                        </label>
+
+                        <textarea id="orderNote"
+                                  class="form-control rounded-3 fs-order-textarea"
+                                  rows="4"
+                                  placeholder="Örn: Teslimat öğleden sonra yapılsın."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border border-light-subtle rounded-4 shadow-sm bg-white">
+                <div class="card-header bg-transparent border-light-subtle py-3">
+                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
+                        Sipariş Özeti
+                    </h5>
+                    <p class="text-secondary m-0" style="font-size:12.5px;">
+                        Ara toplam ve genel toplam
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
+                        <span>Ürün Sayısı</span>
+                        <strong class="text-dark font-monospace fw-bold" id="summaryCount">0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
+                        <span>Ara Toplam</span>
+                        <strong class="text-dark font-monospace fw-bold" id="summarySubtotal">₺0,00</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
+                        <span>KDV (%20)</span>
+                        <strong class="text-dark font-monospace fw-bold" id="summaryTax">₺0,00</strong>
+                    </div>
+
+                    <div class="border-top border-light-subtle my-3"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4 text-dark" style="font-size:16px;">
+                        <span class="fw-bold">Genel Toplam</span>
+                        <strong class="font-monospace fw-extrabold text-primary fs-4" id="summaryTotal">₺0,00</strong>
+                    </div>
+
+                    <button class="btn btn-primary w-100 fw-bold rounded-3 mb-2 btn-order"
+                            onclick="sendOrder()">
+                        Siparişi Merkeze Gönder
+                    </button>
+
+                    <button class="btn btn-light w-100 fw-medium border rounded-3 text-secondary"
+                            onclick="continueShopping()"
+                            style="height:44px;font-size:14.5px;">
+                        Ürün Kataloğuna Dön
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     <script src="~/js/fieldsales-core.js"></script>
@@ -159,38 +241,70 @@
 
             if (cartItemsData.length === 0) {
                 container.innerHTML = `
-                    <div class="empty-cart">
-                        <strong>Sepetiniz boş</strong>
-                        Ürün kataloğuna dönerek sepete ürün ekleyebilirsiniz.
-                    </div>
-                `;
+                    <div class="text-center py-5 text-secondary">
+                        <div class="fw-bold fs-5 mb-1 text-dark">Sepetiniz boş</div>
+                        <div style="font-size:13.5px;">Ürün kataloğuna dönerek sepete ürün ekleyebilirsiniz.</div>
+                    </div>`;
 
                 calculateSummary();
                 return;
             }
 
             container.innerHTML = cartItemsData.map(item => `
-                <div class="cart-item">
-                    <img class="item-img" src="${item.image}" alt="${item.name}">
+            <div class="cart-product-item d-flex align-items-start justify-content-between overflow-hidden pb-1">
 
-                    <div>
-                        <div class="item-name">${item.name}</div>
-                        <div class="item-code">${item.code}</div>
-                        <div class="item-price">Birim: ${formatMoney(item.price)}</div>
+                <div class="d-flex align-items-start gap-3">
+                    <img class="cart-product-img"
+                         src="${item.image}"
+                         alt="${item.name}"
+                         style="width: 68px; height: 68px; object-fit: cover; border-radius: 12px; flex-shrink: 0;">
 
-                        <div class="qty-control">
-                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
-                            <div class="qty-value">${item.quantity}</div>
-                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                    <div class="cart-info-block">
+                        <div class="fw-bold text-dark mb-1 text-truncate" style="font-size: 16px !important;">
+                            ${item.name}
+                        </div>
+
+                        <div class="text-muted font-monospace mb-1" style="font-size:12px; color: #adb5bd !important;">
+                            ${item.code}
+                        </div>
+
+                        <div class="text-secondary mb-2" style="font-size:13px;">
+                            Birim: ${formatMoney(item.price)}
+                        </div>
+
+                        <div class="cart-qty">
+                            <button type="button"
+                                    class="cart-qty-btn old-design-btn-qty"
+                                    onclick="updateQty(${item.id}, -1)">
+                                −
+                            </button>
+
+                            <div class="cart-qty-value old-design-qty-val">
+                                ${item.quantity}
+                            </div>
+
+                            <button type="button"
+                                    class="cart-qty-btn old-design-btn-qty"
+                                    onclick="updateQty(${item.id}, 1)">
+                                +
+                            </button>
                         </div>
                     </div>
-
-                    <div class="item-total">
-                        <strong>${formatMoney(item.price * item.quantity)}</strong>
-                        <br />
-                        <button class="remove-btn" onclick="removeItem(${item.id})">Sil</button>
-                    </div>
                 </div>
+
+                <div class="d-flex flex-column align-items-end gap-2 flex-shrink-0">
+                    <div class="fw-bold font-monospace old-design-total">
+                        ${formatMoney(item.price * item.quantity)}
+                    </div>
+
+                    <button class="btn btn-sm bg-danger text-white border-0 fw-bold text-decoration-none"
+                            onclick="removeItem(${item.id})"
+                            style="font-size:12px;">
+                        Sil
+                    </button>
+                </div>
+
+            </div>
             `).join("");
 
             calculateSummary();
@@ -198,10 +312,7 @@
 
         function updateQty(id, change) {
             const item = cartItemsData.find(x => x.id === id);
-
-            if (!item) {
-                return;
-            }
+            if (!item) return;
 
             item.quantity += change;
 
@@ -217,22 +328,14 @@
             cartItemsData = cartItemsData.filter(x => x.id !== id);
             renderCart();
 
-            showToast(
-                "Ürün çıkarıldı",
-                "Sepet güncellendi",
-                "info"
-            );
+            if (typeof showToast === 'function') {
+                showToast("Ürün çıkarıldı", "Sepet güncellendi", "info");
+            }
         }
 
         function calculateSummary() {
-            const totalQty = cartItemsData.reduce((sum, item) => {
-                return sum + item.quantity;
-            }, 0);
-
-            const subtotal = cartItemsData.reduce((sum, item) => {
-                return sum + item.price * item.quantity;
-            }, 0);
-
+            const totalQty = cartItemsData.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0);
             const tax = subtotal * 0.20;
             const total = subtotal + tax;
 
@@ -244,32 +347,20 @@
 
         function sendOrder() {
             if (cartItemsData.length === 0) {
-                showToast(
-                    "Sipariş gönderilemedi",
-                    "Sepetiniz boş",
-                    "error"
-                );
+                showToast("Sipariş gönderilemedi", "Sepetiniz boş", "error");
                 return;
             }
 
-            const deliveryAddress = document
-                .getElementById("deliveryAddress")
-                .value
-                .trim();
-
-            const orderNote = document
-                .getElementById("orderNote")
-                .value
-                .trim();
+            const deliveryAddress = document.getElementById("deliveryAddress").value.trim();
+            const orderNote = document.getElementById("orderNote").value.trim();
 
             if (!deliveryAddress) {
-                showToast(
-                    "Teslimat adresi gerekli",
-                    "Lütfen teslimat adresini girin",
-                    "error"
-                );
+                showToast("Teslimat adresi gerekli", "Lütfen teslimat adresini girin", "error");
                 return;
             }
+
+            const totalQty = cartItemsData.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
             const orderPayload = {
                 customer: {
@@ -280,19 +371,14 @@
                 orderNote: orderNote,
                 items: cartItemsData,
                 summary: {
-                    totalQuantity: cartItemsData.reduce((sum, item) => sum + item.quantity, 0),
-                    subtotal: cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0),
+                    totalQuantity: totalQty,
+                    subtotal: subtotal,
                     taxRate: 0.20
                 }
             };
 
             console.log("Sipariş Payload:", orderPayload);
-
-            showToast(
-                "Sipariş merkeze iletildi",
-                "Onay bekleniyor...",
-                "success"
-            );
+            showToast("Sipariş merkeze iletildi", "Onay bekleniyor...", "success");
         }
 
         function continueShopping() {

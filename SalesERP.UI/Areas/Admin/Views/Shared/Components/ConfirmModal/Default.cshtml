@@ -1,31 +1,26 @@
 ﻿<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="border-radius:20px; box-shadow:0 15px 50px rgba(0,0,0,0.1); border:none;">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+        <div class="modal-content" style="border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.08); border:none;">
 
-            <div class="modal-header border-0 pb-0" style="padding: 1.5rem 1.5rem 0.5rem 1.5rem;">
-                <h5 class="modal-title fw-bold" id="confirmDeleteTitle" style="color: #2D3748;">
+            <div class="modal-header border-0 pb-0" style="padding: 1.5rem 1.5rem 0.25rem 1.5rem;">
+                <h6 class="modal-title fw-semibold" style="color: #1A202C; font-size: 1.1rem;">
                     Silme Onayı
-                </h5>
+                </h6>
                 <button type="button"
                         class="btn-close js-close-modal"
                         aria-label="Close"
-                        style="font-size: 0.8rem; opacity: 0.5;"></button>
+                        style="font-size: 0.75rem; opacity: 0.4;"></button>
             </div>
 
-            <div class="modal-body text-muted" id="confirmDeleteBody" style="padding: 0.5rem 1.5rem 1.5rem 1.5rem; font-size: 1rem;">
-                Silmek istediğinize emin misiniz?
+            <div class="modal-body text-muted" style="padding: 0.5rem 1.5rem 1.5rem 1.5rem; font-size: 0.95rem; color: #718096 !important;">
+                Bu kaydı silmek istediğinize emin misiniz?
             </div>
 
-            <div class="modal-footer border-0" style="padding: 0 1.5rem 1.5rem 1.5rem;">
-                <button type="button"
-                        class="btn btn-light px-4 js-close-modal"
-                        style="border-radius:10px; font-weight: 500; background-color: #F7FAFC;">
-                    Vazgeç
-                </button>
+            <div class="modal-footer border-0 d-flex justify-content-end gap-2" style="padding: 0 1.5rem 1.5rem 1.5rem;">
                 <a href="#"
-                   class="btn btn-danger px-4"
+                   class="btn btn-danger"
                    id="confirmDeleteOk"
-                   style="border-radius:10px; font-weight: 500; background-color: #E53E3E;">
+                   style="border-radius:8px; font-size: 0.9rem; font-weight: 500; background-color: #E53E3E; border: none; padding: 0.5rem 1.5rem;">
                     Evet, Sil
                 </a>
             </div>
@@ -47,11 +42,6 @@
             e.preventDefault();
 
             const form = btn.closest("form");
-            const title = btn.dataset.title || "Silme Onayı";
-            const message = btn.dataset.message || "Bu kaydı silmek istediğinize emin misiniz?";
-
-            document.getElementById("confirmDeleteTitle").innerText = title;
-            document.getElementById("confirmDeleteBody").innerText = message;
 
             const confirmBtn = document.getElementById("confirmDeleteOk");
             confirmBtn.onclick = function () {

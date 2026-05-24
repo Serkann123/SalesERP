@@ -7,8 +7,12 @@
     string GetInitials(string name)
     {
         if (string.IsNullOrWhiteSpace(name)) return "";
+
         var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 1) return words[0].Substring(0, Math.Min(2, words[0].Length)).ToUpper();
+
+        if (words.Length == 1)
+            return words[0].Substring(0, Math.Min(2, words[0].Length)).ToUpper();
+
         return (words[0].Substring(0, 1) + words[1].Substring(0, 1)).ToUpper();
     }
 
@@ -16,105 +20,170 @@
     int tableIndex = 0;
 }
 
-<div class="results-meta">
-    <p class="results-label" id="resultsLabel">
-        <strong>@Model.TotalItemCount</strong> müşteri listeleniyor
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <p class="mb-0 text-secondary" style="font-size:13px;" id="resultsLabel">
+        <strong class="text-primary fw-bold font-monospace">@Model.TotalItemCount</strong> müşteri listeleniyor
     </p>
-    <div class="view-toggle">
-        <button class="view-btn active" id="viewGrid" onclick="toggleLayoutView('grid')">Grid</button>
-        <button class="view-btn" id="viewList" onclick="toggleLayoutView('list')">Liste</button>
+
+    <div class="custom-view-toggle" id="viewToggle">
+        <button type="button"
+                class="view-toggle-btn active"
+                id="viewGrid"
+                onclick="toggleLayoutView('grid')">
+            Grid
+        </button>
+
+        <button type="button"
+                class="view-toggle-btn"
+                id="viewList"
+                onclick="toggleLayoutView('list')">
+            Liste
+        </button>
     </div>
 </div>
 
 @if (Model.Any())
 {
-    <!-- GRID GÖRÜNÜMÜ -->
-    <div class="cards-grid" id="cardGrid">
+    <!-- GRID -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mb-4" id="cardGrid">
         @foreach (var item in Model)
         {
-            <article class="customer-card" style="animation-delay:@(gridIndex * 40)ms">
-                <div class="card-accent-bar @barColors[gridIndex % 5]"></div>
-                <div class="card-body">
-                    <div class="card-top">
-                        <div class="card-avatar-wrap">
-                            <div class="card-avatar @avColors[gridIndex % 5]">@GetInitials(item.Name)</div>
-                            <div>
-                                <div class="card-name">@item.Name</div>
-                                <div class="card-id">#@item.CustomerId.ToString().PadLeft(4, '0')</div>
+            <div class="col">
+                <article class="customer-card h-100 d-flex flex-column"
+                         style="animation-delay:@(gridIndex * 40)ms">
+
+                    <div class="card-accent-bar @barColors[gridIndex % 5]"></div>
+
+                    <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                        <div>
+                            <div class="d-flex align-items-start justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="card-avatar @avColors[gridIndex % 5]">
+                                        @GetInitials(item.Name)
+                                    </div>
+
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size:16px;">
+                                            @item.Name
+                                        </div>
+
+                                        <div class="text-muted font-monospace mt-1" style="font-size:12px;">
+                                            #@item.CustomerId.ToString().PadLeft(4, '0')
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <ul class="list-unstyled mb-4 d-flex flex-column gap-2" style="min-height:85px;">
+                                <li class="text-secondary" style="font-size:13.5px;line-height:1.55;">
+                                    @item.Phone
+                                </li>
+
+                                <li class="text-secondary" style="font-size:13.5px;line-height:1.55;">
+                                    @item.City / @item.District
+                                </li>
+
+                                <li class="text-muted" style="font-size:13.5px;line-height:1.45;">
+                                    @item.Address
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-auto">
+                            <div class="border-top border-light-subtle my-3"></div>
+
+                            <div class="d-flex">
+                                <a class="btn-order w-100 d-inline-flex align-items-center justify-content-center text-decoration-none"
+                                   asp-area="FieldSales"
+                                   asp-controller="Catalog"
+                                   asp-action="Index"
+                                   asp-route-customerId="@item.CustomerId"
+                                   asp-route-customerName="@item.Name">
+                                    Sipariş Başlat
+                                </a>
                             </div>
                         </div>
                     </div>
-                    <ul class="card-info-list">
-                        <li class="info-row"><span class="info-text">@item.Phone</span></li>
-                        <li class="info-row"><span class="info-text">@item.City / @item.District</span></li>
-                        <li class="info-row"><span class="info-text muted">@item.Address</span></li>
-                    </ul>
-                    <div class="card-divider"></div>
-                    <div class="card-actions">
-                        <a class="btn-order"
-                           asp-area="FieldSales"
-                           asp-controller="Catalog"
-                           asp-action="Index"
-                           asp-route-customerId="@item.CustomerId"
-                           asp-route-customerName="@item.Name"
-                           style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
-                            Sipariş Başlat
-                        </a>
-                    </div>
-                </div>
-            </article>
+                </article>
+            </div>
 
             gridIndex++;
         }
     </div>
 
-    <!-- LİSTE/TABLO GÖRÜNÜMÜ -->
-    <div class="table-wrap" id="tableWrap">
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>Müşteri</th>
-                    <th>Telefon</th>
-                    <th>Konum</th>
-                    <th>Adres</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                @foreach (var item in Model)
-                {
+    <div class="table-wrap-custom d-none mb-4" id="tableWrap">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size:13.5px;">
+                <thead class="table-light border-bottom border-secondary-subtle">
                     <tr>
-                        <td>
-                            <div style="display:flex;align-items:center;gap:10px">
-                                <div class="card-avatar @avColors[tableIndex % 5]" style="width:34px;height:34px;border-radius:8px;font-size:12px">@GetInitials(item.Name)</div>
-                                <div><div class="td-name">@item.Name</div></div>
-                            </div>
-                        </td>
-                        <td class="td-mono">@item.Phone</td>
-                        <td class="td-location">@item.City / @item.District</td>
-                        <td>@item.Address</td>
-                        <td>
-                            <a class="btn-order"
-                               style="height:30px; font-size:12px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;"
-                               asp-area="FieldSales"
-                               asp-controller="Catalog"
-                               asp-action="Index"
-                               asp-route-customerId="@item.CustomerId"
-                               asp-route-customerName="@item.Name">
-                                Sipariş Başlat
-                            </a>
-                        </td>
+                        <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
+                            Müşteri
+                        </th>
+                        <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
+                            Telefon
+                        </th>
+                        <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
+                            Konum
+                        </th>
+                        <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
+                            Adres
+                        </th>
+                        <th class="p-3"></th>
                     </tr>
+                </thead>
 
-                    tableIndex++;
-                }
-            </tbody>
-        </table>
+                <tbody id="tableBody">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="p-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="card-avatar @avColors[tableIndex % 5]"
+                                         style="width:34px;height:34px;border-radius:8px;font-size:12px;">
+                                        @GetInitials(item.Name)
+                                    </div>
+
+                                    <div class="fw-bold text-dark">
+                                        @item.Name
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="p-3 text-secondary font-monospace" style="font-size:12.5px;">
+                                @item.Phone
+                            </td>
+
+                            <td class="p-3 text-secondary" style="font-size:13px;">
+                                @item.City / @item.District
+                            </td>
+
+                            <td class="p-3 text-dark text-wrap">
+                                @item.Address
+                            </td>
+
+                            <td class="p-3 text-end">
+                                <a class="btn-order d-inline-flex align-items-center justify-content-center text-decoration-none"
+                                   style="height:30px;font-size:12px;padding:0 16px;border-radius:8px;box-shadow:none;"
+                                   asp-area="FieldSales"
+                                   asp-controller="Catalog"
+                                   asp-action="Index"
+                                   asp-route-customerId="@item.CustomerId"
+                                   asp-route-customerName="@item.Name">
+                                    Sipariş Başlat
+                                </a>
+                            </td>
+                        </tr>
+
+                        tableIndex++;
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 }
 else
 {
-    <div class="empty-state" id="emptyState" style="display: block;">
-        <div class="empty-title">Müşteri bulunamadı</div>
+    <div class="text-center p-5 bg-white rounded-4 border border-light-subtle mb-4" id="emptyState">
+        <div class="fw-bold text-dark fs-5 mb-2">Müşteri bulunamadı</div>
     </div>
 }

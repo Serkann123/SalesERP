@@ -160,6 +160,7 @@
         font-size: 12px;
         font-weight: 700;
         flex-shrink: 0;
+        cursor: pointer;
     }
 
     .entity-page .entity-name {

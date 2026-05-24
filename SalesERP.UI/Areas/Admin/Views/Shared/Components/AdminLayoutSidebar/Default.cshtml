@@ -1,46 +1,9 @@
 ﻿@using Microsoft.AspNetCore.Authorization
 @inject IAuthorizationService AuthorizationService
 
-@model SidebarUserViewModel
-
-@{
-
-    var initials = "";
-
-    if (!string.IsNullOrEmpty(Model.Name) && !string.IsNullOrEmpty(Model.Surname))
-    {
-        initials = $"{Model.Name[0]}{Model.Surname[0]}";
-    }
-    else if (!string.IsNullOrEmpty(Model.Name))
-    {
-        initials = $"{Model.Name[0]}";
-    }
-}
-
 <aside class="admin-sidebar border-end">
-    <div class="sidebar-user border-bottom">
 
-
-        @if (!string.IsNullOrEmpty(Model.ImageUrl))
-        {
-            <img src="@Model.ImageUrl" class="sidebar-user-avatar rounded-circle object-fit-cover flex-shrink-0" alt="Admin" />
-        }
-
-        else
-        {
-            <div class="sidebar-user-avatar">
-                @initials.ToUpper()
-            </div>
-        }
-
-
-        <div class="sidebar-user-info">
-            <strong class="text-main fw-semibold lh-sm">@Model.UserName</strong>
-            <span class="text-muted fw-medium">@Model.Role</span>
-        </div>
-    </div>
-
-    <span class="sidebar-section-label">Satış & Stok Yönetimi</span>
+    <span class="sidebar-section-label sidebar-section-label--first">Satış & Stok Yönetimi</span>
 
     <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
         <i class="bi bi-speedometer2"></i> Dashboard
@@ -108,7 +71,8 @@
         <i class="bi bi-gear"></i> Ayarlar
     </a>
 
-    <a asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" style="color: #f43f5e">
+    <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" 
+    style="color: #f43f5e">
         <i class="bi bi-box-arrow-left"></i> Çıkış Yap
     </a>
 </aside>

@@ -1,0 +1,58 @@
+﻿<div class="modal fade" id="bootstrapImageModal" tabindex="-1" aria-hidden="true" style="z-index: 99999;">
+    <div class="modal-dialog modal-dialog-centered modal-lg d-flex justify-content-center">
+
+        <div class="position-relative p-2" style="max-width: 95vw; margin: auto;">
+
+            <button type="button"
+                    class="btn btn-neutral btn-sm position-absolute rounded-circle shadow"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                    style="top: -12px; right: -12px; z-index: 1055; width: 32px; height: 32px; border: none; font-weight: bold; font-size: 14px; background: #2a323c; color: #a6adbb; display: flex; align-items: center; justify-content: center; cursor:pointer;">
+                <i class="bi bi-x-lg" style="color: #a6adbb; font-size: 14px; font-weight: bold; line-height: 1;"></i>
+            </button>
+
+            <img id="bs-modal-img"
+                 src="#"
+                 alt="Büyük Önizleme"
+                 class="img-fluid rounded-3 shadow-2xl d-block border border-white border-opacity-10"
+                 style="max-height: 70vh; object-fit: contain; width: auto; margin: 0 auto;" />
+
+            <div id="bs-modal-caption"
+                 class="text-white mx-auto mt-3 px-3 py-2 fs-6 fw-medium rounded-pill text-center shadow-lg border border-white border-opacity-10"
+                 style="background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); max-width: max-content; letter-spacing: 0.3px;">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      
+        document.body.addEventListener("click", function (e) {
+            const clickedImg = e.target.closest(".zoomable-image");
+
+            if (clickedImg && clickedImg.tagName === "IMG") {
+                const src = clickedImg.getAttribute("src");
+                const alt = clickedImg.getAttribute("alt") || "";
+
+                if (src && src !== "#") {
+                    document.getElementById("bs-modal-img").src = src;
+
+                    const captionDiv = document.getElementById("bs-modal-caption");
+                    // Eğer resmin alt (ürün ismi) bilgisi boşsa alt yazıyı gizler, doluysa gösterir
+                    if (alt.trim() === "") {
+                        captionDiv.style.display = "none";
+                    } else {
+                        captionDiv.style.display = "block";
+                        captionDiv.textContent = alt;
+                    }
+
+                    // Bootstrap Modalı tetikle
+                    const myModal = new bootstrap.Modal(document.getElementById('bootstrapImageModal'));
+                    myModal.show();
+                }
+            }
+        });
+    });
+</script>

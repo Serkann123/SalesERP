@@ -1,0 +1,104 @@
+﻿@model ImageUploadViewModel
+
+<div class="entity-form-group">
+    <label class="entity-form-label">@Model.LabelText</label>
+
+    <div class="image-drop-area" id="drop-zone" onclick="document.getElementById('ImageFile').click()" style="overflow: hidden; padding: 0;">
+
+        <input type="file" name="ImageFile" id="ImageFile" accept="image/*" hidden />
+
+        <div id="drop-zone-default" style="padding: 20px; display: @(Model.HasExistingImage ? "none" : "block");">
+            <div class="image-drop-icon">
+                <i class="bi bi-cloud-arrow-up-fill"></i>
+            </div>
+            <h4 class="fw-normal">Resminizi Sürükleyip Bırakın</h4>
+            <p>veya <span>dosya seçin</span></p>
+            <small>İzin verilen türler: JPG, PNG, WEBP. Maksimum boyut: 10 MB.</small>
+            <div id="file-name" class="image-file-name">Dosya seçilmedi</div>
+        </div>
+
+        <div id="drop-zone-preview"
+             style="display: @(Model.HasExistingImage ? "block" : "none"); width: 100%; height: 260px; position: relative;">
+
+            <img id="preview-image" class="component-preview-image" src="@(Model.HasExistingImage? Model.ExistingImageUrl: "#")" alt="Önizleme" style="width: 100%; height: 100%; display: block; object-fit:contain;" />
+
+            <button type="button" id="btn-remove-image" class="btn btn-danger btn-sm" style="position: absolute; top: 14px; right: 14px; z-index: 10; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <span class="text-danger field-validation-valid" data-valmsg-for="ImageFile" data-valmsg-replace="true"></span>
+</div>
+
+<script>
+    // Eleman yakalamaları HTML'deki sabit ID'lerle %100 eşitlendi
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('ImageFile');
+    const defaultContainer = document.getElementById('drop-zone-default');
+    const previewContainer = document.getElementById('drop-zone-preview');
+    const previewImage = document.getElementById('preview-image');
+    const removeBtn = document.getElementById('btn-remove-image');
+    const fileNameDiv = document.getElementById('file-name');
+
+    // Sürükleme efektlerini yönetme (Drag Over / Leave)
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.add('dragover');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('dragover');
+        }, false);
+    });
+
+    // Bırakılan dosyayı yakalama (Drop)
+    dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+
+        if (files.length > 0 && files[0].type.startsWith('image/')) {
+            fileInput.files = files;
+            handleFile(files[0]);
+        }
+    });
+
+    // Input tıklanarak seçilen dosyayı yakalama (Change)
+    fileInput.addEventListener('change', function () {
+        if (this.files.length > 0) {
+            handleFile(this.files[0]);
+        }
+    });
+
+    // Dosyayı okuma ve Önizleme Fonksiyonu
+    function handleFile(file) {
+        fileNameDiv.textContent = file.name;
+
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onloadend = function () {
+            previewImage.src = reader.result;
+            defaultContainer.style.display = 'none';
+            previewContainer.style.display = 'block';
+        }
+    }
+
+    // Resmi Kaldırma İşlemi (X Butonu)
+    removeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        fileInput.value = '';
+        fileNameDiv.textContent = 'Dosya seçilmedi';
+        previewImage.src = '#';
+
+        previewContainer.style.display = 'none';
+        defaultContainer.style.display = 'block';
+    });
+</script>

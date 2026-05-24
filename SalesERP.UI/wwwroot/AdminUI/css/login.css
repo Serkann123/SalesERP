@@ -27,7 +27,6 @@
 .brand-logo {
     width: 36px;
     height: 36px;
-    background: #0d6efd;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -74,14 +73,14 @@
     }
 
     .form-control:focus {
-        border-color: var(--clr-accent) !important;
-        background: #f3f2fd !important;
+        border-color: #1c5fa8 !important;
+        background: #e8f0fb !important;
         box-shadow: none !important;
     }
 
 .btn-register {
     width: 100%;
-    background: #0d6efd !important;
+    background: linear-gradient(135deg, #1c5fa8, #0b63ce) !important;
     color: #fff !important;
     border: none;
     border-radius: 11px;
@@ -90,11 +89,11 @@
     font-weight: 500;
     font-family: 'DM Sans', sans-serif;
     margin-top: 6px;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, opacity 0.2s ease;
 }
 
 .btn-register:hover {
-    background-color: #1d4ed8 !important;
+    opacity: 0.92;
 }
 
 .btn-register:active {
@@ -111,7 +110,7 @@
 }
 
     .register-footer a {
-        color: #0d6efd;
+        color: #1c5fa8;
         text-decoration: none;
         font-weight: 500;
     }
