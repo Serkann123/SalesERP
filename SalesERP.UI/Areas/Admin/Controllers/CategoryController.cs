@@ -4,6 +4,7 @@ using SalesERP.UI.Dtos.CategoryDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel;
+using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
@@ -64,7 +65,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
-        public async Task<IActionResult> DeleteCategory(int id)
+        public async Task<IActionResult> DeleteCategory([FromHashids] int id)
         {
             var result = await _categoryService.DeleteAsync(id);
 
@@ -76,7 +77,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = "AdminOrManager")]
         [HttpGet]
-        public async Task<IActionResult> UpdateCategory(int id)
+        public async Task<IActionResult> UpdateCategory([FromHashids] int id)
         {
             var value = await _categoryService.GetByIdAsync(id);
 

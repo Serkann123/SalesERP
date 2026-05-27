@@ -33,6 +33,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 builder.Services.AddAutoMapper(typeof(UserMapiing).Assembly);
 
 builder.Services.AddSingleton<ILocationProvider, LocationProvider>();
+builder.Services.AddSingleton<IHashProvider, HashProvider>();
 
 builder.Services.AddIdentity<AppUser, AppRole>(options =>
 {

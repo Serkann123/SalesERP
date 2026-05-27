@@ -24,7 +24,7 @@
         <form method="post" class="entity-form-body">
             <div class="entity-form-stack">
 
-                <input type="hidden" asp-for="Id" />
+                <secure-hidden asp-for="Id" asp-hashed-id="@Model.Id" />
 
                 <div class="entity-form-group">
                     <label class="entity-form-label">Rol Adı</label>

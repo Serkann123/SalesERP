@@ -23,7 +23,7 @@
 
         <form method="post" enctype="multipart/form-data" class="entity-form-body">
 
-            <input asp-for="Id" type="hidden" />
+            <secure-hidden asp-for="Id" asp-hashed-id="@Model.Id" />
             <input asp-for="ImageUrl" type="hidden" />
 
             <div class="entity-form-stack">

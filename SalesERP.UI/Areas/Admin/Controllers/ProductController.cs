@@ -6,6 +6,7 @@ using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel;
+using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
@@ -73,7 +74,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
-        public async Task<IActionResult> DeleteProduct(int id)
+        public async Task<IActionResult> DeleteProduct([FromHashids] int id)
         {
             var product = await _productService.GetByIdAsync(id);
 
@@ -91,7 +92,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateProduct(int id)
+        public async Task<IActionResult> UpdateProduct([FromHashids] int id)
         {
             var value = await _productService.GetByIdAsync(id);
 

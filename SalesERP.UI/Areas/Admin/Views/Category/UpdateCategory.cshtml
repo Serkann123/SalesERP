@@ -23,7 +23,7 @@
 
         <form method="post" class="entity-form-body">
 
-            <input type="hidden" asp-for="CategoryId" />
+            <secure-hidden asp-for="CategoryId" asp-hashed-id="@Model.CategoryId" />
 
             <div class="entity-form-stack">
 

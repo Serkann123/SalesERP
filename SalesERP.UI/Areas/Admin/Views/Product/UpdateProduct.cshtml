@@ -24,7 +24,7 @@
 
         <form method="post" enctype="multipart/form-data" class="entity-form-body">
 
-            <input type="hidden" asp-for="ProductId" />
+            <secure-hidden asp-for="ProductId" asp-hashed-id="@Model.ProductId" />
             <input type="hidden" asp-for="ImageUrl" />
 
             <div class="entity-form-stack">

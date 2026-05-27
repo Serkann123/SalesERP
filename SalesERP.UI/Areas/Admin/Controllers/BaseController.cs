@@ -6,6 +6,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 {
     public class BaseController : Controller
     {
+
         protected void SetTableHeader(string title, string buttonText, int count, List<FilterColumnViewModel> filters)
         {
             var headerModel = new TableListHeaderViewModel

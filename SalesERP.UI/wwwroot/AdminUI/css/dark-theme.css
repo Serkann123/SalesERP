@@ -138,10 +138,12 @@ html.dark-theme body.dark-theme {
     html.dark-theme .sidebar-toggle-btn {
         border-color: var(--border);
         color: var(--text-main);
+        transition: background 0.18s ease, border-color 0.18s ease;
     }
 
         html.dark-theme .sidebar-toggle-btn:hover {
-            background-color: #334155;
+            background-color: #334155 !important;
+            border-color: #475569;
             color: #e8f0fb;
         }
 

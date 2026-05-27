@@ -5,6 +5,7 @@ using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel;
+using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
@@ -60,7 +61,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> DeleteRoles(int id)
+        public async Task<IActionResult> DeleteRoles([FromHashids] int id)
         {
             var result = await _roleService.DeleteAsync(id);
 
@@ -71,7 +72,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateRoles(int id)
+        public async Task<IActionResult> UpdateRoles([FromHashids] int id)
         {
             var role = await _roleService.GetByIdAsync(id);
 

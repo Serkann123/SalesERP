@@ -7,6 +7,7 @@ using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel;
+using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
@@ -72,7 +73,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> DeleteUsers(int id)
+        public async Task<IActionResult> DeleteUsers([FromHashids] int id)
         {
             var user = await _userService.GetByIdAsync(id);
 
@@ -90,7 +91,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateUsers(int id)
+        public async Task<IActionResult> UpdateUsers([FromHashids] int id)
         {
             var user = await _userService.GetByIdAsync(id);
 
