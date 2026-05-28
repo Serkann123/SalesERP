@@ -8,18 +8,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Areas\Admin\Models\**" />
     <Compile Remove="Controllers\**" />
     <Compile Remove="Models\**" />
+    <Content Remove="Areas\Admin\Models\**" />
     <Content Remove="Controllers\**" />
     <Content Remove="Models\**" />
+    <EmbeddedResource Remove="Areas\Admin\Models\**" />
     <EmbeddedResource Remove="Controllers\**" />
     <EmbeddedResource Remove="Models\**" />
+    <None Remove="Areas\Admin\Models\**" />
     <None Remove="Controllers\**" />
     <None Remove="Models\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Admin\Models\" />
     <Folder Include="Areas\FieldSales\Data\" />
     <Folder Include="Areas\FieldSales\Models\" />
     <Folder Include="wwwroot\uploads\products\" />

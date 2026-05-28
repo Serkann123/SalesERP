@@ -1,0 +1,9 @@
+﻿@model TableWrapperViewModel
+
+<div class="table-responsive">
+    @await Html.PartialAsync(Model.TablePartialName, Model.TableModel)
+</div>
+
+<div class="entity-table-footer">
+    @await Component.InvokeAsync("Pagination", new { model = Model.TableModel })
+</div>

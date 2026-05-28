@@ -41,7 +41,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 new FilterColumnViewModel {PropertyName="Name", DisplayName="Ad"},
             });
 
-            return View(pagedList);
+            return ViewOrPartial("_UserTable", pagedList);
         }
 
         [HttpGet]

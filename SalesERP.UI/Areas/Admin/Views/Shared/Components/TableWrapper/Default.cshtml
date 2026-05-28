@@ -1,0 +1,13 @@
+﻿@model TableWrapperViewModel
+
+<div class="entity-page">
+
+    <div class="entity-table-wrapper">
+
+        @await Component.InvokeAsync("TableListHeader", Model.HeaderConfig)
+
+        <div id="tableAjaxContent">
+            @await Html.PartialAsync("_GenericTableWrapper", Model)
+        </div>
+    </div>
+</div>

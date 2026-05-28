@@ -32,7 +32,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 new FilterColumnViewModel {PropertyName="Description", DisplayName="Açıklama"},
             });
 
-            return View(pagedList);
+            return ViewOrPartial("_RoleTable", pagedList);
         }
 
         [HttpGet]

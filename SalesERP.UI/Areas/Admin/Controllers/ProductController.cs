@@ -41,7 +41,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 new FilterColumnViewModel { PropertyName="Description", DisplayName="Açıklama"}
             });
 
-            return View(pagedList);
+            return ViewOrPartial("_ProductTable", pagedList);
         }
 
         [HttpGet]

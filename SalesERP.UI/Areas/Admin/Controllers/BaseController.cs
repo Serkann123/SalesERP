@@ -6,7 +6,6 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 {
     public class BaseController : Controller
     {
-
         protected void SetTableHeader(string title, string buttonText, int count, List<FilterColumnViewModel> filters)
         {
             var headerModel = new TableListHeaderViewModel
@@ -23,6 +22,27 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             await this.AddApiErrorsToModelStateAsync(response);
             this.AddToast(toastMessage, ToastType.Error);
+        }
+
+        private bool IsAjaxRequest()
+        {
+            return Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+        }
+
+        protected IActionResult ViewOrPartial<TModel>(string partialViewName, TModel model)
+        {
+            if (IsAjaxRequest())
+            {
+                var wrapperModel = new TableWrapperViewModel
+                {
+                    TableModel = model,
+                    TablePartialName = partialViewName
+                };
+
+                return PartialView("_GenericTableWrapper", wrapperModel);
+            }
+
+            return View(model);
         }
     }
 }
