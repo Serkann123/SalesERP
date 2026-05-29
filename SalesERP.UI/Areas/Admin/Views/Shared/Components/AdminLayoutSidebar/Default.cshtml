@@ -5,69 +5,82 @@
 
     <span class="sidebar-section-label sidebar-section-label--first">Satış & Stok Yönetimi</span>
 
-    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-speedometer2"></i> Dashboard
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link" title="Dashboard">
+        <i class="bi bi-speedometer2"></i>
+        <span class="sidebar-link-label">Dashboard</span>
     </a>
 
     @if ((await AuthorizationService.AuthorizeAsync(User, "OnlyAdmin")).Succeeded)
     {
-        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="sidebar-link">
-            <i class="bi bi-people"></i> Saha Ekibi Paneli
+        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="sidebar-link" title="Saha Ekibi Paneli">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-link-label">Saha Ekibi Paneli</span>
         </a>
     }
 
-    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-tags"></i> Kategoriler
+    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-link" title="Kategoriler">
+        <i class="bi bi-tags"></i>
+        <span class="sidebar-link-label">Kategoriler</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-box-seam"></i> Ürün Yönetimi
+    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="sidebar-link" title="Ürün Yönetimi">
+        <i class="bi bi-box-seam"></i>
+        <span class="sidebar-link-label">Ürün Yönetimi</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Customer" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-people"></i> Müşteriler
+    <a asp-area="Admin" asp-controller="Customer" asp-action="Index" class="sidebar-link" title="Müşteriler">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-link-label">Müşteriler</span>
     </a>
 
     <span class="sidebar-section-label">Finansal İşlemler</span>
 
-    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-cart-check"></i> Siparişler
+    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="sidebar-link" title="Siparişler">
+        <i class="bi bi-cart-check"></i>
+        <span class="sidebar-link-label">Siparişler</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Invoice" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-file-earmark-spreadsheet"></i> Faturalar
+    <a asp-area="Admin" asp-controller="Invoice" asp-action="Index" class="sidebar-link" title="Faturalar">
+        <i class="bi bi-file-earmark-spreadsheet"></i>
+        <span class="sidebar-link-label">Faturalar</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Payment" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-credit-card"></i> Ödemeler
+    <a asp-area="Admin" asp-controller="Payment" asp-action="Index" class="sidebar-link" title="Ödemeler">
+        <i class="bi bi-credit-card"></i>
+        <span class="sidebar-link-label">Ödemeler</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Installment" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-calendar3"></i> Taksit Takibi
+    <a asp-area="Admin" asp-controller="Installment" asp-action="Index" class="sidebar-link" title="Taksit Takibi">
+        <i class="bi bi-calendar3"></i>
+        <span class="sidebar-link-label">Taksit Takibi</span>
     </a>
 
     <span class="sidebar-section-label">Depo & Lojistik</span>
 
-    <a asp-area="Admin" asp-controller="ProductEntry" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-arrow-down-left-square"></i> Stok Kabul
+    <a asp-area="Admin" asp-controller="ProductEntry" asp-action="Index" class="sidebar-link" title="Stok Kabul">
+        <i class="bi bi-arrow-down-left-square"></i>
+        <span class="sidebar-link-label">Stok Kabul</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="StockMovement" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-arrow-left-right"></i> Stok Hareketleri
+    <a asp-area="Admin" asp-controller="StockMovement" asp-action="Index" class="sidebar-link" title="Stok Hareketleri">
+        <i class="bi bi-arrow-left-right"></i>
+        <span class="sidebar-link-label">Stok Hareketleri</span>
     </a>
 
     <span class="sidebar-section-label">Sistem</span>
 
-    <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-people"></i> Kullanıcılar
+    <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="sidebar-link" title="Kullanıcılar">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-link-label">Kullanıcılar</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Roles" asp-action="Index" class="sidebar-link">
-        <i class="bi bi-shield-lock"> </i> Roller
+    <a asp-area="Admin" asp-controller="Roles" asp-action="Index" class="sidebar-link" title="Roller">
+        <i class="bi bi-shield-lock"></i>
+        <span class="sidebar-link-label">Roller</span>
     </a>
 
-    <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" 
-    style="color: #f43f5e">
-        <i class="bi bi-box-arrow-left"></i> Çıkış Yap
+    <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" title="Çıkış Yap" style="color: #f43f5e">
+        <i class="bi bi-box-arrow-left"></i>
+        <span class="sidebar-link-label">Çıkış Yap</span>
     </a>
 </aside>

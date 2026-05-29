@@ -11,12 +11,24 @@ document.querySelectorAll(".sidebar-link").forEach((link) => {
     });
 });
 
-// Sidebar Toggle
+// Sidebar Toggle (desktop: ikon şeridi, mobil: overlay)
 document.addEventListener("DOMContentLoaded", () => {
     const sidebarToggle = document.getElementById("sidebar-toggle");
+    const storageKey = "admin-sidebar-collapsed";
+
+    if (window.matchMedia("(min-width: 769px)").matches && localStorage.getItem(storageKey) === "1") {
+        document.body.classList.add("sidebar-collapsed");
+    }
 
     sidebarToggle.addEventListener("click", () => {
         document.body.classList.toggle("sidebar-collapsed");
+
+        if (window.matchMedia("(min-width: 769px)").matches) {
+            localStorage.setItem(
+                storageKey,
+                document.body.classList.contains("sidebar-collapsed") ? "1" : "0"
+            );
+        }
     });
 });
 

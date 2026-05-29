@@ -11,6 +11,7 @@
     --border: rgba(0, 0, 0, 0.08);
     --border-soft: rgba(0, 0, 0, 0.05);
     --sidebar-w: 260px;
+    --sidebar-collapsed-w: 72px;
     --navbar-h: 64px;
 }
 
@@ -820,17 +821,48 @@ body {
     transition: margin-left 0.3s ease, padding-left 0.3s ease;
 }
 
-body.sidebar-collapsed .admin-sidebar {
-    transform: translateX(-100%);
-}
+/* Desktop: kapalı = dar ikon şeridi (Gemini tarzı) */
+@media (min-width: 769px) {
+    body.sidebar-collapsed {
+        --sidebar-w: var(--sidebar-collapsed-w);
+    }
 
-body.sidebar-collapsed .admin-main,
-body.sidebar-collapsed .admin-footer {
-    margin-left: 0;
-}
+    body.sidebar-collapsed .admin-sidebar {
+        transform: none;
+        width: var(--sidebar-collapsed-w);
+        padding: 0.75rem 0.5rem 2rem;
+        align-items: center;
+        overflow-x: hidden;
+    }
 
-body.sidebar-collapsed .admin-navbar {
-    padding-left: 1.5rem;
+    body.sidebar-collapsed .sidebar-section-label {
+        display: none;
+    }
+
+    body.sidebar-collapsed .sidebar-link {
+        justify-content: center;
+        width: 48px;
+        min-width: 48px;
+        padding: 0.65rem;
+        gap: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-link-label {
+        display: none;
+    }
+
+    body.sidebar-collapsed .sidebar-link .bi {
+        font-size: 1.2rem;
+        margin: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-link.active::before {
+        display: none;
+    }
+
+    body.sidebar-collapsed .sidebar-badge {
+        display: none;
+    }
 }
 
 .image-drop-area.dragover {
