@@ -1,0 +1,36 @@
+.admin-custom-toast {
+    border-radius: 8px !important;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+    min-width: 320px;
+    max-width: 400px;
+}
+
+/* Baþarýlý bildirimi için sol yeþil çizgi */
+.admin-custom-toast--success {
+    border-left: 5px solid #198754 !important;
+}
+
+/* Hata bildirimi için sol kýrmýzý çizgi (danger olarak güncellendi) */
+.admin-custom-toast--danger {
+    border-left: 5px solid #dc3545 !important;
+}
+
+.admin-custom-toast .toast-header {
+    border-bottom: none;
+}
+
+.admin-custom-toast .toast-body {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Koyu Tema (Dark Mode) Ayarlarý */
+html.dark-theme .admin-custom-toast .toast-header,
+html.dark-theme .admin-custom-toast .toast-body {
+    background-color: var(--entity-card-bg, #1e293b);
+    color: var(--entity-text, #e2e8f0);
+}
+
+html.dark-theme .admin-custom-toast .toast-body {
+    color: #94a3b8;
+}

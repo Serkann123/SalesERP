@@ -569,3 +569,21 @@ html.dark-theme body.dark-theme {
     html.dark-theme #file-name {
         color: var(--text-muted) !important;
     }
+
+
+    /* Toast */
+    html.dark-theme body .admin-custom-toast {
+        background-color: var(--entity-card-bg, #1e293b) !important;
+        border-radius: 4px !important; /* Görseldeki köşeli yapıya uyum için */
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3) !important; /* Alt barın üstünde kalması için yukarı doğru gölge */
+    }
+
+        html.dark-theme body .admin-custom-toast .toast-header,
+        html.dark-theme body .admin-custom-toast .toast-body {
+            background-color: transparent !important; /* Ana kart rengini bozmasın diye şeffaf */
+            color: var(--entity-text, #e2e8f0) !important;
+        }
+
+        html.dark-theme body .admin-custom-toast .toast-body {
+            color: #94a3b8 !important; /* İçerik metni biraz daha soft gri */
+        }

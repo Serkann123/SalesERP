@@ -1,41 +1,10 @@
-﻿<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var message = "@Html.Raw(TempData["ToastMessage"])";
-        var type = "@TempData["ToastType"]";
-
-        if (message && message !== "null" && message !== "") {
-            const colors = {
-                success: { bg: '#28a745', icon: '#ffffff' },
-                error: { bg: '#dc3545', icon: '#ffffff' },
-                warning: { bg: '#ffc107', icon: '#000000' },
-                info: { bg: '#17a2b8', icon: '#ffffff' }
-            };
-
-            const config = colors[type] || colors.info;
-
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'bottom-end',
-                showConfirmButton: false,
-                timer: 4000,
-                timerProgressBar: true,
-
-                width: '360px',
-                padding: '0.8rem',
-                background: config.bg,
-                color: config.icon === '#ffffff' ? '#fff' : '#000',
-                iconColor: config.icon,
-
-                didOpen: (toast) => {
-                    toast.addEventListener('mouseenter', Swal.stopTimer)
-                    toast.addEventListener('mouseleave', Swal.resumeTimer)
-                }
-            });
-
-            Toast.fire({
-                icon: type,
-                title: `<span style="font-size: 1rem; font-weight: 600; margin-left: 8px;">${message}</span>`
-            });
-        }
-    });
-</script>
+﻿<div id="adminToastContainer" class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 1090;"></div>
+@if (TempData["ToastMessage"] is string toastMessage && !string.IsNullOrWhiteSpace(toastMessage))
+{
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            showAdminToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(toastMessage)),
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ToastType"]?.ToString() ?? "success")));
+        });
+    </script>
+}

@@ -120,7 +120,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             var (result, response) = await _productService.UpdateAsync(updateProductDto);
             if (result)
             {
-                this.AddToast("Ürün bilgileri güncellendi.", ToastType.Warning);
+                this.AddToast("Ürün bilgileri güncellendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 

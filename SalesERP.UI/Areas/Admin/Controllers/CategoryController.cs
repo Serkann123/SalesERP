@@ -105,7 +105,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Kategori bilgileri güncellendi.", ToastType.Warning);
+                this.AddToast("Kategori bilgileri güncellendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 

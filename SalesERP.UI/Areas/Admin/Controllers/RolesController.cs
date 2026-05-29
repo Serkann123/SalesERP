@@ -101,7 +101,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result.Succeeded)
             {
-                this.AddToast("Rol ismi başarıyla güncellendi.", ToastType.Warning);
+                this.AddToast("Rol ismi başarıyla güncellendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
