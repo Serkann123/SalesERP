@@ -1,3 +1,12 @@
 ﻿@{
-    Layout = "_AdminLayout";
+    // Eğer Controller katmanında SetFormConfig metodu tetiklenmiş ve ViewData dolmuşsa
+    // Layout otomatik olarak jenerik form düzeni seçilir, dolmamışsa ana admin layout'u çalışır.
+    if (ViewData["FormConfig"] != null)
+    {
+        Layout = "_GenericFormLayout";
+    }
+    else
+    {
+        Layout = "_AdminLayout"; // Listeleme (Index) ve diğer sayfalar için varsayılan layout
+    }
 }

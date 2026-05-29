@@ -39,6 +39,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult CreateCategory()
         {
+            SetCreateCategoryFormConfig();
             return View();
         }
 
@@ -48,6 +49,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetCreateCategoryFormConfig();
                 return View(createCategoryDto);
             }
 
@@ -60,6 +62,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await ApplyApiErrorsAsync(response, "Kategori eklenirken bir hata oluştu!");
+            SetCreateCategoryFormConfig();
             return View(createCategoryDto);
         }
 
@@ -84,6 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (value == null)
                 return RedirectToAction(nameof(Index));
 
+            SetUpdateCategoryFormConfig(value.CategoryId);
             return View(value);
         }
 
@@ -93,6 +97,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
+                SetUpdateCategoryFormConfig(updateCategoryDto.CategoryId);
                 return View(updateCategoryDto);
             }
 
@@ -105,7 +110,30 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
+            SetUpdateCategoryFormConfig(updateCategoryDto.CategoryId);
             return View(updateCategoryDto);
+        }
+
+        private void SetCreateCategoryFormConfig()
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Kategori Ekle",
+                Subtitle = "Kategori bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+                IsUpdate = false
+            });
+        }
+
+        private void SetUpdateCategoryFormConfig(int categoryId)
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Kategoriyi Düzenle",
+                Subtitle = "Kategori bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+                IsUpdate = true,
+                HashedId = categoryId,
+                IdPropertyName = "CategoryId"
+            });
         }
     }
 }

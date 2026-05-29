@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.ViewModel;
 
@@ -43,6 +44,21 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             return View(model);
+        }
+
+        protected void SetFormConfig(FormLayoutViewModel config)
+        {
+            // O an çalışan controller adını otomatik alıp nesneye basıyoruz
+            config.ControllerName = RouteData.Values["controller"]?.ToString();
+
+            // Form etiketini hangi actioına göre oluşturacağımızı belirleyelim
+            config.FormAction = (config.IsUpdate ? "Update" : "Create") + config.ControllerName;
+
+            // İşlem tipine göre buton metni ve ikonlar otomatik tamamlansın
+            config.ButtonText = config.IsUpdate ? "Güncelle" : "Kaydet";
+            config.ButtonIcon = config.IsUpdate ? "bi bi-arrow-repeat" : "bi bi-check2-circle";
+           
+            ViewData["FormConfig"] = config;
         }
     }
 }

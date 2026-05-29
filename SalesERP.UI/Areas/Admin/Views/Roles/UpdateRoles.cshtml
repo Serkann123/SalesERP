@@ -4,57 +4,14 @@
     ViewData["Title"] = "Rol Güncelle";
 }
 
-<div class="entity-page">
-    <div class="entity-form-wrapper">
-        <div class="entity-form-header">
-            <div>
-                <h2 class="entity-form-title">Rol Güncelle</h2>
-                <p class="entity-form-subtitle">Rol bilgilerini güncelleyebilirsiniz.</p>
-            </div>
-
-            <a asp-area="Admin"
-               asp-controller="Roles"
-               asp-action="Index"
-               class="entity-btn-toolbar"
-               style="text-decoration:none">
-                <i class="bi bi-arrow-left"></i> Listeye Dön
-            </a>
-        </div>
-
-        <form method="post" class="entity-form-body">
-            <div class="entity-form-stack">
-
-                <secure-hidden asp-for="Id" asp-hashed-id="@Model.Id" />
-
-                <div class="entity-form-group">
-                    <label class="entity-form-label">Rol Adı</label>
-                    <input asp-for="Name" class="entity-form-input" />
-                    <span asp-validation-for="Name" class="text-danger"></span>
-                </div>
-
-                <div class="entity-form-group">
-                    <label class="entity-form-label">Açıklama</label>
-                    <textarea asp-for="Description" class="entity-form-input" rows="4"></textarea>
-                    <span asp-validation-for="Description" class="text-danger"></span>
-                </div>
-            </div>
-
-            <div class="entity-form-footer">
-                <a asp-area="Admin"
-                   asp-controller="Roles"
-                   asp-action="Index"
-                   class="entity-btn-toolbar">
-                    Vazgeç
-                </a>
-
-                <button class="entity-btn-toolbar entity-btn-primary">
-                    <i class="bi bi-check2-circle"></i> Güncelle
-                </button>
-            </div>
-        </form>
-    </div>
+<div class="entity-form-group">
+    <label class="entity-form-label">Rol Adı</label>
+    <input asp-for="Name" class="entity-form-input" />
+    <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
-@section Scripts{
-    <partial name="_ValidationScriptsPartial" />
-}
+<div class="entity-form-group">
+    <label class="entity-form-label">Açıklama</label>
+    <textarea asp-for="Description" class="entity-form-input" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

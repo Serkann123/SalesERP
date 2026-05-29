@@ -4,87 +4,44 @@
     ViewData["Title"] = "Ürün Düzenle";
 }
 
-<div class="entity-page">
-    <div class="entity-form-wrapper">
-        <div class="entity-form-header">
-            <div>
-                <h2 class="entity-form-title">Ürün Düzenle</h2>
-                <p class="entity-form-subtitle">Ürün bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.</p>
+<input type="hidden" asp-for="ImageUrl" />
 
-            </div>
-
-            <a asp-area="Admin"
-               asp-controller="Product"
-               asp-action="Index"
-               class="entity-btn-toolbar"
-               style="text-decoration:none">
-                <i class="bi bi-arrow-left"></i> Listeye Dön
-            </a>
-        </div>
-
-        <form method="post" enctype="multipart/form-data" class="entity-form-body">
-
-            <secure-hidden asp-for="ProductId" asp-hashed-id="@Model.ProductId" />
-            <input type="hidden" asp-for="ImageUrl" />
-
-            <div class="entity-form-stack">
-                <div class="entity-form-group">
-                    <label asp-for="Name" class="entity-form-label">Ürün Adı</label>
-                    <input asp-for="Name" class="entity-form-input" />
-                    <span asp-validation-for="Name" class="text-danger"></span>
-                </div>
-
-                <div class="entity-form-group">
-                    <label asp-for="Price" class="entity-form-label">Fiyatı</label>
-                    <input asp-for="Price" type="number" class="entity-form-input" />
-                    <span asp-validation-for="Price" class="text-danger"></span>
-                </div>
-
-                <div class="entity-form-group">
-                    <label asp-for="CategoryId" class="entity-form-label">Kategorisi</label>
-                    <select asp-items="ViewBag.Categories" asp-for="CategoryId" class="entity-form-input">
-                        <option value="">Kategori Seçiniz</option>
-                    </select>
-                    <span asp-validation-for="CategoryId" class="text-danger"></span>
-                </div>
-
-                <div class="entity-form-group">
-                    <label asp-for="StockQuantity" class="entity-form-label">Stok Miktarı</label>
-                    <input asp-for="StockQuantity" type="number" class="entity-form-input" />
-                    <span asp-validation-for="StockQuantity" class="text-danger"></span>
-                </div>
-
-                <div class="entity-form-group">
-                    <label asp-for="Description" class="entity-form-label">Açıklama</label>
-                    <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
-                    <span asp-validation-for="Description" class="text-danger"></span>
-                </div>
-
-                @await Component.InvokeAsync("ImageUpload", new ImageUploadViewModel
-                {
-                    LabelText = "Profil Fotoğrafı",
-                                ExistingImageUrl = Model.ImageUrl
-                                })
-        
-                <input type="hidden" asp-for="Status" value="true">
-            </div>
-
-            <div class="entity-form-footer">
-                <a asp-area="Admin"
-                   asp-controller="Product"
-                   asp-action="Index"
-                   class="entity-btn-toolbar">
-                    Vazgeç
-                </a>
-
-                <button class="entity-btn-toolbar entity-btn-primary">
-                    <i class="bi bi-check2-circle"></i> Güncelle
-                </button>
-            </div>
-        </form>
-    </div>
+<div class="entity-form-group">
+    <label asp-for="Name" class="entity-form-label">Ürün Adı</label>
+    <input asp-for="Name" class="entity-form-input" />
+    <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<div class="entity-form-group">
+    <label asp-for="Price" class="entity-form-label">Fiyatı</label>
+    <input asp-for="Price" type="number" class="entity-form-input" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="CategoryId" class="entity-form-label">Kategorisi</label>
+    <select asp-items="ViewBag.Categories" asp-for="CategoryId" class="entity-form-input">
+        <option value="">Kategori Seçiniz</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="StockQuantity" class="entity-form-label">Stok Miktarı</label>
+    <input asp-for="StockQuantity" type="number" class="entity-form-input" />
+    <span asp-validation-for="StockQuantity" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Description" class="entity-form-label">Açıklama</label>
+    <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+@await Component.InvokeAsync("ImageUpload", new ImageUploadViewModel
+{
+    LabelText = "Profil Fotoğrafı",
+    ExistingImageUrl = Model.ImageUrl
+})
+
+<input type="hidden" asp-for="Status" value="true">

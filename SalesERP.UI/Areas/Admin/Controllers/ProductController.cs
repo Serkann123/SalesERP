@@ -48,6 +48,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> CreateProduct()
         {
             await LoadCategoriesAsync();
+            SetCreateProductFormConfig();
             return View();
         }
 
@@ -57,6 +58,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUploadProductImageAsync(createProductDto))
             {
                 await LoadCategoriesAsync();
+                SetCreateProductFormConfig();
                 return View(createProductDto);
             }
 
@@ -69,6 +71,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             await LoadCategoriesAsync();
             await ApplyApiErrorsAsync(response, "Ürün eklenirken bir hata oluştu!");
+            SetCreateProductFormConfig();
             return View(createProductDto);
         }
 
@@ -100,6 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
 
             await LoadCategoriesAsync();
+            SetUpdateProductFormConfig(value.ProductId);
             return View(value);
         }
 
@@ -109,6 +113,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUpdateProductImageAsync(updateProductDto))
             {
                 await LoadCategoriesAsync();
+                SetUpdateProductFormConfig(updateProductDto.ProductId);
                 return View(updateProductDto);
             }
 
@@ -121,6 +126,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             await LoadCategoriesAsync();
             await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
+            SetUpdateProductFormConfig(updateProductDto.ProductId);
             return View(updateProductDto);
         }
 
@@ -161,6 +167,30 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var categories = await _categoryService.GetAllAsync();
             ViewBag.Categories = categories.ToSelectList(x => x.CategoryId, x => x.Name);
+        }
+
+        private void SetCreateProductFormConfig()
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Ürün Ekle",
+                Subtitle = "Ürün bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+                IsUpdate = false,
+                RequiresMultipart = true
+            });
+        }
+
+        private void SetUpdateProductFormConfig(int productId)
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Ürün Düzenle",
+                Subtitle = "Ürün bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+                IsUpdate = true,
+                HashedId = productId,
+                IdPropertyName = "ProductId",
+                RequiresMultipart = true
+            });
         }
     }
 }

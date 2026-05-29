@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Razor.TagHelpers;
+﻿using Microsoft.AspNetCore.Razor.TagHelpers;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 
 namespace SalesERP.UI.WebHelpers
 {
-    [HtmlTargetElement("secure-hidden", Attributes = "asp-for,asp-hashed-id")]
+    [HtmlTargetElement("secure-hidden", Attributes = "name,asp-hashed-id")]
     public class SecureHiddenTagHelper : TagHelper
     {
         private readonly IHashProvider _hashProvider;
@@ -14,8 +13,8 @@ namespace SalesERP.UI.WebHelpers
             _hashProvider = hashProvider;
         }
 
-        [HtmlAttributeName("asp-for")]
-        public ModelExpression AspFor { get; set; }
+        [HtmlAttributeName("name")]
+        public string Name { get; set; }
 
         [HtmlAttributeName("asp-hashed-id")]
         public int HashedId { get; set; }
@@ -28,14 +27,12 @@ namespace SalesERP.UI.WebHelpers
 
             output.Attributes.SetAttribute("type", "hidden");
 
-            output.Attributes.SetAttribute("id", AspFor.Name);
+            output.Attributes.SetAttribute("id", Name);
 
-            output.Attributes.SetAttribute("name", AspFor.Name);
+            output.Attributes.SetAttribute("name", Name);
 
             output.Attributes.SetAttribute("value",
                 _hashProvider.Encode(HashedId));
-
-            output.Attributes.RemoveAll("asp-for");
 
             output.Attributes.RemoveAll("asp-hashed-id");
         }

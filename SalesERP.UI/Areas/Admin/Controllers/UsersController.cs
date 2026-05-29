@@ -48,6 +48,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> CreateUsers()
         {
             await LoadRolesAsync();
+            SetCreateUsersFormConfig();
             return View();
         }
 
@@ -57,6 +58,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUploadUserImageAsync(createUserDto))
             {
                 await LoadRolesAsync();
+                SetCreateUsersFormConfig();
                 return View(createUserDto);
             }
 
@@ -69,6 +71,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadUserErrorsAsync<CreateUserDto>(result, "Kullanıcı oluşturulurken bir hata oluştu!");
+            SetCreateUsersFormConfig();
             return View(createUserDto);
         }
 
@@ -99,6 +102,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return NotFound();
 
             await LoadRolesAsync();
+            SetUpdateUsersFormConfig(user.Id);
             return View(user);
         }
 
@@ -108,6 +112,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUpdateUserImageAsync(updateUserDto))
             {
                 await LoadRolesAsync();
+                SetUpdateUsersFormConfig(updateUserDto.Id);
                 return View(updateUserDto);
             }
 
@@ -124,6 +129,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 "Güncelleme işlemi başarısız oldu!"
             );
 
+            SetUpdateUsersFormConfig(updateUserDto.Id);
             return View(updateUserDto);
         }
 
@@ -170,6 +176,30 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 ModelState.AddModelError("ImageFile", ex.Message);
                 return false;
             }
+        }
+
+        private void SetCreateUsersFormConfig()
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Kullanıcı Ekle",
+                Subtitle = "Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+                IsUpdate = false,
+                RequiresMultipart = true
+            });
+        }
+
+        private void SetUpdateUsersFormConfig(int userId)
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Kullanıcı Düzenle",
+                Subtitle = "Kullanıcı bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+                IsUpdate = true,
+                HashedId = userId,
+                IdPropertyName = "Id",
+                RequiresMultipart = true
+            });
         }
     }
 }

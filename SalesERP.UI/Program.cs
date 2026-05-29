@@ -3,7 +3,7 @@ using SalesERP.UI.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 
-// Servis kayýt kalabalýðýný önlemek için tüm yapýlandýrmalar Extension metotta tutulur
+// Servis kayï¿½t kalabalï¿½ï¿½ï¿½nï¿½ ï¿½nlemek iï¿½in tï¿½m yapï¿½landï¿½rmalar Extension metotta tutulur
 builder.Services.AddUiLayerServices(builder.Configuration);
 
 

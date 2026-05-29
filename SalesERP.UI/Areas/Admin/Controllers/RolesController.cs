@@ -38,6 +38,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult CreateRoles()
         {
+            SetCreateRolesFormConfig();
             return View();
         }
 
@@ -45,7 +46,10 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> CreateRoles(CreateRoleDto createRoleDto)
         {
             if (!ModelState.IsValid)
+            {
+                SetCreateRolesFormConfig();
                 return View(createRoleDto);
+            }
 
             var result = await _roleService.CreateAsync(createRoleDto);
 
@@ -57,6 +61,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadRoleErrorsAsync<UpdateRoleDto>(result, "Rol oluşturulurken bir hata oluştu!");
+            SetCreateRolesFormConfig();
             return View(createRoleDto);
         }
 
@@ -79,6 +84,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (role == null)
                 return NotFound();
 
+            SetUpdateRolesFormConfig(role.Id);
             return View(role);
         }
 
@@ -86,7 +92,10 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> UpdateRoles(UpdateRoleDto updateRoleDto)
         {
             if (!ModelState.IsValid)
+            {
+                SetUpdateRolesFormConfig(updateRoleDto.Id);
                 return View(updateRoleDto);
+            }
 
             var result = await _roleService.UpdateAsync(updateRoleDto);
 
@@ -97,7 +106,30 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadRoleErrorsAsync<UpdateRoleDto>(result, "Güncelleme işlemi sırasında hata oluştu.");
+            SetUpdateRolesFormConfig(updateRoleDto.Id);
             return View(updateRoleDto);
+        }
+
+        private void SetCreateRolesFormConfig()
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Rol Ekle",
+                Subtitle = "Rol bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+                IsUpdate = false
+            });
+        }
+
+        private void SetUpdateRolesFormConfig(int roleId)
+        {
+            SetFormConfig(new FormLayoutViewModel
+            {
+                Title = "Rol Güncelle",
+                Subtitle = "Rol bilgilerini güncelleyebilirsiniz.",
+                IsUpdate = true,
+                HashedId = roleId,
+                IdPropertyName = "Id"
+            });
         }
 
         private async Task LoadRoleErrorsAsync<TModel>(IdentityResult result, string toastMessage)

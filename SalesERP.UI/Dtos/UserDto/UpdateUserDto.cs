@@ -1,7 +1,10 @@
+using SalesERP.UI.WebHelpers;
+
 namespace SalesERP.UI.Dtos.UserDto
 {
     public class UpdateUserDto
     {
+        [FromHashids]
         public int Id { get; set; }
         public string? Name { get; set; }
         public string? Surname { get; set; }

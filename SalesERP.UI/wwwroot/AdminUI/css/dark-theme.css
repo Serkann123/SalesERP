@@ -407,17 +407,32 @@ html.dark-theme body.dark-theme {
             color: var(--entity-muted);
         }
 
-    html.dark-theme .entity-page .entity-slider {
-        background-color: #475569;
+    /* Toggle */
+    /* Toggle */
+    html.dark-theme .custom-bs-switch {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%2394a3b8'/%3e%3c/svg%3e") !important;
     }
 
-        html.dark-theme .entity-page .entity-slider:before {
-            background-color: #f1f5f9;
+        html.dark-theme .custom-bs-switch:checked {
+            background-color: var(--admin-sea) !important;
+            border-color: var(--admin-sea) !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%23fff'/%3e%3c/svg%3e") !important;
         }
 
-    html.dark-theme .entity-page .entity-switch input:checked + .entity-slider {
-        background-color: var(--admin-sea);
-    }
+            html.dark-theme .custom-bs-switch:focus,
+            html.dark-theme .custom-bs-switch:active,
+            html.dark-theme .custom-bs-switch:focus-visible,
+            html.dark-theme .custom-bs-switch:checked:focus {
+                box-shadow: none !important;
+                border-color: var(--admin-sea) !important;
+            }
+
+        html.dark-theme .custom-bs-switch:not(:checked):focus {
+            background-color: #0f172a !important;
+            border-color: #475569 !important;
+        }
 
     html.dark-theme .entity-page .text-danger {
         color: #f87171 !important;
