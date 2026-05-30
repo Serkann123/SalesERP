@@ -14,37 +14,50 @@
     window.showAdminToast = function (message, type) {
         if (!message || typeof bootstrap === 'undefined') return;
 
+        // 1. HTML'deki template elementini bul
+        const template = document.getElementById('adminToastTemplate');
+        if (!template) return;
+
+        // 2. Şablonun bir kopyasını (clone) oluştur
+        const toastClone = template.content.cloneNode(true);
+        const toastEl = toastClone.querySelector('.toast'); // Gerçek div elementini al
+
+        // Durum kontrolleri
         const isSuccess = type !== 'error';
         const color = isSuccess ? 'success' : 'danger';
-
         const isDark = document.documentElement.classList.contains('dark-theme');
-        const closeBtnClass = isDark ? 'btn-close btn-close-white' : 'btn-close';
 
-        const toastEl = document.createElement('div');
-        toastEl.className = `toast admin-custom-toast admin-custom-toast--${color} border-0`;
-        toastEl.setAttribute('role', 'alert');
+        // 3. Elemanları şablon üzerinden seçip dinamik değerleri ata
+        toastEl.classList.add(`admin-custom-toast--${color}`);
 
-        toastEl.innerHTML = `
-            <div class="toast-header border-0 pt-2 px-3 pb-1">
-                <i class="bi-${isSuccess ? 'check' : 'x'}-circle-fill text-${color} fs-6 me-2"></i>
-                <strong class="me-auto small text-${color}">${isSuccess ? 'İşlem Başarılı' : 'İşlem Başarısız'}</strong>
-                <button type="button" class="${closeBtnClass}" data-bs-dismiss="toast"></button>
-            </div>
-            <div class="toast-body px-3 pb-2 pt-0 small"></div>
-        `;
+        // İkon ve Başlık
+        const iconEl = toastEl.querySelector('.toast-icon');
+        iconEl.classList.add(isSuccess ? 'bi-check-circle-fill' : 'bi-x-circle-fill', `text-${color}`);
 
+        const titleEl = toastEl.querySelector('.toast-title');
+        titleEl.classList.add(`text-${color}`);
+        titleEl.textContent = isSuccess ? 'İşlem Başarılı' : 'İşlem Başarısız';
+
+        // Kapatma butonu (Dark theme kontrolü)
+        const closeBtn = toastEl.querySelector('.btn-close');
+        if (isDark) {
+            closeBtn.classList.add('btn-close-white');
+        }
+
+        // Mesaj içeriği
         toastEl.querySelector('.toast-body').textContent = message;
+
+        // 4. Container'a ekle
         getContainer().appendChild(toastEl);
 
+        // Bootstrap işlemleri ve otomatik silme
         toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
 
-        // Bootstrap 5.2+ için otomatik kapatmayı kapatıp kontrolü tamamen JS'e devrediyoruz
         const instance = bootstrap.Toast.getOrCreateInstance(toastEl, {
             autohide: false
         });
         instance.show();
 
-        // Fare odaklansa da, tıklansa da 3 saniye sonra animasyonla kapatır
         setTimeout(() => {
             if (document.body.contains(toastEl)) {
                 instance.hide();

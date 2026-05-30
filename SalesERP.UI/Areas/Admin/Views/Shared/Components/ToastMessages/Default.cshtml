@@ -1,10 +1,24 @@
 ﻿<div id="adminToastContainer" class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 1090;"></div>
+
+<template id="adminToastTemplate">
+    <div class="toast admin-custom-toast border-0" role="alert">
+        <div class="toast-header border-0 pt-2 px-3 pb-1">
+            <i class="toast-icon bi-fill fs-6 me-2"></i>
+            <strong class="me-auto small toast-title"></strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body px-3 pb-2 pt-0 small"></div>
+    </div>
+</template>
+
 @if (TempData["ToastMessage"] is string toastMessage && !string.IsNullOrWhiteSpace(toastMessage))
 {
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            showAdminToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(toastMessage)),
-                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ToastType"]?.ToString() ?? "success")));
+            showAdminToast(
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(toastMessage)),
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ToastType"]?.ToString() ?? "success"))
+            );
         });
     </script>
 }

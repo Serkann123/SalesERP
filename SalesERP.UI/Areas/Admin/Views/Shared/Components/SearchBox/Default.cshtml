@@ -4,32 +4,45 @@
     var currentRequest = ViewContext.ViewBag.CurrentRequest as BaseFilterRequest;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var hasSearchText = !string.IsNullOrEmpty(currentRequest?.Search);
 }
 
 <div class="search-filter-container">
 
-    <form asp-controller="@currentController" asp-action="@currentAction" method="get">
-        <div class=" input-group custom-search-group">
-            <div class="search-icon-wrapper">
+    <form asp-area="Admin" asp-controller="@currentController" asp-action="@currentAction" method="get">
+        <div class="custom-search-group">
+
+            <button type="submit" class="search-icon-btn" aria-label="Ara">
                 <i class="bi bi-search"></i>
+            </button>
+
+            <div class="search-input-wrapper">
+                <input type="text"
+                       name="Search"
+                       value="@currentRequest?.Search"
+                       class="form-control"
+                       placeholder="Ara..."
+                       id="searchInput"
+                       autocomplete="off">
+
+                <button type="button"
+                        class="btn search-clear-btn @(hasSearchText ? "" : "d-none")"
+                        id="searchClearBtn"
+                        aria-label="Aramayı temizle">
+                    <i class="bi bi-x-lg"></i>
+                </button>
             </div>
 
-            <input type="text"
-                   name="Search"
-                   value="@currentRequest?.Search"
-                   class="form-control"
-                   placeholder="Ara..."
-                   id="searchInput">
+            <div class="search-filter-divider"></div>
 
             <div class="dropdown">
-
-                <button  type="button" class="btn btn-filter dropdown-toggle h-100" 
-                data-bs-toggle="dropdown" data-bs-auto-close="outside">
-
-                    <i class="bi bi-funnel-fill me-1"></i> Filtrele
+                <button type="button" class="btn btn-filter dropdown-toggle"
+                        data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                    <i class="bi bi-funnel-fill"></i>
+                    <span>Filtrele</span>
                 </button>
 
-                <ul class="dropdown-menu">
+                <ul class="dropdown-menu dropdown-menu-end">
                     <li>
                         <h6 class="dropdown-header ps-0">Aranacak Sutünlar</h6>
                     </li>
@@ -42,8 +55,8 @@
                             <div class="custom-check-item">
 
                                 <input type="checkbox" class="form-check-input" name="SearchFields"
-                                 value="@item.PropertyName" id="@item.PropertyName"
-                                 @(isChecked ? "checked" : "")>
+                                       value="@item.PropertyName" id="@item.PropertyName"
+                                       @(isChecked ? "checked" : "")>
 
                                 <label class="form-check-label" for="@item.PropertyName">@item.DisplayName</label>
                             </div>
@@ -61,3 +74,23 @@
     </form>
 </div>
 
+<script>
+    (function () {
+        const input = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("searchClearBtn");
+        if (!input || !clearBtn) return;
+
+        function toggleClearBtn() {
+            clearBtn.classList.toggle("d-none", input.value.length === 0);
+        }
+
+        clearBtn.addEventListener("click", function () {
+            input.value = "";
+            toggleClearBtn();
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.focus();
+        });
+
+        input.addEventListener("input", toggleClearBtn);
+    })();
+</script>

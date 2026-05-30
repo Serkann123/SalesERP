@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.Entity.Concrete;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.ViewModel;
 
