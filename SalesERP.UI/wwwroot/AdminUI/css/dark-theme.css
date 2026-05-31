@@ -99,6 +99,28 @@
         color: #e8f0fb;
     }
 
+/* Sayfa yenilemede toggle, checked atanmadan önce doğru görünsün */
+html.dark-theme .theme-toggle-input + .theme-toggle-track {
+    background: linear-gradient(135deg, var(--admin-sea), var(--admin-sea-bright));
+    box-shadow: inset 0 1px 3px rgba(15, 62, 114, 0.35);
+}
+
+    html.dark-theme .theme-toggle-input + .theme-toggle-track .theme-toggle-thumb {
+        transform: translateX(26px);
+        background: var(--admin-sea-dark);
+    }
+
+    html.dark-theme .theme-toggle-input + .theme-toggle-track .theme-toggle-icon--sun {
+        opacity: 0;
+        transform: scale(0.6) rotate(30deg);
+    }
+
+    html.dark-theme .theme-toggle-input + .theme-toggle-track .theme-toggle-icon--moon {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        color: #e8f0fb;
+    }
+
 .theme-toggle-input:focus-visible + .theme-toggle-track {
     outline: 2px solid var(--admin-sea);
     outline-offset: 2px;
@@ -107,6 +129,10 @@
 /* --------------------------------------------------------------------------
    Dark theme — Admin layout
    -------------------------------------------------------------------------- */
+html.dark-theme {
+    color-scheme: dark;
+}
+
 html.dark-theme,
 html.dark-theme body.dark-theme {
     --bg-main: #0f172a;
@@ -550,6 +576,28 @@ html.dark-theme body.dark-theme {
             border-color: var(--admin-sea) !important;
             background: #0f172a !important;
             box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
+        }
+
+    html.dark-theme .password-group .toggle-password-btn {
+        background: #0f172a !important;
+        border: 1px solid #334155 !important;
+        border-left: none !important;
+        color: #94a3b8;
+    }
+
+        html.dark-theme .password-group .toggle-password-btn i {
+            color: #94a3b8;
+        }
+
+        html.dark-theme .password-group .toggle-password-btn:hover {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+            color: #e2e8f0;
+        }
+
+        html.dark-theme .password-group .form-control:focus + .toggle-password-btn {
+            border-color: var(--admin-sea) !important;
+            background: #0f172a !important;
         }
 
     html.dark-theme body.auth-page .register-card .form-check-label,

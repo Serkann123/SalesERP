@@ -1,5 +1,5 @@
-﻿// Sayfa açıldığında kayıtlı temayı uygular.
-// Butona tıklandığında temayı değiştirir ve tercihi localStorage'da saklar.
+﻿// Kayıtlı temayı uygular; toggle ile değiştirir (localStorage: saleserp-dark-theme).
+// Erken class uygulaması _ThemeInit.cshtml içinde; bu dosya senkronizasyon ve olayları yönetir.
 
 (function () {
     var STORAGE_KEY = 'saleserp-dark-theme';
@@ -17,10 +17,19 @@
         } catch (e) { }
     }
 
+    function syncAuthBody(isDark) {
+        if (!document.body || !document.body.classList.contains('auth-page')) {
+            return;
+        }
+        document.body.classList.toggle('dark-theme', isDark);
+    }
+
     function applyTheme(isDark) {
         document.documentElement.classList.toggle('dark-theme', isDark);
+        syncAuthBody(isDark);
+
         var toggle = document.getElementById('themeToggle');
-        if (toggle) {
+        if (toggle && toggle.checked !== isDark) {
             toggle.checked = isDark;
         }
     }
@@ -38,22 +47,19 @@
         });
     }
 
-    // Sayfa açılır açılmaz localStorage'a bakıyoruz; dark theme aktifse
-    // <html> etiketine dark-theme class'ını hemen ekliyoruz.
-    // Böylece kullanıcı sayfayı her açtığında tercih ettiği tema otomatik uygulanır.
-    // Bu script her iki panel için de otomatik çalışır.
-    function initTheme() {
-        if (readTheme()) {
-            document.documentElement.classList.add('dark-theme');
-        }
+    function finishInit() {
+        applyTheme(readTheme());
+        document.documentElement.classList.remove('theme-init-pending');
+    }
 
+    function initTheme() {
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', function () {
-                applyTheme(readTheme());
+                finishInit();
                 bindToggle();
             });
         } else {
-            applyTheme(readTheme());
+            finishInit();
             bindToggle();
         }
     }
