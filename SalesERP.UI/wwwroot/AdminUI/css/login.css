@@ -92,13 +92,13 @@
     transition: background-color 0.3s ease, opacity 0.2s ease;
 }
 
-.btn-register:hover {
-    opacity: 0.92;
-}
+    .btn-register:hover {
+        opacity: 0.92;
+    }
 
-.btn-register:active {
-    transform: scale(0.98);
-}
+    .btn-register:active {
+        transform: scale(0.98);
+    }
 
 .register-footer {
     text-align: center;
@@ -146,3 +146,45 @@
         align-items: center;
         gap: 8px;
     }
+
+/* Şifre Alanı ve Göz Butonunu Birleştirme */
+.password-group {
+    display: flex;
+    align-items: stretch;
+}
+
+    .password-group .form-control {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-right: none !important;
+        flex: 1;
+    }
+
+    .password-group .toggle-password-btn {
+        background: #f8f8fa !important; 
+        border: 1px solid #e2e2e8 !important;
+        border-left: none !important;
+        border-top-right-radius: 10px !important;
+        border-bottom-right-radius: 10px !important;
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .password-group .toggle-password-btn i {
+            color: #6c757d;
+            font-size: 16px;
+        }
+
+    .password-group .form-control:focus {
+        border-color: #1c5fa8 !important;
+    }
+
+        .password-group .form-control:focus + .toggle-password-btn {
+            border-color: #1c5fa8 !important;
+            background: #e8f0fb !important; 
+        }

@@ -18,9 +18,12 @@
 
 <div class="entity-form-group">
     <label asp-for="CategoryId" class="entity-form-label">Kategorisi</label>
-    <select asp-items="ViewBag.Categories" asp-for="CategoryId" class="entity-form-input">
-        <option value="">Kategori Seçiniz</option>
+  
+    <select asp-items="ViewBag.Categories" asp-for="CategoryId" data-placeholder="Kategori Seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
     </select>
+
     <span asp-validation-for="CategoryId" class="text-danger"></span>
 </div>
 

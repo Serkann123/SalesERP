@@ -24,9 +24,12 @@
 
 <div class="entity-form-group">
     <label class="entity-form-label">Rol</label>
-    <select asp-for="RoleName" asp-items="ViewBag.Roles" class="entity-form-input">
-        <option value="">Rol seçiniz</option>
+
+    <select asp-for="RoleName" asp-items="ViewBag.Roles" data-placeholder="Rol seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
     </select>
+
     <span asp-validation-for="RoleName" class="text-danger"></span>
 </div>
 

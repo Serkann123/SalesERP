@@ -5,12 +5,12 @@
     max-width: 400px;
 }
 
-/* Baþarýlý bildirimi için sol yeþil çizgi */
+/* Baï¿½arï¿½lï¿½ bildirimi iï¿½in sol yeï¿½il ï¿½izgi */
 .admin-custom-toast--success {
     border-left: 5px solid #198754 !important;
 }
 
-/* Hata bildirimi için sol kýrmýzý çizgi (danger olarak güncellendi) */
+/* Hata bildirimi iï¿½in sol kï¿½rmï¿½zï¿½ ï¿½izgi (danger olarak gï¿½ncellendi) */
 .admin-custom-toast--danger {
     border-left: 5px solid #dc3545 !important;
 }
@@ -24,7 +24,7 @@
     font-size: 0.9rem;
 }
 
-/* Koyu Tema (Dark Mode) Ayarlarý */
+/* Koyu Tema (Dark Mode) Ayarlarï¿½ */
 html.dark-theme .admin-custom-toast .toast-header,
 html.dark-theme .admin-custom-toast .toast-body {
     background-color: var(--entity-card-bg, #1e293b);

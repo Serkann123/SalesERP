@@ -17,7 +17,12 @@
 
     <div class="mb-3">
         <label asp-for="Password" class="form-label">Şifre</label>
-        <input type="password" asp-for="Password" class="form-control" placeholder="••••••••" />
+        <div class="input-group password-group">
+            <input type="password" asp-for="Password" id="passwordInput" class="form-control" placeholder="••••••••" />
+            <button class="btn toggle-password-btn" type="button" id="togglePassword">
+                <i class="bi bi-eye" id="toggleIcon"></i>
+            </button>
+        </div>
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
 
@@ -33,4 +38,18 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('passwordInput');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'bi bi-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'bi bi-eye';
+            }
+        });
+    </script>
 }
