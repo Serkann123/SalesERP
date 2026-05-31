@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using SalesERP.UI.ViewModel
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8" />
@@ -15,17 +16,49 @@
     @await Component.InvokeAsync("AdminLayoutSidebar")
 
     <main class="admin-main">
-        @RenderBody()
+        @if (ViewData["FormConfig"] is FormLayoutViewModel formConfig)
+        {
+            <partial name="_EntityFormHeader" model="formConfig" />
+
+            <form asp-area="Admin"
+                  asp-controller="@formConfig.ControllerName"
+                  asp-action="@formConfig.FormAction"
+                  method="post"
+                  class="entity-form-body"
+                  enctype="@(formConfig.RequiresMultipart ? "multipart/form-data" : null)">
+
+                @if (formConfig.IsUpdate)
+                {
+                    <secure-hidden name="@formConfig.IdPropertyName" asp-hashed-id="@formConfig.HashedId" />
+                }
+
+                <div class="entity-form-stack">
+                    @RenderBody()
+                </div>
+
+                <partial name="_EntityFormFooter" model="formConfig" />
+            </form>
+            <partial name="_EntityFormClose" />
+        }
+        else
+        {
+            @RenderBody()
+        }
     </main>
 
     @await Component.InvokeAsync("AdminLayoutFooter")
 
     @await Component.InvokeAsync("AdminLayoutScript")
 
+    @if (ViewData["FormConfig"] != null)
+    {
+        <partial name="_EntityFormScripts" />
+    }
+
     @await Component.InvokeAsync("ConfirmModal")
 
     @await Component.InvokeAsync("ToastMessages")
 
-    @RenderSection("Scripts", false)
+    @RenderSection("Scripts", required: false)
 </body>
 </html>

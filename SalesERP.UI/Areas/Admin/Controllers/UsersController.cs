@@ -20,13 +20,30 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         private readonly IFileService _fileService;
         private readonly FileUploadOptions _fileUploadOptions;
 
-        public UsersController(IUserService userService, IRoleService roleService, IFileService fileService, IOptions<FileUploadOptions> fileUploadOptions)
+        public UsersController(IUserService userService, IRoleService roleService,
+            IFileService fileService, IOptions<FileUploadOptions> fileUploadOptions)
         {
             _userService = userService;
             _roleService = roleService;
             _fileService = fileService;
             _fileUploadOptions = fileUploadOptions.Value;
         }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Kullanıcı Ekle",
+            Subtitle = "Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+            RequiresMultipart = true
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Kullanıcı Düzenle",
+            Subtitle = "Kullanıcı bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "Id",
+            RequiresMultipart = true
+        };
 
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
@@ -35,11 +52,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             ViewBag.CurrentRequest = req;
 
             SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName="UserName", DisplayName="Kullanıcı Adı" },
-                new FilterColumnViewModel {PropertyName="Email", DisplayName="E-Posta"},
-                new FilterColumnViewModel {PropertyName="Name", DisplayName="Ad"},
-            });
+        {
+            new FilterColumnViewModel { PropertyName = "UserName", DisplayName = "Kullanıcı Adı" },
+            new FilterColumnViewModel { PropertyName = "Email", DisplayName = "E-Posta" },
+            new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Ad" }
+        });
 
             return ViewOrPartial("_UserTable", pagedList);
         }
@@ -48,7 +65,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> CreateUsers()
         {
             await LoadRolesAsync();
-            SetCreateUsersFormConfig();
+            SetCreateFormConfig(_createFormConfig);
             return View();
         }
 
@@ -58,7 +75,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUploadUserImageAsync(createUserDto))
             {
                 await LoadRolesAsync();
-                SetCreateUsersFormConfig();
+                SetCreateFormConfig(_createFormConfig);
                 return View(createUserDto);
             }
 
@@ -71,7 +88,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadUserErrorsAsync<CreateUserDto>(result, "Kullanıcı oluşturulurken bir hata oluştu!");
-            SetCreateUsersFormConfig();
+            SetCreateFormConfig(_createFormConfig);
             return View(createUserDto);
         }
 
@@ -79,18 +96,16 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> DeleteUsers([FromHashids] int id)
         {
             var user = await _userService.GetByIdAsync(id);
-
             var result = await _userService.DeleteAsync(id);
 
             if (result.Succeeded && user != null && !string.IsNullOrWhiteSpace(user.ImageUrl))
-            {
                 _fileService.Delete(user.ImageUrl);
-            }
 
-            this.AddToast(result.Succeeded ? "Kullanıcı silme işlemi başarılı" : "Kullanıcı silinemedi!",
-            result.Succeeded ? ToastType.Success : ToastType.Error);
+            this.AddToast(
+                result.Succeeded ? "Kullanıcı silme işlemi başarılı" : "Kullanıcı silinemedi!",
+                result.Succeeded ? ToastType.Success : ToastType.Error);
 
-            return RedirectToAction("Index");
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
@@ -102,7 +117,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return NotFound();
 
             await LoadRolesAsync();
-            SetUpdateUsersFormConfig(user.Id);
+            SetUpdateFormConfig(UpdateFormConfig(user.Id));
             return View(user);
         }
 
@@ -112,7 +127,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (!ModelState.IsValid || !await TryUpdateUserImageAsync(updateUserDto))
             {
                 await LoadRolesAsync();
-                SetUpdateUsersFormConfig(updateUserDto.Id);
+                SetUpdateFormConfig(UpdateFormConfig(updateUserDto.Id));
                 return View(updateUserDto);
             }
 
@@ -124,12 +139,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            await LoadUserErrorsAsync<UpdateUserDto>(
-                result,
-                "Güncelleme işlemi başarısız oldu!"
-            );
-
-            SetUpdateUsersFormConfig(updateUserDto.Id);
+            await LoadUserErrorsAsync<UpdateUserDto>(result, "Güncelleme işlemi başarısız oldu!");
+            SetUpdateFormConfig(UpdateFormConfig(updateUserDto.Id));
             return View(updateUserDto);
         }
 
@@ -168,7 +179,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             try
             {
-                dto.ImageUrl = await _fileService.UpdateAsync(dto.ImageFile, dto.ImageUrl, _fileUploadOptions.UserImagePath);
+                dto.ImageUrl = await _fileService.UpdateAsync(dto.ImageFile, dto.ImageUrl,
+                    _fileUploadOptions.UserImagePath);
                 return true;
             }
             catch (ArgumentException ex)
@@ -176,30 +188,6 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 ModelState.AddModelError("ImageFile", ex.Message);
                 return false;
             }
-        }
-
-        private void SetCreateUsersFormConfig()
-        {
-            SetFormConfig(new FormLayoutViewModel
-            {
-                Title = "Kullanıcı Ekle",
-                Subtitle = "Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
-                IsUpdate = false,
-                RequiresMultipart = true
-            });
-        }
-
-        private void SetUpdateUsersFormConfig(int userId)
-        {
-            SetFormConfig(new FormLayoutViewModel
-            {
-                Title = "Kullanıcı Düzenle",
-                Subtitle = "Kullanıcı bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
-                IsUpdate = true,
-                HashedId = userId,
-                IdPropertyName = "Id",
-                RequiresMultipart = true
-            });
         }
     }
 }

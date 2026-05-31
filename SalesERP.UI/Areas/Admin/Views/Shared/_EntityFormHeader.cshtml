@@ -1,0 +1,18 @@
+@model FormLayoutViewModel
+
+<div class="entity-page">
+    <div class="entity-form-wrapper">
+        <div class="entity-form-header">
+            <div>
+                <h2 class="entity-form-title">@Model.Title</h2>
+                <p class="entity-form-subtitle">@Model.Subtitle</p>
+            </div>
+
+            <a asp-area="Admin"
+               asp-controller="@Model.ControllerName"
+               asp-action="Index"
+               class="entity-btn-toolbar"
+               style="text-decoration:none">
+                <i class="bi bi-arrow-left"></i> Listeye Dön
+            </a>
+        </div>

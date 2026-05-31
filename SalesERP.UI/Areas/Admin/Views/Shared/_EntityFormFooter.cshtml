@@ -1,0 +1,16 @@
+@model FormLayoutViewModel
+
+<div class="entity-form-footer">
+    <a asp-area="Admin"
+       asp-controller="@Model.ControllerName"
+       asp-action="Index"
+       class="entity-btn-toolbar">
+        Vazgeç
+    </a>
+
+    <button type="submit" class="entity-btn-toolbar entity-btn-primary">
+        <i class="@Model.ButtonIcon"></i> @Model.ButtonText
+    </button>
+</div>
+
+

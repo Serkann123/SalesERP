@@ -45,18 +45,23 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(model);
         }
 
-        protected void SetFormConfig(FormLayoutViewModel config)
+        protected void SetCreateFormConfig(CreateFormConfigViewModel model)
         {
-            // O an çalışan controller adını otomatik alıp nesneye basıyoruz
+            SetFormConfig(model); // implicit operator devreye girer
+        }
+
+        protected void SetUpdateFormConfig(UpdateFormConfigViewModel model)
+        {
+            SetFormConfig(model); // implicit operator devreye girer
+        }
+
+        private void SetFormConfig(FormLayoutViewModel config)
+        {
             config.ControllerName = RouteData.Values["controller"]?.ToString();
-
-            // Form etiketini hangi actioına göre oluşturacağımızı belirleyelim
             config.FormAction = (config.IsUpdate ? "Update" : "Create") + config.ControllerName;
-
-            // İşlem tipine göre buton metni ve ikonlar otomatik tamamlansın
             config.ButtonText = config.IsUpdate ? "Güncelle" : "Kaydet";
             config.ButtonIcon = config.IsUpdate ? "bi bi-arrow-repeat" : "bi bi-check2-circle";
-           
+
             ViewData["FormConfig"] = config;
         }
     }

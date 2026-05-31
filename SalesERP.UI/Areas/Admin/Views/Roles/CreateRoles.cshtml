@@ -5,13 +5,13 @@
 }
 
 <div class="entity-form-group">
-    <label class="entity-form-label">Rol Adı</label>
+    <label asp-for="Name" class="entity-form-label">Rol Adı</label>
     <input asp-for="Name" class="entity-form-input" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label class="entity-form-label">Açıklama</label>
+    <label asp-for="Description" class="entity-form-label">Açıklama</label>
     <textarea asp-for="Description" class="entity-form-input" rows="4"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>

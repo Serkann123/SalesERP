@@ -20,7 +20,7 @@
 
 <div class="entity-form-group">
     <label asp-for="CategoryId" class="entity-form-label">Kategorisi</label>
-    <select asp-items="ViewBag.Categories" asp-for="CategoryId" data-placeholder="Kategori Seçiniz"
+    <select asp-for="CategoryId" asp-items="ViewBag.Categories" data-placeholder="Kategori Seçiniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -35,14 +35,14 @@
 
 <div class="entity-form-group">
     <label asp-for="Description" class="entity-form-label">Açıklama</label>
-    <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
+    <textarea asp-for="Description" class="entity-form-input" rows="5"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
 
 @await Component.InvokeAsync("ImageUpload", new ImageUploadViewModel
 {
-    LabelText = "Profil Fotoğrafı",
+    LabelText = "Ürün Görseli",
     ExistingImageUrl = Model.ImageUrl
 })
 
-<input type="hidden" asp-for="Status" value="true">
+<input type="hidden" asp-for="Status" value="true" />

@@ -4,28 +4,28 @@
     ViewData["Title"] = "Kullanıcı Düzenle";
 }
 
-<input asp-for="ImageUrl" type="hidden" />
+<input type="hidden" asp-for="ImageUrl" />
 
 <div class="entity-form-group">
-    <label for="Name" class="entity-form-label">Ad</label>
+    <label asp-for="Name" class="entity-form-label">Ad</label>
     <input asp-for="Name" class="entity-form-input" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label for="Surname" class="entity-form-label">Soyad</label>
+    <label asp-for="Surname" class="entity-form-label">Soyad</label>
     <input asp-for="Surname" class="entity-form-input" />
     <span asp-validation-for="Surname" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label for="UserName" class="entity-form-label">Kullanıcı Adı</label>
+    <label asp-for="UserName" class="entity-form-label">Kullanıcı Adı</label>
     <input asp-for="UserName" class="entity-form-input" />
     <span asp-validation-for="UserName" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label class="entity-form-label">Rol</label>
+    <label asp-for="RoleName" class="entity-form-label">Rol</label>
     <select asp-for="RoleName" asp-items="ViewBag.Roles" data-placeholder="Rol seçiniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
@@ -34,19 +34,19 @@
 </div>
 
 <div class="entity-form-group">
-    <label for="Email" class="entity-form-label">Email</label>
+    <label asp-for="Email" class="entity-form-label">E-posta</label>
     <input asp-for="Email" class="entity-form-input" />
     <span asp-validation-for="Email" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label for="Password" class="entity-form-label">Şifre</label>
+    <label asp-for="Password" class="entity-form-label">Şifre</label>
     <input asp-for="Password" class="entity-form-input" />
     <span asp-validation-for="Password" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label for="PhoneNumber" class="entity-form-label">Telefon Numarası</label>
+    <label asp-for="PhoneNumber" class="entity-form-label">Telefon Numarası</label>
     <input asp-for="PhoneNumber" class="entity-form-input" />
     <span asp-validation-for="PhoneNumber" class="text-danger"></span>
 </div>

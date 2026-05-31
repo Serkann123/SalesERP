@@ -39,7 +39,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult CreateCategory()
         {
-            SetCreateCategoryFormConfig();
+            SetCreateFormConfig(_createFormConfig);
             return View();
         }
 
@@ -49,7 +49,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetCreateCategoryFormConfig();
+                SetCreateFormConfig(_createFormConfig);
                 return View(createCategoryDto);
             }
 
@@ -62,7 +62,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await ApplyApiErrorsAsync(response, "Kategori eklenirken bir hata oluştu!");
-            SetCreateCategoryFormConfig();
+            SetCreateFormConfig(_createFormConfig);
             return View(createCategoryDto);
         }
 
@@ -87,7 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (value == null)
                 return RedirectToAction(nameof(Index));
 
-            SetUpdateCategoryFormConfig(value.CategoryId);
+            SetUpdateFormConfig(UpdateFormConfig(value.CategoryId));
             return View(value);
         }
 
@@ -97,7 +97,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                SetUpdateCategoryFormConfig(updateCategoryDto.CategoryId);
+                SetUpdateFormConfig(UpdateFormConfig(updateCategoryDto.CategoryId));
                 return View(updateCategoryDto);
             }
 
@@ -110,30 +110,22 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
-            SetUpdateCategoryFormConfig(updateCategoryDto.CategoryId);
+            SetUpdateFormConfig(UpdateFormConfig(updateCategoryDto.CategoryId));
             return View(updateCategoryDto);
         }
 
-        private void SetCreateCategoryFormConfig()
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
         {
-            SetFormConfig(new FormLayoutViewModel
-            {
-                Title = "Kategori Ekle",
-                Subtitle = "Kategori bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
-                IsUpdate = false
-            });
-        }
+            Title = "Kategori Ekle",
+            Subtitle = "Kategori bilgilerini girerek yeni kayıt oluşturabilirsiniz."
+        };
 
-        private void SetUpdateCategoryFormConfig(int categoryId)
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
         {
-            SetFormConfig(new FormLayoutViewModel
-            {
-                Title = "Kategoriyi Düzenle",
-                Subtitle = "Kategori bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
-                IsUpdate = true,
-                HashedId = categoryId,
-                IdPropertyName = "CategoryId"
-            });
-        }
+            Title = "Kategoriyi Düzenle",
+            Subtitle = "Kategori bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "CategoryId"
+        };
     }
 }
