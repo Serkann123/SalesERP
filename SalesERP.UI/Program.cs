@@ -3,7 +3,7 @@ using SalesERP.UI.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 
-// Servis kay�t kalabal���n� �nlemek i�in t�m yap�land�rmalar Extension metotta tutulur
+// Servis kayıt kalabalığını önlemek için tüm yapılandırmalar Extension metotta tutulur
 builder.Services.AddUiLayerServices(builder.Configuration);
 
 
@@ -19,6 +19,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+// 400 ve 500 arası tüm hataları (özellikle 404) buraya gönderir
+app.UseStatusCodePagesWithReExecute("/Admin/Error/PageNotFound");
 
 app.UseAuthentication();
 

@@ -10,24 +10,32 @@
         </tr>
     </thead>
     <tbody id="tableBody">
-        @foreach (var item in Model)
+        @if (Model.Any())
         {
-            <tr>
-                <td style="font-weight:600; color:var(--entity-muted)">@item.CategoryId</td>
-                <td>
-                    <div class="entity-info">
-                        <div class="entity-name">@item.Name</div>
-                    </div>
-                </td>
 
-                <td>
-                    <span class="text-muted small">@item.Description</span>
-                </td>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight:600; color:var(--entity-muted)">@item.CategoryId</td>
+                    <td>
+                        <div class="entity-info">
+                            <div class="entity-name">@item.Name</div>
+                        </div>
+                    </td>
 
-                <td>
-                    @await Component.InvokeAsync("TableAction", new { id = item.CategoryId })
-                </td>
-            </tr>
+                    <td>
+                        <span class="text-muted small">@item.Description</span>
+                    </td>
+
+                    <td>
+                        @await Component.InvokeAsync("TableAction", new { id = item.CategoryId })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <partial name="Tables/_EmptyTableState" model="4" />
         }
     </tbody>
 </table>

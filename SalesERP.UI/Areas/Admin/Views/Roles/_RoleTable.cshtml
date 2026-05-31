@@ -11,25 +11,32 @@
     </thead>
 
     <tbody id="tableBody">
-        @foreach (var item in Model)
+        @if (Model.Any())
         {
-            <tr>
-                <td style="font-weight:600; color:var(--entity-muted)">
-                    @item.Id
-                </td>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight:600; color:var(--entity-muted)">
+                        @item.Id
+                    </td>
 
-                <td>@item.Name</td>
+                    <td>@item.Name</td>
 
-                <td>
-                    <span class="text-muted small">
-                        @(string.IsNullOrEmpty(item.Description) ? "Açıklama yok" : item.Description)
-                    </span>
-                </td>
+                    <td>
+                        <span class="text-muted small">
+                            @(string.IsNullOrEmpty(item.Description) ? "Açıklama yok" : item.Description)
+                        </span>
+                    </td>
 
-                <td class="text-end">
-                    @await Component.InvokeAsync("TableAction", new { id = item.Id })
-                </td>
-            </tr>
+                    <td class="text-end">
+                        @await Component.InvokeAsync("TableAction", new { id = item.Id })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <partial name="Tables/_EmptyTableState" model="4" />
         }
     </tbody>
 </table>

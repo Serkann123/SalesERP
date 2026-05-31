@@ -1,0 +1,43 @@
+@{
+    Layout = "_ErrorLayout";
+    ViewData["Title"] = "404 — Sayfa Bulunamadı";
+    var originalPath = ViewBag.OriginalPath as string;
+    var homeUrl = User.Identity?.IsAuthenticated == true
+        ? Url.Action("Index", "Dashboard", new { area = "Admin" })
+        : Url.Action("Index", "Login", new { area = "Admin" });
+}
+
+<main class="error-container">
+    <div class="error-card">
+        <div class="error-brand">
+            <img src="~/images/logo.png" alt="SalesERP Logo" class="error-brand-logo" />
+            <span class="error-brand-name">SalesERP</span>
+        </div>
+
+        <div class="error-code" aria-hidden="true">
+            <span class="error-code-digit">4</span>
+            <span class="error-code-icon">
+                <i class="bi bi-compass"></i>
+            </span>
+            <span class="error-code-digit">4</span>
+        </div>
+
+        <h1 class="error-title">Sayfa bulunamadı</h1>
+        <p class="error-desc">
+            Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir.
+        </p>
+
+        <div class="error-actions">
+            <a href="@homeUrl" class="error-btn error-btn--primary">
+                <i class="bi bi-house-door"></i>
+                Ana Sayfaya Dön
+            </a>
+            <button type="button" class="error-btn error-btn--ghost" onclick="history.back()">
+                <i class="bi bi-arrow-left"></i>
+                Geri Git
+            </button>
+        </div>
+    </div>
+
+    <p class="error-footer">SalesERP &copy; @DateTime.Now.Year</p>
+</main>
