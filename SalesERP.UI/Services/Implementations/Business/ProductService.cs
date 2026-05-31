@@ -1,7 +1,8 @@
 using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModel.Filters;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business

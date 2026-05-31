@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Comon;
 
 namespace SalesERP.UI.Services.Implementations.Infrastructure
 {

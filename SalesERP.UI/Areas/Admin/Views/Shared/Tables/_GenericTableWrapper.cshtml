@@ -1,4 +1,5 @@
-﻿@model TableWrapperViewModel
+﻿@using SalesERP.UI.ViewModel.Tables
+@model TableWrapperViewModel
 
 <div class="table-responsive">
     @await Html.PartialAsync(Model.TablePartialName, Model.TableModel)

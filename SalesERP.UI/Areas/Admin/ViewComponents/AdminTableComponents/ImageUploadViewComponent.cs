@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Forms;
 
 namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents
 {

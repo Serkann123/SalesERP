@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Filters;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
 {

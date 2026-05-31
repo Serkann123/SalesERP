@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Extensions;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.ViewModel.Tables;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
@@ -39,7 +41,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                     TablePartialName = partialViewName
                 };
 
-                return PartialView("_GenericTableWrapper", wrapperModel);
+                return PartialView("Tables/_GenericTableWrapper", wrapperModel);
             }
 
             return View(model);

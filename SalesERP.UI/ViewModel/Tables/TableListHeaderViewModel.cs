@@ -1,4 +1,6 @@
-﻿namespace SalesERP.UI.ViewModel
+﻿using SalesERP.UI.ViewModel.Filters;
+
+namespace SalesERP.UI.ViewModel.Tables
 {
     public class TableListHeaderViewModel
     {

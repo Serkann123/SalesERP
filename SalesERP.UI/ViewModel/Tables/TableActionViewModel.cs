@@ -1,4 +1,4 @@
-﻿namespace SalesERP.UI.ViewModel
+﻿namespace SalesERP.UI.ViewModel.Tables
 {
     public class TableActionViewModel
     {

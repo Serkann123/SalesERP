@@ -7,7 +7,7 @@ using SalesERP.UI.Mappings;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.Validators.CategoryValidator;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Comon;
 
 namespace SalesERP.UI.Extensions;
 

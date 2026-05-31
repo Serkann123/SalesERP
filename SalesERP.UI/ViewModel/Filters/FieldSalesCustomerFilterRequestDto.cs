@@ -1,4 +1,6 @@
-﻿namespace SalesERP.UI.ViewModel
+﻿using SalesERP.UI.ViewModel.Comon;
+
+namespace SalesERP.UI.ViewModel.Filters
 {
     public class FieldSalesCustomerFilterRequestDto: BaseFilterRequest
     {

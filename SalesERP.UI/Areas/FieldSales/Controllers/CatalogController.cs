@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Areas.Admin.Controllers;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Filters;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {

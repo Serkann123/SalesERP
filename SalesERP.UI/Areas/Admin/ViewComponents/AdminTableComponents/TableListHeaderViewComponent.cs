@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Tables;
 
 namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents
 {

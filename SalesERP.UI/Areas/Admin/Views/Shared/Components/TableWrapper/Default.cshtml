@@ -1,4 +1,5 @@
-﻿@model TableWrapperViewModel
+﻿@using SalesERP.UI.ViewModel.Tables
+@model TableWrapperViewModel
 
 <div class="entity-page">
 
@@ -7,7 +8,7 @@
         @await Component.InvokeAsync("TableListHeader", Model.HeaderConfig)
 
         <div id="tableAjaxContent">
-            @await Html.PartialAsync("_GenericTableWrapper", Model)
+            @await Html.PartialAsync("Tables/_GenericTableWrapper", Model)
         </div>
     </div>
 </div>

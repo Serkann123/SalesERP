@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Filters;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {

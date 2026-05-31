@@ -1,5 +1,5 @@
 ﻿using SalesERP.UI.Dtos.FilteredDto;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModel.Comon;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Infrastructure
