@@ -621,6 +621,19 @@ html.dark-theme body.dark-theme {
         color: #fca5a5;
     }
 
+    html.dark-theme .auth-loading-overlay {
+        background: rgba(15, 23, 42, 0.88);
+    }
+
+    html.dark-theme .auth-loading-spinner {
+        border-color: #334155;
+        border-top-color: var(--admin-sea);
+    }
+
+    html.dark-theme .auth-loading-text {
+        color: #cbd5e1;
+    }
+
     html.dark-theme .btn-register {
         background: linear-gradient(135deg, #1c5fa8, #0b63ce) !important;
     }

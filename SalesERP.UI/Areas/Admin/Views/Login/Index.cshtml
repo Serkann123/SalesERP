@@ -7,7 +7,7 @@
 
 <h1 class="register-title">Hoş geldiniz</h1>
 
-<form asp-area="Admin" asp-controller="Login" asp-action="Index" method="post">
+<form id="loginForm" asp-area="Admin" asp-controller="Login" asp-action="Index" method="post">
 
     <div class="mb-3">
         <label asp-for="UserName" class="form-label">Kullanıcı Adı</label>
@@ -33,7 +33,7 @@
 
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-    <button type="submit" class="btn btn-register">Giriş Yap</button>
+    <button type="submit" class="btn btn-register" id="loginSubmitBtn">Giriş Yap</button>
 </form>
 
 @section Scripts {
@@ -50,6 +50,21 @@
                 passwordInput.type = 'password';
                 toggleIcon.className = 'bi bi-eye';
             }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function () {
+            if (window.jQuery) {
+                const $form = jQuery(this);
+                if ($form.data('validator') && !$form.valid()) {
+                    return;
+                }
+            }
+
+            const overlay = document.getElementById('authLoadingOverlay');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            overlay.classList.add('active');
+            submitBtn.disabled = true;
         });
     </script>
 }
