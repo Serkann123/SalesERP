@@ -24,86 +24,32 @@
 
     @await Component.InvokeAsync("CatalogFilter", new { req = ViewBag.CurrentRequest })
 
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-        <p class="mb-0 text-secondary" style="font-size: 13px;" id="resultsLabel">
-            <strong class="text-primary fw-bold font-monospace">@Model.Count</strong> ürün listeleniyor
-        </p>
-        <div class="d-flex align-items-center gap-3">
-            <span class="font-monospace text-secondary" style="font-size: 13px;" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
-            <button asp-area="FieldSales" asp-controller="Cart" asp-action="Index" class="btn btn-primary rounded-3 fw-bold px-3 py-2 btn-cart" style="height: 40px; font-size: 13px;">Sepete Git</button>
-        </div>
+    <div class="d-flex align-items-center justify-content-end flex-wrap gap-3 mb-3">
+        <span class="font-monospace text-secondary" style="font-size: 13px;" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
+        <a asp-area="FieldSales" asp-controller="Cart" asp-action="Index"
+           class="btn btn-primary rounded-3 fw-bold px-3 py-2 btn-cart text-decoration-none"
+           style="height: 40px; font-size: 13px;">Sepete Git</a>
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4" id="productsGrid">
-        @foreach (var item in Model)
-        {
-            var isOut = item.StockQuantity <= 0;
-            var badgeClass = isOut ? "stock-out" : item.StockQuantity <= 10 ? "stock-low" : "stock-ok";
-            var badgeText = isOut ? "Stok Yok" : "Stokta";
-
-            <div class="col">
-                <article class="product-card h-100 d-flex flex-column border border-light-subtle overflow-hidden rounded-4 shadow-sm"
-                         style="cursor: pointer; background: #ffffff; transition: transform .18s ease, box-shadow .18s ease;"
-                         onclick="openProductDetail(@item.ProductId)"
-                         data-id="@item.ProductId"
-                         data-name="@item.Name.ToLower()"
-                         data-category="@item.CategoryName"
-                         data-stock="@item.StockQuantity"
-                         data-price="@item.Price"
-                         data-brand="Ürün"
-                         data-desc="@item.Description"
-                         data-img="@item.ImageUrl">
-
-                    <div class="position-relative w-100 bg-light overflow-hidden" style="height: 280px;">
-                        <img src="@item.ImageUrl" alt="@item.Name" class="w-100 h-100 object-fit-cover">
-                        <span class="position-absolute stock-badge @badgeClass" style="top: 10px; left: 10px; right: auto; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; z-index: 2;">
-                            @badgeText
-                        </span>
-                    </div>
-
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <div class="fw-bold text-dark text-uppercase mb-1" style="font-size: 0.9rem;">Ürün</div>
-
-                        <div class="text-secondary mb-2" style="font-size: 0.85rem; height: 36px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
-                            @item.Name
-                        </div>
-
-                        <div class="fw-bold mt-auto" style="font-size: 1.1rem; color: #1c5fa8;">
-                            @item.Price.ToString("C2")
-                        </div>
-                    </div>
-                </article>
-            </div>
-        }
+    <div id="tableAjaxContent">
+        @await Html.PartialAsync("_CatalogResultWrapper", Model)
     </div>
-
-    <div class="text-center p-5 bg-white rounded-4 border border-light-subtle d-none mb-4" id="emptyState">
-        <div class="text-secondary fs-6">Ürün bulunamadı.</div>
-    </div>
-
-    @await Component.InvokeAsync("SalesPagination", new { model = Model })
 </div>
 
 @await Component.InvokeAsync("CatalogDetailModal")
 
 @section Scripts {
     <script>
-             // Proje genelinde kullanılan sepet ve miktar nesneleri
         let quantities = {};
         let cart = [];
         let currentModalProductId = null;
 
-        /**
-         * 1. MODALI AÇAN VE VERİLERİ DOLDURAN FONKSİYON
-         * Kart tıklandığında tetiklenir, DOM elementlerini doldurur ve modalı görünür yapar.
-         */
         function openProductDetail(productId) {
             const card = document.querySelector(`.product-card[data-id="${productId}"]`);
             if (!card) return;
 
             currentModalProductId = productId;
 
-            // Kartın üzerindeki data-attribute değerlerini güvenli bir şekilde oku
             const name = card.querySelector('.text-secondary') ? card.querySelector('.text-secondary').innerText : '';
             const priceFormatted = card.querySelector('.mt-auto') ? card.querySelector('.mt-auto').innerText : '₺0,00';
             const category = card.dataset.category;
@@ -112,7 +58,6 @@
             const img = card.dataset.img;
             const brand = card.dataset.brand || "Ürün";
 
-            // Modaldaki ilgili HTML elementlerine verileri bas (Data Binding)
             document.getElementById('detailImg').src = img;
             document.getElementById('detailBrand').innerText = brand;
             document.getElementById('detailTitle').innerText = name;
@@ -125,10 +70,8 @@
             const btnMinus = document.getElementById('btnQtyMinus');
             const btnPlus = document.getElementById('btnQtyPlus');
 
-            // Hafızada önceden seçilmiş miktar varsa getir, yoksa 1'den başlat
             let currentQty = quantities[productId] || 1;
 
-            // Stok kontrolü ve butonların aktiflik yönetimi
             if (stock <= 0) {
                 stockTextEl.innerHTML = `<span class="text-danger fw-bold">Stok Yok</span>`;
                 document.getElementById('detailQty').innerText = "0";
@@ -136,7 +79,7 @@
                 if (btnMinus) btnMinus.disabled = true;
                 if (btnPlus) btnPlus.disabled = true;
             } else {
-                if (currentQty > stock) currentQty = stock; // Stok sınır koruması
+                if (currentQty > stock) currentQty = stock;
                 stockTextEl.innerHTML = `<span class="text-success fw-bold">Stokta var (${stock} Adet)</span>`;
                 document.getElementById('detailQty').innerText = currentQty;
                 if (btnAdd) { btnAdd.disabled = false; btnAdd.innerHTML = `<i class="fa-solid fa-basket-shopping"></i> Sepete Ekle`; }
@@ -145,22 +88,13 @@
             }
 
             quantities[productId] = currentQty;
-
-            // Modalı overlay üzerindeki CSS sınıfıyla görünür yap
             document.getElementById('productDetailModal').classList.add('active');
         }
 
-        /**
-         * 2. MODALI KAPATAN FONKSİYON
-         * Dış siyah alana tıklandığında veya çarpıya basıldığında tetiklenir.
-         */
         function closeProductDetail(event) {
             document.getElementById('productDetailModal').classList.remove('active');
         }
 
-        /**
-         * 3. MODAL İÇİNDEKİ MİKTARI (+) VE (-) ARTIRIP AZALTAN FONKSİYON
-         */
         function changeQty(amount) {
             if (!currentModalProductId) return;
 
@@ -171,16 +105,12 @@
             let current = quantities[currentModalProductId] || 1;
             current += amount;
 
-            // Sınır kontrolü: Miktar 1'den küçük ve maksimum stoktan büyük olamaz
             if (current >= 1 && current <= maxStock) {
                 quantities[currentModalProductId] = current;
                 document.getElementById('detailQty').innerText = current;
             }
         }
 
-        /**
-         * 4. SEPETE EKLEME İŞLEMİNİ BAŞLATAN VE MODALI KAPATAN TETİKLEYİCİ
-         */
         function triggerAddToCartFromModal() {
             if (currentModalProductId) {
                 addToCart(currentModalProductId);
@@ -188,9 +118,6 @@
             }
         }
 
-        /**
-         * 5. SEPETE EKLEME VE HAFIZA YÖNETİMİ MANTIĞI
-         */
         function addToCart(id) {
             const card = document.querySelector(`.product-card[data-id="${id}"]`);
             if (!card) return;
@@ -199,7 +126,6 @@
             const price = parseFloat(card.dataset.price) || 0;
             const qty = quantities[id] || 1;
 
-            // Eğer ürün sepette zaten varsa miktarı artır, yoksa yeni nesne ekle
             const existing = cart.find(x => x.id === id);
             if (existing) {
                 existing.quantity += qty;
@@ -209,17 +135,11 @@
 
             updateCartSummary();
 
-            // Global toast fonksiyonu mevcutsa bildirim göster, yoksa alert bas
             if (typeof showToast === 'function') {
                 showToast(`${name} eklendi`, `${qty} adet sepetinizde.`, 'success');
-            } else {
-                alert(`${name} ürününden ${qty} adet sepete eklendi.`);
             }
         }
 
-        /**
-         * 6. ÜST BARDAKİ SEPET ÖZETİNİ (ADET VE TOPLAM TUTAR) GÜNCELLEYEN FONKSİYON
-         */
         function updateCartSummary() {
             const totalQty = cart.reduce((sum, i) => sum + i.quantity, 0);
             const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);

@@ -1,0 +1,4 @@
+@model IPagedList<ResultCustomerDto>
+
+@await Component.InvokeAsync("CustomerResult", new { model = Model })
+@await Component.InvokeAsync("SalesPagination", new { model = Model })

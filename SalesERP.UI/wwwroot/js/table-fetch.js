@@ -46,7 +46,7 @@ window.addEventListener("popstate", async () => {
         .forEach(cb => cb.checked = false);
 
     // FIX: Sonsuz döngüyü engellemek için doğrudan saf fetch yapıldı (loadTable çağrılmadı)
-    const response = await fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+    const response = await fetch(window.location.href, { headers: { "X-Requested-With": "XMLHttpRequest" } });
     const html = await response.text();
     document.getElementById("tableAjaxContent").innerHTML = html;
 });

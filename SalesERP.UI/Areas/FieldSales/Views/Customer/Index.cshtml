@@ -9,7 +9,7 @@
         <div class="d-flex align-items-center gap-3">
             <a asp-area="FieldSales" asp-controller="Dashboard" asp-action="Index"
                title="Dashboard'a Dön" class="text-decoration-none d-flex align-items-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="19" y1="12" x2="5" y2="12"></line>
                     <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
@@ -23,36 +23,15 @@
 
     @await Component.InvokeAsync("CustomerFilter", new { req = ViewBag.CurrentRequest })
 
-    @await Component.InvokeAsync("CustomerResult", new { model = Model })
-
-    @await Component.InvokeAsync("SalesPagination", new { model = Model })
+    <div id="tableAjaxContent">
+        @await Html.PartialAsync("_CustomerResultWrapper", Model)
+    </div>
 </div>
-
-<div class="toast-container position-fixed bottom-0 end-0 p-4" id="toastContainer" style="z-index: 1055;"></div>
 
 @section Scripts {
     <script>
         function startOrder(id, name) {
             showToast('Sipariş başlatıldı: ' + name, '/FieldSales/Catalog/Index?customerId=' + id, 'success');
-        }
-
-        function toggleLayoutView(view) {
-            const grid = document.getElementById('cardGrid');
-            const wrap = document.getElementById('tableWrap');
-            const btnGrid = document.getElementById('viewGrid');
-            const btnList = document.getElementById('viewList');
-
-            if(view === 'grid') {
-                grid.classList.remove('d-none');
-                wrap.classList.add('d-none');
-                btnGrid.classList.add('active');
-                btnList.classList.remove('active');
-            } else {
-                grid.classList.add('d-none');
-                wrap.classList.remove('d-none');
-                btnGrid.classList.remove('active');
-                btnList.classList.add('active');
-            }
         }
     </script>
 }

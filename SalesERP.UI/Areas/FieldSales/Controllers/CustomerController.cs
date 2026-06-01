@@ -8,7 +8,7 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
 {
     [Area("FieldSales")]
     [Authorize(Policy = "AdminOrFieldSales")]
-    public class CustomerController : Controller
+    public class CustomerController : FieldSalesBaseController
     {
         private readonly ICustomerService _customerService;
         private readonly ILocationProvider _locationProvider;
@@ -28,7 +28,7 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
             var pagedList = await _customerService.FieldSalesGetFiltered(req);
             ViewBag.CurrentRequest = req;
 
-            return View(pagedList);
+            return ViewOrPartial("_CustomerResultWrapper", pagedList);
         }
 
         [HttpGet]

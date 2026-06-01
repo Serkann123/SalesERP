@@ -1,9 +1,18 @@
-﻿@using SalesERP.UI.ViewModel.Filters
-@model FieldSalesCatalogFilterRequestDto
+﻿@model FieldSalesCatalogFilterRequestDto
 
+<div class="search-filter-container">
 <div class="toolbar-custom mb-4">
     <form id="filterForm" method="get" asp-area="FieldSales" asp-controller="Catalog" asp-action="Index"
           class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3">
+
+        @if (ViewBag.CustomerId != null)
+        {
+            <input type="hidden" name="customerId" value="@ViewBag.CustomerId" />
+        }
+        @if (ViewBag.CustomerName != null)
+        {
+            <input type="hidden" name="customerName" value="@ViewBag.CustomerName" />
+        }
 
         <div class="position-relative flex-grow-1" style="min-width: 240px;">
             <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted pointer-events-none" style="z-index: 5;">
@@ -36,11 +45,12 @@
         </div>
     </form>
 </div>
+</div>
 
 <script>
     function clearFilters() {
         document.getElementById("searchInput").value = "";
         document.getElementById("categoryFilter").value = "";
-        document.getElementById("filterForm").submit();
+        document.getElementById("filterForm").requestSubmit();
     }
 </script>
