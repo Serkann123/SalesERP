@@ -37,5 +37,16 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
             var cities = _locationProvider.GetCities();
             return Json(cities);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetCustomTable(FieldSalesCustomerFilterRequestDto req)
+        {
+            req.PageSize = 12;
+
+            var pagedList = await _customerService.FieldSalesGetFiltered(req);
+            ViewBag.CurrentRequest = req;
+
+            return PartialView("_CustomerTablePartial", pagedList);
+        }
     }
 }

@@ -6,19 +6,16 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class CategoryService : BaseService, ICategoryService
+    public class CategoryService : BaseFilterService<ResultCategoryDto>, ICategoryService
     {
-        public CategoryService(IHttpClientFactory httpClientFactory) : base(httpClientFactory)
+        public CategoryService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Category")
         {
         }
 
         public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateCategoryDto createCategoryDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Category", createCategoryDto);
-            if (response.IsSuccessStatusCode)
-                return (true, null);
-
-            return (false, response);
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -38,18 +35,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateCategoryDto>($"Category/{id}");
         }
 
-        public async Task<IPagedList<ResultCategoryDto>> GetFilteredAsync(BaseFilterRequest req)
-        {
-            return await GetPagedListAsync<ResultCategoryDto>("Category/Filter", req);
-        }
-
         public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateCategoryDto updateCategoryDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Category", updateCategoryDto);
-            if (response.IsSuccessStatusCode)
-                return (true, null);
-
-            return (false, response);
+            return HandleResponse(response);
         }
     }
 }

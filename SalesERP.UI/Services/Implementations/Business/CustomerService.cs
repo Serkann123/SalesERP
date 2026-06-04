@@ -1,22 +1,21 @@
 using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.Comon;
 using SalesERP.UI.ViewModel.Filters;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class CustomerService : BaseService, ICustomerService
+    public class CustomerService : BaseFilterService<ResultCustomerDto>, ICustomerService
     {
-        public CustomerService(IHttpClientFactory httpClientFactory) : base(httpClientFactory)
+        public CustomerService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Customer")
         {
         }
 
-        public async Task<bool> CreateAsync(CreateCustomerDto createCustomerDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateCustomerDto createCustomerDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Customer", createCustomerDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -53,15 +52,10 @@ namespace SalesERP.UI.Services.Implementations.Business
                 }
             );
         }
-        public async Task<bool> UpdateAsync(UpdateCustomerDto updateCustomerDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateCustomerDto updateCustomerDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Customer", updateCustomerDto);
-            return response.IsSuccessStatusCode;
-        }
-
-        public async Task<IPagedList<ResultCustomerDto>> GetFilteredAsync(BaseFilterRequest req)
-        {
-            return await GetPagedListAsync<ResultCustomerDto>("Customer/Filter", req);
+            return HandleResponse(response);
         }
     }
 }

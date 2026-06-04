@@ -1,21 +1,21 @@
 using SalesERP.UI.Dtos.InvoiceDto;
+using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class InvoiceService : IInvoiceService
+    public class InvoiceService : BaseFilterService<ResultInvoiceDto>, IInvoiceService
     {
-        private readonly HttpClient _httpClient;
-
-        public InvoiceService(IHttpClientFactory httpClientFactory)
+        public InvoiceService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Invoice")
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
-        public async Task<bool> CreateAsync(CreateInvoiceDto createInvoiceDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateInvoiceDto createInvoiceDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Invoice", createInvoiceDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -35,10 +35,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateInvoiceDto>($"Invoice/{id}");
         }
 
-        public async Task<bool> UpdateAsync(UpdateInvoiceDto updateInvoiceDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateInvoiceDto updateInvoiceDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Invoice", updateInvoiceDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
     }
 }

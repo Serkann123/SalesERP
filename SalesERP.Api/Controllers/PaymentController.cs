@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.PaymentDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PaymentController : ControllerBase
+    public class PaymentController : BaseFilterController<Payment, ResultPaymentDto>
     {
         private readonly IPaymentService _paymentService;
-        private readonly IMapper _mapper;
 
-        public PaymentController(IPaymentService paymentService, IMapper mapper)
+        public PaymentController(IPaymentService paymentService, IMapper mapper, SalesERPContext context)
+            : base(context, mapper)
         {
             _paymentService = paymentService;
-            _mapper = mapper;
         }
 
         [HttpGet]

@@ -1,21 +1,22 @@
 using SalesERP.UI.Dtos.StockMovementDto;
+using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class StockMovementService : IStockMovementService
+    public class StockMovementService : BaseFilterService<ResultStockMovementDto>, IStockMovementService
     {
-        private readonly HttpClient _httpClient;
-
         public StockMovementService(IHttpClientFactory httpClientFactory)
+            : base(httpClientFactory, "StockMovement")
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
-        public async Task<bool> CreateAsync(CreateStockMovementDto createStockMovementDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateStockMovementDto createStockMovementDto)
         {
             var response = await _httpClient.PostAsJsonAsync("StockMovement", createStockMovementDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -35,10 +36,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateStockMovementDto>($"StockMovement/{id}");
         }
 
-        public async Task<bool> UpdateAsync(UpdateStockMovementDto updateStockMovementDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateStockMovementDto updateStockMovementDto)
         {
             var response = await _httpClient.PutAsJsonAsync("StockMovement", updateStockMovementDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
     }
 }

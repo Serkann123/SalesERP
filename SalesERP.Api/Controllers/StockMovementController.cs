@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.StockMovementDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class StockMovementController : ControllerBase
+    public class StockMovementController : BaseFilterController<StockMovement, ResultStockMovementDto>
     {
         private readonly IStockMovementService _stockMovementService;
-        private readonly IMapper _mapper;
 
-        public StockMovementController(IStockMovementService stockMovementService, IMapper mapper)
+        public StockMovementController(IStockMovementService stockMovementService, IMapper mapper, SalesERPContext context)
+            : base(context, mapper)
         {
             _stockMovementService = stockMovementService;
-            _mapper = mapper;
         }
 
         [HttpGet]

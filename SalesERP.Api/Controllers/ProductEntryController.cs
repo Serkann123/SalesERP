@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.ProductEntryDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductEntryController : ControllerBase
+    public class ProductEntryController : BaseFilterController<ProductEntry, ResultProductEntryDto>
     {
         private readonly IProductEntryService _productEntryService;
-        private readonly IMapper _mapper;
 
-        public ProductEntryController(IProductEntryService productEntryService, IMapper mapper)
+        public ProductEntryController(IProductEntryService productEntryService, IMapper mapper, SalesERPContext context)
+            : base(context, mapper)
         {
             _productEntryService = productEntryService;
-            _mapper = mapper;
         }
 
         [HttpGet]

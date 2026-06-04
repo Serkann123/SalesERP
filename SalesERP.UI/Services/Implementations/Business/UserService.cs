@@ -10,12 +10,13 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class UserService : BaseService, IUserService
+    public class UserService : BaseFilterService<ResultUserDto>, IUserService
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly IMapper _mapper;
 
-        public UserService(UserManager<AppUser> userManager, IMapper mapper, IHttpClientFactory httpClientFactory) : base(httpClientFactory)
+        public UserService(UserManager<AppUser> userManager, IMapper mapper, IHttpClientFactory httpClientFactory)
+            : base(httpClientFactory,"Users")
         {
             _userManager = userManager;
             _mapper = mapper;
@@ -62,11 +63,6 @@ namespace SalesERP.UI.Services.Implementations.Business
             dto.RoleName = roles.FirstOrDefault();
 
             return dto;
-        }
-
-        public async Task<IPagedList<ResultUserDto>> GetFilteredAsync(BaseFilterRequest req)
-        {
-            return await GetPagedListAsync<ResultUserDto>("Users/Filter", req);
         }
 
         public async Task<IdentityResult> UpdateAsync(UpdateUserDto updateUserDto)

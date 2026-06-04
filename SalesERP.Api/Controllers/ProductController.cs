@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.FilterDto;

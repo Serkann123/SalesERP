@@ -1,21 +1,21 @@
 using SalesERP.UI.Dtos.OrderDto;
+using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class OrderService : IOrderService
+    public class OrderService : BaseFilterService<ResultOrderDto>, IOrderService
     {
-        private readonly HttpClient _httpClient;
-
-        public OrderService(IHttpClientFactory httpClientFactory)
+        public OrderService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Order")
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
-        public async Task<bool> CreateAsync(CreateOrderDto createOrderDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateOrderDto createOrderDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Order", createOrderDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -35,10 +35,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateOrderDto>($"Order/{id}");
         }
 
-        public async Task<bool> UpdateAsync(UpdateOrderDto updateOrderDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateOrderDto updateOrderDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Order", updateOrderDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
     }
 }

@@ -32,7 +32,11 @@ function showToast(title, subtitle, type = 'success') {
     }, 2800);
 }
 
-// Görünüm Değiştirme Mekanizması (Bootstrap d-none Uyumlu Güncellenmiş Hali)
+// Customer Table görünümüne tıklanıldığında customer verilerini fetch ile çekme ve tabloya ekleme
+// Görünüm Değiştirme Mekanizması ve
+
+let isTableLoaded = false;
+
 function toggleLayoutView(viewMode) {
     const grid = document.getElementById('cardGrid');
     const table = document.getElementById('tableWrap');
@@ -41,16 +45,27 @@ function toggleLayoutView(viewMode) {
 
     if (!grid || !table) return;
 
-    if (viewMode === 'grid') {
-        // Bootstrap'in d-none sınıfını kaldırıp ekleyerek yönetiyoruz (display: block çakışmasını önler)
-        grid.classList.remove('d-none');
-        table.classList.add('d-none');
+    if (viewMode === 'list') {
+        // 1. EĞER TABLO DAHA ÖNCE YÜKLENMEDİYSE SUNUCUDAN FETCH ET
+        if (!isTableLoaded) {
+            table.innerHTML = '<div class="text-center p-5 text-secondary"><div class="spinner-border spinner-border-sm me-2" role="status"></div>Yükleniyor...</div>';
 
-        if (btnG && btnL) {
-            btnG.classList.add('active');
-            btnL.classList.remove('active');
+            fetch("/FieldSales/Customer/GetCustomTable")
+                .then(response => {
+                    if (!response.ok) throw new Error("Veri çekilirken hata oluştu"); // 'id' hatası 'if' yapıldı
+                    return response.text();
+                })
+                .then(html => {
+                    table.innerHTML = html;
+                    isTableLoaded = true;
+                })
+                .catch(err => {
+                    console.error(err);
+                    table.innerHTML = '<div class="text-center text-danger p-5">Müşteri verileri yüklenirken bir hata oluştu!</div>';
+                });
         }
-    } else {
+
+        // GÖRÜNÜRLÜK AYARLARI (Liste Modu: Grid gizle, Tablo göster)
         grid.classList.add('d-none');
         table.classList.remove('d-none');
 
@@ -58,9 +73,17 @@ function toggleLayoutView(viewMode) {
             btnG.classList.remove('active');
             btnL.classList.add('active');
         }
+    } else if (viewMode === 'grid') {
+        // Grid Modu: Tablo gizle, Grid göster
+        grid.classList.remove('d-none');
+        table.classList.add('d-none');
+
+        if (btnG && btnL) {
+            btnG.classList.add('active');
+            btnL.classList.remove('active');
+        }
     }
 }
-
 // Global Filtre Temizleme Fonksiyonu
 function clearFilters() {
     const searchInput = document.getElementById("searchInput");

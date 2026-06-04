@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.OrderDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OrderController : ControllerBase
+    public class OrderController : BaseFilterController<Order, ResultOrderDto>
     {
         private readonly IOrderService _orderService;
-        private readonly IMapper _mapper;
 
-        public OrderController(IOrderService orderService, IMapper mapper)
+        public OrderController(IOrderService orderService, IMapper mapper, SalesERPContext context)
+            : base(context, mapper)
         {
             _orderService = orderService;
-            _mapper = mapper;
         }
 
         [HttpGet]

@@ -59,5 +59,12 @@ namespace SalesERP.UI.Services.Implementations.Infrastructure
                 return url;
             });
         }
+        protected (bool ok, HttpResponseMessage? response) HandleResponse(HttpResponseMessage response)
+        {
+            if (response.IsSuccessStatusCode)
+                return (true, null);
+
+            return (false, response);
+        }
     }
 }

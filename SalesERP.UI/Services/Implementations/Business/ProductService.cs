@@ -1,15 +1,14 @@
 using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.Comon;
 using SalesERP.UI.ViewModel.Filters;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class ProductService : BaseService, IProductService
+    public class ProductService : BaseFilterService<ResultProductsWithCategory>, IProductService
     {
-        public ProductService(IHttpClientFactory httpClientFactory) : base(httpClientFactory)
+        public ProductService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Product")
         {
         }
 
@@ -42,11 +41,6 @@ namespace SalesERP.UI.Services.Implementations.Business
         public async Task<UpdateProductDto?> GetByIdAsync(int id)
         {
             return await _httpClient.GetFromJsonAsync<UpdateProductDto>($"Product/{id}");
-        }
-
-        public async Task<IPagedList<ResultProductsWithCategory>> GetFilteredAsync(BaseFilterRequest req)
-        {
-            return await GetPagedListAsync<ResultProductsWithCategory>("Product/Filter", req);
         }
 
         public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateProductDto updateProductDto)

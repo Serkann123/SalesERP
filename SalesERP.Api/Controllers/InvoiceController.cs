@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.InvoiceDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class InvoiceController : ControllerBase
+    public class InvoiceController : BaseFilterController<Invoice, ResultInvoiceDto>
     {
         private readonly IInvoiceService _invoiceService;
-        private readonly IMapper _mapper;
 
-        public InvoiceController(IInvoiceService invoiceService, IMapper mapper)
+        public InvoiceController(IInvoiceService invoiceService, IMapper mapper, SalesERPContext context) :
+            base(context, mapper)
         {
             _invoiceService = invoiceService;
-            _mapper = mapper;
         }
 
         [HttpGet]

@@ -10,8 +10,8 @@ namespace SalesERP.UI.Services.Interfaces.Business
         Task<List<ResultCustomerDto>> GetAllAsync();
         Task<IPagedList<ResultCustomerDto>> FieldSalesGetFiltered(FieldSalesCustomerFilterRequestDto req);
         Task<UpdateCustomerDto?> GetByIdAsync(int id);
-        Task<bool> CreateAsync(CreateCustomerDto createCustomerDto);
-        Task<bool> UpdateAsync(UpdateCustomerDto updateCustomerDto);
+        Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateCustomerDto createCustomerDto);
+        Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateCustomerDto updateCustomerDto);
         Task<bool> DeleteAsync(int id);
 
     }

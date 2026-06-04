@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.InstallmentDto;
 using SalesERP.Entity.Concrete;
 
@@ -8,15 +9,14 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class InstallmentController : ControllerBase
+    public class InstallmentController : BaseFilterController<Installment, ResultInstallmentDto>
     {
         private readonly IInstallmentService _installmentService;
-        private readonly IMapper _mapper;
 
-        public InstallmentController(IInstallmentService installmentService, IMapper mapper)
+        public InstallmentController(IInstallmentService installmentService, IMapper mapper, SalesERPContext context)
+            : base(context, mapper)
         {
             _installmentService = installmentService;
-            _mapper = mapper;
         }
 
         [HttpGet]

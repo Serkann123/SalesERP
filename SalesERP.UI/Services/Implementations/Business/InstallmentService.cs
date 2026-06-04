@@ -1,21 +1,21 @@
 using SalesERP.UI.Dtos.InstallmentDto;
+using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class InstallmentService : IInstallmentService
+    public class InstallmentService : BaseFilterService<ResultInstallmentDto>, IInstallmentService
     {
-        private readonly HttpClient _httpClient;
-
-        public InstallmentService(IHttpClientFactory httpClientFactory)
+        public InstallmentService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Installment")
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
-        public async Task<bool> CreateAsync(CreateInstallmentDto createInstallmentDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateInstallmentDto createInstallmentDto)
         {
             var response = await _httpClient.PostAsJsonAsync("Installment", createInstallmentDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -35,10 +35,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateInstallmentDto>($"Installment/{id}");
         }
 
-        public async Task<bool> UpdateAsync(UpdateInstallmentDto updateInstallmentDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateInstallmentDto updateInstallmentDto)
         {
             var response = await _httpClient.PutAsJsonAsync("Installment", updateInstallmentDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
     }
 }

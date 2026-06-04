@@ -1,21 +1,21 @@
 using SalesERP.UI.Dtos.ProductEntryDto;
+using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class ProductEntryService : IProductEntryService
+    public class ProductEntryService : BaseFilterService<ResultProductEntryDto>, IProductEntryService
     {
-        private readonly HttpClient _httpClient;
-
-        public ProductEntryService(IHttpClientFactory httpClientFactory)
+        public ProductEntryService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "ProductEntry")
         {
-            _httpClient = httpClientFactory.CreateClient("SalesERPAPI");
         }
 
-        public async Task<bool> CreateAsync(CreateProductEntryDto createProductEntryDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateProductEntryDto createProductEntryDto)
         {
             var response = await _httpClient.PostAsJsonAsync("ProductEntry", createProductEntryDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
 
         public async Task<bool> DeleteAsync(int id)
@@ -35,10 +35,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             return await _httpClient.GetFromJsonAsync<UpdateProductEntryDto>($"ProductEntry/{id}");
         }
 
-        public async Task<bool> UpdateAsync(UpdateProductEntryDto updateProductEntryDto)
+        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateProductEntryDto updateProductEntryDto)
         {
             var response = await _httpClient.PutAsJsonAsync("ProductEntry", updateProductEntryDto);
-            return response.IsSuccessStatusCode;
+            return HandleResponse(response);
         }
     }
 }
