@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel.Filters;
@@ -47,6 +48,22 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
             ViewBag.CurrentRequest = req;
 
             return PartialView("_CustomerTablePartial", pagedList);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AutocompleteSearch(string query)
+        {
+            return await HandleAutocompleteAsync<FieldSalesCustomerFilterRequestDto, ResultCustomerDto, CustomerAutocompleteDataViewModel>(
+                query,
+                getFilteredDataFunc: async (req) => await _customerService.FieldSalesGetFiltered(req),
+                mapValueFunc: (item) => item.Name,
+                mapDataFunc: (item) => new CustomerAutocompleteDataViewModel
+                {
+                    Phone = item.Phone,
+                    City = item.City,
+                    District = item.District
+                }
+            );
         }
     }
 }

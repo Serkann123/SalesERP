@@ -151,4 +151,46 @@
             }
         }
     </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.devbridge-autocomplete/1.4.11/jquery.autocomplete.min.js"></script>
+    <script src="~/fieldsales/js/fieldsales-autocomplete.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            if (typeof FieldSalesAutocomplete !== 'undefined') {
+                FieldSalesAutocomplete.init({
+                    selector: '#searchInput',
+                    url: '/FieldSales/Catalog/AutocompleteSearch',
+                            formatTemplate: function (suggestion, highlightedValue) {
+            let price = suggestion.data.price !== undefined ? suggestion.data.price + ' ₺' : '';
+
+            return `
+                <div class="autocomplete-product-container">
+                    <div class="autocomplete-title">${highlightedValue}</div>
+                    <div class="autocomplete-price-wrapper">
+                        <span class="badge bg-success-subtle text-success fw-bold autocomplete-product-badge">${price}</span>
+                    </div>
+                </div>
+            `;
+        },
+                    onSelect: function (suggestion) {
+                        // Seçim sonrası formu doğrudan gönderiyoruz (Kilitlenmeyi önlemek için disable/blur kaldırıldı)
+                        $("#filterForm").submit();
+                    }
+                });
+
+                // Müşteri sayfasında kilitlenmeyi çözen efsane odaklanma/tıklama mekanizması
+                $('#searchInput').on('focus click', function () {
+                    var $inp = $(this);
+                    var instance = $inp.data('autocomplete');
+
+                    if (instance && $inp.val().length >= 1) {
+                        // Eklentinin akıllı hafızasını sıfırlayarak listeyi her seferinde zorla açtırıyoruz
+                        instance.currentValue = '';
+                        instance.search();
+                    }
+                });
+            }
+        });
+    </script>
 }

@@ -512,3 +512,133 @@ body {
 .cart-product-left {
     min-width: 0;
 }
+
+
+/* ==========================================================================
+   AÇIK TEMA (LIGHT MODE) - Autocomplete Standart Kuralları
+   ========================================================================== */
+
+/* Ana Açılır Kutu */
+.autocomplete-suggestions {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    margin-top: 6px;
+    max-height: 360px;
+    z-index: 9999;
+    padding: 4px 0;
+}
+
+/* Her Bir Satır Öğe (Flex yapısı zorlanarak iki sayfa da uyumlu hale getirildi) */
+.autocomplete-suggestion {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 16px !important;
+    cursor: pointer;
+    background-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: normal !important; /* Ürün sayfasındaki sıkışmayı engeller */
+}
+
+    /* Satırlar Arası Hafif Seperatör */
+    .autocomplete-suggestion:not(:last-child) {
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    /* Hover veya Klavye ile Seçilme Durumu */
+    .autocomplete-suggestion.autocomplete-selected {
+        background-color: #f1f5f9;
+    }
+
+/* İçerik Düzeni */
+.autocomplete-item-content {
+    display: flex !important;
+    flex-direction: column;
+    gap: 3px;
+    flex-grow: 1;
+    text-align: left !important;
+}
+
+/* Ürün Sayfası İçin Özel Flex Kapsayıcı */
+.autocomplete-product-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 16px;
+}
+
+/* Başlık (Müşteri veya Ürün Adı) */
+.autocomplete-title {
+    font-weight: 600;
+    color: #0f172a; /* Slate 900 */
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left !important;
+}
+
+    /* Açık Temada Belirgin Koyu Mavi Vurgu */
+    .autocomplete-title strong {
+        font-weight: 700;
+        color: #1e40af; /* Indigo/Mavi tonu */
+    }
+
+/* Alt Bilgi Satırı (Meta) */
+.autocomplete-meta {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #64748b; /* Slate 500 */
+    line-height: 1;
+}
+
+/* Telefon Numarası */
+.autocomplete-phone {
+    font-family: var(--bs-font-monospace), SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: -0.3px;
+}
+
+/* Nokta Ayırıcı */
+.autocomplete-divider {
+    margin: 0 8px;
+    color: #cbd5e1; /* Slate 300 */
+    user-select: none;
+}
+
+/* Ürün Fiyat Alanı */
+.autocomplete-price-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.autocomplete-product-badge {
+    font-size: 12.5px !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    display: inline-block !important;
+}
+
+/* İnce Scrollbar Tasarımı */
+.autocomplete-suggestions::-webkit-scrollbar {
+    width: 6px;
+}
+
+.autocomplete-suggestions::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.autocomplete-suggestions::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+    .autocomplete-suggestions::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+

@@ -614,3 +614,52 @@ html.dark-theme {
             color: #f1f5f9 !important;
             border-color: #475569 !important;
         }
+
+    /* ==========================================================================
+   KARANLIK TEMA (DARK MODE) - Senin Gönderdiğin Dosyanın En Altına Eklenecek
+   ========================================================================== */
+    html.dark-theme .autocomplete-suggestions {
+        background: #1e293b !important; /* Panel yüzey rengi */
+        border-color: #334155 !important; /* Dark mode border rengi */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    html.dark-theme .autocomplete-suggestion:not(:last-child) {
+        border-bottom-color: #334155 !important;
+    }
+
+    html.dark-theme .autocomplete-suggestion.autocomplete-selected {
+        background-color: #334155 !important; /* Seçili satırın dark mode arka planı */
+    }
+
+    html.dark-theme .autocomplete-title {
+        color: #f1f5f9 !important; /* Normal harfler soft beyaz */
+    }
+
+        /* Karanlık Temada Parlak ve Net Mavi Vurgu (Diğer Elementlerinle Uyumlu) */
+        html.dark-theme .autocomplete-title strong {
+            color: #60a5fa !important; /* Parlak mavi renk */
+        }
+
+    html.dark-theme .autocomplete-meta {
+        color: #94a3b8 !important; /* Telefon ve konum dark modda biraz daha okunur gri */
+    }
+
+    html.dark-theme .autocomplete-divider {
+        color: #475569 !important;
+    }
+
+    /* Ürün Katalog Fiyat Rozetinin Dark Mode Uyumu */
+    html.dark-theme .autocomplete-product-badge {
+        background-color: rgba(22, 163, 74, 0.2) !important;
+        color: #4ade80 !important;
+        border: 1px solid rgba(22, 163, 74, 0.3) !important;
+    }
+
+    html.dark-theme .autocomplete-suggestions::-webkit-scrollbar-thumb {
+        background: #475569 !important;
+    }
+
+        html.dark-theme .autocomplete-suggestions::-webkit-scrollbar-thumb:hover {
+            background: #64748b !important;
+        }

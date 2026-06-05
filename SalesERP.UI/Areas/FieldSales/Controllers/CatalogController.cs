@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Filters;
@@ -29,13 +30,27 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
             req.PageSize = 16;
 
             var pagedList = await _productService.FieldSalesCatalogGetFiltered(req);
-           
+
             ViewBag.CurrentRequest = req;
 
             var categories = await _categoryService.GetAllAsync();
             ViewBag.Categories = categories.ToSelectList(x => x.CategoryId, x => x.Name);
 
             return ViewOrPartial("_CatalogResultWrapper", pagedList);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AutocompleteSearch(string query)
+        {
+            return await HandleAutocompleteAsync<FieldSalesCatalogFilterRequestDto, ResultProductsWithCategory, CatalogAutocompleteDataViewModel>(
+                query,
+                getFilteredDataFunc: async (req) => await _productService.FieldSalesCatalogGetFiltered(req),
+                mapValueFunc: (item) => item.Name,
+                mapDataFunc: (item) => new CatalogAutocompleteDataViewModel
+                {
+                    Price = item.Price
+                }
+            );
         }
     }
 }

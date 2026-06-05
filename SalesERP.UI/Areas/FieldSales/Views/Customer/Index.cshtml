@@ -29,7 +29,43 @@
 </div>
 
 @section Scripts {
+    <script src="~/jquery.devbridge-autocomplete/jquery.autocomplete.min.js"></script>
+    <script src="~/fieldsales/js/fieldsales-autocomplete.js"></script>
+
     <script>
+        $(document).ready(function () {
+            FieldSalesAutocomplete.init({
+                selector: '#searchInput',
+                url: '/FieldSales/Customer/AutocompleteSearch',
+                formatTemplate: function (suggestion, highlightedValue) {
+
+                        return `
+            <div class="autocomplete-item-content">
+                <div class="autocomplete-title">${highlightedValue}</div>
+                <div class="autocomplete-meta">
+                    <span class="autocomplete-phone">${suggestion.data.phone || ''}</span>
+                    <span class="autocomplete-divider">•</span>
+                    <span class="autocomplete-location">${suggestion.data.city || ''} / ${suggestion.data.district || ''}</span>
+                </div>
+            </div>
+        `;
+                },
+                onSelect: function (suggestion) {
+                    $("#filterForm").submit();
+                },
+            });
+
+                 $('#searchInput').on('focus click', function () {
+                var $inp = $(this);
+                var instance = $inp.data('autocomplete');
+
+                if (instance && $inp.val().length >= 1) {
+                    instance.currentValue = '';
+                    instance.search();
+                }
+            });
+        });
+
         function startOrder(id, name) {
             showToast('Sipariş başlatıldı: ' + name, '/FieldSales/Catalog/Index?customerId=' + id, 'success');
         }
