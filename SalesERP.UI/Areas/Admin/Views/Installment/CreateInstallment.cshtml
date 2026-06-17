@@ -1,0 +1,47 @@
+﻿@model CreateInstallmentDto
+
+@{
+    ViewData["Title"] = "Taksit Ekle";
+}
+
+<div class="entity-form-group">
+    <label asp-for="InvoiceId" class="entity-form-label">İlişkili Fatura</label>
+    <select asp-for="InvoiceId" asp-items="ViewBag.Invoices" data-placeholder="Fatura Seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
+    </select>
+    <span asp-validation-for="InvoiceId" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="InstallmentNumber" class="entity-form-label">Taksit Numarası</label>
+    <input asp-for="InstallmentNumber" type="number" class="entity-form-input" placeholder="Örn: 1" />
+    <span asp-validation-for="InstallmentNumber" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Amount" class="entity-form-label">Taksit Tutarı</label>
+    <input asp-for="Amount" type="number" step="0.01" class="entity-form-input" />
+    <span asp-validation-for="Amount" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="DueDate" class="entity-form-label">Vade Tarihi</label>
+    <input asp-for="DueDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="DueDate" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label class="entity-form-label d-block">Ödeme Durumu</label>
+    <label for="isPaidSwitch" class="entity-switch-card" style="user-select: none;">
+        <span class="me-3">
+            <h6 class="mb-0 fw-bold" style="font-size:13px">Ödendi Olarak İşaretle</h6>
+            <small class="text-muted" style="font-size:12px">Bu taksidin tahsilat durumunu belirler.</small>
+        </span>
+        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
+            <input asp-for="IsPaid" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="isPaidSwitch" />
+        </span>
+    </label>
+</div>
+
+<input type="hidden" asp-for="Status" value="true" />

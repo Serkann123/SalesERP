@@ -11,6 +11,7 @@ namespace SalesERP.Business.Concrete
             _productEntryDal = productEntryDal;
         }
 
+        IGenericDal<ProductEntry> IGenericService<ProductEntry>.GenericDal => _productEntryDal;
         public async Task TCreateAsync(ProductEntry entity)
         {
             await _productEntryDal.CreateAsync(entity);

@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.CustomerDto;
@@ -15,11 +14,13 @@ namespace SalesERP.Api.Controllers
     public class CustomerController : BaseFilterController<Customer, ResultCustomerDto>
     {
         private readonly ICustomerService _customerService;
+        private readonly SalesERPContext _context;
 
         public CustomerController(ICustomerService customerService, IMapper mapper, SalesERPContext context)
-            :base(context, mapper)
+            :base(customerService, mapper)
         {
             _customerService = customerService;
+            _context = context;
         }
 
         [HttpGet]

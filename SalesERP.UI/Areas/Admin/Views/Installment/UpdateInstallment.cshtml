@@ -1,0 +1,56 @@
+﻿@model UpdateInstallmentDto
+
+@{
+    ViewData["Title"] = "Taksiti Düzenle";
+}
+
+<div class="entity-form-group">
+    <label asp-for="InvoiceId" class="entity-form-label">İlişkili Fatura</label>
+    <select asp-for="InvoiceId" asp-items="ViewBag.Invoices" class="entity-form-input" disabled>
+    </select>
+    <input type="hidden" asp-for="InvoiceId" />
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="InstallmentNumber" class="entity-form-label">Taksit Numarası</label>
+    <input asp-for="InstallmentNumber" type="number" class="entity-form-input" />
+    <span asp-validation-for="InstallmentNumber" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Amount" class="entity-form-label">Taksit Tutarı</label>
+    <input asp-for="Amount" type="number" step="0.01" class="entity-form-input" />
+    <span asp-validation-for="Amount" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="DueDate" class="entity-form-label">Vade Tarihi</label>
+    <input asp-for="DueDate" type="date" class="entity-form-input" />
+    <span asp-validation-for="DueDate" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label class="entity-form-label d-block">Ödeme Durumu</label>
+    <label for="isPaidSwitch" class="entity-switch-card" style="user-select: none;">
+        <span class="me-3">
+            <h6 class="mb-0 fw-bold" style="font-size:13px">Ödeme Durumu</h6>
+            <small class="text-muted" style="font-size:12px">Taksit ödendiyse aktif hale getirin.</small>
+        </span>
+        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
+            <input asp-for="IsPaid" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="isPaidSwitch" />
+        </span>
+    </label>
+</div>
+
+<div class="entity-form-group">
+    <label class="entity-form-label d-block">Kayıt Durumu</label>
+    <label for="statusSwitch" class="entity-switch-card" style="user-select: none;">
+        <span class="me-3">
+            <h6 class="mb-0 fw-bold" style="font-size:13px">Taksit Aktiflik Durumu</h6>
+            <small class="text-muted" style="font-size:12px">Sistem genelindeki görünürlük durumu.</small>
+        </span>
+        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
+            <input asp-for="Status" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="statusSwitch" />
+        </span>
+    </label>
+</div>

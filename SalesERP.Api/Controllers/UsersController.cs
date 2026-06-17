@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Api.Extensions;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.UserDto;
 using SalesERP.Entity.Concrete;
@@ -15,10 +14,15 @@ namespace SalesERP.Api.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
 
-        public UsersController(IMapper mapper, SalesERPContext context, UserManager<AppUser> userManager)
-            : base(context, mapper)
+        public UsersController(IMapper mapper, UserManager<AppUser> userManager)
+            : base(mapper)
         {
             _userManager = userManager;
+        }
+
+        protected override IQueryable<AppUser> GetQuery()
+        {
+            return _userManager.Users.AsQueryable();
         }
 
         public override async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)

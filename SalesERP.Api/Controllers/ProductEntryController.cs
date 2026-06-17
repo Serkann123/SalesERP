@@ -13,8 +13,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IProductEntryService _productEntryService;
 
-        public ProductEntryController(IProductEntryService productEntryService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public ProductEntryController(IProductEntryService productEntryService, IMapper mapper)
+            : base(productEntryService, mapper)
         {
             _productEntryService = productEntryService;
         }

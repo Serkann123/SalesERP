@@ -19,7 +19,7 @@
         <div class="filter-sep-custom"></div>
 
         <div style="min-width: 180px;">
-            <select asp-for="City" id="cityFilter" class="form-select rounded-3" onchange="cityChanged()" style="height: 44px; font-size: 13.5px; cursor: pointer;">
+            <select asp-for="City" id="cityFilter" class="form-select rounded-3" style="height: 44px; font-size: 13.5px; cursor: pointer;">
                 <option value="">Tüm şehirler</option>
             </select>
         </div>
@@ -38,46 +38,18 @@
 </div>
 </div>
 
+<script src="~/AdminUI/js/city-district.js"></script>
+
 <script>
-    let citiesData = [];
-
-    document.addEventListener('DOMContentLoaded', async function () {
-        const response = await fetch('/FieldSales/Customer/GetCities');
-        citiesData = await response.json();
-
-        const cityFilter = document.getElementById('cityFilter');
-        const currentCity = '@Model?.City';
-        const currentDistrict = '@Model?.District';
-        citiesData.forEach(city => {
-            const option = document.createElement('option');
-            option.value = city.name;
-            option.textContent = city.name;
-            if (city.name === currentCity) option.selected = true;
-            cityFilter.appendChild(option);
-        });
-        if (currentCity) {
-            fillDistricts(currentCity, currentDistrict);
-        }
+    document.addEventListener("DOMContentLoaded", function () {
+        initCityDistrict(
+            "#cityFilter",
+            "#districtFilter",
+            "/FieldSales/Customer/GetCities",
+            "@Model?.City",
+            "@Model?.District"
+        );
     });
-
-    function fillDistricts(cityName, selectedDistrict = '') {
-        const districtFilter = document.getElementById('districtFilter');
-        districtFilter.innerHTML = '<option value="">Tüm ilçeler</option>';
-        const city = citiesData.find(c => c.name === cityName);
-        if (!city) return;
-        city.districts.forEach(district => {
-            const option = document.createElement('option');
-            option.value = district.name;
-            option.textContent = district.name;
-            if (district.name === selectedDistrict) option.selected = true;
-            districtFilter.appendChild(option);
-        });
-    }
-
-    function cityChanged() {
-        const cityName = document.getElementById('cityFilter').value;
-        fillDistricts(cityName);
-    }
 
     function clearFilters() {
         document.getElementById("searchInput").value = "";

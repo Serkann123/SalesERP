@@ -13,8 +13,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IOrderDetailService _orderDetailService;
 
-        public OrderDetailController(IOrderDetailService orderDetailService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public OrderDetailController(IOrderDetailService orderDetailService, IMapper mapper)
+            : base(orderDetailService, mapper)
         {
             _orderDetailService = orderDetailService;
         }

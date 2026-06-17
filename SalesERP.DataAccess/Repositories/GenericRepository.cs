@@ -2,6 +2,7 @@
 using SalesERP.Business.Abstract;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Abstract;
+using System.Linq.Expressions;
 
 namespace SalesERP.DataAccess.Repositories
 {
@@ -46,6 +47,31 @@ namespace SalesERP.DataAccess.Repositories
         {
             _dbSet.Update(entity);
             await _context.SaveChangesAsync();
+        }
+
+        public IQueryable<T> GetQueryable(params Expression<Func<T, object>>[] includes)
+        {
+            IQueryable<T> query = _context.Set<T>().AsQueryable();
+
+            // Dışarıdan gönderilen ne kadar Include varsa sorguya ekliyoruz
+            if (includes != null)
+            {
+                foreach (var include in includes)
+                {
+                    query = query.Include(include);
+                }
+            }
+
+            // PrimaryKey bulma ve sıralama işini yapıyoruz.
+            var primaryKey = _context.Model.FindEntityType(typeof(T))
+                                ?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
+
+            if (primaryKey != null)
+            {
+                query = query.OrderBy(e => EF.Property<object>(e, primaryKey));
+            }
+
+            return query;
         }
     }
 }

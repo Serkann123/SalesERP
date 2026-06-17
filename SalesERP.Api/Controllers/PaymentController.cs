@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.PaymentDto;
 using SalesERP.Entity.Concrete;
 
@@ -13,8 +12,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IPaymentService _paymentService;
 
-        public PaymentController(IPaymentService paymentService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public PaymentController(IPaymentService paymentService, IMapper mapper)
+            : base(paymentService, mapper)
         {
             _paymentService = paymentService;
         }

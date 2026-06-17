@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.StockMovementDto;
 using SalesERP.Entity.Concrete;
 
@@ -13,8 +12,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IStockMovementService _stockMovementService;
 
-        public StockMovementController(IStockMovementService stockMovementService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public StockMovementController(IStockMovementService stockMovementService, IMapper mapper)
+            : base(stockMovementService, mapper)
         {
             _stockMovementService = stockMovementService;
         }

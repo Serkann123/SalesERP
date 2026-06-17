@@ -11,6 +11,7 @@ namespace SalesERP.Business.Concrete
             _paymentDal = paymentDal;
         }
 
+        IGenericDal<Payment> IGenericService<Payment>.GenericDal => _paymentDal;
         public async Task TCreateAsync(Payment entity)
         {
             await _paymentDal.CreateAsync(entity);

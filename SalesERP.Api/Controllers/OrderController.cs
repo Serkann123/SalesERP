@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.OrderDto;
 using SalesERP.Entity.Concrete;
 
@@ -13,8 +12,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IOrderService _orderService;
 
-        public OrderController(IOrderService orderService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public OrderController(IOrderService orderService, IMapper mapper)
+            : base(orderService, mapper)
         {
             _orderService = orderService;
         }

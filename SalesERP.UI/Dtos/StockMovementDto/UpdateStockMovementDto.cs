@@ -1,7 +1,10 @@
+using SalesERP.UI.WebHelpers;
+
 namespace SalesERP.UI.Dtos.StockMovementDto
 {
     public class UpdateStockMovementDto
     {
+        [FromHashids]
         public int StockMovementId { get; set; }
         public int ProductId { get; set; }
         public string MovementType { get; set; }

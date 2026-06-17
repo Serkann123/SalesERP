@@ -1,0 +1,12 @@
+﻿@model IPagedList<ResultInstallmentDto>
+
+@{
+    ViewData["Title"] = "Taksitler";
+}
+
+@await Component.InvokeAsync("TableWrapper", new TableWrapperViewModel
+{
+    TableModel = Model,
+    HeaderConfig = ViewBag.headerConfing,
+    TablePartialName = "_InstallmentTable"
+})

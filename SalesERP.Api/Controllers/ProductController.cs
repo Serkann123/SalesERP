@@ -1,8 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.ProductDto;
 using SalesERP.Entity.Concrete;
@@ -15,8 +13,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IProductService _productService;
 
-        public ProductController(IProductService productService, SalesERPContext context, IMapper mapper)
-          : base(context, mapper)
+        public ProductController(IProductService productService, IMapper mapper)
+          : base(productService, mapper)
         {
             _productService = productService;
         }
@@ -57,23 +55,15 @@ namespace SalesERP.Api.Controllers
             return Ok(_mapper.Map<GetProductDto>(value));
         }
 
-        [HttpGet("WithCategory")]
-        public async Task<IActionResult> GetProductsWithCategory()
-        {
-            var values = await _productService.TGetProductsWithCategoryAsync();
-            return Ok(_mapper.Map<List<ResultProductsWithCategory>>(values));
-        }
-
         protected override IQueryable<Product> GetQuery()
         {
-            var orderQuery = base.GetQuery();
-            return orderQuery.Include(x => x.Category);
+            return _productService.TGetQueryable(x => x.Category);
         }
 
         [HttpGet("FieldSalesCatalogGetFiltered")]
         public async Task<IActionResult> FieldSalesCatalogGetFiltered([FromQuery] FieldSalesCatalogFilterRequestDto filterDto)
         {
-            var query = _context.Products.Include(x => x.Category).AsQueryable();
+            var query = _productService.TGetProductsQueryWithCategory();
 
             if (filterDto.CategoryId.HasValue)
             {

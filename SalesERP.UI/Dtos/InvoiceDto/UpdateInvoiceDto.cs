@@ -1,7 +1,10 @@
+using SalesERP.UI.WebHelpers;
+
 namespace SalesERP.UI.Dtos.InvoiceDto
 {
     public class UpdateInvoiceDto
     {
+        [FromHashids]
         public int InvoiceId { get; set; }
         public int OrderId { get; set; }
         public string InvoiceNumber { get; set; }

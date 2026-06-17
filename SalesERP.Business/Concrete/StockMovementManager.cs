@@ -11,6 +11,7 @@ namespace SalesERP.Business.Concrete
             _stockMovementDal = stockMovementDal;
         }
 
+        IGenericDal<StockMovement> IGenericService<StockMovement>.GenericDal => _stockMovementDal;
         public async Task TCreateAsync(StockMovement entity)
         {
             await _stockMovementDal.CreateAsync(entity);

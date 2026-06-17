@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.CategoryDto;
 using SalesERP.Entity.Concrete;
 
@@ -13,7 +12,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly ICategoryService _categoryService;
 
-        public CategoryController(ICategoryService categoryService, IMapper mapper, SalesERPContext context) : base(context, mapper)
+        public CategoryController(ICategoryService categoryService, IMapper mapper)
+            : base(categoryService, mapper)
         {
             _categoryService = categoryService;
         }

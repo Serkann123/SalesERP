@@ -1,7 +1,10 @@
+using SalesERP.UI.WebHelpers;
+
 namespace SalesERP.UI.Dtos.OrderDto
 {
     public class UpdateOrderDto
     {
+        [FromHashids]
         public int OrderId { get; set; }
         public int CustomerId { get; set; }
         public int UserId { get; set; }

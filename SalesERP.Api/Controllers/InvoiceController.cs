@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.InvoiceDto;
 using SalesERP.Entity.Concrete;
 
@@ -13,8 +12,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IInvoiceService _invoiceService;
 
-        public InvoiceController(IInvoiceService invoiceService, IMapper mapper, SalesERPContext context) :
-            base(context, mapper)
+        public InvoiceController(IInvoiceService invoiceService, IMapper mapper) :
+            base(invoiceService, mapper)
         {
             _invoiceService = invoiceService;
         }

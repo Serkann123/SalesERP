@@ -1,7 +1,10 @@
+using SalesERP.UI.WebHelpers;
+
 namespace SalesERP.UI.Dtos.ProductEntryDto
 {
     public class UpdateProductEntryDto
     {
+        [FromHashids]
         public int ProductEntryId { get; set; }
         public int ProductId { get; set; }
         public int Quantity { get; set; }

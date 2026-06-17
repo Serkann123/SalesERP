@@ -13,8 +13,8 @@ namespace SalesERP.Api.Controllers
     {
         private readonly IInstallmentService _installmentService;
 
-        public InstallmentController(IInstallmentService installmentService, IMapper mapper, SalesERPContext context)
-            : base(context, mapper)
+        public InstallmentController(IInstallmentService installmentService, IMapper mapper)
+            : base(installmentService, mapper)
         {
             _installmentService = installmentService;
         }
@@ -53,6 +53,11 @@ namespace SalesERP.Api.Controllers
         {
             var value = await _installmentService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetInstallmentDto>(value));
+        }
+
+        protected override IQueryable<Installment> GetQuery()
+        {
+            return _installmentService.TGetQueryable(x => x.Invoice);
         }
     }
 }

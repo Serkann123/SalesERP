@@ -1,8 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SalesERP.Api.Extensions;
-using SalesERP.DataAccess.Concrete;
+using SalesERP.Business.Abstract;
 using SalesERP.DTO.FilterDto;
 using System.Linq.Expressions;
 
@@ -10,28 +9,24 @@ namespace SalesERP.Api.Controllers
 {
     public abstract class BaseFilterController<TEntity, TResultDto> : ControllerBase where TEntity : class
     {
-        protected readonly SalesERPContext _context;
+        protected readonly IGenericService<TEntity> _genericService;
         protected readonly IMapper _mapper;
 
-        protected BaseFilterController(SalesERPContext context, IMapper mapper)
+        protected BaseFilterController(IGenericService<TEntity> genericService, IMapper mapper)
         {
-            _context = context;
+            _genericService = genericService;
+            _mapper = mapper;
+        }
+
+        // Servisi Olmayan Controller'lar İçin (Users)
+        protected BaseFilterController(IMapper mapper)
+        {
             _mapper = mapper;
         }
 
         protected virtual IQueryable<TEntity> GetQuery()
         {
-            var query = _context.Set<TEntity>().AsQueryable();
-
-            var primaryKey = _context.Model
-            .FindEntityType(typeof(TEntity))?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
-
-            if (primaryKey != null)
-            {
-                query = query.OrderBy(e => EF.Property<object>(e, primaryKey));
-            }
-
-            return query;
+            return _genericService.TGetQueryable();
         }
 
         [HttpGet("Filter")]

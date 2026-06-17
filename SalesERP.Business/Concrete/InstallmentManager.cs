@@ -11,6 +11,8 @@ namespace SalesERP.Business.Concrete
             _installmentDal = installmentDal;
         }
 
+        IGenericDal<Installment> IGenericService<Installment>.GenericDal => _installmentDal;
+
         public async Task TCreateAsync(Installment entity)
         {
             await _installmentDal.CreateAsync(entity);

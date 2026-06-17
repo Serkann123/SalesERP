@@ -1,0 +1,142 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.CustomerDto;
+using SalesERP.UI.Extensions;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.Services.Interfaces.Infrastructure;
+using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.WebHelpers;
+
+namespace SalesERP.UI.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize]
+    public class CustomerController : BaseController
+    {
+        private readonly ICustomerService _customerService;
+        private readonly ILocationProvider _locationProvider;
+
+        public CustomerController(ICustomerService customerService, ILocationProvider locationProvider)
+        {
+            _customerService = customerService;
+            _locationProvider = locationProvider;
+        }
+
+        public async Task<IActionResult> Index(BaseFilterRequest req)
+        {
+            var pagedList = await _customerService.GetFilteredAsync(req);
+
+            ViewBag.CurrentRequest = req;
+
+            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            {
+                new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Müşteri Adı" },
+                new FilterColumnViewModel { PropertyName = "City", DisplayName = "Şehir" }
+            });
+
+            return ViewOrPartial("_CustomerTable", pagedList);
+        }
+
+        [Authorize(Policy = "AdminOrManager")]
+        [HttpGet]
+        public IActionResult CreateCustomer()
+        {
+            SetCreateFormConfig(_createFormConfig);
+            return View();
+        }
+
+        [Authorize(Policy = "AdminOrManager")]
+        [HttpPost]
+        public async Task<IActionResult> CreateCustomer(CreateCustomerDto createCustomerDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                SetCreateFormConfig(_createFormConfig);
+                return View(createCustomerDto);
+            }
+
+            var (result, response) = await _customerService.CreateAsync(createCustomerDto);
+
+            if (result)
+            {
+                this.AddToast("Müşteri başarıyla eklendi", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await ApplyApiErrorsAsync(response, "Müşteri eklenirken bir hata oluştu!");
+            SetCreateFormConfig(_createFormConfig);
+            return View(createCustomerDto);
+        }
+
+        [Authorize(Policy = "OnlyAdmin")]
+        [HttpPost]
+        public async Task<IActionResult> DeleteCustomer([FromHashids] int id)
+        {
+            var result = await _customerService.DeleteAsync(id);
+
+            this.AddToast(result ? "Müşteri silme işlemi başarılı" : "Müşteri silinemedi!",
+               result ? ToastType.Success : ToastType.Error);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [Authorize(Policy = "AdminOrManager")]
+        [HttpGet]
+        public async Task<IActionResult> UpdateCustomer([FromHashids] int id)
+        {
+            var value = await _customerService.GetByIdAsync(id);
+
+            if (value == null)
+                return RedirectToAction(nameof(Index));
+
+            SetUpdateFormConfig(UpdateFormConfig(value.CustomerId));
+            return View(value);
+        }
+
+        [Authorize(Policy = "AdminOrManager")]
+        [HttpPost]
+        public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                SetUpdateFormConfig(UpdateFormConfig(updateCustomerDto.CustomerId));
+                return View(updateCustomerDto);
+            }
+
+            var (result, response) = await _customerService.UpdateAsync(updateCustomerDto);
+
+            if (result)
+            {
+                this.AddToast("Müşteri bilgileri güncellendi.", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
+            SetUpdateFormConfig(UpdateFormConfig(updateCustomerDto.CustomerId));
+            return View(updateCustomerDto);
+        }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Müşteri Ekle",
+            Subtitle = "Müşteri bilgilerini girerek yeni kayıt oluşturabilirsiniz."
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Müşteri Düzenle",
+            Subtitle = "Müşteri bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "CustomerId"
+        };
+
+        [HttpGet]
+        public IActionResult GetCities()
+        {
+            var cities = _locationProvider.GetCities();
+            return Json(cities);
+        }
+    }
+}

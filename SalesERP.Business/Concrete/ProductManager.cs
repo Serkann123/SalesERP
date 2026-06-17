@@ -10,6 +10,7 @@ namespace SalesERP.Business.Concrete
         {
             _productDal = productDal;
         }
+        IGenericDal<Product> IGenericService<Product>.GenericDal => _productDal;
 
         public async Task TCreateAsync(Product entity)
         {
@@ -31,9 +32,9 @@ namespace SalesERP.Business.Concrete
             return await _productDal.GetByIdAsync(id);
         }
 
-        public async Task<List<Product>> TGetProductsWithCategoryAsync()
+        public IQueryable<Product> TGetProductsQueryWithCategory()
         {
-            return await _productDal.GetProductsWithCategoryAsync();
+            return _productDal.GetProductsQueryWithCategory();
         }
 
         public async Task TUpdateAsync(Product entity)

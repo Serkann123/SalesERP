@@ -11,6 +11,7 @@ namespace SalesERP.Business.Concrete
             _orderDal = orderDal;
         }
 
+        IGenericDal<Order> IGenericService<Order>.GenericDal => _orderDal;
         public async Task TCreateAsync(Order entity)
         {
             await _orderDal.CreateAsync(entity);

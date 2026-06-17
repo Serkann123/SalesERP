@@ -15,9 +15,9 @@ namespace SalesERP.DataAccess.EntityFramework
             _context = context;
         }
 
-        public async Task<List<Product>> GetProductsWithCategoryAsync()
+        public IQueryable<Product> GetProductsQueryWithCategory()
         {
-            return await _context.Products.Include(x => x.Category).OrderBy(x => x.ProductId).ToListAsync();
+            return _context.Products.Include(x => x.Category).AsQueryable();
         }
     }
 }

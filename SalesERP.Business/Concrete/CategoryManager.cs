@@ -10,6 +10,9 @@ namespace SalesERP.Business.Concrete
         {
             _categoryDal = categoryDal;
         }
+
+        IGenericDal<Category> IGenericService<Category>.GenericDal => _categoryDal;
+
         public async Task TCreateAsync(Category entity)
         {
             await _categoryDal.CreateAsync(entity);

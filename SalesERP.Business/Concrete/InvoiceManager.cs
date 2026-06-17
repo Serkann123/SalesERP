@@ -10,6 +10,7 @@ namespace SalesERP.Business.Concrete
         {
             _invoiceDal = invoiceDal;
         }
+        IGenericDal<Invoice> IGenericService<Invoice>.GenericDal => _invoiceDal;
 
         public async Task TCreateAsync(Invoice entity)
         {

@@ -1,4 +1,5 @@
 using SalesERP.Business.Abstract;
+using SalesERP.DataAccess.EntityFramework;
 using SalesERP.Entity.Concrete;
 
 namespace SalesERP.Business.Concrete
@@ -10,6 +11,8 @@ namespace SalesERP.Business.Concrete
         {
             _customerDal = customerDal;
         }
+
+        IGenericDal<Customer> IGenericService<Customer>.GenericDal => _customerDal;
 
         public async Task TCreateAsync(Customer entity)
         {
