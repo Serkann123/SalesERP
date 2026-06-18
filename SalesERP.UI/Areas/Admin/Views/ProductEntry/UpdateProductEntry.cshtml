@@ -1,0 +1,49 @@
+@model UpdateProductEntryDto
+
+@{
+    ViewData["Title"] = "Stok Kabul Düzenle";
+}
+
+<div class="entity-form-group">
+    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
+    <select asp-for="ProductId" asp-items="ViewBag.Products" class="entity-form-input" disabled>
+    </select>
+    <input type="hidden" asp-for="ProductId" />
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="SupplierName" class="entity-form-label">Tedarikçi Adý</label>
+    <input asp-for="SupplierName" class="entity-form-input" />
+    <span asp-validation-for="SupplierName" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Quantity" class="entity-form-label">Miktar</label>
+    <input asp-for="Quantity" type="number" class="entity-form-input" />
+    <span asp-validation-for="Quantity" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="PurchasePrice" class="entity-form-label">Alýþ Fiyatý</label>
+    <input asp-for="PurchasePrice" type="number" step="0.01" class="entity-form-input" />
+    <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="EntryDate" class="entity-form-label">Giriþ Tarihi</label>
+    <input asp-for="EntryDate" type="date" class="entity-form-input" />
+    <span asp-validation-for="EntryDate" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label class="entity-form-label d-block">Durum</label>
+    <label for="statusSwitch" class="entity-switch-card" style="user-select: none;">
+        <span class="me-3">
+            <h6 class="mb-0 fw-bold" style="font-size:13px">Stok Kabul Durumu</h6>
+            <small class="text-muted" style="font-size:12px">Kaydýn sistem genelindeki görünürlük durumunu ayarlar.</small>
+        </span>
+        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
+            <input asp-for="Status" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="statusSwitch" />
+        </span>
+    </label>
+</div>

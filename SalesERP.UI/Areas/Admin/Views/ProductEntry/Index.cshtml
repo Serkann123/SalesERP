@@ -1,0 +1,12 @@
+@model IPagedList<ResultProductEntryDto>
+
+@{
+    ViewData["Title"] = "Stok Kabul";
+}
+
+@await Component.InvokeAsync("TableWrapper", new TableWrapperViewModel
+{
+    TableModel = Model,
+    HeaderConfig = ViewBag.headerConfing,
+    TablePartialName = "_ProductEntryTable"
+})

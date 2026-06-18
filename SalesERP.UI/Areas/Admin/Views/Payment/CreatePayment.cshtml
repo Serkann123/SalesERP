@@ -1,0 +1,47 @@
+@model CreatePaymentDto
+
+@{
+    ViewData["Title"] = "Ödeme Ekle";
+}
+
+<div class="entity-form-group">
+    <label asp-for="InvoiceId" class="entity-form-label">Ýliþkili Fatura</label>
+    <select asp-for="InvoiceId" asp-items="ViewBag.Invoices" data-placeholder="Fatura Seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
+    </select>
+    <span asp-validation-for="InvoiceId" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="PaymentDate" class="entity-form-label">Ödeme Tarihi</label>
+    <input asp-for="PaymentDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="PaymentDate" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Amount" class="entity-form-label">Tutar</label>
+    <input asp-for="Amount" type="number" step="0.01" class="entity-form-input" />
+    <span asp-validation-for="Amount" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="PaymentType" class="entity-form-label">Ödeme Türü</label>
+    <select asp-for="PaymentType" class="entity-form-input">
+        <option value="">Seçiniz</option>
+        <option value="Nakit">Nakit</option>
+        <option value="Kredi Kartý">Kredi Kartý</option>
+        <option value="Banka Transferi">Banka Transferi</option>
+        <option value="Çek">Çek</option>
+        <option value="Senet">Senet</option>
+    </select>
+    <span asp-validation-for="PaymentType" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Description" class="entity-form-label">Açýklama</label>
+    <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<input type="hidden" asp-for="Status" value="true" />

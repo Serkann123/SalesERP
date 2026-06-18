@@ -13,5 +13,6 @@ namespace SalesERP.UI.Dtos.InvoiceDto
         public decimal TaxAmount { get; set; }
         public decimal NetAmount { get; set; }
         public string InvoiceStatus { get; set; }
+        public bool Status { get; set; }
     }
 }

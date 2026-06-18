@@ -3,7 +3,7 @@ using SalesERP.UI.Services.Interfaces.Infrastructure;
 
 namespace SalesERP.UI.Services.Interfaces.Business
 {
-    public interface IOrderService : IFilteredService<ResultOrderDto>
+    public interface IOrderService : IFilteredService<ResultOrderWithCustomerDto>
     {
         Task<List<ResultOrderDto>> GetAllAsync();
         Task<UpdateOrderDto?> GetByIdAsync(int id);

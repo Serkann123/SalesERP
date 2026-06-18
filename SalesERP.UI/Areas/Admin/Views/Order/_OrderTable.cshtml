@@ -1,0 +1,61 @@
+@model IPagedList<ResultOrderWithCustomerDto>
+
+<table class="entity-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Müþteri</th>
+            <th>Sipariþ Tarihi</th>
+            <th>Toplam Tutar</th>
+            <th>Sipariþ Durumu</th>
+            <th>Teslimat Adresi</th>
+            <th class="text-end">Ýþlemler</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight:600; color:var(--entity-muted)">@item.OrderId</td>
+                    <td>
+                        <div class="entity-info">
+                            <div class="entity-name">@item.CustomerName</div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.OrderDate.ToShortDateString()</span>
+                    </td>
+                    <td>
+                        <strong>@item.TotalAmount.ToString("N2") ?</strong>
+                    </td>
+                    <td>
+                        @{
+                            var badgeClass = item.OrderStatus switch
+                            {
+                                "Pending" => "bg-warning-subtle text-warning border border-warning-subtle",
+                                "Confirmed" => "bg-info-subtle text-info border border-info-subtle",
+                                "Shipped" => "bg-primary-subtle text-primary border border-primary-subtle",
+                                "Delivered" => "bg-success-subtle text-success border border-success-subtle",
+                                "Cancelled" => "bg-danger-subtle text-danger border border-danger-subtle",
+                                _ => "bg-secondary-subtle text-secondary border border-secondary-subtle"
+                            };
+                        }
+                        <span class="badge @badgeClass px-2 py-1">@item.OrderStatus</span>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.DeliveryAddress</span>
+                    </td>
+                    <td>
+                        @await Component.InvokeAsync("TableAction", new { id = item.OrderId })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <partial name="Tables/_EmptyTableState" model="7" />
+        }
+    </tbody>
+</table>

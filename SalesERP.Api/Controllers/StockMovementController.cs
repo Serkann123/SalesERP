@@ -53,5 +53,10 @@ namespace SalesERP.Api.Controllers
             var value = await _stockMovementService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetStockMovementDto>(value));
         }
+
+        protected override IQueryable<StockMovement> GetQuery()
+        {
+            return _stockMovementService.TGetQueryable(x => x.Product);
+        }
     }
 }

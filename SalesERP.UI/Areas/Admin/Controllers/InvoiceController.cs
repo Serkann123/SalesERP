@@ -1,0 +1,142 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.InvoiceDto;
+using SalesERP.UI.Extensions;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.WebHelpers;
+
+namespace SalesERP.UI.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize]
+    public class InvoiceController : BaseController
+    {
+        private readonly IInvoiceService _invoiceService;
+        private readonly IOrderService _orderService;
+
+        public InvoiceController(IInvoiceService invoiceService, IOrderService orderService)
+        {
+            _invoiceService = invoiceService;
+            _orderService = orderService;
+        }
+
+        public async Task<IActionResult> Index(BaseFilterRequest req)
+        {
+            var pagedList = await _invoiceService.GetFilteredAsync(req);
+
+            ViewBag.CurrentRequest = req;
+
+            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            {
+                new FilterColumnViewModel { PropertyName = "InvoiceNumber", DisplayName = "Fatura No" },
+                new FilterColumnViewModel { PropertyName = "InvoiceStatus", DisplayName = "Fatura Durumu" },
+                new FilterColumnViewModel { PropertyName = "TotalAmount", DisplayName = "Toplam Tutar" }
+            });
+
+            return ViewOrPartial("_InvoiceTable", pagedList);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateInvoice()
+        {
+            await LoadOrdersAsync();
+            SetCreateFormConfig(_createFormConfig);
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateInvoice(CreateInvoiceDto createInvoiceDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadOrdersAsync();
+                SetCreateFormConfig(_createFormConfig);
+                return View(createInvoiceDto);
+            }
+
+            var (result, response) = await _invoiceService.CreateAsync(createInvoiceDto);
+
+            if (result)
+            {
+                this.AddToast("Fatura baþarýyla eklendi", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadOrdersAsync();
+            await ApplyApiErrorsAsync(response, "Fatura eklenirken bir hata oluþtu!");
+            SetCreateFormConfig(_createFormConfig);
+            return View(createInvoiceDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteInvoice([FromHashids] int id)
+        {
+            var result = await _invoiceService.DeleteAsync(id);
+
+            this.AddToast(result ? "Fatura silme iþlemi baþarýlý" : "Fatura silinemedi!",
+                result ? ToastType.Success : ToastType.Error);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateInvoice([FromHashids] int id)
+        {
+            var value = await _invoiceService.GetByIdAsync(id);
+
+            if (value == null)
+                return RedirectToAction(nameof(Index));
+
+            await LoadOrdersAsync();
+            SetUpdateFormConfig(UpdateFormConfig(value.InvoiceId));
+            return View(value);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadOrdersAsync();
+                SetUpdateFormConfig(UpdateFormConfig(updateInvoiceDto.InvoiceId));
+                return View(updateInvoiceDto);
+            }
+
+            var (result, response) = await _invoiceService.UpdateAsync(updateInvoiceDto);
+
+            if (result)
+            {
+                this.AddToast("Fatura güncellendi.", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadOrdersAsync();
+            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            SetUpdateFormConfig(UpdateFormConfig(updateInvoiceDto.InvoiceId));
+            return View(updateInvoiceDto);
+        }
+
+        private async Task LoadOrdersAsync()
+        {
+            var orders = await _orderService.GetAllAsync();
+            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId} - {x.CustomerName}");
+        }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Fatura Ekle",
+            Subtitle = "Fatura bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Fatura Düzenle",
+            Subtitle = "Fatura bilgilerini güncelleyebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "InvoiceId"
+        };
+    }
+}

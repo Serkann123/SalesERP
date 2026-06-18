@@ -7,5 +7,6 @@ namespace SalesERP.UI.Dtos.ProductEntryDto
         public DateTime EntryDate { get; set; }
         public decimal PurchasePrice { get; set; }
         public string SupplierName { get; set; }
+        public bool Status { get; set; }
     }
 }

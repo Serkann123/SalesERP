@@ -1,0 +1,142 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.PaymentDto;
+using SalesERP.UI.Extensions;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.WebHelpers;
+
+namespace SalesERP.UI.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize]
+    public class PaymentController : BaseController
+    {
+        private readonly IPaymentService _paymentService;
+        private readonly IInvoiceService _invoiceService;
+
+        public PaymentController(IPaymentService paymentService, IInvoiceService invoiceService)
+        {
+            _paymentService = paymentService;
+            _invoiceService = invoiceService;
+        }
+
+        public async Task<IActionResult> Index(BaseFilterRequest req)
+        {
+            var pagedList = await _paymentService.GetFilteredAsync(req);
+
+            ViewBag.CurrentRequest = req;
+
+            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            {
+                new FilterColumnViewModel { PropertyName = "PaymentType", DisplayName = "Ödeme Türü" },
+                new FilterColumnViewModel { PropertyName = "Amount", DisplayName = "Tutar" },
+                new FilterColumnViewModel { PropertyName = "Description", DisplayName = "Açýklama" }
+            });
+
+            return ViewOrPartial("_PaymentTable", pagedList);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreatePayment()
+        {
+            await LoadInvoicesAsync();
+            SetCreateFormConfig(_createFormConfig);
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreatePayment(CreatePaymentDto createPaymentDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadInvoicesAsync();
+                SetCreateFormConfig(_createFormConfig);
+                return View(createPaymentDto);
+            }
+
+            var (result, response) = await _paymentService.CreateAsync(createPaymentDto);
+
+            if (result)
+            {
+                this.AddToast("Ödeme baþarýyla eklendi", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadInvoicesAsync();
+            await ApplyApiErrorsAsync(response, "Ödeme eklenirken bir hata oluþtu!");
+            SetCreateFormConfig(_createFormConfig);
+            return View(createPaymentDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeletePayment([FromHashids] int id)
+        {
+            var result = await _paymentService.DeleteAsync(id);
+
+            this.AddToast(result ? "Ödeme silme iþlemi baþarýlý" : "Ödeme silinemedi!",
+                result ? ToastType.Success : ToastType.Error);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdatePayment([FromHashids] int id)
+        {
+            var value = await _paymentService.GetByIdAsync(id);
+
+            if (value == null)
+                return RedirectToAction(nameof(Index));
+
+            await LoadInvoicesAsync();
+            SetUpdateFormConfig(UpdateFormConfig(value.PaymentId));
+            return View(value);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadInvoicesAsync();
+                SetUpdateFormConfig(UpdateFormConfig(updatePaymentDto.PaymentId));
+                return View(updatePaymentDto);
+            }
+
+            var (result, response) = await _paymentService.UpdateAsync(updatePaymentDto);
+
+            if (result)
+            {
+                this.AddToast("Ödeme güncellendi.", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadInvoicesAsync();
+            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            SetUpdateFormConfig(UpdateFormConfig(updatePaymentDto.PaymentId));
+            return View(updatePaymentDto);
+        }
+
+        private async Task LoadInvoicesAsync()
+        {
+            var invoices = await _invoiceService.GetAllAsync();
+            ViewBag.Invoices = invoices.ToSelectList(x => x.InvoiceId, x => $"{x.InvoiceNumber} ({x.TotalAmount:N2} ?)");
+        }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Ödeme Ekle",
+            Subtitle = "Ödeme bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Ödeme Düzenle",
+            Subtitle = "Ödeme bilgilerini güncelleyebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "PaymentId"
+        };
+    }
+}

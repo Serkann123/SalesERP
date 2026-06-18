@@ -1,0 +1,143 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Dtos.ProductDto;
+using SalesERP.UI.Dtos.StockMovementDto;
+using SalesERP.UI.Extensions;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.WebHelpers;
+
+namespace SalesERP.UI.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize]
+    public class StockMovementController : BaseController
+    {
+        private readonly IStockMovementService _stockMovementService;
+        private readonly IProductService _productService;
+
+        public StockMovementController(IStockMovementService stockMovementService, IProductService productService)
+        {
+            _stockMovementService = stockMovementService;
+            _productService = productService;
+        }
+
+        public async Task<IActionResult> Index(BaseFilterRequest req)
+        {
+            var pagedList = await _stockMovementService.GetFilteredAsync(req);
+
+            ViewBag.CurrentRequest = req;
+
+            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, new List<FilterColumnViewModel>
+            {
+                new FilterColumnViewModel { PropertyName = "ProductName", DisplayName = "Ürün" },
+                new FilterColumnViewModel { PropertyName = "MovementType", DisplayName = "Hareket Türü" },
+                new FilterColumnViewModel { PropertyName = "Quantity", DisplayName = "Miktar" }
+            });
+
+            return ViewOrPartial("_StockMovementTable", pagedList);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CreateStockMovement()
+        {
+            await LoadProductsAsync();
+            SetCreateFormConfig(_createFormConfig);
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateStockMovement(CreateStockMovementDto createStockMovementDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadProductsAsync();
+                SetCreateFormConfig(_createFormConfig);
+                return View(createStockMovementDto);
+            }
+
+            var (result, response) = await _stockMovementService.CreateAsync(createStockMovementDto);
+
+            if (result)
+            {
+                this.AddToast("Stok hareketi baþarýyla eklendi", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadProductsAsync();
+            await ApplyApiErrorsAsync(response, "Stok hareketi eklenirken bir hata oluþtu!");
+            SetCreateFormConfig(_createFormConfig);
+            return View(createStockMovementDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteStockMovement([FromHashids] int id)
+        {
+            var result = await _stockMovementService.DeleteAsync(id);
+
+            this.AddToast(result ? "Stok hareketi silme iþlemi baþarýlý" : "Stok hareketi silinemedi!",
+                result ? ToastType.Success : ToastType.Error);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateStockMovement([FromHashids] int id)
+        {
+            var value = await _stockMovementService.GetByIdAsync(id);
+
+            if (value == null)
+                return RedirectToAction(nameof(Index));
+
+            await LoadProductsAsync();
+            SetUpdateFormConfig(UpdateFormConfig(value.StockMovementId));
+            return View(value);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateStockMovement(UpdateStockMovementDto updateStockMovementDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadProductsAsync();
+                SetUpdateFormConfig(UpdateFormConfig(updateStockMovementDto.StockMovementId));
+                return View(updateStockMovementDto);
+            }
+
+            var (result, response) = await _stockMovementService.UpdateAsync(updateStockMovementDto);
+
+            if (result)
+            {
+                this.AddToast("Stok hareketi güncellendi.", ToastType.Success);
+                return RedirectToAction(nameof(Index));
+            }
+
+            await LoadProductsAsync();
+            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            SetUpdateFormConfig(UpdateFormConfig(updateStockMovementDto.StockMovementId));
+            return View(updateStockMovementDto);
+        }
+
+        private async Task LoadProductsAsync()
+        {
+            var products = await _productService.GetAllAsync();
+            ViewBag.Products = products.ToSelectList(x => x.ProductId, x => x.Name);
+        }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Stok Hareketi Ekle",
+            Subtitle = "Stok hareket bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Stok Hareketi Düzenle",
+            Subtitle = "Stok hareketi bilgilerini güncelleyebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "StockMovementId"
+        };
+    }
+}

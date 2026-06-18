@@ -6,7 +6,7 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class OrderService : BaseFilterService<ResultOrderDto>, IOrderService
+    public class OrderService : BaseFilterService<ResultOrderWithCustomerDto>, IOrderService
     {
         public OrderService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Order")
         {

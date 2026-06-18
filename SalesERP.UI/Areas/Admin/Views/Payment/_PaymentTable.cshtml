@@ -1,0 +1,48 @@
+@model IPagedList<ResultPaymentDto>
+
+<table class="entity-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Fatura No</th>
+            <th>Ödeme Tarihi</th>
+            <th>Tutar</th>
+            <th>Ödeme Türü</th>
+            <th>Açýklama</th>
+            <th class="text-end">Ýþlemler</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight:600; color:var(--entity-muted)">@item.PaymentId</td>
+                    <td>
+                        <span class="entity-col-tag">#@item.InvoiceId</span>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.PaymentDate.ToShortDateString()</span>
+                    </td>
+                    <td>
+                        <strong>@item.Amount.ToString("N2") ?</strong>
+                    </td>
+                    <td>
+                        <span class="entity-col-tag">@item.PaymentType</span>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.Description</span>
+                    </td>
+                    <td>
+                        @await Component.InvokeAsync("TableAction", new { id = item.PaymentId })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <partial name="Tables/_EmptyTableState" model="7" />
+        }
+    </tbody>
+</table>

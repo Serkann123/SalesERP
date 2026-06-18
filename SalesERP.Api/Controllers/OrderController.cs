@@ -8,7 +8,7 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OrderController : BaseFilterController<Order, ResultOrderDto>
+    public class OrderController : BaseFilterController<Order, ResultOrderWithCustomerDto>
     {
         private readonly IOrderService _orderService;
 
@@ -52,6 +52,11 @@ namespace SalesERP.Api.Controllers
         {
             var value = await _orderService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetOrderDto>(value));
+        }
+
+        protected override IQueryable<Order> GetQuery()
+        {
+            return _orderService.TGetQueryable(x => x.Customer);
         }
     }
 }

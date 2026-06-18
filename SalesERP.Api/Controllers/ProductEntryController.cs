@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.ProductEntryDto;
 using SalesERP.Entity.Concrete;
 
@@ -53,6 +52,11 @@ namespace SalesERP.Api.Controllers
         {
             var value = await _productEntryService.TGetByIdAsync(id);
             return Ok(_mapper.Map<GetProductEntryDto>(value));
+        }
+
+        protected override IQueryable<ProductEntry> GetQuery()
+        {
+            return _productEntryService.TGetQueryable(x => x.Product);
         }
     }
 }

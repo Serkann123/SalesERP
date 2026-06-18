@@ -1,0 +1,50 @@
+@model IPagedList<ResultStockMovementDto>
+
+<table class="entity-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ürün</th>
+            <th>Hareket Türü</th>
+            <th>Miktar</th>
+            <th>Tarih</th>
+            <th>Açýklama</th>
+            <th class="text-end">Ýþlemler</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        @if (Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="font-weight:600; color:var(--entity-muted)">@item.StockMovementId</td>
+                    <td>
+                        <div class="entity-info">
+                            <div class="entity-name">@item.ProductName</div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="entity-col-tag">@item.MovementType</span>
+                    </td>
+                    <td>
+                        <strong>@item.Quantity adet</strong>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.Date.ToShortDateString()</span>
+                    </td>
+                    <td>
+                        <span class="text-muted small">@item.Description</span>
+                    </td>
+                    <td>
+                        @await Component.InvokeAsync("TableAction", new { id = item.StockMovementId })
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <partial name="Tables/_EmptyTableState" model="7" />
+        }
+    </tbody>
+</table>

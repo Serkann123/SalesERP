@@ -1,0 +1,40 @@
+@model CreateProductEntryDto
+
+@{
+    ViewData["Title"] = "Stok Kabul Ekle";
+}
+
+<div class="entity-form-group">
+    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
+    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="Ürün Seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
+    </select>
+    <span asp-validation-for="ProductId" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="SupplierName" class="entity-form-label">Tedarikçi Adý</label>
+    <input asp-for="SupplierName" class="entity-form-input" />
+    <span asp-validation-for="SupplierName" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="Quantity" class="entity-form-label">Miktar</label>
+    <input asp-for="Quantity" type="number" class="entity-form-input" />
+    <span asp-validation-for="Quantity" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="PurchasePrice" class="entity-form-label">Alýþ Fiyatý</label>
+    <input asp-for="PurchasePrice" type="number" step="0.01" class="entity-form-input" />
+    <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+</div>
+
+<div class="entity-form-group">
+    <label asp-for="EntryDate" class="entity-form-label">Giriþ Tarihi</label>
+    <input asp-for="EntryDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="EntryDate" class="text-danger"></span>
+</div>
+
+<input type="hidden" asp-for="Status" value="true" />
