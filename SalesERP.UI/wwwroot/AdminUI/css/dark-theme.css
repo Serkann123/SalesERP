@@ -709,3 +709,98 @@ html.dark-theme body.dark-theme {
     text-align: center !important;
     padding: 12px !important;
 }
+
+/* --------------------------------------------------------------------------
+   Order Detail Modal — mavi (dark) tema
+   -------------------------------------------------------------------------- */
+html.dark-theme .modal-backdrop.show {
+    background-color: rgba(10, 28, 56, 0.78) !important;
+}
+
+html.dark-theme .order-detail-modal .modal-content {
+    background: linear-gradient(165deg, #1a3358 0%, #152a45 45%, #122238 100%);
+    border: 1px solid rgba(28, 95, 168, 0.45);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(126, 184, 240, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+}
+
+html.dark-theme .order-detail-modal .modal-header {
+    background: linear-gradient(135deg, var(--admin-sea) 0%, var(--admin-sea-dark) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.dark-theme .order-detail-modal .modal-title {
+    color: #f8fafc;
+}
+
+html.dark-theme .order-detail-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.75;
+}
+
+    html.dark-theme .order-detail-modal .btn-close:hover {
+        opacity: 1;
+    }
+
+html.dark-theme .order-detail-modal .modal-body {
+    background: transparent;
+}
+
+html.dark-theme .order-detail-modal .modal-body p {
+    color: #cbd5e1;
+    margin-bottom: 0.55rem;
+}
+
+    html.dark-theme .order-detail-modal .modal-body p strong {
+        color: #e2e8f0;
+    }
+
+html.dark-theme .order-detail-modal .border-end {
+    border-color: rgba(28, 95, 168, 0.35) !important;
+}
+
+html.dark-theme .order-detail-modal h6.border-bottom {
+    border-color: rgba(28, 95, 168, 0.4) !important;
+}
+
+html.dark-theme .order-detail-modal .text-primary {
+    color: #7eb8f0 !important;
+}
+
+html.dark-theme .order-detail-modal .text-success {
+    color: #6ee7b7 !important;
+}
+
+html.dark-theme .order-detail-modal .text-info {
+    color: #67e8f9 !important;
+}
+
+html.dark-theme .order-detail-modal .text-muted,
+html.dark-theme .order-detail-modal .text-secondary {
+    color: #94a3b8 !important;
+}
+
+html.dark-theme .order-detail-modal__note {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(28, 95, 168, 0.3);
+}
+
+html.dark-theme .order-detail-modal .modal-footer {
+    background: rgba(15, 23, 42, 0.45);
+    border-top: 1px solid rgba(28, 95, 168, 0.3);
+}
+
+html.dark-theme .order-detail-modal .modal-footer .btn-secondary {
+    background: rgba(28, 95, 168, 0.25);
+    border-color: rgba(126, 184, 240, 0.35);
+    color: #e8f0fb;
+}
+
+    html.dark-theme .order-detail-modal .modal-footer .btn-secondary:hover {
+        background: var(--admin-sea);
+        border-color: var(--admin-sea);
+        color: #fff;
+    }

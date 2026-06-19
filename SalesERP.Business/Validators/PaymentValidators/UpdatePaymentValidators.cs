@@ -1,27 +1,22 @@
 ﻿using FluentValidation;
 using SalesERP.DTO.PaymentDto;
+using SalesERP.Shared.Validators.Payment;
 
 namespace SalesERP.Business.Validators.PaymentValidators
 {
-    public class UpdatePaymentValidators : AbstractValidator<UpdatePaymentDto>
+    public class UpdatePaymentValidators : PaymentValidatorBase<UpdatePaymentDto>
     {
         public UpdatePaymentValidators()
         {
-            RuleFor(x => x.PaymentId)
-                .NotEmpty().WithMessage("Güncellenecek ödeme ID'si belirtilmelidir.")
-                .GreaterThan(0).WithMessage("Geçersiz ödeme ID'si.");
+            AddIdRule(x => x.PaymentId);
 
-            RuleFor(x => x.InvoiceId)
-                .GreaterThan(0).WithMessage("Geçerli bir fatura ID'si belirtilmelidir.");
-
-            RuleFor(x => x.PaymentDate)
-                .NotEmpty().WithMessage("Ödeme tarihi gereklidir.");
-
-            RuleFor(x => x.Amount)
-                .GreaterThan(0).WithMessage("Ödeme tutarı 0'dan büyük olmalıdır.");
-
-            RuleFor(x => x.PaymentType)
-                .NotEmpty().WithMessage("Ödeme türü boş bırakılamaz.");
+            AddCommonRules(
+                x => x.InvoiceId,
+                x => x.PaymentDate,
+                x => x.Amount,
+                x => x.PaymentType,
+                x => x.Description
+            );
 
             RuleFor(x => x.Status)
                 .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");

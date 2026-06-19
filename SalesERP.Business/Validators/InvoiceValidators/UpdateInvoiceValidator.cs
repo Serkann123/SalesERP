@@ -1,32 +1,30 @@
 ﻿
 using FluentValidation;
 using SalesERP.DTO.InvoiceDto;
+using SalesERP.Shared.Validators.Invoice;
 
 namespace SalesERP.Business.Validators.InvoiceValidators
 {
-    public class UpdateInvoiceValidator : AbstractValidator<UpdateInvoiceDto>
+    public class UpdateInvoiceValidator : InvoiceValidatorBase<UpdateInvoiceDto>
     {
         public UpdateInvoiceValidator()
         {
-            RuleFor(x => x.InvoiceId)
-                .NotEmpty().WithMessage("Güncellenecek fatura ID'si gereklidir.")
-                .GreaterThan(0).WithMessage("Geçersiz fatura ID'si.");
+            AddIdRule(x => x.InvoiceId);
 
-            RuleFor(x => x.OrderId)
-                .GreaterThan(0).WithMessage("Geçerli bir sipariş ID'si belirtilmelidir.");
-
-            RuleFor(x => x.InvoiceNumber)
-                .NotEmpty().WithMessage("Fatura numarası boş geçilemez.")
-                .MaximumLength(20).WithMessage("Fatura numarası 20 karakteri geçemez.");
-
-            RuleFor(x => x.TotalAmount)
-                .GreaterThan(0).WithMessage("Toplam tutar 0'dan büyük olmalıdır.");
+            AddCommonRules(
+                x => x.OrderId,
+                x => x.InvoiceNumber,
+                x => x.Date,
+                x => x.TotalAmount,
+                x => x.TaxAmount,
+                x => x.NetAmount
+            );
 
             RuleFor(x => x.InvoiceStatus)
-                .NotEmpty().WithMessage("Fatura süreç durumu boş bırakılamaz.");
+                .NotNull().WithMessage("Fatura süreç durumu belirtilmelidir.");
 
             RuleFor(x => x.Status)
-                .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");
+                .NotNull().WithMessage("Sistem kayıt durumu belirtilmelidir.");
         }
     }
 }

@@ -1,35 +1,41 @@
 ﻿using FluentValidation;
+using SalesERP.Shared.Validators.Product;
 using SalesERP.UI.Dtos.ProductDto;
 
 namespace SalesERP.UI.Validators.ProductValidator
 {
-    public class UpdateProductValidator : AbstractValidator<UpdateProductDto>
+    public class UpdateProductValidator : ProductValidatorBase<UpdateProductDto>
     {
         public UpdateProductValidator()
         {
-            RuleFor(x => x.ProductId)
-               .GreaterThan(0).WithMessage("Geçerli bir Id giriniz");
+            AddIdRule(x => x.ProductId);
 
-            RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Ürün adı boş olamaz.")
-            .MaximumLength(150).WithMessage("Ürün adı en fazla 150 karakter olabilir.");
+            AddCommonRules(
+                x => x.Name,
+                x => x.Price,
+                x => x.ImageUrl,
+                x => x.CategoryId,
+                x => x.StockQuantity,
+                x => x.Description
+            );
 
-            RuleFor(x => x.Price)
-                .GreaterThan(0).WithMessage("Fiyat 0'dan büyük olmalıdır.");
+            AddImageFileRules();
+        }
 
+        private void AddImageFileRules()
+        {
             RuleFor(x => x.ImageFile)
-              .Must(file =>
-              {
-                  if (file == null)
-                      return true;
+                .Must(file =>
+                {
+                    if (file == null)
+                        return true;
 
-                  var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                    var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+                    var extension = Path.GetExtension(file.FileName).ToLower();
 
-                  var extension = Path.GetExtension(file.FileName).ToLower();
-
-                  return allowedExtensions.Contains(extension);
-              })
-              .WithMessage("Sadece .jpg, .jpeg, .png, .webp formatları desteklenir.");
+                    return allowedExtensions.Contains(extension);
+                })
+                .WithMessage("Sadece .jpg, .jpeg, .png, .webp formatları desteklenir.");
 
             RuleFor(x => x.ImageFile)
                 .Must(file =>
@@ -40,16 +46,6 @@ namespace SalesERP.UI.Validators.ProductValidator
                     return file.Length <= 10 * 1024 * 1024;
                 })
                 .WithMessage("Dosya boyutu en fazla 10 MB olabilir.");
-
-            RuleFor(x => x.CategoryId)
-                    .GreaterThan(0).WithMessage("Kategori seçmek zorunludur.");
-
-            RuleFor(x => x.StockQuantity)
-                .GreaterThanOrEqualTo(0).WithMessage("Stok miktarı negatif olamaz.");
-
-            RuleFor(x => x.Description)
-                .NotEmpty().WithMessage("Açıklama boş olamaz.")
-                .MaximumLength(500).WithMessage("Açıklama en fazla 500 karakter olabilir.");
         }
     }
 }

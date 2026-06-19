@@ -1,16 +1,25 @@
-@model IPagedList<ResultInvoiceDto>
+﻿@model IPagedList<ResultInvoiceDto>
+
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
 
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
             <th>Fatura No</th>
+            <th>Müşteri</th>
             <th>Tarih</th>
             <th>Toplam Tutar</th>
             <th>KDV</th>
             <th>Net Tutar</th>
+            <th>Kullanıcı</th>
             <th>Fatura Durumu</th>
-            <th class="text-end">��lemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">İşlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -25,17 +34,24 @@
                             <div class="entity-name">@item.InvoiceNumber</div>
                         </div>
                     </td>
+                   
+                    <td>
+                        <span class="text-muted small">@item.CustomerName</span>
+                    </td>
                     <td>
                         <span class="text-muted small">@item.Date.ToShortDateString()</span>
                     </td>
                     <td>
-                        <strong>@item.TotalAmount.ToString("N2") ?</strong>
+                        <strong>@item.TotalAmount.ToString("N2") ₺</strong>
                     </td>
                     <td>
-                        <span class="text-muted small">@item.TaxAmount.ToString("N2") ?</span>
+                        <span class="text-muted small">@item.TaxAmount.ToString("N2") ₺</span>
                     </td>
                     <td>
-                        <strong>@item.NetAmount.ToString("N2") ?</strong>
+                        <strong>@item.NetAmount.ToString("N2") ₺</strong>
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-dark border">@item.UserName</span>
                     </td>
                     <td>
                         @{
@@ -49,15 +65,18 @@
                         }
                         <span class="badge @badgeClass px-2 py-1">@item.InvoiceStatus</span>
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.InvoiceId })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td>
+                            @await Component.InvokeAsync("TableAction", new { id = item.InvoiceId })
+                        </td>
+                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="8" />
+            <partial name="Tables/_EmptyTableState" model="11" />
         }
     </tbody>
 </table>

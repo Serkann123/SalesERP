@@ -1,32 +1,20 @@
-﻿@model UpdateCategoryDto
+@model UpdateCategoryDto
 
 @{
-    ViewData["Title"] = "Kategoriyi Düzenle";
+    ViewData["Title"] = "Kategoriyi D�zenle";
 }
 
+
 <div class="entity-form-group">
-    <label asp-for="Name" class="entity-form-label">Kategori Adı</label>
+    <label asp-for="Name" class="entity-form-label">Kategori Ad�</label>
     <input asp-for="Name" class="entity-form-input" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Description" class="entity-form-label">Açıklama</label>
+    <label asp-for="Description" class="entity-form-label">A��klama</label>
     <textarea asp-for="Description" class="entity-form-input" rows="4"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
 
-<div class="entity-form-group">
-    <label class="entity-form-label d-block">Durum</label>
-
-    <label for="statusSwitch" class="entity-switch-card" style="user-select: none;">
-        <span class="me-3">
-            <h6 class="mb-0 fw-bold" style="font-size:13px">Kategori Durumu</h6>
-            <small class="text-muted" style="font-size:12px">Listelerde görünürlük durumunu ayarlar.</small>
-        </span>
-
-        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
-            <input asp-for="Status" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="statusSwitch" />
-        </span>
-    </label>
-</div>
+@await Component.InvokeAsync("StatusSwitch", Model.Status)

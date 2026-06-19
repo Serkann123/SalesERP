@@ -1,26 +1,20 @@
 ﻿using FluentValidation;
 using SalesERP.DTO.StockMovementDto;
+using SalesERP.Shared.Validators.StockMovement;
 
 namespace SalesERP.Business.Validators.StockMovementValidators
 {
-    public class CreateStockMovementValidator : AbstractValidator<CreateStockMovementDto>
+    public class CreateStockMovementValidator : StockMovementValidatorBase<CreateStockMovementDto>
     {
         public CreateStockMovementValidator()
         {
-            RuleFor(x => x.ProductId)
-                .GreaterThan(0).WithMessage("Hangi ürünün hareket göreceği belirtilmelidir.");
-
-            RuleFor(x => x.MovementType)
-                .NotEmpty().WithMessage("Hareket türü boş geçilemez.");
-
-            RuleFor(x => x.Quantity)
-                .GreaterThan(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
-
-            RuleFor(x => x.Date)
-                .NotEmpty().WithMessage("Hareket tarihi boş geçilemez.");
-
-            RuleFor(x => x.Description)
-                .MaximumLength(250).WithMessage("Açıklama en fazla 250 karakter olabilir.");
+            AddCommonRules(
+                x => x.ProductId,
+                x => x.MovementType,
+                x => x.Quantity,
+                x => x.Date,
+                x => x.Description
+            );
 
             RuleFor(x => x.Status)
                 .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");

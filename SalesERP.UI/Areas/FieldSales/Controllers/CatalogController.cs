@@ -42,7 +42,7 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
         [HttpGet]
         public async Task<IActionResult> AutocompleteSearch(string query)
         {
-            return await HandleAutocompleteAsync<FieldSalesCatalogFilterRequestDto, ResultProductsWithCategory, CatalogAutocompleteDataViewModel>(
+            return await HandleAutocompleteAsync<FieldSalesCatalogFilterRequestDto, ResultProductDto, CatalogAutocompleteDataViewModel>(
                 query,
                 getFilteredDataFunc: async (req) => await _productService.FieldSalesCatalogGetFiltered(req),
                 mapValueFunc: (item) => item.Name,
@@ -51,6 +51,12 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
                     Price = item.Price
                 }
             );
+        }
+
+        [HttpGet]
+        public IActionResult DetailModal(int id)
+        {
+            return ViewComponent("CatalogDetailModal", new { productId = id });
         }
     }
 }

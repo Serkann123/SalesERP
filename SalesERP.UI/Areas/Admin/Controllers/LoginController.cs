@@ -40,15 +40,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
                 if (user != null)
                 {
-                    if (await _userManager.IsInRoleAsync(user, "Admin"))
-                    {
-                        return RedirectToAction("Index", "Category", new { area = "Admin" });
-                    }
-
                     if (await _userManager.IsInRoleAsync(user, "SalesRepresentative"))
                     {
                         return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
                     }
+
+                    return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
                 }
             }
 

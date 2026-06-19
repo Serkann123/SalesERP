@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.UserDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -53,12 +54,13 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, new List<FilterColumnViewModel>
-        {
-            new FilterColumnViewModel { PropertyName = "UserName", DisplayName = "Kullanıcı Adı" },
-            new FilterColumnViewModel { PropertyName = "Email", DisplayName = "E-Posta" },
-            new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Ad" }
-        });
+            var columnList = new FilterColumnBuilder<AppUser>()
+              .Add(x => x.UserName, "Kullanıcı Adı")
+              .Add(x => x.Email, "E-Posta")
+              .Add(x => x.Name, "Ad")
+              .Columns;
+
+            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, columnList);
 
             return ViewOrPartial("_UserTable", pagedList);
         }

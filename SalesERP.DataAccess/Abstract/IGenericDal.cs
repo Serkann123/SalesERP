@@ -1,9 +1,10 @@
 ﻿
+using SalesERP.Entity.Abstract;
 using System.Linq.Expressions;
 
 namespace SalesERP.Business.Abstract
 {
-    public interface IGenericDal<T> where T : class
+    public interface IGenericDal<T> where T : class, IDeletable
     {
         Task<List<T>> GetAllAsync();
         Task<T> GetByIdAsync(int id);

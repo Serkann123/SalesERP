@@ -8,8 +8,7 @@ namespace SalesERP.Api.Mappings
     {
         public StockMovementMapping()
         {
-            CreateMap<StockMovement, ResultStockMovementDto>()
-                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.Name));
+            CreateMap<StockMovement, ResultStockMovementDto>().ReverseMap();
             CreateMap<StockMovement, GetStockMovementDto>().ReverseMap();
             CreateMap<StockMovement, CreateStockMovementDto>().ReverseMap();
             CreateMap<StockMovement, UpdateStockMovementDto>().ReverseMap();

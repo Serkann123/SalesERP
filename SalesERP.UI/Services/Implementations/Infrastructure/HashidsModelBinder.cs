@@ -38,7 +38,7 @@ namespace SalesERP.UI.Services.Implementations.Infrastructure
             }
             else
             {
-                bindingContext.ModelState.TryAddModelError(bindingContext.ModelName, "Geçersiz ID formatı.");
+                bindingContext.Result = ModelBindingResult.Success(0);
             }
 
             return Task.CompletedTask;

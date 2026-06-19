@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Areas.Admin.Controllers;
 using SalesERP.UI.Dtos.RoleDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -27,11 +28,12 @@ public class RolesController : BaseController
 
         ViewBag.CurrentRequest = req;
 
-        SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.Count, new List<FilterColumnViewModel>
-        {
-            new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Rol Adı" },
-            new FilterColumnViewModel { PropertyName = "Description", DisplayName = "Açıklama" }
-        });
+        var columnList = new FilterColumnBuilder<AppRole>()
+        .Add(x => x.Name, "Rol Adı")
+        .Add(x => x.Description, "Açıklama")
+        .Columns;
+
+        SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.Count, columnList);
 
         return ViewOrPartial("_RoleTable", pagedList);
     }

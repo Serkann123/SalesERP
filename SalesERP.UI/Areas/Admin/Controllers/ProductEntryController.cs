@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.Dtos.ProductDto;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.ProductEntryDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -30,16 +30,18 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "ProductName", DisplayName = "Ürün" },
-                new FilterColumnViewModel { PropertyName = "SupplierName", DisplayName = "Tedarikçi" },
-                new FilterColumnViewModel { PropertyName = "Quantity", DisplayName = "Miktar" }
-            });
+            var columns = new FilterColumnBuilder<ProductEntry>()
+                .Add(x => x.Product.Name, "Ürün")
+                .Add(x => x.SupplierName, "Tedarikçi")
+                .Add(x => x.Quantity, "Miktar")
+                .Columns;
+
+            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_ProductEntryTable", pagedList);
         }
 
+        [Authorize(Policy = "ProductEntry.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateProductEntry()
         {
@@ -48,6 +50,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "ProductEntry.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateProductEntry(CreateProductEntryDto createProductEntryDto)
         {
@@ -72,6 +75,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createProductEntryDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteProductEntry([FromHashids] int id)
         {
@@ -83,6 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "ProductEntry.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateProductEntry([FromHashids] int id)
         {
@@ -96,6 +101,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "ProductEntry.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateProductEntry(UpdateProductEntryDto updateProductEntryDto)
         {

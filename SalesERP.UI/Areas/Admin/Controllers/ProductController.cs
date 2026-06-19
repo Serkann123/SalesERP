@@ -1,13 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Areas.Admin.Controllers;
 using SalesERP.UI.Dtos.ProductDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -35,16 +36,18 @@ public class ProductController : BaseController
 
         ViewBag.CurrentRequest = req;
 
-        SetTableHeader("Ürün Listesi", "Ürün Ekle", pagedList.Count, new List<FilterColumnViewModel>
-        {
-            new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Ürün Adı" },
-            new FilterColumnViewModel { PropertyName = "Price", DisplayName = "Fiyatı" },
-            new FilterColumnViewModel { PropertyName = "Description", DisplayName = "Açıklama" }
-        });
+        var columns = new FilterColumnBuilder<Product>()
+            .Add(x => x.Name, "Ürün Adı")
+            .Add(x => x.Price, "Fiyatı")
+            .Add(x => x.Description, "Açıklama")
+            .Columns;
+
+        SetTableHeader("Ürün Listesi", "Ürün Ekle", pagedList.Count, columns);
 
         return ViewOrPartial("_ProductTable", pagedList);
     }
 
+    [Authorize(Policy = "Product.Create")]
     [HttpGet]
     public async Task<IActionResult> CreateProduct()
     {
@@ -53,6 +56,7 @@ public class ProductController : BaseController
         return View();
     }
 
+    [Authorize(Policy = "Product.Create")]
     [HttpPost]
     public async Task<IActionResult> CreateProduct(CreateProductDto createProductDto)
     {
@@ -94,6 +98,7 @@ public class ProductController : BaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Policy = "Product.Update")]
     [HttpGet]
     public async Task<IActionResult> UpdateProduct([FromHashids] int id)
     {
@@ -107,6 +112,7 @@ public class ProductController : BaseController
         return View(value);
     }
 
+    [Authorize(Policy = "Product.Update")]
     [HttpPost]
     public async Task<IActionResult> UpdateProduct(UpdateProductDto updateProductDto)
     {

@@ -3,7 +3,7 @@ using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class Payment : IDeletable
+    public class Payment : BaseEntity
     {
         public int PaymentId { get; set; }
         public int InvoiceId { get; set; }
@@ -11,7 +11,6 @@ namespace SalesERP.Entity.Concrete
         public decimal Amount { get; set; }
         public string PaymentType { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
 
         public Invoice Invoice { get; set; }
     }

@@ -32,6 +32,12 @@
                 @if (formConfig.IsUpdate)
                 {
                     <secure-hidden name="@formConfig.IdPropertyName" asp-hashed-id="@formConfig.HashedId" />
+                    @if (ViewData.ModelState[formConfig.IdPropertyName]?.Errors.Count > 0)
+                    {
+                        <span class="text-danger d-block">
+                            @ViewData.ModelState[formConfig.IdPropertyName].Errors[0].ErrorMessage
+                        </span>
+                    }
                 }
 
                 <div class="entity-form-stack">

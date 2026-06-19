@@ -23,6 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SalesERP.DTO\SalesERP.DTO.csproj" />
     <ProjectReference Include="..\SalesERP.Entity\SalesERP.Entity.csproj" />
   </ItemGroup>
 

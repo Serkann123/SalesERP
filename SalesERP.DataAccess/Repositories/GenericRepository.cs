@@ -10,14 +10,41 @@ namespace SalesERP.DataAccess.Repositories
     {
         private readonly SalesERPContext _context;
         private readonly DbSet<T> _dbSet;
+
         public GenericRepository(SalesERPContext context)
         {
             _context = context;
             _dbSet = _context.Set<T>();
         }
+
+        public virtual async Task<List<T>> GetAllAsync()
+        {
+            var primaryKey = GetPrimaryKeyName();
+
+            return await _dbSet
+                .Where(x => x.Status == true)
+                .OrderBy(e => EF.Property<object>(e, primaryKey))
+                .ToListAsync();
+        }
+
+        public async Task<T> GetByIdAsync(int id)
+        {
+            // Eğer gelen id ile eşleşen bir entity varsa ve Status true ise döndür,
+            // aksi halde null döndür. yoksa status'ü false olan entity'yi döndürürdük ekrana.
+            var entity = await _dbSet.FindAsync(id);
+            return (entity != null && entity.Status) ? entity : null;
+
+        }
+
         public async Task CreateAsync(T entity)
         {
-            _dbSet.Add(entity);
+            await _dbSet.AddAsync(entity);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(T entity)
+        {
+            _dbSet.Update(entity);
             await _context.SaveChangesAsync();
         }
 
@@ -28,26 +55,6 @@ namespace SalesERP.DataAccess.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<List<T>> GetAllAsync()
-        {
-            var entityType = _context.Model.FindEntityType(typeof(T));
-            var primaryKey = _context.Model
-            .FindEntityType(typeof(T))?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
-
-            return await _dbSet.Where(x => x.Status == true).OrderBy(e => EF.Property<object>(e, primaryKey))
-           .ToListAsync();
-        }
-
-        public async Task<T> GetByIdAsync(int id)
-        {
-            return await _dbSet.FindAsync(id);
-        }
-
-        public async Task UpdateAsync(T entity)
-        {
-            _dbSet.Update(entity);
-            await _context.SaveChangesAsync();
-        }
 
         public IQueryable<T> GetQueryable(params Expression<Func<T, object>>[] includes)
         {
@@ -62,9 +69,7 @@ namespace SalesERP.DataAccess.Repositories
                 }
             }
 
-            // PrimaryKey bulma ve sıralama işini yapıyoruz.
-            var primaryKey = _context.Model.FindEntityType(typeof(T))
-                                ?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
+            var primaryKey = GetPrimaryKeyName();
 
             if (primaryKey != null)
             {
@@ -72,6 +77,13 @@ namespace SalesERP.DataAccess.Repositories
             }
 
             return query;
+        }
+
+        // İlgili entity sınıfının Primary Key alan adını dinamik olarak bulur.
+        private string GetPrimaryKeyName()
+        {
+            return _context.Model.FindEntityType(typeof(T))
+                ?.FindPrimaryKey()?.Properties.Select(x => x.Name).FirstOrDefault();
         }
     }
 }

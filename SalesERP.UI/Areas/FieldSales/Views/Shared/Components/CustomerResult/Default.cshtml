@@ -1,21 +1,7 @@
 ﻿@model IPagedList<ResultCustomerDto>
 
 @{
-    var avColors = new[] { "av-blue", "av-green", "av-amber", "av-purple", "av-coral" };
     var barColors = new[] { "", "green", "amber", "purple", "coral" };
-
-    string GetInitials(string name)
-    {
-        if (string.IsNullOrWhiteSpace(name)) return "";
-
-        var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-        if (words.Length == 1)
-            return words[0].Substring(0, Math.Min(2, words[0].Length)).ToUpper();
-
-        return (words[0].Substring(0, 1) + words[1].Substring(0, 1)).ToUpper();
-    }
-
     int gridIndex = 0;
 }
 
@@ -41,6 +27,7 @@
     </div>
 </div>
 
+
 @if (Model.Any())
 {
  
@@ -58,33 +45,27 @@
                         <div>
                             <div class="d-flex align-items-start justify-content-between mb-3">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="card-avatar @avColors[gridIndex % 5]">
-                                        @GetInitials(item.Name)
-                                    </div>
+                                    @await Html.PartialAsync("_CustomerSectorIcon", item.CustomerType)
 
                                     <div>
                                         <div class="fw-bold text-dark" style="font-size:16px;">
                                             @item.Name
-                                        </div>
-
-                                        <div class="text-muted font-monospace mt-1" style="font-size:12px;">
-                                            #@item.CustomerId.ToString().PadLeft(4, '0')
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <ul class="list-unstyled mb-4 d-flex flex-column gap-2" style="min-height:85px;">
-                                <li class="text-secondary" style="font-size:13.5px;line-height:1.55;">
-                                    @item.Phone
+                                <li>
+                                    @await Html.PartialAsync("_CustomerPhoneLink", item.Phone)
                                 </li>
 
                                 <li class="text-secondary" style="font-size:13.5px;line-height:1.55;">
                                     @item.City / @item.District
                                 </li>
 
-                                <li class="text-muted" style="font-size:13.5px;line-height:1.45;">
-                                    @item.Address
+                                <li style="font-size:13.5px;line-height:1.45;">
+                                    @await Html.PartialAsync("_CustomerAddressLink", item)
                                 </li>
                             </ul>
                         </div>

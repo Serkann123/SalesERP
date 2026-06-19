@@ -6,8 +6,11 @@
 
 <div class="entity-form-group">
     <label asp-for="CustomerId" class="entity-form-label">Müþteri</label>
-    <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="entity-form-input" disabled>
+    <select asp-for="CustomerId" asp-items="ViewBag.Customers" data-placeholder="Müþteri Seçiniz"
+            class="entity-form-input select2-searchable" style="width: 100%;">
+        <option value=""></option>
     </select>
+    <span asp-validation-for="CustomerId" class="text-danger"></span>
     <input type="hidden" asp-for="CustomerId" />
 </div>
 
@@ -22,7 +25,7 @@
 
 <div class="entity-form-group">
     <label asp-for="OrderDate" class="entity-form-label">Sipariþ Tarihi</label>
-    <input asp-for="OrderDate" type="date" class="entity-form-input" />
+    <input asp-for="OrderDate" type="date" class="entity-form-input" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="OrderDate" class="text-danger"></span>
 </div>
 
@@ -56,15 +59,4 @@
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
 
-<div class="entity-form-group">
-    <label class="entity-form-label d-block">Durum</label>
-    <label for="statusSwitch" class="entity-switch-card" style="user-select: none;">
-        <span class="me-3">
-            <h6 class="mb-0 fw-bold" style="font-size:13px">Sipariþ Aktiflik Durumu</h6>
-            <small class="text-muted" style="font-size:12px">Kaydýn sistem genelindeki görünürlük durumunu ayarlar.</small>
-        </span>
-        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
-            <input asp-for="Status" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="statusSwitch" />
-        </span>
-    </label>
-</div>
+@await Component.InvokeAsync("StatusSwitch", Model.Status)

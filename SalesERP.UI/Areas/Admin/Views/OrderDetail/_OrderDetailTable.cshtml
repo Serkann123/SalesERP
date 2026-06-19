@@ -1,5 +1,9 @@
 @model IPagedList<ResultOrderDetailDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
@@ -9,7 +13,10 @@
             <th>Adet</th>
             <th>Birim Fiyat</th>
             <th>Toplam Fiyat</th>
-            <th class="text-end">Ýþlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">Ýþlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -31,14 +38,63 @@
                         <strong>@item.Quantity adet</strong>
                     </td>
                     <td>
-                        <span class="text-muted small">@item.UnitPrice.ToString("N2") ?</span>
+                        <span class="text-muted small">@item.UnitPrice.ToString("C2")</span>
                     </td>
                     <td>
-                        <strong>@item.TotalPrice.ToString("N2") ?</strong>
+                        <strong>@item.TotalPrice.ToString("C2")</strong>
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.OrderDetailId })
+
+                    @if (showActions)
+                    {
+                    <td class="text-end">
+                        <div class="d-inline-flex align-items-center gap-1">
+                            @* <button type="button"
+                                    class="entity-action-btn btn-detail"
+                                    title="Detay Göster"
+                                    data-id="@item.OrderDetailId"
+                                    data-orderid="@item.OrderId"
+                                    data-orderdate="@item.OrderDate.ToString("dd.MM.yyyy HH:mm")"
+                                    data-totalamount="@item.TotalAmount.ToString("C2")"
+                                    data-orderstatus="@item.OrderStatus"
+                                    data-address="@item.DeliveryAddress"
+                                    data-orderdesc="@item.Description"
+                                    data-productid="@item.ProductId"
+                                    data-productname="@item.ProductName"
+                                    data-stock="@item.ProductStockQuantity"
+                                    data-proddesc="@item.ProductDescription"
+                                    data-customerid="@item.CustomerId"
+                                    data-customername="@item.CustomerName"
+                                    data-userid="@item.UserId"
+                                    data-username="@item.UserName"
+                                    data-unitprice="@item.UnitPrice.ToString("C2")">
+                                <i class="bi bi-eye"></i>
+                            </button> *@
+
+                            <button type="button"
+                                    class="entity-action-btn btn-detail"
+                                    title="Detay Göster"
+                                    data-id="@item.OrderDetailId"
+                                    data-orderid="@item.OrderId"
+                                    data-orderdate="@item.OrderDate.ToString("dd.MM.yyyy HH:mm")"
+                                    data-totalamount="@item.TotalAmount.ToString("C2")"
+                                    data-orderstatus="@item.OrderStatus"
+                                    data-address="@item.DeliveryAddress"
+                                    data-orderdesc="@item.Description"
+                                    data-productid="@item.ProductId"
+                                    data-productname="@item.ProductName"
+                                    data-stock="@item.ProductStockQuantity"
+                                    data-proddesc="@item.ProductDescription"
+                                    data-customerid="@item.CustomerId"
+                                    data-customername="@item.CustomerName"
+                                    data-userid="@item.UserId"
+                                    data-username="@item.UserName"
+                                    data-unitprice="@item.UnitPrice.ToString("C2")">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            @await Component.InvokeAsync("TableAction", new { id = item.OrderDetailId })
+                        </div>
                     </td>
+                    }
                 </tr>
             }
         }
@@ -48,3 +104,5 @@
         }
     </tbody>
 </table>
+
+@await Component.InvokeAsync("OrderDetailModal")

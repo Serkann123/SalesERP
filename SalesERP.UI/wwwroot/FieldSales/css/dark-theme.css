@@ -549,11 +549,63 @@ html.dark-theme {
         border-bottom-color: #334155 !important;
     }
 
-    /* Müşteri avatar sarmalayıcısı (AM Logosu) */
-    html.dark-theme .card-avatar.av-blue {
-        background-color: rgba(59, 130, 246, 0.2) !important;
+    /* Müşteri sektör ikonları */
+    html.dark-theme .customer-sector-icon.type-grocery {
+        background-color: rgba(34, 197, 94, 0.18) !important;
+        color: #4ade80 !important;
+        box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.25) !important;
+    }
+
+    html.dark-theme .customer-sector-icon.type-stationery {
+        background-color: rgba(139, 92, 246, 0.18) !important;
+        color: #a78bfa !important;
+        box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.25) !important;
+    }
+
+    html.dark-theme .customer-sector-icon.type-liquor {
+        background-color: rgba(245, 158, 11, 0.18) !important;
+        color: #fbbf24 !important;
+        box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.25) !important;
+    }
+
+    html.dark-theme .customer-sector-icon.type-cafe {
+        background-color: rgba(249, 115, 22, 0.18) !important;
+        color: #fb923c !important;
+        box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.25) !important;
+    }
+
+    html.dark-theme .customer-sector-icon.type-other {
+        background-color: rgba(59, 130, 246, 0.18) !important;
         color: #60a5fa !important;
-        border: 1px solid rgba(59, 130, 246, 0.3) !important;
+        box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.25) !important;
+    }
+
+    html.dark-theme .customer-phone-link {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+        color: #e2e8f0 !important;
+    }
+
+    html.dark-theme .customer-phone-link:hover {
+        background-color: #334155 !important;
+        border-color: #475569 !important;
+        color: #93c5fd !important;
+    }
+
+    html.dark-theme .customer-map-link {
+        background-color: #1e293b !important;
+        border-color: #334155 !important;
+        color: #60a5fa !important;
+    }
+
+    html.dark-theme .customer-map-link:hover {
+        background-color: #334155 !important;
+        border-color: #475569 !important;
+        color: #93c5fd !important;
+    }
+
+    html.dark-theme .customer-address-text {
+        color: #94a3b8 !important;
     }
 
     /* Kart içi özel metin alanları (Adres, detaylar vb.) */
@@ -663,3 +715,125 @@ html.dark-theme {
         html.dark-theme .autocomplete-suggestions::-webkit-scrollbar-thumb:hover {
             background: #64748b !important;
         }
+
+    /* Katalog sepet sidebar */
+    html.dark-theme .catalog-cart-sidebar {
+        background: #1e293b !important;
+        border-left-color: #334155 !important;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    html.dark-theme .catalog-cart-header,
+    html.dark-theme .catalog-cart-footer {
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .catalog-cart-footer {
+        background: #0f172a !important;
+    }
+
+    html.dark-theme .catalog-cart-title {
+        color: #f1f5f9 !important;
+    }
+
+    html.dark-theme .catalog-cart-subtitle,
+    html.dark-theme .catalog-cart-total-label {
+        color: #94a3b8 !important;
+    }
+
+    html.dark-theme .catalog-cart-close {
+        background: #0f172a !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
+    }
+
+    html.dark-theme .catalog-cart-close:hover {
+        background: #334155 !important;
+        color: #60a5fa !important;
+        border-color: #475569 !important;
+    }
+
+    html.dark-theme .catalog-cart-item {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+
+    html.dark-theme .catalog-cart-item-name {
+        color: #f1f5f9 !important;
+    }
+
+    html.dark-theme .catalog-cart-item-unit {
+        color: #94a3b8 !important;
+    }
+
+    html.dark-theme .catalog-cart-item-total,
+    html.dark-theme .catalog-cart-total-amount {
+        color: #60a5fa !important;
+    }
+
+    html.dark-theme .catalog-cart-toggle-badge {
+        border-color: #1e293b !important;
+    }
+
+
+/* ==========================================================================
+   SEPET SAYFASI OVAL DETAYLI OKUNMA DÜZELTMELERİ (DARK MODE)
+   ========================================================================== */
+
+html.dark-theme {
+    /* 1. Başlık Alanları: Sepetteki Ürünler, Sipariş Özeti vb. */
+    .cart-section-title, .card-header h2.cart-section-title, .card-header .cart-section-title
+
+{
+    color: #f1f5f9 !important; /* Başlıklar tam beyaz okunur hale getirildi */
+}
+
+.cart-section-description {
+    color: #94a3b8 !important; /* Açıklama alt yazıları soft gri yapıldı */
+}
+
+/* 2. Sipariş Özeti Kartındaki "Ürün Sayısı" Metni */
+.cart-summary-row span,
+.cart-summary-row {
+    color: #cbd5e1 !important; /* "Ürün Sayısı" yazısı belirginleştirildi */
+}
+
+/* 3. Ürün Adet Alanı (+ - Butonları ve Ortadaki Numara) */
+.cart-qty {
+    background-color: #0f172a !important; /* Adet seçici kutu arka planı koyu yapıldı */
+    border-color: #334155 !important;
+}
+
+    /* JavaScript tarafından dinamik oluşturulan buton yapısını yakalama */
+    .cart-qty .btn,
+    .cart-qty button {
+        background-color: transparent !important;
+        color: #60a5fa !important; /* + ve - buton simgeleri parlak mavi yapıldı */
+        font-weight: 700 !important;
+    }
+
+        .cart-qty .btn:hover,
+        .cart-qty button:hover {
+            background-color: #334155 !important; /* Üzerine gelindiğinde hafif aydınlanma */
+            color: #93c5fd !important;
+        }
+
+    /* Ortadaki sayı değeri */
+    .cart-qty div,
+    .cart-qty .fw-bold {
+        color: #ffffff !important; /* Sepet listesindeki adet rakamı beyaz yapıldı */
+    }
+
+/* 4. Genel kart içi yazı emniyeti */
+.card-body h5,
+.card-body strong,
+.card-body span {
+    /* Bootstrap text-dark ezmesi */
+    &.text-dark
+
+{
+    color: #f1f5f9 !important;
+}
+
+}
+}

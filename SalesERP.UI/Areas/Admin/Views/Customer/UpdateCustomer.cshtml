@@ -16,6 +16,16 @@
     <span asp-validation-for="Phone" class="text-danger"></span>
 </div>
 
+<div class="entity-form-group">
+    <label asp-for="CustomerType" class="entity-form-label">Dükkan Türü / Sektör</label>
+    <select asp-for="CustomerType"
+            asp-items="Html.GetEnumSelectList<SalesERP.UI.Enums.CustomerTypeEnum>()"
+            class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
+        <option value="">Sektör Seçiniz</option>
+    </select>
+    <span asp-validation-for="CustomerType" class="text-danger"></span>
+</div>
+
 <div class="row">
     <div class="col-md-6">
         <div class="entity-form-group">
@@ -43,20 +53,7 @@
     <span asp-validation-for="Address" class="text-danger"></span>
 </div>
 
-<div class="entity-form-group">
-    <label class="entity-form-label d-block">Durum</label>
-
-    <label for="statusSwitch" class="entity-switch-card" style="user-select: none;">
-        <span class="me-3">
-            <h6 class="mb-0 fw-bold" style="font-size:13px">Müþteri Durumu</h6>
-            <small class="text-muted" style="font-size:12px">Müþterinin sistemdeki aktiflik durumunu ayarlar.</small>
-        </span>
-
-        <span class="form-check form-switch m-0 p-0 d-flex align-items-center">
-            <input asp-for="Status" type="checkbox" class="form-check-input custom-bs-switch" role="switch" id="statusSwitch" />
-        </span>
-    </label>
-</div>
+@await Component.InvokeAsync("StatusSwitch", Model.Status)
 
 @section Scripts {
     <script src="~/AdminUI/js/city-district.js"></script>

@@ -4,9 +4,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class ErpSeedData
+    public class ErpSeedData : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             // ROLES
             modelBuilder.Entity<AppRole>().HasData(

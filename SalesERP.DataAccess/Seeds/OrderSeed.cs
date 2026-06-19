@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class OrderSeed
+    public class OrderSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Order>().HasData(
                new { OrderId = 1, CustomerId = 1, UserId = 2, OrderDate = new DateTime(2025, 1, 15, 10, 0, 0, DateTimeKind.Utc), TotalAmount = 359.60m, OrderStatus = "Delivered", Status = true, Description = "Akdeniz Mini Market için saha satýþ sipariþi", DeliveryAddress = "Kýzýlarýk Mah. 2810 Sok. No:12" },

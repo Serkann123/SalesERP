@@ -1,4 +1,4 @@
-﻿namespace SalesERP.UI.Extensions
+﻿namespace SalesERP.UI.Enums
 {
     public enum ToastType
     {

@@ -5,21 +5,14 @@
 }
 
 <div class="container-fluid px-3 px-md-5 py-4">
-    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
-        <div class="d-flex align-items-center gap-3">
-            <a asp-area="FieldSales" asp-controller="Dashboard" asp-action="Index"
-               title="Dashboard'a Dön" class="text-decoration-none d-flex align-items-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
-            <div>
-                <h1 class="h4 fw-extrabold text-dark m-0" style="font-size: 24px; letter-spacing: -.6px;">Müşteri Seç</h1>
-                <p class="text-secondary m-0 mt-1" style="font-size: 14px;">Sipariş oluşturmak için müşteriyi seçin</p>
-            </div>
-        </div>
-    </div>
+    @await Html.PartialAsync("_PageHeader", new PageHeaderViewModel
+    {
+        Title = "Müşteri Seç",
+        Description = "Sipariş oluşturmak için müşteriyi seçin",
+        Controller = "Dashboard",
+        Action = "Index",
+        BackButtonTitle = "Dashboard'a Dön"
+        })
 
     @await Component.InvokeAsync("CustomerFilter", new { req = ViewBag.CurrentRequest })
 
@@ -37,11 +30,12 @@
             FieldSalesAutocomplete.init({
                 selector: '#searchInput',
                 url: '/FieldSales/Customer/AutocompleteSearch',
-                formatTemplate: function (suggestion, highlightedValue) {
+                highlightMatches: false,
+                formatTemplate: function (suggestion, displayValue) {
 
                         return `
             <div class="autocomplete-item-content">
-                <div class="autocomplete-title">${highlightedValue}</div>
+                <div class="autocomplete-title">${displayValue}</div>
                 <div class="autocomplete-meta">
                     <span class="autocomplete-phone">${suggestion.data.phone || ''}</span>
                     <span class="autocomplete-divider">•</span>

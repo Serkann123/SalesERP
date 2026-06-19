@@ -1,390 +1,86 @@
-﻿@using Microsoft.AspNetCore.Mvc.Rendering
+﻿@model CartPageViewModel
 
 @{
     ViewData["Title"] = "Sepet ve Sipariş Onayı";
 }
 
-<style>
-    /* Tam tasarıma sadık kalmak için eklenen CSS güncellemeleri */
-    .old-design-total {
-        color: #0056b3 !important;
-        font-size: 1.25rem !important;
-    }
+<link rel="stylesheet" href="~/FieldSales/css/cart.css" asp-append-version="true" />
 
-    .old-design-btn-qty {
-        color: #0056b3 !important;
-        font-weight: bold;
-    }
+<div id="cartPage" class="container-fluid px-3 px-md-5 py-4">
 
-    .old-design-qty-val {
-        color: #000000 !important;
-        font-weight: bold;
-    }
-
-    .old-design-sil-bg {
-        background-color: #fce8e6 !important;
-        color: #a83232 !important;
-        padding: 4px 12px !important;
-        border-radius: 8px !important;
-    }
-    /* Sola kayma sorununu kökten çözen esnek genişlik kuralı */
-    .cart-info-block {
-        min-width: 0;
-        display: d-flex;
-        flex-direction: column;
-    }
-</style>
-
-<div class="container-fluid px-3 px-md-5 py-4">
-
-    <div class="d-flex align-items-center gap-3 mb-4">
-
-        <a asp-area="FieldSales"
-           asp-controller="Catalog"
-           asp-action="Index"
-           title="Ürün kataloğuna dön"
-           class="text-decoration-none text-reset d-flex align-items-center flex-shrink-0">
-
-            <svg width="24"
-                 height="24"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
-
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-
-            </svg>
-
-        </a>
-
-        <div>
-            <h1 class="h4 fw-extrabold text-dark m-0" style="font-size: 24px; letter-spacing: -.6px;">
-                Sepet / Sipariş Oluştur
-            </h1>
-
-            <p class="text-secondary m-0 mt-1"
-               style="font-size:14px;">
-                Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin
-            </p>
-        </div>
-
-    </div>
+    @await Html.PartialAsync("_PageHeader", new PageHeaderViewModel
+    {
+        Title = "Sepet / Sipariş Oluştur",
+        Description = "Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin",
+        Controller = "Catalog",
+        Action = "Index",
+        BackButtonTitle = "Ürün kataloğuna dön",
+        CustomerId = Model.Customer.CustomerId,
+        CustomerName = Model.Customer.Name
+        })
 
     <div class="row g-4">
-
         <div class="col-12 col-lg-8">
+            <!-- Müşteri bilgileri -->
+            @await Html.PartialAsync("_SelectedCustomer", Model.Customer)
 
-            <div class="card border border-light-subtle rounded-4 shadow-sm mb-4 bg-white">
-                <div class="card-header bg-transparent border-light-subtle py-3">
-                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
-                        Seçilen Müşteri
-                    </h5>
-                    <p class="text-secondary m-0" style="font-size:12.5px;">
-                        Sipariş bu müşteri için oluşturulacak
-                    </p>
-                </div>
-
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="card-avatar av-blue">AM</div>
-
-                        <div>
-                            <div class="fw-bold text-dark fs-5">
-                                ABC Market
-                            </div>
-
-                            <div class="text-secondary mt-1 fs-customer-address">
-                                0532 111 00 01<br />
-                                İstanbul / Kadıköy<br />
-                                Atatürk Mah. Bağdat Cad. No:5
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card border border-light-subtle rounded-4 shadow-sm bg-white">
-                <div class="card-header bg-transparent border-light-subtle py-3">
-                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
-                        Sepetteki Ürünler
-                    </h5>
-                    <p class="text-secondary m-0" style="font-size:12.5px;">
-                        Miktarları buradan artırıp azaltabilirsiniz
-                    </p>
-                </div>
-
-                <div class="card-body p-4 d-flex flex-column gap-4" id="cartItems">
-                </div>
-            </div>
-
+            <!-- Sepetteki ürünler (Dinamik Partial Alanı) -->
+            @await Html.PartialAsync("_CartItemsPartial")
         </div>
 
         <div class="col-12 col-lg-4">
-
+            <!-- Teslimat bilgileri -->
             <div class="card border border-light-subtle rounded-4 shadow-sm mb-4 bg-white">
                 <div class="card-header bg-transparent border-light-subtle py-3">
-                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
-                        Teslimat ve Açıklama
-                    </h5>
-                    <p class="text-secondary m-0" style="font-size:12.5px;">
-                        Merkeze gönderilecek sipariş bilgileri
-                    </p>
+                    <h2 class="cart-section-title">Teslimat ve Açıklama</h2>
+                    <p class="cart-section-description">Merkeze gönderilecek sipariş bilgileri</p>
                 </div>
-
                 <div class="card-body p-4">
                     <div class="mb-3">
-                        <label class="form-label fw-medium text-dark"
-                               for="deliveryAddress"
-                               style="font-size:13.5px;">
-                            Teslimat Adresi
-                        </label>
-
-                        <textarea id="deliveryAddress"
-                                  class="form-control rounded-3 text-secondary fs-order-textarea"
-                                  rows="4">Atatürk Mah. Bağdat Cad. No:5 Kadıköy / İstanbul</textarea>
+                        <label for="deliveryAddress" class="form-label fw-medium text-dark cart-form-label">Teslimat Adresi</label>
+                        <textarea id="deliveryAddress" name="deliveryAddress" class="form-control fs-order-textarea" rows="4">@Model.DeliveryAddress</textarea>
                     </div>
-
-                    <div class="mb-0">
-                        <label class="form-label fw-medium text-dark"
-                               for="orderNote"
-                               style="font-size:13.5px;">
-                            Sipariş Açıklaması
-                        </label>
-
-                        <textarea id="orderNote"
-                                  class="form-control rounded-3 fs-order-textarea"
-                                  rows="4"
-                                  placeholder="Örn: Teslimat öğleden sonra yapılsın."></textarea>
+                    <div>
+                        <label for="orderDescription" class="form-label fw-medium text-dark cart-form-label">Sipariş Açıklaması</label>
+                        <textarea id="orderDescription" name="description" class="form-control fs-order-textarea" rows="4" placeholder="Örn: Teslimat öğleden sonra yapılsın."></textarea>
                     </div>
                 </div>
             </div>
 
+            <!-- Sipariş özeti -->
             <div class="card border border-light-subtle rounded-4 shadow-sm bg-white">
                 <div class="card-header bg-transparent border-light-subtle py-3">
-                    <h5 class="card-title fw-bold text-dark m-0" style="font-size:16px;">
-                        Sipariş Özeti
-                    </h5>
-                    <p class="text-secondary m-0" style="font-size:12.5px;">
-                        Ara toplam ve genel toplam
-                    </p>
+                    <h2 class="cart-section-title">Sipariş Özeti</h2>
+                    <p class="cart-section-description">Ürün adedi ve toplam tutar</p>
                 </div>
-
                 <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
+                    <div class="cart-summary-row">
                         <span>Ürün Sayısı</span>
-                        <strong class="text-dark font-monospace fw-bold" id="summaryCount">0</strong>
+                        <strong id="summaryCount" class="text-dark font-monospace">0</strong>
                     </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
-                        <span>Ara Toplam</span>
-                        <strong class="text-dark font-monospace fw-bold" id="summarySubtotal">₺0,00</strong>
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-3 text-secondary" style="font-size:14px;">
-                        <span>KDV (%20)</span>
-                        <strong class="text-dark font-monospace fw-bold" id="summaryTax">₺0,00</strong>
-                    </div>
-
                     <div class="border-top border-light-subtle my-3"></div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-4 text-dark" style="font-size:16px;">
-                        <span class="fw-bold">Genel Toplam</span>
-                        <strong class="font-monospace fw-extrabold text-primary fs-4" id="summaryTotal">₺0,00</strong>
+                    <div class="cart-summary-total">
+                        <span class="fw-bold">Toplam Tutar</span>
+                        <strong id="summaryTotal" class="font-monospace fw-extrabold text-primary fs-4">₺0,00</strong>
                     </div>
-
-                    <button class="btn btn-primary w-100 fw-bold rounded-3 mb-2 btn-order"
-                            onclick="sendOrder()">
-                        Siparişi Merkeze Gönder
-                    </button>
-
-                    <button class="btn btn-light w-100 fw-medium border rounded-3 text-secondary"
-                            onclick="continueShopping()"
-                            style="height:44px;font-size:14.5px;">
-                        Ürün Kataloğuna Dön
-                    </button>
+                    <button type="button" id="sendOrderButton" class="btn btn-primary w-100 fw-bold rounded-3 mb-2 btn-order">Siparişi Merkeze Gönder</button>
+                    <a asp-area="FieldSales" asp-controller="Catalog" asp-action="Index" asp-route-customerId="@Model.Customer.CustomerId" asp-route-customerName="@Model.Customer.Name" class="btn btn-light w-100 fw-medium border rounded-3 text-secondary cart-back-button">Ürün Kataloğuna Dön</a>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
 
 @section Scripts {
-    <script src="~/js/fieldsales-core.js"></script>
+    <script src="/FieldSales/js/fieldsales-cart.js" asp-append-version="true"></script>
 
     <script>
-        let cartItemsData = [
-            {
-                id: 1,
-                code: "PRD-1001",
-                name: "Coca-Cola 1L",
-                price: 35.00,
-                quantity: 4,
-                image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300"
-            },
-            {
-                id: 3,
-                code: "PRD-2001",
-                name: "Patates Cipsi",
-                price: 42.90,
-                quantity: 2,
-                image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300"
+        $(document).ready(function () {
+            if (typeof CartPageHandler !== 'undefined') {
+                CartPageHandler.init();
+            } else {
+                console.error("CartPageHandler nesnesi yüklenemedi! fieldsales-cart.js dosyasını kontrol edin.");
             }
-        ];
-
-        function renderCart() {
-            const container = document.getElementById("cartItems");
-
-            if (cartItemsData.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-5 text-secondary">
-                        <div class="fw-bold fs-5 mb-1 text-dark">Sepetiniz boş</div>
-                        <div style="font-size:13.5px;">Ürün kataloğuna dönerek sepete ürün ekleyebilirsiniz.</div>
-                    </div>`;
-
-                calculateSummary();
-                return;
-            }
-
-            container.innerHTML = cartItemsData.map(item => `
-            <div class="cart-product-item d-flex align-items-start justify-content-between overflow-hidden pb-1">
-
-                <div class="d-flex align-items-start gap-3">
-                    <img class="cart-product-img"
-                         src="${item.image}"
-                         alt="${item.name}"
-                         style="width: 68px; height: 68px; object-fit: cover; border-radius: 12px; flex-shrink: 0;">
-
-                    <div class="cart-info-block">
-                        <div class="fw-bold text-dark mb-1 text-truncate" style="font-size: 16px !important;">
-                            ${item.name}
-                        </div>
-
-                        <div class="text-muted font-monospace mb-1" style="font-size:12px; color: #adb5bd !important;">
-                            ${item.code}
-                        </div>
-
-                        <div class="text-secondary mb-2" style="font-size:13px;">
-                            Birim: ${formatMoney(item.price)}
-                        </div>
-
-                        <div class="cart-qty">
-                            <button type="button"
-                                    class="cart-qty-btn old-design-btn-qty"
-                                    onclick="updateQty(${item.id}, -1)">
-                                −
-                            </button>
-
-                            <div class="cart-qty-value old-design-qty-val">
-                                ${item.quantity}
-                            </div>
-
-                            <button type="button"
-                                    class="cart-qty-btn old-design-btn-qty"
-                                    onclick="updateQty(${item.id}, 1)">
-                                +
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="d-flex flex-column align-items-end gap-2 flex-shrink-0">
-                    <div class="fw-bold font-monospace old-design-total">
-                        ${formatMoney(item.price * item.quantity)}
-                    </div>
-
-                    <button class="btn btn-sm bg-danger text-white border-0 fw-bold text-decoration-none"
-                            onclick="removeItem(${item.id})"
-                            style="font-size:12px;">
-                        Sil
-                    </button>
-                </div>
-
-            </div>
-            `).join("");
-
-            calculateSummary();
-        }
-
-        function updateQty(id, change) {
-            const item = cartItemsData.find(x => x.id === id);
-            if (!item) return;
-
-            item.quantity += change;
-
-            if (item.quantity <= 0) {
-                removeItem(id);
-                return;
-            }
-
-            renderCart();
-        }
-
-        function removeItem(id) {
-            cartItemsData = cartItemsData.filter(x => x.id !== id);
-            renderCart();
-
-            if (typeof showToast === 'function') {
-                showToast("Ürün çıkarıldı", "Sepet güncellendi", "info");
-            }
-        }
-
-        function calculateSummary() {
-            const totalQty = cartItemsData.reduce((sum, item) => sum + item.quantity, 0);
-            const subtotal = cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0);
-            const tax = subtotal * 0.20;
-            const total = subtotal + tax;
-
-            document.getElementById("summaryCount").innerText = totalQty;
-            document.getElementById("summarySubtotal").innerText = formatMoney(subtotal);
-            document.getElementById("summaryTax").innerText = formatMoney(tax);
-            document.getElementById("summaryTotal").innerText = formatMoney(total);
-        }
-
-        function sendOrder() {
-            if (cartItemsData.length === 0) {
-                showToast("Sipariş gönderilemedi", "Sepetiniz boş", "error");
-                return;
-            }
-
-            const deliveryAddress = document.getElementById("deliveryAddress").value.trim();
-            const orderNote = document.getElementById("orderNote").value.trim();
-
-            if (!deliveryAddress) {
-                showToast("Teslimat adresi gerekli", "Lütfen teslimat adresini girin", "error");
-                return;
-            }
-
-            const totalQty = cartItemsData.reduce((sum, item) => sum + item.quantity, 0);
-            const subtotal = cartItemsData.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-            const orderPayload = {
-                customer: {
-                    id: 5,
-                    name: "ABC Market"
-                },
-                deliveryAddress: deliveryAddress,
-                orderNote: orderNote,
-                items: cartItemsData,
-                summary: {
-                    totalQuantity: totalQty,
-                    subtotal: subtotal,
-                    taxRate: 0.20
-                }
-            };
-
-            console.log("Sipariş Payload:", orderPayload);
-            showToast("Sipariş merkeze iletildi", "Onay bekleniyor...", "success");
-        }
-
-        function continueShopping() {
-            window.location.href = "/FieldSales/Catalog/Index";
-        }
-
-        renderCart();
+        });
     </script>
 }

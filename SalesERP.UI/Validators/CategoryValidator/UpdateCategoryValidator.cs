@@ -1,20 +1,18 @@
-﻿using FluentValidation;
+﻿
+using SalesERP.Shared.Validators.Category;
 using SalesERP.UI.Dtos.CategoryDto;
 
 namespace SalesERP.UI.Validators.CategoryValidator
 {
-    public class UpdateCategoryValidator : AbstractValidator<UpdateCategoryDto>
+    public class UpdateCategoryValidator : CustomerValidatorBase<UpdateCategoryDto>
     {
         public UpdateCategoryValidator()
         {
-            RuleFor(x => x.Name)
-              .NotEmpty().WithMessage("Kategori adı boş geçilemez.")
-              .MinimumLength(2).WithMessage("Kategori adı en az 2 karakter olmalıdır.")
-              .MaximumLength(50).WithMessage("Kategori adı en fazla 50 karakter olabilir.");
+            AddIdRule(x => x.CategoryId);
 
-            RuleFor(x => x.Description)
-                     .NotEmpty().WithMessage("Açıklama boş geçilemez.")
-                    .MaximumLength(200).WithMessage("Açıklama 200 karakterden fazla olamaz.");
+            AddCommonRules(x => x.Name, x => x.Description);
+
+            // UI'a özel kurallar
         }
     }
 }

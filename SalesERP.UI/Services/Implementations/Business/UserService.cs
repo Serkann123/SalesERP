@@ -1,30 +1,27 @@
-using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.Comon;
-using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
     public class UserService : BaseFilterService<ResultUserDto>, IUserService
     {
         private readonly UserManager<AppUser> _userManager;
-        private readonly IMapper _mapper;
 
-        public UserService(UserManager<AppUser> userManager, IMapper mapper, IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory,"Users")
+        public UserService(UserManager<AppUser> userManager, IHttpClientFactory httpClientFactory)
+            : base(httpClientFactory, "Users")
         {
             _userManager = userManager;
-            _mapper = mapper;
         }
 
         public async Task<IdentityResult> CreateAsync(CreateUserDto createUserDto)
         {
-            var appUser = _mapper.Map<AppUser>(createUserDto);
+            // Implicit operatörü kullanarak CreateUserDto'yu AppUser'a otomatik çeviriyoruz.
+            AppUser appUser = createUserDto;
+
             var result = await _userManager.CreateAsync(appUser, createUserDto.Password);
 
             if (result.Succeeded && !string.IsNullOrEmpty(createUserDto.RoleName))
@@ -48,7 +45,26 @@ namespace SalesERP.UI.Services.Implementations.Business
         public async Task<List<ResultUserDto>> GetAllAsync()
         {
             var users = await _userManager.Users.OrderBy(x => x.Id).ToListAsync();
-            return _mapper.Map<List<ResultUserDto>>(users);
+            var resultUserDtos = new List<ResultUserDto>();
+
+            foreach (var user in users)
+            {
+                var roles = await _userManager.GetRolesAsync(user);
+
+                resultUserDtos.Add(new ResultUserDto
+                {
+                    Id = user.Id,
+                    Name = user.Name,
+                    Surname = user.Surname,
+                    UserName = user.UserName,
+                    PhoneNumber = user.PhoneNumber,
+                    ImageUrl = user.ImageUrl,
+                    Email = user.Email,
+                    Roles = roles.ToList()
+                });
+            }
+
+            return resultUserDtos;
         }
 
         public async Task<UpdateUserDto?> GetByIdAsync(int id)
@@ -57,7 +73,8 @@ namespace SalesERP.UI.Services.Implementations.Business
 
             if (user == null) return null;
 
-            var dto = _mapper.Map<UpdateUserDto>(user);
+            // AppUser nesnesi doðrudan UpdateUserDto türüne atanabilir hale geldi.
+            UpdateUserDto dto = user;
 
             var roles = await _userManager.GetRolesAsync(user);
             dto.RoleName = roles.FirstOrDefault();
@@ -72,7 +89,12 @@ namespace SalesERP.UI.Services.Implementations.Business
             if (user == null)
                 return IdentityResult.Failed(new IdentityError { Description = "Kullanýcý bulunamadý." });
 
-            _mapper.Map(updateUserDto, user);
+            user.Name = updateUserDto.Name;
+            user.Surname = updateUserDto.Surname;
+            user.UserName = updateUserDto.UserName;
+            user.PhoneNumber = updateUserDto.PhoneNumber;
+            user.ImageUrl = updateUserDto.ImageUrl;
+            user.Email = updateUserDto.Email;
 
             var result = await _userManager.UpdateAsync(user);
 

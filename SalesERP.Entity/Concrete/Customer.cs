@@ -3,7 +3,7 @@ using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class Customer : IDeletable
+    public class Customer : BaseEntity
     {
         public int CustomerId { get; set; }
         public string Name { get; set; }
@@ -11,7 +11,7 @@ namespace SalesERP.Entity.Concrete
         public string Address { get; set; }
         public string City { get; set; }
         public string District { get; set; }
-        public bool Status { get; set; }
+        public int CustomerType { get; set; }
         public List<Order> Orders { get; set; }
     }
 }

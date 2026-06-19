@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class PaymentSeed
+    public class PaymentSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Payment>().HasData(
             new { PaymentId = 1, InvoiceId = 1, PaymentDate = new DateTime(2025, 1, 17, 10, 0, 0, DateTimeKind.Utc), Amount = 359.60m, PaymentType = "CreditCard", Description = "Fatura tutarýnýn tamamý tahsil edildi", Status = true },

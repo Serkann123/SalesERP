@@ -11,8 +11,6 @@ namespace SalesERP.DataAccess.Concrete
         {
         }
 
-        public DbSet<AppUser> AppUsers { get; set; }
-        public DbSet<AppRole> AppRoles { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
@@ -29,17 +27,14 @@ namespace SalesERP.DataAccess.Concrete
             base.OnModelCreating(modelBuilder);
 
             // SEEDS
-            ErpSeedData.Seed(modelBuilder);
-            CategorySeed.Seed(modelBuilder);
-            CustomerSeed.Seed(modelBuilder);
-            ProductSeed.Seed(modelBuilder);
-            ProductEntrySeed.Seed(modelBuilder);
-            OrderSeed.Seed(modelBuilder);
-            OrderDetailSeed.Seed(modelBuilder);
-            StockMovementSeed.Seed(modelBuilder);
-            InvoiceSeed.Seed(modelBuilder);
-            PaymentSeed.Seed(modelBuilder);
-            InstallmentSeed.Seed(modelBuilder);
+            var seedTypes = typeof(SalesERPContext).Assembly.GetTypes()
+                 .Where(t => typeof(IEntitySeed).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract);
+
+            foreach (var type in seedTypes)
+            {
+                var seedInstance = Activator.CreateInstance(type) as IEntitySeed;
+                seedInstance?.Seed(modelBuilder);
+            }
         }
     }
 }

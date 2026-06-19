@@ -9,6 +9,5 @@ namespace SalesERP.UI.Dtos.ProductDto
         public int? CategoryId { get; set; }
         public int? StockQuantity { get; set; }
         public string? Description { get; set; }
-        public bool Status { get; set; }
     }
 }

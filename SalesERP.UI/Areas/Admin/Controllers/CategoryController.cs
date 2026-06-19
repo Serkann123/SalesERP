@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.CategoryDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -28,16 +29,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel{ PropertyName="Name",DisplayName="Kategori Adı"},
-                new FilterColumnViewModel { PropertyName="Description", DisplayName="Açıklama"}
-            });
+            var columns = new FilterColumnBuilder<Category>()
+                .Add(x => x.Name, "Kategori Adı")
+                .Add(x => x.Description, "Açıklama")
+                .Columns;
+
+            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_CategoryTable", pagedList);
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Category.Create")]
         [HttpGet]
         public IActionResult CreateCategory()
         {
@@ -45,7 +47,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Category.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
@@ -80,7 +82,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Category.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateCategory([FromHashids] int id)
         {
@@ -93,7 +95,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Category.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
         {

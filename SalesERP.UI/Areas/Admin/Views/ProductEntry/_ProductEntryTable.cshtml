@@ -1,15 +1,23 @@
 @model IPagedList<ResultProductEntryDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
-            <th>Ürün</th>
+            <th>Ürün Bilgisi</th>
+            <th>Kategori</th>
             <th>Tedarikçi</th>
             <th>Miktar</th>
             <th>Alýþ Fiyatý</th>
             <th>Giriþ Tarihi</th>
-            <th class="text-end">Ýþlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">Ýþlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -19,32 +27,59 @@
             {
                 <tr>
                     <td style="font-weight:600; color:var(--entity-muted)">@item.ProductEntryId</td>
+
                     <td>
-                        <div class="entity-info">
-                            <div class="entity-name">@item.ProductName</div>
+                        <div class="d-flex align-items-center">
+                            @if (!string.IsNullOrEmpty(item.ProductImageUrl))
+                            {
+                                <img src="@item.ProductImageUrl"
+                                     alt="@item.ProductName"
+                                     class="rounded me-2 zoomable-image"
+                                     style="width: 35px; height: 35px; object-fit: cover;" />
+                            }
+                            <div>
+                                <div class="entity-name" style="font-weight:600;">@item.ProductName</div>
+                                <small class="text-muted">Güncel Stok: @item.ProductStockQuantity adet</small>
+                            </div>
                         </div>
                     </td>
+
+                    <td>
+                        <span class="badge bg-light text-secondary border px-2 py-1" style="font-size: 0.8rem; font-weight: 500;">
+                            @item.CategoryName
+                        </span>
+                    </td>
+
                     <td>
                         <span class="entity-col-tag">@item.SupplierName</span>
                     </td>
+
                     <td>
                         <strong>@item.Quantity adet</strong>
                     </td>
+
                     <td>
-                        <strong>@item.PurchasePrice.ToString("N2") ?</strong>
+                        <strong>@item.PurchasePrice.ToString("C2")</strong>
                     </td>
+
                     <td>
-                        <span class="text-muted small">@item.EntryDate.ToShortDateString()</span>
+                        <span class="text-muted small">@item.EntryDate.ToString("dd.MM.yyyy")</span>
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.ProductEntryId })
-                    </td>
+
+                    @if (showActions)
+                    {
+                        <td class="text-end">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                @await Component.InvokeAsync("TableAction", new { id = item.ProductEntryId })
+                            </div>
+                        </td>
+                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="7" />
+            <partial name="Tables/_EmptyTableState" model="8" />
         }
     </tbody>
 </table>

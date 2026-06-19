@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.OrderDetailDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -31,16 +32,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "ProductName", DisplayName = "Ürün" },
-                new FilterColumnViewModel { PropertyName = "Quantity", DisplayName = "Adet" },
-                new FilterColumnViewModel { PropertyName = "TotalPrice", DisplayName = "Toplam Fiyat" }
-            });
+            var columns = new FilterColumnBuilder<OrderDetail>()
+                .Add(x => x.Product.Name, "Ürün")
+                .Add(x => x.Quantity, "Adet")
+                .Add(x => x.TotalPrice, "Toplam Fiyat")
+                .Add(x=>x.Quantity,"Adet")
+                .Add(x => x.UnitPrice, "Birim Fiyat")
+                .Columns;
+
+            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_OrderDetailTable", pagedList);
         }
 
+        [Authorize(Policy = "OrderDetail.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateOrderDetail()
         {
@@ -49,6 +54,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "OrderDetail.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateOrderDetail(CreateOrderDetailDto createOrderDetailDto)
         {
@@ -73,6 +79,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createOrderDetailDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteOrderDetail([FromHashids] int id)
         {
@@ -84,6 +91,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "OrderDetail.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateOrderDetail([FromHashids] int id)
         {
@@ -97,6 +105,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "OrderDetail.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateOrderDetail(UpdateOrderDetailDto updateOrderDetailDto)
         {
@@ -124,7 +133,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         private async Task LoadSelectListsAsync()
         {
             var orders = await _orderService.GetAllAsync();
-            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId} - {x.CustomerName}");
+            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId}");
 
             var products = await _productService.GetAllAsync();
             ViewBag.Products = products.ToSelectList(x => x.ProductId, x => x.Name);

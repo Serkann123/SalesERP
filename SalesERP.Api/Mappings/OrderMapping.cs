@@ -8,10 +8,7 @@ namespace SalesERP.Api.Mappings
     {
         public OrderMapping()
         {
-            CreateMap<Order, ResultOrderDto>();
-
-            CreateMap<Order, ResultOrderWithCustomerDto>()
-                .ForMember(dest => dest.CustomerName, opt => opt.MapFrom(src => src.Customer.Name));
+            CreateMap<Order, ResultOrderDto>().ReverseMap();
             CreateMap<Order, GetOrderDto>().ReverseMap();
             CreateMap<Order, CreateOrderDto>().ReverseMap();
             CreateMap<Order, UpdateOrderDto>().ReverseMap();

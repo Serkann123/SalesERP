@@ -3,7 +3,7 @@ using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
-using SalesERP.UI.Mappings;
+using SalesERP.UI.Services.Authorization;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.Validators.CategoryValidator;
@@ -37,9 +37,6 @@ public static class UiServiceExtensions
         services.AddFluentValidationClientsideAdapters();
         services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
-        // 6. AutoMapper
-        services.AddAutoMapper(typeof(UserMapiing).Assembly);
-
         // 7. Singleton Altyapı Servisleri
         services.AddSingleton<ILocationProvider, LocationProvider>();
         services.AddSingleton<IHashProvider, HashProvider>();
@@ -66,14 +63,91 @@ public static class UiServiceExtensions
         // 10. Yetkilendirme Politikaları (Authorization Policies)
         services.AddAuthorization(options =>
         {
-            options.AddPolicy("AdminOrManager", policy => policy.RequireRole("Admin", "Manager"));
-            options.AddPolicy("OnlyAdmin", policy => policy.RequireRole("Admin"));
-            options.AddPolicy("SuperAdminOnly", policy => policy.RequireRole("Admin"));
-            options.AddPolicy("AdminOrFieldSales", policy => policy.RequireRole("Admin", "SalesRepresentative"));
+            options.AddPolicy("OnlyAdmin", policy =>
+                policy.RequireRole("Admin"));
+
+            options.AddPolicy("SuperAdminOnly", policy =>
+                policy.RequireRole("Admin"));
+
+            options.AddPolicy("AdminOrFieldSales", policy =>
+                 policy.RequireRole("Admin", "SalesRepresentative"));
+
+
+            // Category
+            options.AddPolicy("Category.Create", policy =>
+                policy.RequireRole("Admin", "Manager"));
+
+            options.AddPolicy("Category.Update", policy =>
+                policy.RequireRole("Admin", "Manager"));
+
+            // Product
+            options.AddPolicy("Product.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "PurchasingOfficer"));
+
+            options.AddPolicy("Product.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "PurchasingOfficer"));
+
+            // Customer
+            options.AddPolicy("Customer.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
+
+            options.AddPolicy("Customer.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
+
+            // Order
+            options.AddPolicy("Order.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
+
+            options.AddPolicy("Order.Update", policy =>
+                policy.RequireRole("Admin", "Manager"));
+
+            // Invoice
+            options.AddPolicy("Invoice.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            options.AddPolicy("Invoice.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            // Payment
+            options.AddPolicy("Payment.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            options.AddPolicy("Payment.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            // ProductEntry
+            options.AddPolicy("ProductEntry.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "WarehouseOfficer", "PurchasingOfficer"));
+
+            options.AddPolicy("ProductEntry.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
+
+            // StockMovement
+            options.AddPolicy("StockMovement.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
+
+            options.AddPolicy("StockMovement.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
+
+            // Installment
+            options.AddPolicy("Installment.Create", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            options.AddPolicy("Installment.Update", policy =>
+                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
+
+            // OrderDetail
+            options.AddPolicy("OrderDetail.Create", policy =>
+                policy.RequireRole("Admin", "Manager"));
+
+            options.AddPolicy("OrderDetail.Update", policy =>
+                policy.RequireRole("Admin", "Manager"));
         });
 
         // 11. Options Pattern Kontrolleri (FileUpload)
         services.Configure<FileUploadOptions>(configuration.GetSection("FileUpload"));
+
+       services.AddScoped<TableActionAuthorizationService>();
 
         return services;
     }

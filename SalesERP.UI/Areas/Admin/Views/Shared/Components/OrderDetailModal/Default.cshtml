@@ -1,0 +1,162 @@
+﻿<div class="modal fade order-detail-modal" id="orderDetailModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Sipariş Detay Bilgisi (#<span id="lblDetailId"></span>)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-md-6 border-end">
+                        <h6 class="text-primary border-bottom pb-2"><i class="fas fa-box"></i> Ürün Detayları</h6>
+                        <p><strong>Ürün ID / Adı:</strong> <span id="lblProdId"></span> - <span id="lblProdName"></span></p>
+                        <p><strong>Mevcut Stok:</strong> <span id="lblProdStock"></span> adet</p>
+                        <p><strong>Açıklama:</strong> <span id="lblProdDesc" class="text-muted"></span></p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h6 class="text-primary border-bottom pb-2"><i class="fas fa-shopping-cart"></i> Sipariş Genel Bilgileri</h6>
+                        <p><strong>Sipariş No:</strong> #<span id="lblOrderId"></span></p>
+                        <p><strong>Sipariş Tarihi:</strong> <span id="lblOrderDate"></span></p>
+                        <p><strong>Sipariş Durumu:</strong> <span class="badge" id="lblOrderStatus"></span></p>
+                        <p><strong>Sipariş Toplamı:</strong> <span id="lblTotalAmount" class="fw-bold"></span></p>
+                    </div>
+
+                    <div class="col-md-6 border-end">
+                        <h6 class="text-success border-bottom pb-2"><i class="fas fa-money-bill-wave"></i> Kalem Maliyeti</h6>
+                        <p><strong>Satış Adedi:</strong> <span id="lblQty" class="fw-bold"></span></p>
+                        <p><strong>Birim Fiyat:</strong> <span id="lblUnitPrice"></span></p>
+                        <p><strong>Satır Toplamı:</strong> <span id="lblTotalPrice" class="text-success fw-bold"></span></p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h6 class="text-info border-bottom pb-2"><i class="fas fa-users"></i> Taraflar</h6>
+                        <p><strong>Müşteri:</strong> <span id="lblCustomerName"></span> <small class="text-muted" id="lblCustomerId"></small></p>
+                        <p><strong>İşlemi Yapan Personel:</strong> <span id="lblUserName"></span> <small class="text-muted" id="lblUserId"></small></p>
+                    </div>
+
+                    <div class="col-12 order-detail-modal__note p-3 rounded">
+                        <p class="mb-1"><strong><i class="fas fa-map-marker-alt text-danger"></i> Teslimat Adresi:</strong></p>
+                        <p id="lblAddress" class="text-secondary small mb-3"></p>
+
+                        <p class="mb-1"><strong><i class="fas fa-comment text-warning"></i> Sipariş Notu:</strong></p>
+                        <p id="lblOrderDesc" class="text-secondary small italic mb-0" style="font-style: italic;"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tableBody = document.getElementById("tableBody");
+
+        if (tableBody) {
+            // Arama/filtreleme sonrası elemanlar değişse bile üst element (tableBody) olayı yakalar
+            tableBody.addEventListener("click", function (e) {
+                // Tıklanan elemanın kendisi veya üst elemanlarında .btn-detail sınıfı var mı?
+                const btn = e.target.closest(".btn-detail");
+                if (!btn) return;
+
+                const row = btn.closest("tr");
+
+                // HTML Elemanlarına değerleri basıyoruz (btn.dataset otomatik olarak 'data-' attribute'larını okur)
+                document.getElementById("lblDetailId").innerText = btn.dataset.id;
+                document.getElementById("lblOrderId").innerText = btn.dataset.orderid;
+                document.getElementById("lblOrderDate").innerText = btn.dataset.orderdate;
+                document.getElementById("lblTotalAmount").innerText = btn.dataset.totalamount;
+
+                // Durum Badge Yönetimi ve Metni
+                const status = (btn.dataset.orderstatus || "").toLowerCase();
+                const statusBadge = document.getElementById("lblOrderStatus");
+                statusBadge.innerText = btn.dataset.orderstatus || "Belirtilmemiş";
+
+                statusBadge.className = "badge"; // Önceki sınıfları sıfırla
+                if (status === "onaylandı" || status === "tamamlandı") {
+                    statusBadge.classList.add("bg-success");
+                } else if (status === "beklemede") {
+                    statusBadge.classList.add("bg-warning", "text-dark");
+                } else {
+                    statusBadge.classList.add("bg-secondary");
+                }
+
+                document.getElementById("lblAddress").innerText = btn.dataset.address || "Adres belirtilmemiş.";
+                document.getElementById("lblOrderDesc").innerText = btn.dataset.orderdesc || "Sipariş notu bulunmuyor.";
+
+                document.getElementById("lblProdId").innerText = btn.dataset.productid;
+                document.getElementById("lblProdName").innerText = btn.dataset.productname;
+                document.getElementById("lblProdStock").innerText = btn.dataset.stock;
+                document.getElementById("lblProdDesc").innerText = btn.dataset.proddesc || "Ürün açıklaması yok.";
+
+                document.getElementById("lblCustomerId").innerText = "(#" + btn.dataset.customerid + ")";
+                document.getElementById("lblCustomerName").innerText = btn.dataset.customername;
+                document.getElementById("lblUserId").innerText = "(#" + btn.dataset.userid + ")";
+                document.getElementById("lblUserName").innerText = btn.dataset.username;
+
+                // Satır (Row) içindeki ilgili kolonlardan (td) güncel verileri çekme
+                document.getElementById("lblQty").innerText = row.cells[3].innerText; // 4. kolon (indis 3) -> Adet
+                document.getElementById("lblUnitPrice").innerText = btn.dataset.unitprice;
+                document.getElementById("lblTotalPrice").innerText = row.cells[5].innerText; // 6. kolon (indis 5) -> Toplam Fiyat
+
+                // Saf JS ile Bootstrap Modal'ı tetikleyip açma
+                const modalElement = document.getElementById('orderDetailModal');
+                const myModal = new bootstrap.Modal(modalElement);
+                myModal.show();
+            });
+        }
+    });
+</script> *@
+
+<script>
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".btn-detail");
+        if (!btn) return;
+
+        const row = btn.closest("tr");
+
+        document.getElementById("lblDetailId").innerText = btn.dataset.id || "";
+        document.getElementById("lblOrderId").innerText = btn.dataset.orderid || "";
+        document.getElementById("lblOrderDate").innerText = btn.dataset.orderdate || "";
+        document.getElementById("lblTotalAmount").innerText = btn.dataset.totalamount || "";
+
+        const statusBadge = document.getElementById("lblOrderStatus");
+        const status = (btn.dataset.orderstatus || "").toLowerCase();
+
+        statusBadge.innerText = btn.dataset.orderstatus || "Belirtilmemiş";
+        statusBadge.className = "badge";
+
+        if (status === "onaylandı" || status === "tamamlandı") {
+            statusBadge.classList.add("bg-success");
+        } else if (status === "beklemede") {
+            statusBadge.classList.add("bg-warning", "text-dark");
+        } else {
+            statusBadge.classList.add("bg-secondary");
+        }
+
+        document.getElementById("lblAddress").innerText = btn.dataset.address || "Adres belirtilmemiş.";
+        document.getElementById("lblOrderDesc").innerText = btn.dataset.orderdesc || "Sipariş notu bulunmuyor.";
+
+        document.getElementById("lblProdId").innerText = btn.dataset.productid || "";
+        document.getElementById("lblProdName").innerText = btn.dataset.productname || "";
+        document.getElementById("lblProdStock").innerText = btn.dataset.stock || "";
+        document.getElementById("lblProdDesc").innerText = btn.dataset.proddesc || "Ürün açıklaması yok.";
+
+        document.getElementById("lblCustomerId").innerText = btn.dataset.customerid ? "(#" + btn.dataset.customerid + ")" : "";
+        document.getElementById("lblCustomerName").innerText = btn.dataset.customername || "";
+
+        document.getElementById("lblUserId").innerText = btn.dataset.userid ? "(#" + btn.dataset.userid + ")" : "";
+        document.getElementById("lblUserName").innerText = btn.dataset.username || "";
+
+        document.getElementById("lblQty").innerText = row?.cells[3]?.innerText || "";
+        document.getElementById("lblUnitPrice").innerText = btn.dataset.unitprice || "";
+        document.getElementById("lblTotalPrice").innerText = row?.cells[5]?.innerText || "";
+
+        const modalElement = document.getElementById("orderDetailModal");
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        modal.show();
+    });
+</script>

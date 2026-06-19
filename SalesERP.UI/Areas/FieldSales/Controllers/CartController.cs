@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.FieldSales;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {
@@ -7,9 +9,48 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
     [Authorize(Policy = "AdminOrFieldSales")]
     public class CartController : Controller
     {
-        public IActionResult Index()
+        private readonly ICustomerService _customerService;
+
+        public CartController(ICustomerService customerService)
         {
-            return View();
+            _customerService = customerService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index(int customerId)
+        {
+            if (customerId <= 0)
+            {
+                return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
+            }
+
+            var customer = await _customerService.GetByIdAsync(customerId);
+
+            if (customer is null)
+            {
+                TempData["ErrorMessage"] = "Müşteri bulunamadı.";
+
+                return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
+            }
+
+            var model = new CartPageViewModel
+            {
+                Customer = new CartCustomerViewModel
+                {
+                    CustomerId = customer.CustomerId,
+                    CustomerType = customer.CustomerType,
+
+                    Name = customer.Name,
+                    Phone = customer.Phone,
+                    City = customer.City,
+                    District = customer.District,
+                    Address = customer.Address
+                },
+
+                DeliveryAddress = customer.Address
+            };
+
+            return View(model);
         }
     }
 }

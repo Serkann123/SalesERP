@@ -1,15 +1,23 @@
 @model IPagedList<ResultPaymentDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
-            <th>Fatura No</th>
+            <th>Fatura / Sipariþ No</th>
+            <th>Müþteri / Personel</th>
             <th>Ödeme Tarihi</th>
-            <th>Tutar</th>
+            <th>Ödenen Tutar / Fatura Toplamý</th>
             <th>Ödeme Türü</th>
             <th>Açýklama</th>
-            <th class="text-end">Ýþlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">Ýþlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -19,30 +27,59 @@
             {
                 <tr>
                     <td style="font-weight:600; color:var(--entity-muted)">@item.PaymentId</td>
+
                     <td>
-                        <span class="entity-col-tag">#@item.InvoiceId</span>
+                        <div class="entity-info">
+                            <span class="entity-col-tag" title="Fatura Numarasý">@item.InvoiceNumber</span>
+                            <div class="small text-muted mt-1">
+                                <strong>Sipariþ No:</strong> #@item.OrderId
+                            </div>
+                            <small class="text-muted text-opacity-50">(Fatura ID: #@item.InvoiceId)</small>
+                        </div>
                     </td>
+
                     <td>
-                        <span class="text-muted small">@item.PaymentDate.ToShortDateString()</span>
+                        <div class="small">
+                            @item.CustomerName
+                        </div>
+                        <div class="small text-muted mt-1" title="Ýþlemi Yapan Personel">
+                            <i class="bi bi-person small"></i> @item.UserName
+                        </div>
                     </td>
+
                     <td>
-                        <strong>@item.Amount.ToString("N2") ?</strong>
+                        <span class="text-muted small">@item.PaymentDate.ToString("dd.MM.yyyy")</span>
                     </td>
+
                     <td>
-                        <span class="entity-col-tag">@item.PaymentType</span>
+                        <strong class="text-success" title="Ödenen Tutar">@item.Amount.ToString("C2")</strong>
+                        <div class="small text-muted mt-1">
+                            <strong>Fatura Gen. Toplamý:</strong> @item.TotalAmount.ToString("C2")
+                        </div>
                     </td>
+
                     <td>
-                        <span class="text-muted small">@item.Description</span>
+                        <span class="entity-col-tag bg-light text-dark border">@item.PaymentType</span>
                     </td>
+
                     <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.PaymentId })
+                        <span class="text-muted small">@(string.IsNullOrEmpty(item.Description) ? "-" : item.Description)</span>
                     </td>
+
+                    @if (showActions)
+                    {
+                        <td class="text-end">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                @await Component.InvokeAsync("TableAction", new { id = item.PaymentId })
+                            </div>
+                        </td>
+                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="7" />
+            <partial name="Tables/_EmptyTableState" model="8" />
         }
     </tbody>
 </table>

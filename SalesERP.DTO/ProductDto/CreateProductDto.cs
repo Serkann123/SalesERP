@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.ProductDto
 {
-    public class CreateProductDto
+    public class CreateProductDto : BaseCreateDto
     {
         public string Name { get; set; }
         public decimal Price { get; set; }
@@ -8,6 +8,5 @@ namespace SalesERP.DTO.ProductDto
         public int CategoryId { get; set; }
         public int StockQuantity { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
     }
 }

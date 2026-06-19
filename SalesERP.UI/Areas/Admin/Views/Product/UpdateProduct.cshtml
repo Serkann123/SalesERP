@@ -45,4 +45,5 @@
     ExistingImageUrl = Model.ImageUrl
 })
 
-<input type="hidden" asp-for="Status" value="true" />
+@await Component.InvokeAsync("StatusSwitch", Model.Status)
+

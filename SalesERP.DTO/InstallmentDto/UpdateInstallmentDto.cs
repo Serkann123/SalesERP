@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.InstallmentDto
 {
-    public class UpdateInstallmentDto
+    public class UpdateInstallmentDto : BaseUpdateDto
     {
         public int InstallmentId { get; set; }
         public int? InvoiceId { get; set; }
@@ -8,6 +8,5 @@ namespace SalesERP.DTO.InstallmentDto
         public decimal? Amount { get; set; }
         public DateTime? DueDate { get; set; }
         public bool IsPaid { get; set; }
-        public bool Status { get; set; }
     }
 }

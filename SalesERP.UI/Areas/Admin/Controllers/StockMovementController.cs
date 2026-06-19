@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.Dtos.ProductDto;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.StockMovementDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -30,16 +30,18 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "ProductName", DisplayName = "Ürün" },
-                new FilterColumnViewModel { PropertyName = "MovementType", DisplayName = "Hareket Türü" },
-                new FilterColumnViewModel { PropertyName = "Quantity", DisplayName = "Miktar" }
-            });
+            var columns = new FilterColumnBuilder<StockMovement>()
+                .Add(x => x.Product.Name, "Ürün")
+                .Add(x => x.MovementType, "Hareket Türü")
+                .Add(x => x.Quantity, "Miktar")
+                .Columns;
+
+            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_StockMovementTable", pagedList);
         }
 
+        [Authorize(Policy = "StockMovement.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateStockMovement()
         {
@@ -48,6 +50,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "StockMovement.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateStockMovement(CreateStockMovementDto createStockMovementDto)
         {
@@ -72,6 +75,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createStockMovementDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteStockMovement([FromHashids] int id)
         {
@@ -83,6 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "StockMovement.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateStockMovement([FromHashids] int id)
         {
@@ -96,6 +101,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "StockMovement.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateStockMovement(UpdateStockMovementDto updateStockMovementDto)
         {

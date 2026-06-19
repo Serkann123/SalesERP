@@ -883,6 +883,49 @@ body {
     background-color: #000000 !important;
 }
 
+/* Order Detail Modal — light theme */
+.order-detail-modal .modal-content {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.14);
+}
+
+.order-detail-modal .modal-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.order-detail-modal .modal-title {
+    color: #1a202c;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.order-detail-modal .modal-body {
+    padding: 1.25rem 1.5rem;
+}
+
+.order-detail-modal .modal-footer {
+    background: #fff;
+    border-top: 1px solid #e9ecef;
+    padding: 0.75rem 1.25rem;
+}
+
+.order-detail-modal .border-end {
+    border-color: #e9ecef !important;
+}
+
+.order-detail-modal h6.border-bottom {
+    border-color: #dee2e6 !important;
+}
+
+.order-detail-modal__note {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
 .zoomable-image {
     cursor: pointer;
     transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;

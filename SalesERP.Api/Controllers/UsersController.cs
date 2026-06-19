@@ -10,26 +10,31 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UsersController : BaseFilterController<AppUser, ResultUserDto>
+    public class UsersController : ControllerBase
     {
         private readonly UserManager<AppUser> _userManager;
+        private readonly IMapper _mapper;
 
         public UsersController(IMapper mapper, UserManager<AppUser> userManager)
-            : base(mapper)
         {
             _userManager = userManager;
+            _mapper = mapper;
         }
 
-        protected override IQueryable<AppUser> GetQuery()
+        private IQueryable<AppUser> GetQuery()
         {
             return _userManager.Users.AsQueryable();
         }
 
-        public override async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
+        [HttpGet("Filter")]
+        public async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
         {
             var query = GetQuery();
 
             var pagedResult = await FilterHelper.GetFilteredPagedAsync<AppUser, ResultUserDto>(query, filterDto, _mapper);
+
+            if (pagedResult.Data == null || !pagedResult.Data.Any())
+                return NotFound(new { Message = "Kayıt bulunamadı" });
 
             foreach (var userDto in pagedResult.Data)
             {
@@ -40,9 +45,6 @@ namespace SalesERP.Api.Controllers
                     userDto.Roles = roles.ToList();
                 }
             }
-
-            if (pagedResult.Data == null || !pagedResult.Data.Any())
-                return NotFound(new { Message = "Kayıt bulunamadı" });
 
             return Ok(pagedResult);
         }

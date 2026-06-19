@@ -1,5 +1,4 @@
-﻿
-const FieldSalesAutocomplete = (function () {
+﻿const FieldSalesAutocomplete = (function () {
 
     return {
         init: function (config) {
@@ -17,18 +16,19 @@ const FieldSalesAutocomplete = (function () {
                 minChars: 1,
                 deferRequestBy: 200,
                 noCache: false,
-                formatResult: function (suggestion, currentValue) {
-                    // Aranan kelimeyi kalınlaştırma (Highlight)
-                    let pattern = '(' + currentValue.replace(/[|\\{}()[\]^$+*?.]/g, '\\$&') + ')';
-                    let highlightedValue = suggestion.value.replace(new RegExp(pattern, 'gi'), '<strong>$1</strong>');
 
-                    // Sadece dışarıdan geçilen özel şablon fonksiyonunu tetikler
+                formatResult: function (suggestion, currentValue) {
+                    let displayValue = suggestion.value;
+
+                    // Highlight (mavi/kalın gösterme) tamamen kaldırıldı
+
                     if (typeof config.formatTemplate === 'function') {
-                        return config.formatTemplate(suggestion, highlightedValue);
+                        return config.formatTemplate(suggestion, displayValue);
                     }
 
-                    return suggestion.value; // Fallback olarak düz text
+                    return displayValue;
                 },
+
                 onSelect: function (suggestion) {
                     if (typeof config.onSelect === 'function') {
                         config.onSelect(suggestion);
@@ -37,4 +37,5 @@ const FieldSalesAutocomplete = (function () {
             });
         }
     };
+
 })();

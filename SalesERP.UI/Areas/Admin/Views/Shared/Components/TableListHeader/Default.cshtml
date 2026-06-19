@@ -8,12 +8,22 @@
     </div>
 
     <div class="entity-toolbar-actions">
+
         @await Component.InvokeAsync("SearchBox", Model.FilterColumns)
 
-        <a asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.ActionName"
-           class="entity-btn-toolbar entity-btn-primary" style="text-decoration:none">
-            <i class="bi bi-plus-lg"></i> @Model.ButtonText
-        </a>
+        @if (Model.CanCreate)
+        {
+            <a asp-area="Admin"
+               asp-controller="@Model.ControllerName"
+               asp-action="@Model.ActionName"
+               class="entity-btn-toolbar entity-btn-primary"
+               style="text-decoration:none">
+
+                <i class="bi bi-plus-lg"></i>
+                @Model.ButtonText
+
+            </a>
+        }
+
     </div>
 </div>
-

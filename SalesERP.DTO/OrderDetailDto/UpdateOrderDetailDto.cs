@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.OrderDetailDto
 {
-    public class UpdateOrderDetailDto
+    public class UpdateOrderDetailDto : BaseUpdateDto
     {
         public int OrderDetailId { get; set; }
         public int OrderId { get; set; }
@@ -8,6 +8,5 @@ namespace SalesERP.DTO.OrderDetailDto
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal TotalPrice { get; set; }
-        public bool Status { get; set; }
     }
 }

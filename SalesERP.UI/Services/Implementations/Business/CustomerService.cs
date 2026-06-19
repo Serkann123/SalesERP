@@ -6,33 +6,12 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class CustomerService : BaseFilterService<ResultCustomerDto>, ICustomerService
+    public class CustomerService : BaseCrudService<ResultCustomerDto, CreateCustomerDto,
+        UpdateCustomerDto>, ICustomerService
     {
-        public CustomerService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Customer")
+        public CustomerService(IHttpClientFactory httpClientFactory)
+            : base(httpClientFactory, "Customer")
         {
-        }
-
-        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateCustomerDto createCustomerDto)
-        {
-            var response = await _httpClient.PostAsJsonAsync("Customer", createCustomerDto);
-            return HandleResponse(response);
-        }
-
-        public async Task<bool> DeleteAsync(int id)
-        {
-            var response = await _httpClient.DeleteAsync($"Customer/{id}");
-            return response.IsSuccessStatusCode;
-        }
-
-        public async Task<List<ResultCustomerDto>> GetAllAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ResultCustomerDto>>("Customer")
-                ?? new List<ResultCustomerDto>();
-        }
-
-        public async Task<UpdateCustomerDto?> GetByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<UpdateCustomerDto>($"Customer/{id}");
         }
 
         public async Task<IPagedList<ResultCustomerDto>> FieldSalesGetFiltered(FieldSalesCustomerFilterRequestDto req)
@@ -51,11 +30,6 @@ namespace SalesERP.UI.Services.Implementations.Business
                     return url;
                 }
             );
-        }
-        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateCustomerDto updateCustomerDto)
-        {
-            var response = await _httpClient.PutAsJsonAsync("Customer", updateCustomerDto);
-            return HandleResponse(response);
         }
     }
 }

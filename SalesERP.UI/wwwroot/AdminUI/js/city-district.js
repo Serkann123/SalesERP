@@ -10,6 +10,10 @@ window.initCityDistrict = async function (
     const $city = () => window.jQuery && window.jQuery(citySelect);
     const $district = () => window.jQuery && window.jQuery(districtSelect);
     const refreshSelect2 = (el) => el().data?.('select2') && el().trigger('change.select2');
+    const districtDefaultLabel =
+        districtSelect.querySelector('option[value=""]')?.textContent?.trim()
+        || districtSelect.dataset.placeholder
+        || 'Tüm ilçeler';
 
     try {
         const cities = await fetch(apiUrl).then(r => r.json());
@@ -19,7 +23,10 @@ window.initCityDistrict = async function (
 
         function fillDistricts(cityName, currentSelected = '') {
             districtSelect.innerHTML = '';
-            districtSelect.add(new Option('', ''));
+            const defaultOption = new Option(districtDefaultLabel, '');
+            if (!currentSelected) defaultOption.selected = true;
+            districtSelect.add(defaultOption);
+
             const cityData = cities.find(x => x.name === cityName);
             if (!cityData?.districts) return refreshSelect2($district);
 

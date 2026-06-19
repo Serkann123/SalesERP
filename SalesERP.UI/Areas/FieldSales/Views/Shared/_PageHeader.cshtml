@@ -1,0 +1,51 @@
+﻿@model PageHeaderViewModel
+
+<div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+
+        <a asp-area="@Model.Area"
+           asp-controller="@Model.Controller"
+           asp-action="@Model.Action"
+           asp-route-customerId="@Model.CustomerId"
+           asp-route-customerName="@Model.CustomerName"
+           title="@Model.BackButtonTitle"
+           class="text-decoration-none text-reset d-flex align-items-center flex-shrink-0">
+
+            <svg width="24"
+                 height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+
+        </a>
+
+        <div>
+            <h1 class="h4 fw-extrabold text-dark m-0"
+                style="font-size:24px; letter-spacing:-.6px;">
+                @Model.Title
+            </h1>
+
+            <p class="text-secondary m-0 mt-1"
+               style="font-size:14px;">
+                @Model.Description
+            </p>
+        </div>
+
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.CustomerName))
+    {
+        <div class="customer-pill">
+            Müşteri:
+            <span class="fw-bold ms-1">@Model.CustomerName</span>
+        </div>
+    }
+</div>

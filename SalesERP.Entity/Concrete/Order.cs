@@ -2,7 +2,7 @@
 
 namespace SalesERP.Entity.Concrete
 {
-    public class Order : IDeletable
+    public class Order : BaseEntity
     {
         public int OrderId { get; set; }
         public int CustomerId { get; set; }
@@ -10,7 +10,6 @@ namespace SalesERP.Entity.Concrete
         public DateTime OrderDate { get; set; }
         public decimal TotalAmount { get; set; }
         public string OrderStatus { get; set; } = "Pending";
-        public bool Status { get; set; }
 
         public string Description { get; set; }
         public string DeliveryAddress { get; set; }

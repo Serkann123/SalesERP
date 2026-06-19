@@ -1,27 +1,36 @@
-﻿@using Microsoft.AspNetCore.Authorization
-@using SalesERP.UI.ViewModel.Tables
-@inject IAuthorizationService AuthorizationService
-
+﻿@using SalesERP.UI.ViewModel.Tables
 @model TableActionViewModel
 
 <div class="entity-action-btns">
-    <secure-a asp-area="Admin"
-       asp-controller="@Model.ControllerName"
-       asp-action="@Model.UpdateAction"
-       asp-hashed-id="@Model.RouteId"
-       class="entity-action-btn"
-       title="Düzenle">
-        <i class="bi bi-pencil"></i>
-    </secure-a>
 
-    @if ((await AuthorizationService.AuthorizeAsync(User, "SuperAdminOnly")).Succeeded)
+    @if (Model.CanUpdate)
     {
-        <secure-form asp-area="Admin" asp-controller="@Model.ControllerName" asp-action="@Model.DeleteAction"
-              asp-hashed-id="@Model.RouteId" method="post" style="display:inline;">
+        <secure-a asp-area="Admin"
+                  asp-controller="@Model.ControllerName"
+                  asp-action="@Model.UpdateAction"
+                  asp-hashed-id="@Model.RouteId"
+                  class="entity-action-btn"
+                  title="Düzenle">
+            <i class="bi bi-pencil"></i>
+        </secure-a>
+    }
 
-            <button type="submit" class="entity-action-btn entity-danger js-delete" title="Sil">
+    @if (Model.CanDelete)
+    {
+        <secure-form asp-area="Admin"
+                     asp-controller="@Model.ControllerName"
+                     asp-action="@Model.DeleteAction"
+                     asp-hashed-id="@Model.RouteId"
+                     method="post"
+                     style="display:inline;">
+
+            <button type="submit"
+                    class="entity-action-btn entity-danger js-delete"
+                    title="Sil">
                 <i class="bi bi-trash"></i>
             </button>
+
         </secure-form>
     }
+
 </div>

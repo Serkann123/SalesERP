@@ -1,26 +1,22 @@
 ﻿using FluentValidation;
 using SalesERP.DTO.OrderDetailDto;
+using SalesERP.Shared.Validators.OrderDetail;
 
 namespace SalesERP.Business.Validators.OrderDetailValidators
 {
-    public class UpdateOrderDetailValidator : AbstractValidator<CreateOrderDetailDto>
+    public class UpdateOrderDetailValidator : OrderDetailValidatorBase<UpdateOrderDetailDto>
     {
         public UpdateOrderDetailValidator()
         {
-            RuleFor(x => x.OrderId)
-                .GreaterThan(0).WithMessage("Geçerli bir sipariş seçilmelidir.");
+            AddIdRule(x => x.OrderDetailId);
 
-            RuleFor(x => x.ProductId)
-                .GreaterThan(0).WithMessage("Geçerli bir ürün seçilmelidir.");
-
-            RuleFor(x => x.Quantity)
-                .GreaterThan(0).WithMessage("Miktar en az 1 olmalıdır.");
-
-            RuleFor(x => x.UnitPrice)
-                .GreaterThan(0).WithMessage("Birim fiyat 0'dan büyük olmalıdır.");
-
-            RuleFor(x => x.TotalPrice)
-                .GreaterThan(0).WithMessage("Toplam fiyat 0'dan büyük olmalıdır.");
+            AddCommonRules(
+                x => x.OrderId,
+                x => x.ProductId,
+                x => x.Quantity,
+                x => x.UnitPrice,
+                x => x.TotalPrice
+            );
 
             RuleFor(x => x.Status)
                 .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");

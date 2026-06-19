@@ -1,12 +1,19 @@
 ﻿@model IPagedList<ResultRoleDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
             <th>Rol Adı</th>
             <th>Açıklama</th>
-            <th class="text-end">İşlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">İşlemler</th>
+            }
         </tr>
     </thead>
 
@@ -28,9 +35,12 @@
                         </span>
                     </td>
 
-                    <td class="text-end">
-                        @await Component.InvokeAsync("TableAction", new { id = item.Id })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td class="text-end">
+                            @await Component.InvokeAsync("TableAction", new { id = item.Id })
+                        </td>
+                    }
                 </tr>
             }
         }

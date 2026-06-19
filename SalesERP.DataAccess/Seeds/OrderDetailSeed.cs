@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class OrderDetailSeed
+    public class OrderDetailSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<OrderDetail>().HasData(
             new { OrderDetailId = 1, OrderId = 1, ProductId = 8, Quantity = 4, UnitPrice = 89.90m, TotalPrice = 359.60m, Status = true },

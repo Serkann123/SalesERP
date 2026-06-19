@@ -1,5 +1,9 @@
 ﻿@model IPagedList<ResultInstallmentDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
@@ -9,7 +13,10 @@
             <th>Tutar</th>
             <th>Vade Tarihi</th>
             <th>Ödeme Durumu</th>
-            <th class="text-end">İşlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">İşlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -43,9 +50,12 @@
                             <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">Ödenmedi</span>
                         }
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.InstallmentId })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td>
+                            @await Component.InvokeAsync("TableAction", new { id = item.InstallmentId })
+                        </td>
+                    }
                 </tr>
             }
         }

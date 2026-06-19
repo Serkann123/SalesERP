@@ -3,7 +3,7 @@ using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class Product : IDeletable
+    public class Product : BaseEntity
     {
         public int ProductId { get; set; }
         public string Name { get; set; }
@@ -12,7 +12,6 @@ namespace SalesERP.Entity.Concrete
         public int CategoryId { get; set; }
         public int StockQuantity { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
 
         public Category Category { get; set; }
         public List<OrderDetail> OrderDetails { get; set; }

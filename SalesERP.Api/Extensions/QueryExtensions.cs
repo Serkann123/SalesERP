@@ -24,13 +24,16 @@ namespace SalesERP.Api.Extensions
             var toStringMethod = typeof(object).GetMethod("ToString")!;
             var toLowerMethod = typeof(string).GetMethod("ToLower", Type.EmptyTypes)!;
 
-
             foreach (var field in filterDto.SearchFields)
             {
                 try
                 {
-                    // x => x.Category.FieldName
-                    var property = Expression.Property(x, field);
+                    // Örn: field = "Order.User.UserName" ise noktaya göre parçala
+                    Expression property = x;
+                    foreach (var member in field.Split('.'))
+                    {
+                        property = Expression.Property(property, member);
+                    }
 
                     Expression targetExpression = property;
 
@@ -47,14 +50,12 @@ namespace SalesERP.Api.Extensions
                     {
                         combinedExpression = containsCall;
                     }
-
                     else
                     {
-                        // || sembolü yaparak birden fazla aramayı birleştiilir
+                        // || sembolü yaparak birden fazla aramayı birleştirir
                         combinedExpression = Expression.OrElse(combinedExpression, containsCall);
                     }
                 }
-
                 catch (Exception)
                 {
                     continue;

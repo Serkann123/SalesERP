@@ -2,7 +2,7 @@ using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Dtos.CustomerDto
 {
-    public class UpdateCustomerDto
+    public class UpdateCustomerDto: BaseUpdateDto
     {
         [FromHashids]
         public int CustomerId { get; set; }
@@ -11,6 +11,6 @@ namespace SalesERP.UI.Dtos.CustomerDto
         public string? Address { get; set; }
         public string? City { get; set; }
         public string? District { get; set; }
-        public bool Status { get; set; }
+        public int CustomerType { get; set; }
     }
 }

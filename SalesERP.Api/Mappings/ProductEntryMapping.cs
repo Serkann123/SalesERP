@@ -9,7 +9,8 @@ namespace SalesERP.Api.Mappings
         public ProductEntryMapping()
         {
             CreateMap<ProductEntry, ResultProductEntryDto>()
-                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.Name));
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Product.Category.Name));
+
             CreateMap<ProductEntry, GetProductEntryDto>().ReverseMap();
             CreateMap<ProductEntry, CreateProductEntryDto>().ReverseMap();
             CreateMap<ProductEntry, UpdateProductEntryDto>().ReverseMap();

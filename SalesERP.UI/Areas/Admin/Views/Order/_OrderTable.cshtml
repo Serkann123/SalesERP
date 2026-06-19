@@ -1,15 +1,23 @@
-@model IPagedList<ResultOrderWithCustomerDto>
+ï»¿@model IPagedList<ResultOrderDto>
+
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
 
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
-            <th>Müþteri</th>
-            <th>Sipariþ Tarihi</th>
+            <th>MÃ¼ÅŸteri</th>
+            <th>SipariÅŸ Tarihi / Personel</th>
             <th>Toplam Tutar</th>
-            <th>Sipariþ Durumu</th>
+            <th>SipariÅŸ Durumu</th>
             <th>Teslimat Adresi</th>
-            <th class="text-end">Ýþlemler</th>
+            <th>AÃ§Ä±klama</th>
+            @if (showActions)
+            {
+                <th class="text-end">Ä°ÅŸlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -19,17 +27,24 @@
             {
                 <tr>
                     <td style="font-weight:600; color:var(--entity-muted)">@item.OrderId</td>
+
                     <td>
                         <div class="entity-info">
                             <div class="entity-name">@item.CustomerName</div>
                         </div>
                     </td>
+
                     <td>
-                        <span class="text-muted small">@item.OrderDate.ToShortDateString()</span>
+                        <span class="text-muted small fw-bold">@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</span>
+                        <div class="small text-secondary mt-1" title="Ä°ÅŸlemi Yapan Personel">
+                            @item.UserName
+                        </div>
                     </td>
+
                     <td>
-                        <strong>@item.TotalAmount.ToString("N2") ?</strong>
+                        <strong>@item.TotalAmount.ToString("C2")</strong>
                     </td>
+
                     <td>
                         @{
                             var badgeClass = item.OrderStatus switch
@@ -44,18 +59,29 @@
                         }
                         <span class="badge @badgeClass px-2 py-1">@item.OrderStatus</span>
                     </td>
+
                     <td>
                         <span class="text-muted small">@item.DeliveryAddress</span>
                     </td>
+
                     <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.OrderId })
+                        <span class="text-muted small">@(string.IsNullOrEmpty(item.Description) ? "-" : item.Description)</span>
                     </td>
+
+                    @if (showActions)
+                    {
+                        <td class="text-end">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                @await Component.InvokeAsync("TableAction", new { id = item.OrderId })
+                            </div>
+                        </td>
+                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="7" />
+            <partial name="Tables/_EmptyTableState" model="8" />
         }
     </tbody>
 </table>

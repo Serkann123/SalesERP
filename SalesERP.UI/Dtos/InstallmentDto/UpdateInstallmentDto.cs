@@ -2,7 +2,7 @@ using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Dtos.InstallmentDto
 {
-    public class UpdateInstallmentDto
+    public class UpdateInstallmentDto : BaseUpdateDto
     {
         [FromHashids]
         public int InstallmentId { get; set; }
@@ -11,6 +11,5 @@ namespace SalesERP.UI.Dtos.InstallmentDto
         public decimal? Amount { get; set; }
         public DateTime? DueDate { get; set; }
         public bool IsPaid { get; set; }
-        public bool Status { get; set; }
     }
 }

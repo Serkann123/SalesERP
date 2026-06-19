@@ -1,18 +1,5 @@
 ﻿@model IPagedList<ResultCustomerDto>
 
-@{
-    var avColors = new[] { "av-blue", "av-green", "av-amber", "av-purple", "av-coral" };
-    int tableIndex = 0;
-
-    string GetInitials(string name)
-    {
-        if (string.IsNullOrWhiteSpace(name)) return "";
-        var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 1) return words[0].Substring(0, Math.Min(2, words[0].Length)).ToUpper();
-        return (words[0].Substring(0, 1) + words[1].Substring(0, 1)).ToUpper();
-    }
-}
-
 <!-- Table -->
     <div class="table-wrap-custom">
         <div class="table-responsive">
@@ -41,10 +28,7 @@
                         <tr>
                             <td class="p-3">
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="card-avatar @avColors[tableIndex % 5]"
-                                         style="width:34px;height:34px;border-radius:8px;font-size:12px;">
-                                        @GetInitials(item.Name)
-                                    </div>
+                                    @await Html.PartialAsync("_CustomerSectorIcon", item.CustomerType, new ViewDataDictionary(ViewData) { { "Compact", true } })
 
                                     <div class="fw-bold text-dark">
                                         @item.Name
@@ -52,8 +36,8 @@
                                 </div>
                             </td>
 
-                            <td class="p-3 text-secondary font-monospace" style="font-size:12.5px;">
-                                @item.Phone
+                            <td class="p-3">
+                                @await Html.PartialAsync("_CustomerPhoneLink", item.Phone)
                             </td>
 
                             <td class="p-3 text-secondary" style="font-size:13px;">
@@ -61,7 +45,7 @@
                             </td>
 
                             <td class="p-3 text-dark text-wrap">
-                                @item.Address
+                                @await Html.PartialAsync("_CustomerAddressLink", item)
                             </td>
 
                             <td class="p-3 text-end">
@@ -76,79 +60,8 @@
                                 </a>
                             </td>
                         </tr>
-
-                        tableIndex++;
                     }
                 </tbody>
             </table>
         </div>
     </div>
-<div class="table-wrap-custom d-none mb-4" id="tableWrap">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0" style="font-size:13.5px;">
-            <thead class="table-light border-bottom border-secondary-subtle">
-                <tr>
-                    <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
-                        Müşteri
-                    </th>
-                    <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
-                        Telefon
-                    </th>
-                    <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
-                        Konum
-                    </th>
-                    <th class="text-muted fw-bold text-uppercase p-3" style="font-size:11px;letter-spacing:.6px;">
-                        Adres
-                    </th>
-                    <th class="p-3"></th>
-                </tr>
-            </thead>
-
-            <tbody id="tableBody">
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td class="p-3">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="card-avatar @avColors[tableIndex % 5]"
-                                     style="width:34px;height:34px;border-radius:8px;font-size:12px;">
-                                    @GetInitials(item.Name)
-                                </div>
-
-                                <div class="fw-bold text-dark">
-                                    @item.Name
-                                </div>
-                            </div>
-                        </td>
-
-                        <td class="p-3 text-secondary font-monospace" style="font-size:12.5px;">
-                            @item.Phone
-                        </td>
-
-                        <td class="p-3 text-secondary" style="font-size:13px;">
-                            @item.City / @item.District
-                        </td>
-
-                        <td class="p-3 text-dark text-wrap">
-                            @item.Address
-                        </td>
-
-                        <td class="p-3 text-end">
-                            <a class="btn-order d-inline-flex align-items-center justify-content-center text-decoration-none"
-                               style="height:30px;font-size:12px;padding:0 16px;border-radius:8px;box-shadow:none;"
-                               asp-area="FieldSales"
-                               asp-controller="Catalog"
-                               asp-action="Index"
-                               asp-route-customerId="@item.CustomerId"
-                               asp-route-customerName="@item.Name">
-                                Sipariş Başlat
-                            </a>
-                        </td>
-                    </tr>
-
-                    tableIndex++;
-                }
-            </tbody>
-        </table>
-    </div>
-</div>

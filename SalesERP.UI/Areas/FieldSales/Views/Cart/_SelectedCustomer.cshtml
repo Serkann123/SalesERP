@@ -1,0 +1,53 @@
+﻿@model CartCustomerViewModel
+
+<div class="card border border-light-subtle rounded-4 shadow-sm mb-4 bg-white">
+
+    <div class="card-header bg-transparent border-light-subtle py-3 px-4">
+
+        <h5 class="card-title fw-bold text-dark m-0"
+            style="font-size:16px;">
+            Seçilen Müşteri
+        </h5>
+
+        <p class="text-secondary m-0"
+           style="font-size:12.5px;">
+            Sipariş bu müşteri için oluşturulacak
+        </p>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-3">
+
+            @await Html.PartialAsync("_CustomerSectorIcon", Model.CustomerType)
+
+            <div class="min-w-0">
+
+                <div class="fw-bold text-dark"
+                     style="font-size:20px;">
+                    @Model.Name
+                </div>
+
+                <div class="text-secondary mt-1 fs-customer-address">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                    {
+                        <div>@Model.Phone</div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.CityDistrict))
+                    {
+                        <div>@Model.CityDistrict</div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Address))
+                    {
+                        <div>@Model.Address</div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

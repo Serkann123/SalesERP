@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class InvoiceSeed
+    public class InvoiceSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Invoice>().HasData(
             new { InvoiceId = 1, OrderId = 1, InvoiceNumber = "ERP-2025-00001", Date = new DateTime(2025, 1, 16, 10, 0, 0, DateTimeKind.Utc), TotalAmount = 359.60m, TaxAmount = 59.93m, NetAmount = 299.67m, InvoiceStatus = "Paid", Status = true },

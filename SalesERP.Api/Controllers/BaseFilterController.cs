@@ -3,11 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.DTO.FilterDto;
+using SalesERP.Entity.Abstract;
 using System.Linq.Expressions;
 
 namespace SalesERP.Api.Controllers
 {
-    public abstract class BaseFilterController<TEntity, TResultDto> : ControllerBase where TEntity : class
+    public abstract class BaseFilterController<TEntity, TResultDto> : ControllerBase
+        where TEntity : class, IDeletable
     {
         protected readonly IGenericService<TEntity> _genericService;
         protected readonly IMapper _mapper;
@@ -15,12 +17,6 @@ namespace SalesERP.Api.Controllers
         protected BaseFilterController(IGenericService<TEntity> genericService, IMapper mapper)
         {
             _genericService = genericService;
-            _mapper = mapper;
-        }
-
-        // Servisi Olmayan Controller'lar İçin (Users)
-        protected BaseFilterController(IMapper mapper)
-        {
             _mapper = mapper;
         }
 
@@ -41,7 +37,6 @@ namespace SalesERP.Api.Controllers
 
             return Ok(result);
         }
-
 
         protected async Task<IActionResult> GetFilteredResult<TFilter>(
           IQueryable<TEntity> query,

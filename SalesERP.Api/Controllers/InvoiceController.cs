@@ -8,50 +8,20 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class InvoiceController : BaseFilterController<Invoice, ResultInvoiceDto>
+    public class InvoiceController : BaseCrudController<Invoice, ResultInvoiceDto,
+    CreateInvoiceDto, UpdateInvoiceDto, GetInvoiceDto>
     {
         private readonly IInvoiceService _invoiceService;
 
-        public InvoiceController(IInvoiceService invoiceService, IMapper mapper) :
-            base(invoiceService, mapper)
+        public InvoiceController(IInvoiceService InvoiceService, IMapper mapper)
+             : base(InvoiceService, mapper)
         {
-            _invoiceService = invoiceService;
+            _invoiceService = InvoiceService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> InvoiceGet()
+        protected override IQueryable<Invoice> GetQuery()
         {
-            var values = await _invoiceService.TGetAllAsync();
-            return Ok(_mapper.Map<List<ResultInvoiceDto>>(values));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CreateInvoice(CreateInvoiceDto createInvoiceDto)
-        {
-            await _invoiceService.TCreateAsync(_mapper.Map<Invoice>(createInvoiceDto));
-            return Ok("Fatura baþarýyla eklendi");
-        }
-
-        [HttpPut]
-        public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto)
-        {
-            await _invoiceService.TUpdateAsync(_mapper.Map<Invoice>(updateInvoiceDto));
-            return Ok("Fatura baþarýyla güncellendi");
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteInvoice(int id)
-        {
-            var entity = await _invoiceService.TGetByIdAsync(id);
-            await _invoiceService.TDeleteAsync(entity);
-            return Ok("Fatura baþarýyla silindi");
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetInvoice(int id)
-        {
-            var value = await _invoiceService.TGetByIdAsync(id);
-            return Ok(_mapper.Map<GetInvoiceDto>(value));
+            return _invoiceService.TGetQueryable(x => x.Order.Customer, x => x.Order.User);
         }
     }
 }

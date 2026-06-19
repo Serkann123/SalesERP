@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.CustomerDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -30,16 +31,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "Name", DisplayName = "Müşteri Adı" },
-                new FilterColumnViewModel { PropertyName = "City", DisplayName = "Şehir" }
-            });
+            var columns = new FilterColumnBuilder<Customer>()
+                .Add(x => x.Name, "Müşteri Adı")
+                .Add(x => x.City, "Şehir")
+                .Columns;
+
+            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_CustomerTable", pagedList);
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Customer.Create")]
         [HttpGet]
         public IActionResult CreateCustomer()
         {
@@ -47,7 +49,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Customer.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateCustomer(CreateCustomerDto createCustomerDto)
         {
@@ -82,7 +84,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Customer.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateCustomer([FromHashids] int id)
         {
@@ -95,7 +97,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "AdminOrManager")]
+        [Authorize(Policy = "Customer.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto)
         {

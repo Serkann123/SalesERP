@@ -8,7 +8,8 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PaymentController : BaseFilterController<Payment, ResultPaymentDto>
+    public class PaymentController : BaseCrudController<Payment, ResultPaymentDto,
+    CreatePaymentDto, UpdatePaymentDto, GetPaymentDto>
     {
         private readonly IPaymentService _paymentService;
 
@@ -18,40 +19,13 @@ namespace SalesERP.Api.Controllers
             _paymentService = paymentService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> PaymentGet()
+        protected override IQueryable<Payment> GetQuery()
         {
-            var values = await _paymentService.TGetAllAsync();
-            return Ok(_mapper.Map<List<ResultPaymentDto>>(values));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CreatePayment(CreatePaymentDto createPaymentDto)
-        {
-            await _paymentService.TCreateAsync(_mapper.Map<Payment>(createPaymentDto));
-            return Ok("Ödeme baþarýyla eklendi");
-        }
-
-        [HttpPut]
-        public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto)
-        {
-            await _paymentService.TUpdateAsync(_mapper.Map<Payment>(updatePaymentDto));
-            return Ok("Ödeme baþarýyla güncellendi");
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeletePayment(int id)
-        {
-            var entity = await _paymentService.TGetByIdAsync(id);
-            await _paymentService.TDeleteAsync(entity);
-            return Ok("Ödeme baþarýyla silindi");
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetPayment(int id)
-        {
-            var value = await _paymentService.TGetByIdAsync(id);
-            return Ok(_mapper.Map<GetPaymentDto>(value));
+            return _paymentService.TGetQueryable(
+             x => x.Invoice,
+             x => x.Invoice.Order.Customer,
+             x => x.Invoice.Order.User
+            );
         }
     }
 }

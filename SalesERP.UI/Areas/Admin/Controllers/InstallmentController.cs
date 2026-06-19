@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.InstallmentDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -29,16 +30,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "InstallmentNumber", DisplayName = "Taksit No" },
-                new FilterColumnViewModel { PropertyName = "Amount", DisplayName = "Tutar" },
-                new FilterColumnViewModel { PropertyName = "DueDate", DisplayName = "Vade Tarihi" }
-            });
+            var columns = new FilterColumnBuilder<Installment>()
+                .Add(x => x.InstallmentNumber, "Taksit No")
+                .Add(x => x.Amount, "Tutar")
+                .Add(x => x.DueDate, "Vade Tarihi")
+                .Columns;
+
+
+            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_InstallmentTable", pagedList);
         }
 
+        [Authorize(Policy = "Installment.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateInstallment()
         {
@@ -47,6 +51,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "Installment.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateInstallment(CreateInstallmentDto createInstallmentDto)
         {
@@ -71,6 +76,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createInstallmentDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteInstallment([FromHashids] int id)
         {
@@ -82,6 +88,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "Installment.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateInstallment([FromHashids] int id)
         {
@@ -95,6 +102,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "Installment.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateInstallment(UpdateInstallmentDto updateInstallmentDto)
         {

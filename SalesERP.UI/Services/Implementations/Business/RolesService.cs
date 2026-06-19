@@ -1,29 +1,25 @@
-using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.Comon;
-using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
     public class RolesService : BaseFilterService<ResultRoleDto>, IRoleService
     {
         private readonly RoleManager<AppRole> _roleManager;
-        private readonly IMapper _mapper;
-        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager, IMapper mapper) 
+        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager) 
             : base(httpClientFactory, "Roles")
         {
             _roleManager = roleManager;
-            _mapper = mapper;
         }
 
         public async Task<IdentityResult> CreateAsync(CreateRoleDto createRoleDto)
         {
-            var role = _mapper.Map<AppRole>(createRoleDto);
+            // CreateRoleDto otomatik olarak AppRole nesnesine dönüþüyor.
+            AppRole role = createRoleDto;
             return await _roleManager.CreateAsync(role);
         }
 
@@ -39,7 +35,8 @@ namespace SalesERP.UI.Services.Implementations.Business
         public async Task<List<ResultRoleDto>> GetAllAsync()
         {
             var roles = await _roleManager.Roles.OrderBy(x => x.Id).ToListAsync();
-            return _mapper.Map<List<ResultRoleDto>>(roles);
+            // Select içindeki (ResultRoleDto) conversion ifadesi implicit operatörü tetikler.
+            return roles.Select(role => (ResultRoleDto)role).ToList();
         }
 
         public async Task<UpdateRoleDto?> GetByIdAsync(int id)
@@ -49,7 +46,9 @@ namespace SalesERP.UI.Services.Implementations.Business
             if (role == null)
                 return null;
 
-            return _mapper.Map<UpdateRoleDto>(role);
+            // Veritabanýndan gelen AppRole, UpdateRoleDto'ya doðrudan atanabiliyor.
+            UpdateRoleDto dto = role;
+            return dto;
         }
 
         public async Task<IdentityResult> UpdateAsync(UpdateRoleDto updateRoleDto)

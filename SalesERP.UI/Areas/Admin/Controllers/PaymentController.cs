@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.PaymentDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -29,16 +30,18 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "PaymentType", DisplayName = "Ödeme Türü" },
-                new FilterColumnViewModel { PropertyName = "Amount", DisplayName = "Tutar" },
-                new FilterColumnViewModel { PropertyName = "Description", DisplayName = "Açýklama" }
-            });
+            var columnList = new FilterColumnBuilder<Payment>()
+                .Add(x => x.PaymentType, "Ödeme Türü")
+                .Add(x => x.Amount, "Tutar")
+                .Add(x => x.Description, "Açýklama")
+                .Columns;
+
+            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, columnList);
 
             return ViewOrPartial("_PaymentTable", pagedList);
         }
 
+        [Authorize(Policy = "Payment.Create")]
         [HttpGet]
         public async Task<IActionResult> CreatePayment()
         {
@@ -47,6 +50,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "Payment.Create")]
         [HttpPost]
         public async Task<IActionResult> CreatePayment(CreatePaymentDto createPaymentDto)
         {
@@ -71,6 +75,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createPaymentDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeletePayment([FromHashids] int id)
         {
@@ -82,6 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "Payment.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdatePayment([FromHashids] int id)
         {
@@ -95,6 +101,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "Payment.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto)
         {

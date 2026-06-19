@@ -1,6 +1,10 @@
 ﻿@using Microsoft.AspNetCore.Authorization
 @inject IAuthorizationService AuthorizationService
 
+@{
+    var isAdmin = (await AuthorizationService.AuthorizeAsync(User, "OnlyAdmin")).Succeeded;
+}
+
 <aside class="admin-sidebar border-end">
 
     <span class="sidebar-section-label sidebar-section-label--first">Satış & Stok Yönetimi</span>
@@ -10,7 +14,7 @@
         <span class="sidebar-link-label">Dashboard</span>
     </a>
 
-    @if ((await AuthorizationService.AuthorizeAsync(User, "OnlyAdmin")).Succeeded)
+    @if (isAdmin)
     {
         <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="sidebar-link" title="Saha Ekibi Paneli">
             <i class="bi bi-people"></i>
@@ -40,6 +44,11 @@
         <span class="sidebar-link-label">Siparişler</span>
     </a>
 
+    <a asp-area="Admin" asp-controller="OrderDetail" asp-action="Index" class="sidebar-link" title="Sipariş Detayları">
+        <i class="bi bi-list-ul"></i>
+        <span class="sidebar-link-label">Detaylar</span>
+    </a>
+
     <a asp-area="Admin" asp-controller="Invoice" asp-action="Index" class="sidebar-link" title="Faturalar">
         <i class="bi bi-file-earmark-spreadsheet"></i>
         <span class="sidebar-link-label">Faturalar</span>
@@ -67,20 +76,24 @@
         <span class="sidebar-link-label">Stok Hareketleri</span>
     </a>
 
-    <span class="sidebar-section-label">Sistem</span>
+    @if (isAdmin)
+    {
+        <span class="sidebar-section-label">Sistem</span>
 
-    <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="sidebar-link" title="Kullanıcılar">
-        <i class="bi bi-person-gear"></i>
-        <span class="sidebar-link-label">Kullanıcılar</span>
-    </a>
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="sidebar-link" title="Kullanıcılar">
+            <i class="bi bi-person-gear"></i>
+            <span class="sidebar-link-label">Kullanıcılar</span>
+        </a>
 
-    <a asp-area="Admin" asp-controller="Roles" asp-action="Index" class="sidebar-link" title="Roller">
-        <i class="bi bi-shield-lock"></i>
-        <span class="sidebar-link-label">Roller</span>
-    </a>
+        <a asp-area="Admin" asp-controller="Roles" asp-action="Index" class="sidebar-link" title="Roller">
+            <i class="bi bi-shield-lock"></i>
+            <span class="sidebar-link-label">Roller</span>
+        </a>
+    }
 
     <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" title="Çıkış Yap" style="color: #f43f5e">
         <i class="bi bi-box-arrow-left"></i>
         <span class="sidebar-link-label">Çıkış Yap</span>
     </a>
+
 </aside>

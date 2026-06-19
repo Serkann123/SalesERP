@@ -21,7 +21,7 @@
 
 <div class="entity-form-group">
     <label asp-for="Date" class="entity-form-label">Fatura Tarihi</label>
-    <input asp-for="Date" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <input asp-for="Date" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="Date" class="text-danger"></span>
 </div>
 
@@ -53,4 +53,3 @@
     <span asp-validation-for="InvoiceStatus" class="text-danger"></span>
 </div>
 
-<input type="hidden" asp-for="Status" value="true" />

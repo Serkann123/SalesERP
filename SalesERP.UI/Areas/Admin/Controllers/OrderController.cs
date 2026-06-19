@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.OrderDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -31,16 +32,18 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Sipariþ Listesi", "Sipariþ Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "CustomerName", DisplayName = "Müþteri" },
-                new FilterColumnViewModel { PropertyName = "OrderStatus", DisplayName = "Sipariþ Durumu" },
-                new FilterColumnViewModel { PropertyName = "TotalAmount", DisplayName = "Toplam Tutar" }
-            });
+            var columns = new FilterColumnBuilder<Order>()
+                .Add(x => x.Customer.Name, "Müþteri")
+                .Add(x => x.OrderStatus, "Sipariþ Durumu")
+                .Add(x => x.TotalAmount, "Toplam Tutar")
+                .Columns;
+
+            SetTableHeader("Sipariþ Listesi", "Sipariþ Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_OrderTable", pagedList);
         }
 
+        [Authorize(Policy = "Order.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateOrder()
         {
@@ -49,6 +52,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "Order.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateOrder(CreateOrderDto createOrderDto)
         {
@@ -73,6 +77,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createOrderDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteOrder([FromHashids] int id)
         {
@@ -84,6 +89,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "Order.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateOrder([FromHashids] int id)
         {
@@ -97,6 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "Order.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateOrder(UpdateOrderDto updateOrderDto)
         {

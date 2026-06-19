@@ -1,5 +1,9 @@
 @model IPagedList<ResultStockMovementDto>
 
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
+
 <table class="entity-table">
     <thead>
         <tr>
@@ -9,7 +13,10 @@
             <th>Miktar</th>
             <th>Tarih</th>
             <th>Açýklama</th>
-            <th class="text-end">Ýþlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">Ýþlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -36,9 +43,12 @@
                     <td>
                         <span class="text-muted small">@item.Description</span>
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.StockMovementId })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td>
+                            @await Component.InvokeAsync("TableAction", new { id = item.StockMovementId })
+                        </td>
+                    }
                 </tr>
             }
         }

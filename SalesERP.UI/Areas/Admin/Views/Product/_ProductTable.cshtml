@@ -1,4 +1,8 @@
-﻿@model IPagedList<ResultProductsWithCategory>
+﻿@model IPagedList<ResultProductDto>
+
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
 
 <table class="entity-table">
     <thead>
@@ -9,7 +13,10 @@
             <th>Fiyat</th>
             <th>Stok</th>
             <th>Açıklama</th>
-            <th class="text-end">İşlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">İşlemler</th>
+            }
         </tr>
     </thead>
 
@@ -60,9 +67,12 @@
                         <span class="text-muted small">@item.Description</span>
                     </td>
 
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.ProductId })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td>
+                            @await Component.InvokeAsync("TableAction", new { id = item.ProductId })
+                        </td>
+                    }
                 </tr>
             }
         }

@@ -6,56 +6,22 @@ using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class ProductService : BaseFilterService<ResultProductsWithCategory>, IProductService
+    public class ProductService : BaseCrudService<ResultProductDto, CreateProductDto,
+        UpdateProductDto>, IProductService
     {
-        public ProductService(IHttpClientFactory httpClientFactory) : base(httpClientFactory, "Product")
+        public ProductService(IHttpClientFactory httpClientFactory)
+            : base(httpClientFactory, "Product")
         {
         }
 
-        public async Task<(bool ok, HttpResponseMessage? response)> CreateAsync(CreateProductDto createProductDto)
+        public async Task<List<ResultProductDto>> ResultProductsWithCategoryAsync()
         {
-            var response = await _httpClient.PostAsJsonAsync("Product", createProductDto);
-            if (response.IsSuccessStatusCode)
-                return (true, null);
-
-            return (false, response);
+            return await _httpClient.GetFromJsonAsync<List<ResultProductDto>>("Product/WithCategory");
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<IPagedList<ResultProductDto>> FieldSalesCatalogGetFiltered(FieldSalesCatalogFilterRequestDto req)
         {
-            var response = await _httpClient.DeleteAsync($"Product/{id}");
-            return response.IsSuccessStatusCode;
-        }
-
-        public async Task<List<ResultProductDto>> GetAllAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ResultProductDto>>("Product")
-                ?? new List<ResultProductDto>();
-        }
-
-        public async Task<List<ResultProductsWithCategory>> ResultProductsWithCategoryAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ResultProductsWithCategory>>("Product/WithCategory");
-        }
-
-        public async Task<UpdateProductDto?> GetByIdAsync(int id)
-        {
-            return await _httpClient.GetFromJsonAsync<UpdateProductDto>($"Product/{id}");
-        }
-
-        public async Task<(bool ok, HttpResponseMessage? response)> UpdateAsync(UpdateProductDto updateProductDto)
-        {
-            var response = await _httpClient.PutAsJsonAsync("Product", updateProductDto);
-            if (response.IsSuccessStatusCode)
-                return (true, null);
-
-            return (false, response);
-        }
-
-
-        public async Task<IPagedList<ResultProductsWithCategory>> FieldSalesCatalogGetFiltered(FieldSalesCatalogFilterRequestDto req)
-        {
-            return await GetFieldSalesPagedListAsync<ResultProductsWithCategory, FieldSalesCatalogFilterRequestDto>
+            return await GetFieldSalesPagedListAsync<ResultProductDto, FieldSalesCatalogFilterRequestDto>
             (
                 "Product/FieldSalesCatalogGetFiltered", req,
                 url =>

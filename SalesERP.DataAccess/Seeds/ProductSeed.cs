@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class ProductSeed
+    public class ProductSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Product>().HasData(
                  new { ProductId = 1, Name = "Toz Þeker 5 kg", Price = 189.90m, ImageUrl = "https://images.unsplash.com/photo-1581447101795-7714d896b250?w=400&h=400&fit=crop&q=80", CategoryId = 1, StockQuantity = 240, Description = "Bakkal ve çay ocaðý kullanýmý için kristal toz þeker", Status = true },

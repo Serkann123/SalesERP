@@ -26,7 +26,6 @@ namespace SalesERP.Api.Extensions
 
             // 4. FluentValidation
             services.AddFluentValidationAutoValidation();
-            services.AddFluentValidationClientsideAdapters();
             services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
             // 5. Kimlik Doğrulama & Yetkilendirme (Identity)
@@ -35,7 +34,13 @@ namespace SalesERP.Api.Extensions
                     .AddEntityFrameworkStores<SalesERPContext>();
 
             // 6. Temel API Servisleri
-            services.AddControllers();
+            services.AddControllers().AddJsonOptions(options =>
+            {
+                // Hem normal tarihler hem de boş geçilebilir (nullable) tarihler garantiye alınır
+                options.JsonSerializerOptions.Converters.Add(new UniversalDateTimeConverter());
+                options.JsonSerializerOptions.Converters.Add(new UniversalNullableDateTimeConverter());
+            });
+
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
 

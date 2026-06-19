@@ -11,52 +11,16 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CustomerController : BaseFilterController<Customer, ResultCustomerDto>
+    public class CustomerController : BaseCrudController<Customer, ResultCustomerDto,
+    CreateCustomerDto, UpdateCustomerDto, GetCustomerDto>
     {
-        private readonly ICustomerService _customerService;
         private readonly SalesERPContext _context;
 
-        public CustomerController(ICustomerService customerService, IMapper mapper, SalesERPContext context)
-            :base(customerService, mapper)
+        public CustomerController(ICustomerService customerService, IMapper mapper,
+            SalesERPContext context)
+            : base(customerService, mapper)
         {
-            _customerService = customerService;
             _context = context;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> CustomerGet()
-        {
-            var values = await _customerService.TGetAllAsync();
-            return Ok(_mapper.Map<List<ResultCustomerDto>>(values));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CreateCustomer(CreateCustomerDto createCustomerDto)
-        {
-            await _customerService.TCreateAsync(_mapper.Map<Customer>(createCustomerDto));
-            return Ok("M��teri ba�ar�yla eklendi");
-        }
-
-        [HttpPut]
-        public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto)
-        {
-            await _customerService.TUpdateAsync(_mapper.Map<Customer>(updateCustomerDto));
-            return Ok("M��teri ba�ar�yla g�ncellendi");
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCustomer(int id)
-        {
-            var entity = await _customerService.TGetByIdAsync(id);
-            await _customerService.TDeleteAsync(entity);
-            return Ok("M��teri ba�ar�yla silindi");
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetCustomer(int id)
-        {
-            var value = await _customerService.TGetByIdAsync(id);
-            return Ok(_mapper.Map<GetCustomerDto>(value));
         }
 
         [HttpGet("FieldSalesGetFiltered")]

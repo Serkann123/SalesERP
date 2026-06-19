@@ -33,8 +33,6 @@
 
 <div class="entity-form-group">
     <label asp-for="EntryDate" class="entity-form-label">Giriþ Tarihi</label>
-    <input asp-for="EntryDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <input asp-for="EntryDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="EntryDate" class="text-danger"></span>
 </div>
-
-<input type="hidden" asp-for="Status" value="true" />

@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SalesERP.DataAccess\SalesERP.DataAccess.csproj" />
     <ProjectReference Include="..\SalesERP.DTO\SalesERP.DTO.csproj" />
+    <ProjectReference Include="..\Shared\SalesERP.Shared.csproj" />
   </ItemGroup>
 
 </Project>

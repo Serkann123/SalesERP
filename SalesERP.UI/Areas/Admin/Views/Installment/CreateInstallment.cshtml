@@ -27,7 +27,7 @@
 
 <div class="entity-form-group">
     <label asp-for="DueDate" class="entity-form-label">Vade Tarihi</label>
-    <input asp-for="DueDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    <input asp-for="DueDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="DueDate" class="text-danger"></span>
 </div>
 
@@ -43,5 +43,3 @@
         </span>
     </label>
 </div>
-
-<input type="hidden" asp-for="Status" value="true" />

@@ -9,7 +9,9 @@ namespace SalesERP.Api.Mappings
         public InstallmentMapping()
         {
             CreateMap<Installment, ResultInstallmentDto>().
-                ForMember(dest => dest.InvoiceNumber, opt => opt.MapFrom(src => src.Invoice.InvoiceNumber));
+                ForMember(dest => dest.InvoiceNumber, opt => opt.MapFrom(src => src.Invoice.InvoiceNumber))
+                .ReverseMap();
+
             CreateMap<Installment, GetInstallmentDto>().ReverseMap();
             CreateMap<Installment, CreateInstallmentDto>().ReverseMap();
             CreateMap<Installment, UpdateInstallmentDto>().ReverseMap();

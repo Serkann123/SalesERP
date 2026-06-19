@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class CategorySeed
+    public class CategorySeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Category>().HasData(
                 new { CategoryId = 1, Name = "Gýda ve Atýþtýrmalýk", Description = "Market, büfe ve bakkallar için hýzlý tüketim gýda ürünleri", Status = true },

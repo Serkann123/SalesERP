@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class ProductEntrySeed
+    public class ProductEntrySeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ProductEntry>().HasData(
             new { ProductEntryId = 1, ProductId = 1, Quantity = 93, EntryDate = new DateTime(2025, 1, 9, 9, 0, 0, DateTimeKind.Utc), PurchasePrice = 136.73m, SupplierName = "Marmara Gross Daðýtým", Status = true },

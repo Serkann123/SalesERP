@@ -1,12 +1,21 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Services.Interfaces.Business;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
 {
     public class CatalogDetailModalViewComponent : ViewComponent
     {
-        public IViewComponentResult Invoke()
+        private readonly IProductService _productService;
+
+        public CatalogDetailModalViewComponent(IProductService productService)
         {
-            return View();
+            _productService = productService;
+        }
+
+        public async Task<IViewComponentResult> InvokeAsync(int productId)
+        {
+            var value = await _productService.GetByIdAsync(productId);
+            return View(value);
         }
     }
 }

@@ -3,7 +3,7 @@ using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class Installment : IDeletable
+    public class Installment : BaseEntity
     {
         public int InstallmentId { get; set; }
         public int InvoiceId { get; set; }
@@ -11,7 +11,6 @@ namespace SalesERP.Entity.Concrete
         public decimal Amount { get; set; }
         public DateTime DueDate { get; set; }
         public bool IsPaid { get; set; }
-        public bool Status { get; set; }
 
         public Invoice Invoice { get; set; }
     }

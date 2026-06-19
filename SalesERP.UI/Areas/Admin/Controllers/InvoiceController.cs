@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.InvoiceDto;
+using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Forms;
 using SalesERP.UI.WebHelpers;
 
@@ -29,16 +30,21 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = req;
 
-            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, new List<FilterColumnViewModel>
-            {
-                new FilterColumnViewModel { PropertyName = "InvoiceNumber", DisplayName = "Fatura No" },
-                new FilterColumnViewModel { PropertyName = "InvoiceStatus", DisplayName = "Fatura Durumu" },
-                new FilterColumnViewModel { PropertyName = "TotalAmount", DisplayName = "Toplam Tutar" }
-            });
+            var columns = new FilterColumnBuilder<Invoice>()
+            .Add(x => x.InvoiceNumber, "Fatura No")
+            .Add(x => x.Order.Customer.Name, "Müþteri Adý")
+            .Add(x => x.Order.User.UserName, "Oluþturan Kullanýcý")
+            .Add(x => x.InvoiceStatus, "Fatura Durumu")
+            .Add(x => x.TotalAmount, "Toplam Tutar")
+            .Columns;
+
+            // 2. Metodumuza gönderiyoruz
+            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, columns);
 
             return ViewOrPartial("_InvoiceTable", pagedList);
         }
 
+        [Authorize(Policy = "Invoice.Create")]
         [HttpGet]
         public async Task<IActionResult> CreateInvoice()
         {
@@ -47,6 +53,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = "Invoice.Create")]
         [HttpPost]
         public async Task<IActionResult> CreateInvoice(CreateInvoiceDto createInvoiceDto)
         {
@@ -71,6 +78,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createInvoiceDto);
         }
 
+        [Authorize(Policy = "OnlyAdmin")]
         [HttpPost]
         public async Task<IActionResult> DeleteInvoice([FromHashids] int id)
         {
@@ -82,6 +90,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = "Invoice.Update")]
         [HttpGet]
         public async Task<IActionResult> UpdateInvoice([FromHashids] int id)
         {
@@ -95,6 +104,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
+        [Authorize(Policy = "Invoice.Update")]
         [HttpPost]
         public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto)
         {
@@ -122,7 +132,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         private async Task LoadOrdersAsync()
         {
             var orders = await _orderService.GetAllAsync();
-            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId} - {x.CustomerName}");
+            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId}");
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

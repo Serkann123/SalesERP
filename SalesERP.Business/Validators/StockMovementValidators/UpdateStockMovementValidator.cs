@@ -1,27 +1,25 @@
 ﻿using FluentValidation;
 using SalesERP.DTO.StockMovementDto;
+using SalesERP.Shared.Validators.StockMovement;
 
 namespace SalesERP.Business.Validators.StockMovementValidators
 {
-    public class UpdateStockMovementValidator : AbstractValidator<UpdateStockMovementDto>
+    public class UpdateStockMovementValidator : StockMovementValidatorBase<UpdateStockMovementDto>
     {
         public UpdateStockMovementValidator()
         {
-            RuleFor(x => x.StockMovementId)
-                .NotEmpty().WithMessage("Güncellenecek hareket ID'si gereklidir.")
-                .GreaterThan(0).WithMessage("Geçersiz hareket ID'si.");
+            AddIdRule(x => x.StockMovementId);
 
-            RuleFor(x => x.ProductId)
-                .GreaterThan(0).WithMessage("Geçerli bir ürün ID'si belirtilmelidir.");
-
-            RuleFor(x => x.MovementType)
-                .NotEmpty().WithMessage("Hareket türü belirtilmelidir.");
-
-            RuleFor(x => x.Quantity)
-                .GreaterThan(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
+            AddCommonRules(
+                x => x.ProductId,
+                x => x.MovementType,
+                x => x.Quantity,
+                x => x.Date,
+                x => x.Description
+            );
 
             RuleFor(x => x.Status)
-                .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
+                    .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
         }
     }
 }

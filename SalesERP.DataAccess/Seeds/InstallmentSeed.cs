@@ -3,9 +3,9 @@ using SalesERP.Entity.Concrete;
 
 namespace SalesERP.DataAccess.Seeds
 {
-    public static class InstallmentSeed
+    public class InstallmentSeed : IEntitySeed
     {
-        public static void Seed(ModelBuilder modelBuilder)
+        public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Installment>().HasData(
          new { InstallmentId = 1, InvoiceId = 1, InstallmentNumber = 1, Amount = 359.60m, DueDate = new DateTime(2025, 2, 14, 10, 0, 0, DateTimeKind.Utc), IsPaid = true, Status = true },

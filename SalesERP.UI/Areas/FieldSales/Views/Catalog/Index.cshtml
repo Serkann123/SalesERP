@@ -1,196 +1,154 @@
-﻿@model IPagedList<ResultProductsWithCategory>
+﻿@model IPagedList<ResultProductDto>
 
 @{
     ViewData["Title"] = "Ürün Kataloğu";
 }
 
 <div class="container-fluid px-3 px-md-5 py-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
-        <div class="d-flex align-items-center gap-3">
-            <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index"
-               title="Müşteri seçimine dön" class="text-decoration-none text-reset d-flex align-items-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-            </a>
-            <div>
-                <h1 class="h4 fw-extrabold text-dark m-0" style="font-size: 24px; letter-spacing: -.6px;">Ürün Kataloğu</h1>
-                <p class="text-secondary m-0 mt-1" style="font-size: 14px;">Sipariş için ürünleri sepetine ekleyin</p>
-            </div>
-        </div>
-        <div class="customer-pill">Müşteri: <span class="fw-bold ms-1">@ViewBag.CustomerName</span></div>
-    </div>
+    @await Html.PartialAsync("_PageHeader", new PageHeaderViewModel
+    {
+        Title = "Ürün Kataloğu",
+        Description = "Siparişe eklemek istediğiniz ürünleri seçin",
+        Controller = "Customer",
+        Action = "Index",
+        BackButtonTitle = "Müşteri seçimine dön",
+        CustomerName = ViewBag.CustomerName
+        })
 
     @await Component.InvokeAsync("CatalogFilter", new { req = ViewBag.CurrentRequest })
-
-    <div class="d-flex align-items-center justify-content-end flex-wrap gap-3 mb-3">
-        <span class="font-monospace text-secondary" style="font-size: 13px;" id="cartTotal">Sepet: 0 ürün / ₺0,00</span>
-        <a asp-area="FieldSales" asp-controller="Cart" asp-action="Index"
-           class="btn btn-primary rounded-3 fw-bold px-3 py-2 btn-cart text-decoration-none"
-           style="height: 40px; font-size: 13px;">Sepete Git</a>
-    </div>
 
     <div id="tableAjaxContent">
         @await Html.PartialAsync("_CatalogResultWrapper", Model)
     </div>
 </div>
 
-@await Component.InvokeAsync("CatalogDetailModal")
+<div id="productDetailModalContainer"></div>
+
+<button type="button"
+        id="catalogCartToggle"
+        class="catalog-cart-toggle is-hidden"
+        title="Sepeti aç"
+        aria-label="Sepeti aç">
+    <i class="bi bi-cart3"></i>
+    <span class="catalog-cart-toggle-badge" id="catalogCartToggleBadge">0</span>
+</button>
+
+<aside id="catalogCartSidebar" class="catalog-cart-sidebar is-hidden" aria-label="Sepet">
+    <div class="catalog-cart-header">
+        <div>
+            <h2 class="catalog-cart-title">Sepetim</h2>
+            <p class="catalog-cart-subtitle" id="catalogCartHeaderCount">0 ürün</p>
+        </div>
+        <button type="button"
+                id="catalogCartClose"
+                class="catalog-cart-close"
+                title="Sepeti kapat"
+                aria-label="Sepeti kapat">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+
+    <div id="catalogCartItems" class="catalog-cart-items"></div>
+
+    <div class="catalog-cart-footer">
+        <div class="catalog-cart-total-row">
+            <span class="catalog-cart-total-label">Toplam Tutar</span>
+            <strong class="catalog-cart-total-amount" id="catalogCartTotalAmount">₺0,00</strong>
+        </div>
+        <a asp-area="FieldSales" asp-controller="Cart" asp-action="Index" asp-route-customerId="@ViewBag.CustomerId"
+           class="btn btn-primary w-100 rounded-3 fw-bold catalog-cart-checkout d-flex justify-content-center align-items-center">
+            Sepete Git
+        </a>
+    </div>
+</aside>
 
 @section Scripts {
-    <script>
-        let quantities = {};
-        let cart = [];
-        let currentModalProductId = null;
-
-        function openProductDetail(productId) {
-            const card = document.querySelector(`.product-card[data-id="${productId}"]`);
-            if (!card) return;
-
-            currentModalProductId = productId;
-
-            const name = card.querySelector('.text-secondary') ? card.querySelector('.text-secondary').innerText : '';
-            const priceFormatted = card.querySelector('.mt-auto') ? card.querySelector('.mt-auto').innerText : '₺0,00';
-            const category = card.dataset.category;
-            const stock = parseInt(card.dataset.stock) || 0;
-            const desc = card.dataset.desc || "Bu ürün için bir açıklama bulunmuyor.";
-            const img = card.dataset.img;
-            const brand = card.dataset.brand || "Ürün";
-
-            document.getElementById('detailImg').src = img;
-            document.getElementById('detailBrand').innerText = brand;
-            document.getElementById('detailTitle').innerText = name;
-            document.getElementById('detailCategory').innerText = category;
-            document.getElementById('detailDescription').innerText = desc;
-            document.getElementById('detailPrice').innerText = priceFormatted;
-
-            const stockTextEl = document.getElementById('detailStockText');
-            const btnAdd = document.getElementById('btnAddToCart');
-            const btnMinus = document.getElementById('btnQtyMinus');
-            const btnPlus = document.getElementById('btnQtyPlus');
-
-            let currentQty = quantities[productId] || 1;
-
-            if (stock <= 0) {
-                stockTextEl.innerHTML = `<span class="text-danger fw-bold">Stok Yok</span>`;
-                document.getElementById('detailQty').innerText = "0";
-                if (btnAdd) { btnAdd.disabled = true; btnAdd.innerText = "Stokta Yok"; }
-                if (btnMinus) btnMinus.disabled = true;
-                if (btnPlus) btnPlus.disabled = true;
-            } else {
-                if (currentQty > stock) currentQty = stock;
-                stockTextEl.innerHTML = `<span class="text-success fw-bold">Stokta var (${stock} Adet)</span>`;
-                document.getElementById('detailQty').innerText = currentQty;
-                if (btnAdd) { btnAdd.disabled = false; btnAdd.innerHTML = `<i class="fa-solid fa-basket-shopping"></i> Sepete Ekle`; }
-                if (btnMinus) btnMinus.disabled = false;
-                if (btnPlus) btnPlus.disabled = false;
-            }
-
-            quantities[productId] = currentQty;
-            document.getElementById('productDetailModal').classList.add('active');
-        }
-
-        function closeProductDetail(event) {
-            document.getElementById('productDetailModal').classList.remove('active');
-        }
-
-        function changeQty(amount) {
-            if (!currentModalProductId) return;
-
-            const card = document.querySelector(`.product-card[data-id="${currentModalProductId}"]`);
-            if (!card) return;
-
-            const maxStock = parseInt(card.dataset.stock) || 0;
-            let current = quantities[currentModalProductId] || 1;
-            current += amount;
-
-            if (current >= 1 && current <= maxStock) {
-                quantities[currentModalProductId] = current;
-                document.getElementById('detailQty').innerText = current;
-            }
-        }
-
-        function triggerAddToCartFromModal() {
-            if (currentModalProductId) {
-                addToCart(currentModalProductId);
-                closeProductDetail();
-            }
-        }
-
-        function addToCart(id) {
-            const card = document.querySelector(`.product-card[data-id="${id}"]`);
-            if (!card) return;
-
-            const name = card.querySelector('.text-secondary') ? card.querySelector('.text-secondary').innerText : '';
-            const price = parseFloat(card.dataset.price) || 0;
-            const qty = quantities[id] || 1;
-
-            const existing = cart.find(x => x.id === id);
-            if (existing) {
-                existing.quantity += qty;
-            } else {
-                cart.push({ id, name, price, quantity: qty });
-            }
-
-            updateCartSummary();
-
-            if (typeof showToast === 'function') {
-                showToast(`${name} eklendi`, `${qty} adet sepetinizde.`, 'success');
-            }
-        }
-
-        function updateCartSummary() {
-            const totalQty = cart.reduce((sum, i) => sum + i.quantity, 0);
-            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-
-            const formattedPrice = typeof formatMoney === 'function' ? formatMoney(totalPrice) : '₺' + totalPrice.toFixed(2);
-            const cartTotalEl = document.getElementById("cartTotal");
-            if (cartTotalEl) {
-                cartTotalEl.innerText = `Sepet: ${totalQty} ürün / ${formattedPrice}`;
-            }
-        }
-    </script>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.devbridge-autocomplete/1.4.11/jquery.autocomplete.min.js"></script>
     <script src="~/fieldsales/js/fieldsales-autocomplete.js" asp-append-version="true"></script>
+    <script src="~/FieldSales/js/fieldsales-cart.js" asp-append-version="true"></script>
 
     <script>
         $(document).ready(function () {
+            if (typeof CatalogCart !== 'undefined') {
+                CatalogCart.init();
+            }
             if (typeof FieldSalesAutocomplete !== 'undefined') {
                 FieldSalesAutocomplete.init({
                     selector: '#searchInput',
                     url: '/FieldSales/Catalog/AutocompleteSearch',
-                            formatTemplate: function (suggestion, highlightedValue) {
-            let price = suggestion.data.price !== undefined ? suggestion.data.price + ' ₺' : '';
 
-            return `
-                <div class="autocomplete-product-container">
-                    <div class="autocomplete-title">${highlightedValue}</div>
-                    <div class="autocomplete-price-wrapper">
-                        <span class="badge bg-success-subtle text-success fw-bold autocomplete-product-badge">${price}</span>
-                    </div>
-                </div>
-            `;
-        },
+                    formatTemplate: function (suggestion, value) {
+                        let price = suggestion.data.price !== undefined ? suggestion.data.price + ' ₺' : '';
+
+                        return `
+                            <div class="autocomplete-product-container">
+                                <div class="autocomplete-title">${value}</div>
+                                <div class="autocomplete-price-wrapper">
+                                    <span class="badge bg-success-subtle text-success fw-bold autocomplete-product-badge">${price}</span>
+                                </div>
+                            </div>
+                        `;
+                    },
+
                     onSelect: function (suggestion) {
-                        // Seçim sonrası formu doğrudan gönderiyoruz (Kilitlenmeyi önlemek için disable/blur kaldırıldı)
                         $("#filterForm").submit();
                     }
                 });
 
-                // Müşteri sayfasında kilitlenmeyi çözen efsane odaklanma/tıklama mekanizması
                 $('#searchInput').on('focus click', function () {
                     var $inp = $(this);
                     var instance = $inp.data('autocomplete');
 
                     if (instance && $inp.val().length >= 1) {
-                        // Eklentinin akıllı hafızasını sıfırlayarak listeyi her seferinde zorla açtırıyoruz
                         instance.currentValue = '';
                         instance.search();
                     }
                 });
             }
         });
+
+        async function openProductDetail(productId) {
+            const response = await fetch(`/FieldSales/Catalog/DetailModal?id=${productId}`);
+
+            if (!response.ok) {
+                alert("Ürün detayı yüklenemedi.");
+                return;
+            }
+
+            const html = await response.text();
+            document.getElementById("productDetailModalContainer").innerHTML = html;
+        }
+
+        function closeProductDetail(event) {
+            document.getElementById("productDetailModalContainer").innerHTML = "";
+        }
+
+                window.updateModalTotalPrice = function () {
+            const priceEl = document.getElementById("modalTotalPrice");
+            const qtyEl = document.getElementById("modalQuantityInput");
+
+            if (!priceEl || !qtyEl) return;
+
+            const unitPrice = parseFloat(priceEl.dataset.unitPrice.replace(",", "."));
+            let quantity = parseInt(qtyEl.value);
+
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                qtyEl.value = 1;
+            }
+
+            const max = parseInt(qtyEl.max);
+            if (!isNaN(max) && quantity > max) {
+                quantity = max;
+                qtyEl.value = max;
+            }
+
+            const total = unitPrice * quantity;
+
+            priceEl.innerText = total.toLocaleString("tr-TR", {
+                style: "currency",
+                currency: "TRY"
+            });
+        };
     </script>
 }

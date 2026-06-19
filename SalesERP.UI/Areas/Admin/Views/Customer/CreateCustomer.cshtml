@@ -16,6 +16,16 @@
     <span asp-validation-for="Phone" class="text-danger"></span>
 </div>
 
+<div class="entity-form-group">
+    <label asp-for="CustomerType" class="entity-form-label">Dükkan Türü / Sektör</label>
+    <select asp-for="CustomerType"
+            asp-items="Html.GetEnumSelectList<SalesERP.UI.Enums.CustomerTypeEnum>()"
+            class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
+        <option value="">Sektör Seçiniz</option>
+    </select>
+    <span asp-validation-for="CustomerType" class="text-danger"></span>
+</div>
+
 <div class="row">
     <div class="col-md-6">
         <div class="entity-form-group">
@@ -42,8 +52,6 @@
     <textarea asp-for="Address" class="entity-form-input" rows="4"></textarea>
     <span asp-validation-for="Address" class="text-danger"></span>
 </div>
-
-<input type="hidden" asp-for="Status" value="true" />
 
 @section Scripts {
     <script src="~/AdminUI/js/city-district.js"></script>

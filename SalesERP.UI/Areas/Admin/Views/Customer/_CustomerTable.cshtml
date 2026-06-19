@@ -1,14 +1,24 @@
-﻿@model IPagedList<ResultCustomerDto>
+﻿@using SalesERP.UI.Enums
+@using SalesERP.UI.Extensions
+@model IPagedList<ResultCustomerDto>
+
+@{
+    var showActions = ViewData["ShowActions"] as bool? ?? false;
+}
 
 <table class="entity-table">
     <thead>
         <tr>
             <th>#</th>
             <th>Müşteri Adı</th>
+            <th>Sektör / Tür</th>
             <th>Telefon</th>
             <th>Bölge (İl / İlçe)</th>
             <th>Adres</th>
-            <th class="text-end">İşlemler</th>
+            @if (showActions)
+            {
+                <th class="text-end">İşlemler</th>
+            }
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -24,7 +34,24 @@
                         </div>
                     </td>
                     <td>
-                        <span class="text-dark">@item.Phone</span>
+                        @{
+                            var typeEnum = (CustomerTypeEnum)item.CustomerType;
+                            string displayName = typeEnum.GetDisplayName();
+
+                            // Sektöre göre renk sınıfları
+                            string badgeClass = typeEnum switch
+                            {
+                                CustomerTypeEnum.Grocery => "bg-primary",
+                                CustomerTypeEnum.Stationery => "bg-info text-dark",
+                                CustomerTypeEnum.LiquorStore => "bg-warning text-dark",
+                                CustomerTypeEnum.CafeRestaurant => "bg-success",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @badgeClass">@displayName</span>
+                    </td>
+                    <td>
+                        <span class="text-muted small text-dark">@item.Phone</span>
                     </td>
                     <td>
                         <span class="entity-col-tag">@item.City / @item.District</span>
@@ -32,15 +59,18 @@
                     <td>
                         <span class="text-muted small">@item.Address</span>
                     </td>
-                    <td>
-                        @await Component.InvokeAsync("TableAction", new { id = item.CustomerId })
-                    </td>
+                    @if (showActions)
+                    {
+                        <td>
+                            @await Component.InvokeAsync("TableAction", new { id = item.CustomerId })
+                        </td>
+                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="6" />
+            <partial name="Tables/_EmptyTableState" model="7" />
         }
     </tbody>
 </table>

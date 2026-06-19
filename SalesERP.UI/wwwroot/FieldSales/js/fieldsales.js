@@ -101,3 +101,31 @@ function clearFilters() {
         filterForm.submit();
     }
 }
+
+// Field Sales Cart Özet Bilgilerini Güncelleme
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof CatalogCart === 'undefined') {
+        return;
+    }
+
+    CatalogCart.init();
+
+    const cartItems = CatalogCart.getItems();
+    const summaryCount = document.getElementById('summaryCount');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const sendOrderButton = document.getElementById('sendOrderButton');
+
+    if (summaryCount) {
+        summaryCount.textContent = CatalogCart.getTotalQuantity();
+    }
+
+    if (summaryTotal) {
+        summaryTotal.textContent = formatMoney(
+            CatalogCart.getTotalAmount()
+        );
+    }
+
+    if (sendOrderButton) {
+        sendOrderButton.disabled = cartItems.length === 0;
+    }
+});

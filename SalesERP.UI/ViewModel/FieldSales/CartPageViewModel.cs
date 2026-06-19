@@ -1,0 +1,9 @@
+﻿namespace SalesERP.UI.ViewModel.FieldSales
+{
+    public class CartPageViewModel
+    {
+        public CartCustomerViewModel Customer { get; set; } = new();
+
+        public string DeliveryAddress { get; set; }
+    }
+}

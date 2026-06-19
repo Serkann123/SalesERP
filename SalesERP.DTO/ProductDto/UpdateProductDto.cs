@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.ProductDto
 {
-    public class UpdateProductDto
+    public class UpdateProductDto : BaseUpdateDto
     {
         public int ProductId { get; set; }
         public string Name { get; set; }
@@ -9,6 +9,5 @@ namespace SalesERP.DTO.ProductDto
         public int CategoryId { get; set; }
         public int StockQuantity { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
     }
 }

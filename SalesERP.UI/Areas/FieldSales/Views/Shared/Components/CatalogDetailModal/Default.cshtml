@@ -1,41 +1,88 @@
-﻿<div class="modal-overlay" id="productDetailModal" onclick="closeProductDetail(event)">
-    <div class="detail-container bg-white position-relative shadow-lg border-0" onclick="event.stopPropagation()" style="width: 95%; max-width: 950px; height: 80vh; border-radius: 12px;">
-        <span class="close-modal position-absolute text-muted" onclick="closeProductDetail(null)" style="top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; z-index: 10; transition: color 0.2s;">&times;</span>
+﻿@model UpdateProductDto
+
+<div class="modal-overlay active" id="productDetailModal" onclick="closeProductDetail(event)">
+    <div class="detail-container bg-white position-relative shadow-lg border-0"
+         onclick="event.stopPropagation()"
+         style="width: 95%; max-width: 950px; height: 80vh; border-radius: 12px;">
+
+        <span class="close-modal position-absolute text-muted"
+              onclick="closeProductDetail(null)"
+              style="top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; z-index: 10;">
+            &times;
+        </span>
 
         <div class="row g-0 h-100">
-            <div class="col-12 col-md-6 d-flex align-items-center justify-content-center p-4 border-end border-light-subtle bg-neutral-light h-100" style="background: #fafafa;">
-                <img id="detailImg" src="" alt="Ürün Detay Görseli" class="img-fluid object-fit-contain rounded-3" style="max-height: 100%;">
+            <div class="col-12 col-md-6 d-flex align-items-center justify-content-center p-4 border-end border-light-subtle bg-neutral-light h-100"
+                 style="background: #fafafa;">
+
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="img-fluid object-fit-contain rounded-3"
+                     style="max-height: 100%;">
             </div>
 
             <div class="col-12 col-md-6 p-4 d-flex flex-column h-100 overflow-y-auto">
                 <div class="mb-3">
-                    <span class="d-block fw-bold text-dark fs-4 mb-1" id="detailBrand">Ürün</span>
-                    <span class="d-block text-secondary fs-5 fw-normal" id="detailTitle" style="line-height: 1.4;">Ürün Başlığı</span>
+                    <span class="d-block fw-bold text-dark fs-4 mb-1">Ürün</span>
+                    <span class="d-block text-secondary fs-5 fw-normal" style="line-height: 1.4;">
+                        @Model.Name
+                    </span>
                 </div>
 
-                <div class="text-secondary mb-2" style="font-size: 0.95rem;"><strong>Kategori:</strong> <span id="detailCategory" class="text-dark">-</span></div>
-                <div class="text-secondary mb-3" style="font-size: 0.95rem;"><strong>Stok Durumu:</strong> <span id="detailStockText">-</span></div>
+                <div class="text-secondary mb-3" style="font-size: 0.95rem;">
+                    <strong>Stok Durumu:</strong>
 
-                <div class="p-3 bg-light border border-light-subtle rounded-3 text-secondary mb-3 flex-grow-1" id="detailDescription" style="font-size: 0.9rem; line-height: 1.5;">
-                    Ürün açıklaması burada yer alacaktır.
+                    @if ((Model.StockQuantity ?? 0) <= 0)
+                    {
+                        <span class="text-danger fw-bold">Stok Yok</span>
+                    }
+                    else
+                    {
+                        <span class="text-success fw-bold">Stokta var (@Model.StockQuantity Adet)</span>
+                    }
                 </div>
 
-                <div class="p-3 mb-3 rounded-3 border" id="customPriceBox" style="background: #fff4de; border-color: #ffe3cd;">
-                    <div class="fw-bold" id="detailPrice" style="font-size: 2rem; color: #1c5fa8;">Miktar Belirtiniz</div>
+                <div class="p-3 bg-light border border-light-subtle rounded-3 text-secondary mb-3 flex-grow-1"
+                     style="font-size: 0.9rem; line-height: 1.5;">
+                    @(string.IsNullOrWhiteSpace(Model.Description) ? "Bu ürün için bir açıklama bulunmuyor." : Model.Description)
+                </div>
+
+                <div class="p-3 mb-3 rounded-3 border"
+                     style="background-color: rgba(96, 165, 250, 0.14) !important; border-color: #ffe3cd;">
+                    <div id="modalTotalPrice"
+                         class="fw-bold"
+                         data-unit-price="@(Model.Price ?? 0)"
+                         style="font-size: 2rem; color: #1c5fa8;">
+                        @((Model.Price ?? 0).ToString("C2"))
+                    </div>
+                </div>
+
+                <div id="modalCartData"
+                     data-product-id="@Model.ProductId"
+                     data-product-name="@Model.Name"
+                     data-product-price="@(Model.Price ?? 0)"
+                     data-product-image="@Model.ImageUrl"
+                     data-max-stock="@(Model.StockQuantity ?? 0)">
                 </div>
 
                 <div class="d-flex align-items-center gap-3 pt-3 border-top border-light-subtle">
-                    <div class="d-flex align-items-center border border-light-subtle rounded-3 bg-white overflow-hidden" style="height: 50px;">
-                        <button class="btn btn-white border-0 h-100 fw-bold fs-5 px-3" id="btnQtyMinus" onclick="changeQty(-1)" style="width: 40px;">-</button>
-                        <div class="fw-bold px-2 text-center text-dark font-monospace fs-5" id="detailQty" style="width: 40px;">1</div>
-                        <button class="btn btn-white border-0 h-100 fw-bold fs-5 px-3" id="btnQtyPlus" onclick="changeQty(1)" style="width: 40px;">+</button>
-                    </div>
+                    <input type="number"
+                           id="modalQuantityInput"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           max="@(Model.StockQuantity ?? 0)"
+                           class="form-control text-center fw-bold"
+                           style="width: 90px; height: 50px;"
+                           oninput="updateModalTotalPrice()"
+                           @((Model.StockQuantity ?? 0) <= 0 ? "disabled" : "") />
 
-                    <button class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 fw-bold flex-grow-1 rounded-3 text-white"
-                            id="btnAddToCart"
-                            onclick="triggerAddToCartFromModal()"
+                    <button type="button"
+                            class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 fw-bold flex-grow-1 rounded-3 text-white"
+                            onclick="addProductToCartFromModal()"
                             style="height: 50px; font-size: 1.05rem; background: linear-gradient(135deg, #1c5fa8, #0b63ce); border: 0;">
-                        <i class="fa-solid fa-basket-shopping"></i> Sepete Ekle
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        Sepete Ekle
                     </button>
                 </div>
             </div>

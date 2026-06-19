@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.PaymentDto
 {
-    public class UpdatePaymentDto
+    public class UpdatePaymentDto : BaseUpdateDto
     {
         public int PaymentId { get; set; }
         public int InvoiceId { get; set; }
@@ -8,6 +8,5 @@ namespace SalesERP.DTO.PaymentDto
         public decimal Amount { get; set; }
         public string PaymentType { get; set; }
         public string Description { get; set; }
-        public bool Status { get; set; }
     }
 }
