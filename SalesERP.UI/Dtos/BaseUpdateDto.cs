@@ -2,6 +2,6 @@
 {
     public class BaseUpdateDto
     {
-        public bool Status { get; set; } = true;
+        public bool? Status { get; set; }
     }
 }

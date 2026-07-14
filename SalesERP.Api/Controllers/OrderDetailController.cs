@@ -1,8 +1,11 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.OrderDetailDto;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 
 namespace SalesERP.Api.Controllers
 {
@@ -28,5 +31,28 @@ namespace SalesERP.Api.Controllers
              x => x.Order.User
             );
         }
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
+        public override Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto) => base.GetFiltered(filterDto);
+
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
+        public override Task<IActionResult> GetAll() => base.GetAll();
+
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
+        public override Task<IActionResult> GetById(int id) => base.GetById(id);
+
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Create)]
+        public override Task<IActionResult> Create(CreateOrderDetailDto createDto) => base.Create(createDto);
+
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Update)]
+        public override Task<IActionResult> Update(UpdateOrderDetailDto updateDto) => base.Update(updateDto);
+
+
+        [Authorize(Policy = AppPermissions.OrderDetail.Delete)]
+        public override Task<IActionResult> Delete(int id) => base.Delete(id);
     }
 }

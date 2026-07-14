@@ -32,8 +32,15 @@
 
         <button class="sidebar-toggle-btn border-0 shadow-none bg-transparent text-white p-2"
                 id="sidebar-toggle"
-                style="outline: none !important; box-shadow: none !important; border: none !important; margin-left: 0px !important;">
-            <i class="bi bi-layout-sidebar"></i>
+                type="button"
+                aria-label="Menüyü aç veya kapat"
+                aria-controls="adminSidebar"
+                aria-expanded="false"
+                style="outline: none !important;
+               box-shadow: none !important;
+               border: none !important;
+               margin-left: 0 !important;">
+            <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
         </button>
     </div>
 
@@ -62,10 +69,13 @@
             </div>
 
             <div class="user-dropdown" id="userDropdown">
-                <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="dropdown-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                    <span>Çıkış</span>
-                </a>
+                <form asp-area="Admin" asp-controller="Login" asp-action="Logout"
+                      method="post">
+                    <button type="submit" class="dropdown-item">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Çıkış</span>
+                    </button>
+                </form>
             </div>
         </div>
     </div>

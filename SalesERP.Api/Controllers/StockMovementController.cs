@@ -1,8 +1,11 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
+using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.StockMovementDto;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 
 namespace SalesERP.Api.Controllers
 {
@@ -23,5 +26,28 @@ namespace SalesERP.Api.Controllers
         {
             return _stockMovementService.TGetQueryable(x => x.Product);
         }
+
+        [Authorize(Policy = AppPermissions.StockMovement.Read)]
+        public override Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto) => base.GetFiltered(filterDto);
+
+
+        [Authorize(Policy = AppPermissions.StockMovement.Read)]
+        public override Task<IActionResult> GetAll() => base.GetAll();
+
+
+        [Authorize(Policy = AppPermissions.StockMovement.Read)]
+        public override Task<IActionResult> GetById(int id) => base.GetById(id);
+
+
+        [Authorize(Policy = AppPermissions.StockMovement.Create)]
+        public override Task<IActionResult> Create(CreateStockMovementDto createDto) => base.Create(createDto);
+
+
+        [Authorize(Policy = AppPermissions.StockMovement.Update)]
+        public override Task<IActionResult> Update(UpdateStockMovementDto updateDto) => base.Update(updateDto);
+
+
+        [Authorize(Policy = AppPermissions.StockMovement.Delete)]
+        public override Task<IActionResult> Delete(int id) => base.Delete(id);
     }
 }

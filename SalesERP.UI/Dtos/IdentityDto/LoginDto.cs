@@ -9,6 +9,6 @@ namespace SalesERP.UI.Dtos.IdentityDto
 
         [Required(ErrorMessage = "Şifre boş geçilemez.")]
         public string Password { get; set; }
-        public bool RememberMe { get; set; }
+        public bool RememberMe { get; set; } = true;
     }
 }

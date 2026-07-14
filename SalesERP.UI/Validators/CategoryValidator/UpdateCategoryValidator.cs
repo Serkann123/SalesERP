@@ -4,7 +4,7 @@ using SalesERP.UI.Dtos.CategoryDto;
 
 namespace SalesERP.UI.Validators.CategoryValidator
 {
-    public class UpdateCategoryValidator : CustomerValidatorBase<UpdateCategoryDto>
+    public class UpdateCategoryValidator : CategoryValidatorBase<UpdateCategoryDto>
     {
         public UpdateCategoryValidator()
         {

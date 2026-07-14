@@ -1,4 +1,4 @@
-﻿@using SalesERP.UI.Enums
+﻿@using SalesERP.Entity.Enum
 @using SalesERP.UI.Extensions
 @model IPagedList<ResultCustomerDto>
 
@@ -35,7 +35,7 @@
                     </td>
                     <td>
                         @{
-                            var typeEnum = (CustomerTypeEnum)item.CustomerType;
+                            var typeEnum = item.CustomerType;
                             string displayName = typeEnum.GetDisplayName();
 
                             // Sektöre göre renk sınıfları

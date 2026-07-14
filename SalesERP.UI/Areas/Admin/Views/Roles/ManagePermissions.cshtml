@@ -1,0 +1,600 @@
+﻿@model ResultRolePermissionDto
+
+@{
+    ViewData["Title"] = "Rol Yetkileri";
+
+    var permissionGroups = Model.Permissions
+        .GroupBy(x => x.GroupName)
+        .OrderBy(x => x.Key)
+        .ToList();
+
+    var selectedCount = Model.Permissions.Count(x => x.IsSelected);
+}
+
+<link rel="stylesheet" href="~/AdminUI/css/role-permissions.css" />
+
+<div class="role-permission-page">
+
+    <!-- Üst başlık -->
+    <section class="permission-hero">
+        <div class="permission-hero-content">
+            <div class="permission-hero-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <div>
+                <span class="permission-eyebrow">
+                    Erişim yönetimi
+                </span>
+
+                <h1>Rol Yetkileri</h1>
+
+                <p>
+                    <strong>@Model.RoleName</strong> rolünün
+                    sistemde gerçekleştirebileceği işlemleri yönetin.
+                </p>
+            </div>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Roles"
+           asp-action="Index"
+           class="permission-back-button">
+
+            <i class="bi bi-arrow-left"></i>
+            <span>Rollere Dön</span>
+        </a>
+    </section>
+
+    <!-- İstatistik ve arama -->
+    <section class="permission-toolbar">
+        <div class="permission-stats">
+            <div class="permission-stat">
+                <span class="permission-stat-icon blue">
+                    <i class="bi bi-grid"></i>
+                </span>
+
+                <div>
+                    <span class="permission-stat-value">
+                        @Model.Permissions.Count
+                    </span>
+
+                    <span class="permission-stat-label">
+                        Toplam yetki
+                    </span>
+                </div>
+            </div>
+
+            <div class="permission-stat">
+                <span class="permission-stat-icon green">
+                    <i class="bi bi-check2-circle"></i>
+                </span>
+
+                <div>
+                    <span id="selectedPermissionCount"
+                          class="permission-stat-value">
+                        @selectedCount
+                    </span>
+
+                    <span class="permission-stat-label">
+                        Seçili yetki
+                    </span>
+                </div>
+            </div>
+
+            <div class="permission-stat">
+                <span class="permission-stat-icon purple">
+                    <i class="bi bi-collection"></i>
+                </span>
+
+                <div>
+                    <span class="permission-stat-value">
+                        @permissionGroups.Count
+                    </span>
+
+                    <span class="permission-stat-label">
+                        Yetki grubu
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="permission-search">
+            <i class="bi bi-search"></i>
+
+            <input type="search"
+                   id="permissionSearch"
+                   placeholder="Yetkilerde ara..."
+                   autocomplete="off" />
+
+            <button type="button"
+                    id="clearPermissionSearch"
+                    title="Aramayı temizle">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </section>
+
+    <secure-form asp-area="Admin"
+                 asp-controller="Roles"
+                 asp-action="ManagePermissions"
+                 asp-hashed-id="@Model.RoleId"
+                 method="post"
+                 id="permissionForm">
+
+        <!-- Toplu işlem alanı -->
+        <div class="permission-actions-bar">
+            <div class="permission-actions-info">
+                <i class="bi bi-info-circle"></i>
+
+                <span>
+                    Rol için gerekli işlemleri seçip değişiklikleri kaydedin.
+                </span>
+            </div>
+
+            <div class="permission-actions">
+                <button type="button"
+                        id="selectAllPermissions"
+                        class="permission-action-button">
+
+                    <i class="bi bi-check-all"></i>
+                    Tümünü Seç
+                </button>
+
+                <button type="button"
+                        id="clearAllPermissions"
+                        class="permission-action-button danger">
+
+                    <i class="bi bi-x-circle"></i>
+                    Seçimleri Temizle
+                </button>
+            </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion permission-accordion"
+             id="permissionAccordion">
+
+            @for (var groupIndex = 0;
+                        groupIndex < permissionGroups.Count;
+                        groupIndex++)
+            {
+                var group = permissionGroups[groupIndex];
+                var isFirst = groupIndex == 0;
+                var groupSelectedCount =
+                group.Count(x => x.IsSelected);
+
+                var headingId = $"permissionHeading-{groupIndex}";
+                var collapseId = $"permissionCollapse-{groupIndex}";
+
+                <div class="accordion-item permission-group"
+                     data-group-name="@group.Key.ToLower()">
+
+                    <h2 class="accordion-header"
+                        id="@headingId">
+
+                        <button class="accordion-button permission-group-button @(isFirst ? "" : "collapsed")"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#@collapseId"
+                                aria-expanded="@(isFirst ? "true" : "false")"
+                                aria-controls="@collapseId">
+
+                            <span class="permission-group-icon">
+                                @{
+                                    var groupIcon = group.Key switch
+                                    {
+                                        var name when name.Contains(
+                                        "Ürün",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-box-seam",
+
+                                        var name when name.Contains(
+                                        "Kategori",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-tags",
+
+                                        var name when name.Contains(
+                                        "Müşteri",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-people",
+
+                                        var name when name.Contains(
+                                        "Sipariş",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-cart-check",
+
+                                        var name when name.Contains(
+                                        "Finans",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-cash-coin",
+
+                                        var name when name.Contains(
+                                        "Stok",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-boxes",
+
+                                        var name when name.Contains(
+                                        "Sistem",
+                                        StringComparison.OrdinalIgnoreCase)
+                                        => "bi-gear",
+
+                                        _ => "bi-shield-check"
+                                    };
+                                }
+
+                                <i class="bi @groupIcon"></i>
+                            </span>
+
+                            <span class="permission-group-title">
+                                <strong>@group.Key</strong>
+
+                                <small>
+                                    @group.Count() işlem yetkisi
+                                </small>
+                            </span>
+
+                            <span class="permission-group-count"
+                                  data-group-count="@groupIndex">
+
+                                <span class="selected-group-count">
+                                    @groupSelectedCount
+                                </span>
+
+                                <span>/</span>
+                                <span>@group.Count()</span>
+                            </span>
+                        </button>
+                    </h2>
+
+                    <div id="@collapseId"
+                         class="accordion-collapse collapse @(isFirst ? "show" : "")"
+                         aria-labelledby="@headingId"
+                         data-bs-parent="#permissionAccordion">
+
+                        <div class="accordion-body permission-group-body">
+
+                            <div class="permission-group-toolbar">
+                                <span>
+                                    <i class="bi bi-sliders"></i>
+                                    Grup izinleri
+                                </span>
+
+                                <button type="button"
+                                        class="group-select-button"
+                                        data-group-index="@groupIndex">
+
+                                    <i class="bi bi-check2-square"></i>
+                                    Grubun Tümünü Seç
+                                </button>
+                            </div>
+
+                            <div class="permission-list"
+                                 data-permission-group="@groupIndex">
+
+                                @foreach (var permission in group)
+                                {
+                                    var searchText =
+                                    $"{permission.DisplayName} " +
+                                    $"{permission.Name} " +
+                                    $"{permission.Description}"
+                                    .ToLower();
+
+                                    <label class="permission-item"
+                                           for="permission-@permission.PermissionId"
+                                           data-search-text="@searchText">
+
+                                        <span class="permission-checkbox-wrapper">
+                                            <input type="checkbox"
+                                                   class="permission-checkbox"
+                                                   name="PermissionIds"
+                                                   value="@permission.PermissionId"
+                                                   id="permission-@permission.PermissionId"
+                                                   data-group-index="@groupIndex"
+                                                   @(permission.IsSelected
+                                                                                              ? "checked"
+                                                                                              : null) />
+
+                                    <span class="permission-custom-checkbox">
+                                        <i class="bi bi-check-lg"></i>
+                                    </span>
+                                </span>
+
+                                        <span class="permission-content">
+                                            <span class="permission-title">
+                                                @permission.DisplayName
+                                            </span>
+
+                                            <span class="permission-code">
+                                                @permission.Name
+                                            </span>
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                                                        permission.Description))
+                                            {
+                                                <span class="permission-description">
+                                                    @permission.Description
+                                                </span>
+                                            }
+                                        </span>
+
+                                        <span class="permission-status">
+                                            <i class="bi bi-shield-check"></i>
+                                        </span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Arama sonucu yok -->
+        <div id="permissionEmptySearch"
+             class="permission-empty-search">
+
+            <div class="permission-empty-icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <h3>Yetki bulunamadı</h3>
+
+            <p>
+                Arama ifadenizi değiştirerek yeniden deneyin.
+            </p>
+        </div>
+
+        <!-- Alt sabit işlem alanı -->
+        <div class="permission-save-bar">
+            <div>
+                <strong>Değişiklikleri kaydetmeye hazır mısınız?</strong>
+
+                <span>
+                    Seçilen yetkiler
+                    <strong id="footerSelectedCount">
+                        @selectedCount
+                    </strong>
+                    işlem için geçerli olacak.
+                </span>
+            </div>
+
+            <div class="permission-save-actions">
+                <a asp-area="Admin"
+                   asp-controller="Roles"
+                   asp-action="Index"
+                   class="permission-cancel-button">
+                    Vazgeç
+                </a>
+
+                <button type="submit"
+                        class="permission-save-button">
+
+                    <i class="bi bi-check2-circle"></i>
+                    Yetkileri Kaydet
+                </button>
+            </div>
+        </div>
+    </secure-form>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const checkboxes = [
+                ...document.querySelectorAll(".permission-checkbox")
+            ];
+
+            const groups = [
+                ...document.querySelectorAll(".permission-group")
+            ];
+
+            const searchInput =
+                document.getElementById("permissionSearch");
+
+            const clearSearchButton =
+                document.getElementById("clearPermissionSearch");
+
+            const emptySearch =
+                document.getElementById("permissionEmptySearch");
+
+            function updateCounts() {
+                const selectedCount = checkboxes
+                    .filter(checkbox => checkbox.checked)
+                    .length;
+
+                document.getElementById(
+                    "selectedPermissionCount"
+                ).textContent = selectedCount;
+
+                document.getElementById(
+                    "footerSelectedCount"
+                ).textContent = selectedCount;
+
+                groups.forEach((group, groupIndex) => {
+                    const groupCheckboxes = [
+                        ...group.querySelectorAll(
+                            ".permission-checkbox"
+                        )
+                    ];
+
+                    const groupSelectedCount = groupCheckboxes
+                        .filter(checkbox => checkbox.checked)
+                        .length;
+
+                    const countElement = group.querySelector(
+                        ".selected-group-count"
+                    );
+
+                    if (countElement) {
+                        countElement.textContent =
+                            groupSelectedCount;
+                    }
+
+                    group.classList.toggle(
+                        "has-selection",
+                        groupSelectedCount > 0
+                    );
+
+                    const groupButton = group.querySelector(
+                        ".group-select-button"
+                    );
+
+                    if (groupButton) {
+                        const allSelected =
+                            groupCheckboxes.length > 0 &&
+                            groupSelectedCount ===
+                            groupCheckboxes.length;
+
+                        groupButton.innerHTML = allSelected
+                            ? '<i class="bi bi-x-square"></i> Grubu Temizle'
+                            : '<i class="bi bi-check2-square"></i> Grubun Tümünü Seç';
+
+                        groupButton.classList.toggle(
+                            "selected",
+                            allSelected
+                        );
+                    }
+                });
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener(
+                    "change",
+                    updateCounts
+                );
+            });
+
+            document.querySelectorAll(
+                ".group-select-button"
+            ).forEach(button => {
+                button.addEventListener("click", function () {
+                    const group = this.closest(
+                        ".permission-group"
+                    );
+
+                    const groupCheckboxes = [
+                        ...group.querySelectorAll(
+                            ".permission-checkbox"
+                        )
+                    ];
+
+                    const allSelected = groupCheckboxes
+                        .every(checkbox => checkbox.checked);
+
+                    groupCheckboxes.forEach(checkbox => {
+                        checkbox.checked = !allSelected;
+                    });
+
+                    updateCounts();
+                });
+            });
+
+            document.getElementById(
+                "selectAllPermissions"
+            ).addEventListener("click", function () {
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = true;
+                });
+
+                updateCounts();
+            });
+
+            document.getElementById(
+                "clearAllPermissions"
+            ).addEventListener("click", function () {
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+
+                updateCounts();
+            });
+
+            function filterPermissions() {
+                const searchValue = searchInput.value
+                    .trim()
+                    .toLocaleLowerCase("tr-TR");
+
+                let visibleGroupCount = 0;
+
+                groups.forEach(group => {
+                    const items = [
+                        ...group.querySelectorAll(
+                            ".permission-item"
+                        )
+                    ];
+
+                    let visibleItemCount = 0;
+
+                    items.forEach(item => {
+                        const text = (
+                            item.dataset.searchText || ""
+                        ).toLocaleLowerCase("tr-TR");
+
+                        const isVisible =
+                            !searchValue ||
+                            text.includes(searchValue);
+
+                        item.classList.toggle(
+                            "permission-hidden",
+                            !isVisible
+                        );
+
+                        if (isVisible)
+                            visibleItemCount++;
+                    });
+
+                    const groupVisible =
+                        visibleItemCount > 0;
+
+                    group.classList.toggle(
+                        "permission-hidden",
+                        !groupVisible
+                    );
+
+                    if (groupVisible) {
+                        visibleGroupCount++;
+
+                        if (searchValue) {
+                            const collapse =
+                                group.querySelector(
+                                    ".accordion-collapse"
+                                );
+
+                            bootstrap.Collapse.getOrCreateInstance(
+                                collapse,
+                                { toggle: false }
+                            ).show();
+                        }
+                    }
+                });
+
+                emptySearch.classList.toggle(
+                    "show",
+                    visibleGroupCount === 0
+                );
+
+                clearSearchButton.classList.toggle(
+                    "show",
+                    searchValue.length > 0
+                );
+            }
+
+            searchInput.addEventListener(
+                "input",
+                filterPermissions
+            );
+
+            clearSearchButton.addEventListener(
+                "click",
+                function () {
+                    searchInput.value = "";
+                    filterPermissions();
+                    searchInput.focus();
+                }
+            );
+
+            updateCounts();
+        });
+    </script>
+}

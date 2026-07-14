@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.StockMovementDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -24,6 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _productService = productService;
         }
 
+        [Authorize(Policy = AppPermissions.StockMovement.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _stockMovementService.GetFilteredAsync(req);
@@ -41,7 +43,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_StockMovementTable", pagedList);
         }
 
-        [Authorize(Policy = "StockMovement.Create")]
+        [Authorize(Policy = AppPermissions.StockMovement.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateStockMovement()
         {
@@ -50,7 +52,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "StockMovement.Create")]
+        [Authorize(Policy = AppPermissions.StockMovement.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateStockMovement(CreateStockMovementDto createStockMovementDto)
         {
@@ -75,7 +77,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createStockMovementDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.StockMovement.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteStockMovement([FromHashids] int id)
         {
@@ -87,7 +89,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "StockMovement.Update")]
+        [Authorize(Policy = AppPermissions.StockMovement.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateStockMovement([FromHashids] int id)
         {
@@ -101,7 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "StockMovement.Update")]
+        [Authorize(Policy = AppPermissions.StockMovement.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateStockMovement(UpdateStockMovementDto updateStockMovementDto)
         {

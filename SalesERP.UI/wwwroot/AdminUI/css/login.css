@@ -1,6 +1,7 @@
 ﻿body {
     background: #f5f5f7;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -28,12 +29,8 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    font-weight: 700;
-    color: #fff;
+    display: block;
+    object-fit: contain;
 }
 
 .brand-name {
@@ -89,7 +86,7 @@
     font-weight: 500;
     font-family: 'DM Sans', sans-serif;
     margin-top: 6px;
-    transition: background-color 0.3s ease, opacity 0.2s ease;
+    transition: background-color 0.3s ease, opacity 0.2s ease, transform 0.15s ease;
 }
 
     .btn-register:hover {
@@ -100,31 +97,13 @@
         transform: scale(0.98);
     }
 
-.register-footer {
-    text-align: center;
-    font-size: 13px;
-    color: #999;
-    margin-top: 1.4rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid #f0f0f4;
-}
-
-    .register-footer a {
-        color: #1c5fa8;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-.invalid-feedback {
-    font-size: 12px;
-}
-
 .text-danger {
-    font-size: 0.85rem;
-    margin-top: 5px;
     display: block;
+    margin-top: 5px;
+    font-size: 0.85rem;
 }
 
+/* ASP.NET validation-summary Tag Helper hata olduğunda bu sınıfı üretir. */
 .validation-summary-errors {
     background-color: #fff5f5;
     border: 1px solid #fecaca;
@@ -147,46 +126,46 @@
         gap: 8px;
     }
 
-/* Şifre Alanı ve Göz Butonunu Birleştirme */
+/* Şifre alanı ve göz butonu */
 .password-group {
-    display: flex;
-    align-items: stretch;
+    position: relative;
 }
 
     .password-group .form-control {
-        border-top-right-radius: 0 !important;
-        border-bottom-right-radius: 0 !important;
-        border-right: none !important;
-        flex: 1;
+        width: 100%;
+        padding-right: 42px;
     }
 
     .password-group .toggle-password-btn {
-        background: #f8f8fa !important; 
-        border: 1px solid #e2e2e8 !important;
-        border-left: none !important;
-        border-top-right-radius: 10px !important;
-        border-bottom-right-radius: 10px !important;
-        border-top-left-radius: 0 !important;
-        border-bottom-left-radius: 0 !important;
-        padding: 0 15px;
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        transform: translateY(-50%);
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.2s ease;
+        width: 30px;
+        height: 30px;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 8px;
+        padding: 0;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
     }
 
-        .password-group .toggle-password-btn i {
-            color: #6c757d;
-            font-size: 16px;
+        .password-group .toggle-password-btn:hover {
+            background: #eef1f5 !important;
         }
 
-    .password-group .form-control:focus {
-        border-color: #1c5fa8 !important;
-    }
+        .password-group .toggle-password-btn i {
+            color: #9a9aa2;
+            font-size: 16px;
+            transition: color 0.15s ease;
+        }
 
-        .password-group .form-control:focus + .toggle-password-btn {
-            border-color: #1c5fa8 !important;
-            background: #e8f0fb !important; 
+        .password-group .toggle-password-btn:hover i {
+            color: #1c5fa8;
         }
 
 .auth-loading-overlay {
@@ -204,11 +183,11 @@
     pointer-events: none;
 }
 
-.auth-loading-overlay.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: all;
-}
+    .auth-loading-overlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: all;
+    }
 
 .auth-loading-content {
     display: flex;
@@ -243,4 +222,98 @@
 .btn-register:disabled {
     opacity: 0.7;
     cursor: not-allowed;
+}
+
+/* Tablet ve telefon */
+@media (max-width: 575.98px) {
+    body {
+        align-items: flex-start;
+        padding: 1rem 0.75rem;
+    }
+
+    .register-card {
+        max-width: 100%;
+        padding: 1.5rem 1.125rem;
+        border-radius: 16px;
+    }
+
+    .brand {
+        margin-bottom: 1.5rem;
+    }
+
+    .brand-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .register-title {
+        margin-bottom: 1.4rem;
+        font-size: 23px;
+    }
+
+    /* iOS cihazlarda input odaklanınca otomatik yakınlaştırmayı engeller. */
+    .form-control {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .btn-register {
+        min-height: 44px;
+    }
+
+    .validation-summary-errors {
+        padding: 12px 13px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .register-card {
+        padding: 1.25rem 0.875rem;
+        border-radius: 13px;
+    }
+
+    .register-title {
+        font-size: 21px;
+    }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .register-card {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .brand {
+        margin-bottom: 1rem;
+    }
+
+    .register-title {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-register,
+    .auth-loading-overlay {
+        transition: none;
+    }
+
+    .auth-loading-spinner {
+        animation-duration: 1.5s;
+    }
 }

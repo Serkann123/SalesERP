@@ -19,7 +19,7 @@
 <div class="entity-form-group">
     <label asp-for="CustomerType" class="entity-form-label">Dükkan Türü / Sektör</label>
     <select asp-for="CustomerType"
-            asp-items="Html.GetEnumSelectList<SalesERP.UI.Enums.CustomerTypeEnum>()"
+            asp-items="Html.GetEnumSelectList<SalesERP.Entity.Enum.CustomerTypeEnum>()"
             class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
         <option value="">Sektör Seçiniz</option>
     </select>

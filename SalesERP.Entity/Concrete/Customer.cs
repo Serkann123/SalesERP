@@ -1,5 +1,6 @@
 ﻿
 using SalesERP.Entity.Abstract;
+using SalesERP.Entity.Enum;
 
 namespace SalesERP.Entity.Concrete
 {
@@ -11,7 +12,7 @@ namespace SalesERP.Entity.Concrete
         public string Address { get; set; }
         public string City { get; set; }
         public string District { get; set; }
-        public int CustomerType { get; set; }
+        public CustomerTypeEnum CustomerType { get; set; } = CustomerTypeEnum.Other;
         public List<Order> Orders { get; set; }
     }
 }

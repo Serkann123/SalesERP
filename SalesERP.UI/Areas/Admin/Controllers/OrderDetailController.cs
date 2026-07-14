@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.OrderDetailDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -26,6 +27,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _productService = productService;
         }
 
+        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _orderDetailService.GetFilteredAsync(req);
@@ -45,7 +47,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_OrderDetailTable", pagedList);
         }
 
-        [Authorize(Policy = "OrderDetail.Create")]
+        [Authorize(Policy = AppPermissions.OrderDetail.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateOrderDetail()
         {
@@ -54,7 +56,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "OrderDetail.Create")]
+        [Authorize(Policy = AppPermissions.OrderDetail.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateOrderDetail(CreateOrderDetailDto createOrderDetailDto)
         {
@@ -79,7 +81,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createOrderDetailDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.OrderDetail.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteOrderDetail([FromHashids] int id)
         {
@@ -91,7 +93,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "OrderDetail.Update")]
+        [Authorize(Policy = AppPermissions.OrderDetail.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateOrderDetail([FromHashids] int id)
         {
@@ -105,7 +107,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "OrderDetail.Update")]
+        [Authorize(Policy = AppPermissions.OrderDetail.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateOrderDetail(UpdateOrderDetailDto updateOrderDetailDto)
         {

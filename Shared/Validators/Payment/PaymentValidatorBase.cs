@@ -34,8 +34,7 @@ namespace SalesERP.Shared.Validators.Payment
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .NotEmpty().WithMessage("Güncellenecek ödeme ID'si belirtilmelidir.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz ödeme ID.");
+                .GreaterThan(0).WithMessage("Geçersiz ödeme ID.");
         }
     }
 }

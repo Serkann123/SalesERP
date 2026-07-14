@@ -133,574 +133,555 @@ html.dark-theme {
     color-scheme: dark;
 }
 
-html.dark-theme,
-html.dark-theme body.dark-theme {
-    --bg-main: #0f172a;
-    --bg-card: #1e293b;
-    --bg-sidebar: #1e293b;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --border: #334155;
-    --border-soft: #475569;
-    --accent-glow: rgba(28, 95, 168, 0.15);
-    --accent-soft: rgba(28, 95, 168, 0.22);
-}
-
-    html.dark-theme body {
-        background: var(--bg-main);
-        color: var(--text-main);
+    html.dark-theme,
+    html.dark-theme body.dark-theme {
+        --bg-main: #0f172a;
+        --bg-card: #1e293b;
+        --bg-sidebar: #1e293b;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --border-soft: #475569;
+        --accent-glow: rgba(28, 95, 168, 0.15);
+        --accent-soft: rgba(28, 95, 168, 0.22);
     }
 
-    html.dark-theme .admin-topbar,
-    html.dark-theme .admin-navbar {
-        background: var(--bg-card) !important;
-        border-color: var(--border) !important;
-    }
-
-    html.dark-theme .logo-text {
-        color: #f1f5f9;
-    }
-
-    html.dark-theme .sidebar-toggle-btn {
-        border-color: var(--border);
-        color: var(--text-main);
-        transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-        html.dark-theme .sidebar-toggle-btn:hover {
-            background-color: #334155 !important;
-            border-color: #475569;
-            color: #e8f0fb;
-        }
-
-    html.dark-theme .admin-sidebar {
-        background: var(--bg-sidebar);
-        border-color: var(--border) !important;
-    }
-
-    html.dark-theme .sidebar-section-label {
-        color: var(--text-muted);
-    }
-
-    html.dark-theme .sidebar-link {
-        color: var(--text-muted);
-    }
-
-        html.dark-theme .sidebar-link:hover {
-            background: var(--accent-glow);
+        html.dark-theme body {
+            background: var(--bg-main);
             color: var(--text-main);
         }
 
-        html.dark-theme .sidebar-link.active {
-            background: var(--accent-soft);
-            color: #7eb8f0;
+        html.dark-theme .admin-topbar {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
         }
 
-    html.dark-theme .navbar-user:hover,
-    html.dark-theme .navbar-user.active {
-        background-color: #334155;
-    }
-
-    html.dark-theme .user-name {
-        color: var(--text-main);
-    }
-
-    html.dark-theme .user-role,
-    html.dark-theme .menu-arrow {
-        color: var(--text-muted);
-    }
-
-    html.dark-theme .user-dropdown {
-        background-color: var(--bg-card);
-        border-color: var(--border);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    html.dark-theme .admin-main {
-        background: var(--bg-main);
-    }
-
-    html.dark-theme .admin-footer {
-        background: var(--bg-card) !important;
-        border-color: var(--border) !important;
-    }
-
-        html.dark-theme .admin-footer,
-        html.dark-theme .admin-footer span,
-        html.dark-theme .admin-footer .text-muted {
-            color: var(--text-muted) !important;
+        html.dark-theme .logo-text {
+            color: #f1f5f9;
         }
 
-    /* --------------------------------------------------------------------------
+        html.dark-theme .sidebar-toggle-btn {
+            border-color: var(--border);
+            color: var(--text-main);
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+            html.dark-theme .sidebar-toggle-btn:hover {
+                background-color: #334155 !important;
+                border-color: #475569;
+                color: #e8f0fb;
+            }
+
+        html.dark-theme .admin-sidebar {
+            background: var(--bg-sidebar);
+            border-color: var(--border) !important;
+        }
+
+        html.dark-theme .sidebar-section-label {
+            color: var(--text-muted);
+        }
+
+        html.dark-theme .sidebar-link {
+            color: var(--text-muted);
+        }
+
+            html.dark-theme .sidebar-link:hover {
+                background: var(--accent-glow);
+                color: var(--text-main);
+            }
+
+            html.dark-theme .sidebar-link.active {
+                background: var(--accent-soft);
+                color: #7eb8f0;
+            }
+
+        html.dark-theme .navbar-user:hover,
+        html.dark-theme .navbar-user.active {
+            background-color: #334155;
+        }
+
+        html.dark-theme .user-name {
+            color: var(--text-main);
+        }
+
+        html.dark-theme .user-role,
+        html.dark-theme .menu-arrow {
+            color: var(--text-muted);
+        }
+
+        html.dark-theme .user-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        html.dark-theme .admin-main {
+            background: var(--bg-main);
+        }
+
+        html.dark-theme .admin-footer {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+
+            html.dark-theme .admin-footer,
+            html.dark-theme .admin-footer span,
+            html.dark-theme .admin-footer .text-muted {
+                color: var(--text-muted) !important;
+            }
+
+        /* --------------------------------------------------------------------------
    Entity pages (Category, Product, …)
    -------------------------------------------------------------------------- */
-    html.dark-theme .entity-page {
-        --entity-accent: var(--admin-sea);
-        --entity-accent-light: rgba(28, 95, 168, 0.2);
-        --entity-border: #334155;
-        --entity-hover: #334155;
-        --entity-text: #e2e8f0;
-        --entity-muted: #94a3b8;
-        --entity-badge-bg: #334155;
-    }
+        html.dark-theme .entity-page {
+            --entity-accent: var(--admin-sea);
+            --entity-accent-light: rgba(28, 95, 168, 0.2);
+            --entity-border: #334155;
+            --entity-hover: #334155;
+            --entity-text: #e2e8f0;
+            --entity-muted: #94a3b8;
+            --entity-badge-bg: #334155;
+        }
 
-        html.dark-theme .entity-page .entity-table-wrapper {
+            html.dark-theme .entity-page .entity-table-wrapper {
+                background: var(--bg-card);
+                border-color: var(--entity-border);
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+            }
+
+            html.dark-theme .entity-page .entity-table-toolbar {
+                border-color: var(--entity-border);
+            }
+
+            html.dark-theme .entity-page .entity-table-title {
+                color: var(--entity-text);
+            }
+
+            html.dark-theme .entity-page .entity-count-badge {
+                background: var(--entity-accent-light);
+                color: #93c5fd;
+            }
+
+            html.dark-theme .entity-page .entity-btn-toolbar {
+                background: #1e293b;
+                border-color: var(--entity-border);
+                color: var(--entity-text);
+            }
+
+                html.dark-theme .entity-page .entity-btn-toolbar:hover {
+                    background: #334155;
+                }
+
+            html.dark-theme .entity-page .entity-btn-primary {
+                background: var(--admin-sea);
+                border-color: var(--admin-sea);
+            }
+
+                html.dark-theme .entity-page .entity-btn-primary:hover {
+                    background: var(--admin-sea-bright);
+                    border-color: var(--admin-sea-bright);
+                }
+
+            html.dark-theme .entity-page .entity-table thead tr {
+                background: #0f172a;
+            }
+
+            html.dark-theme .entity-page .entity-table thead th {
+                color: var(--entity-muted);
+            }
+
+            html.dark-theme .entity-page .entity-table tbody tr {
+                border-color: var(--entity-border);
+            }
+
+                html.dark-theme .entity-page .entity-table tbody tr:hover {
+                    background: var(--entity-hover);
+                }
+
+            html.dark-theme .entity-page .entity-table tbody td {
+                color: var(--entity-text);
+            }
+
+            html.dark-theme .entity-page .entity-name {
+                color: var(--entity-text);
+            }
+
+            html.dark-theme .entity-page .text-muted {
+                color: var(--entity-muted) !important;
+            }
+
+            html.dark-theme .entity-page .entity-table-footer {
+                border-color: var(--entity-border);
+            }
+
+            html.dark-theme .entity-page .entity-footer-info {
+                color: var(--entity-muted);
+            }
+
+            html.dark-theme .entity-page .entity-action-btn {
+                background: #1e293b;
+                border-color: var(--entity-border);
+                color: var(--entity-muted);
+            }
+
+                html.dark-theme .entity-page .entity-action-btn:hover {
+                    border-color: var(--admin-sea);
+                    color: #93c5fd;
+                    background: var(--entity-accent-light);
+                }
+
+        html.dark-theme .custom-pagination .custom-page-link {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+
+            html.dark-theme .custom-pagination .custom-page-link:hover {
+                background: #334155;
+                border-color: #475569;
+                color: #f1f5f9;
+            }
+
+        html.dark-theme .custom-pagination .active .custom-page-link,
+        html.dark-theme .custom-pagination .custom-page-item.active .custom-page-link {
+            background: var(--admin-sea);
+            border-color: var(--admin-sea);
+            color: #fff;
+        }
+
+        html.dark-theme .custom-pagination .disabled .custom-page-link,
+        html.dark-theme .custom-pagination .custom-page-item.disabled .custom-page-link {
+            background: #0f172a;
+            color: #475569;
+            border-color: #334155;
+        }
+
+        /* Create / Update form pages */
+        html.dark-theme .entity-page .entity-form-wrapper {
             background: var(--bg-card);
             border-color: var(--entity-border);
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
         }
 
-        html.dark-theme .entity-page .entity-table-toolbar {
+        html.dark-theme .entity-page .entity-form-header {
             border-color: var(--entity-border);
         }
 
-        html.dark-theme .entity-page .entity-table-title {
+        html.dark-theme .entity-page .entity-form-title {
             color: var(--entity-text);
         }
 
-        html.dark-theme .entity-page .entity-count-badge {
-            background: var(--entity-accent-light);
-            color: #93c5fd;
+        html.dark-theme .entity-page .entity-form-subtitle {
+            color: var(--entity-muted);
         }
 
-        html.dark-theme .entity-page .entity-btn-toolbar {
-            background: #1e293b;
-            border-color: var(--entity-border);
+        html.dark-theme .entity-page .entity-form-label {
             color: var(--entity-text);
         }
 
-            html.dark-theme .entity-page .entity-btn-toolbar:hover {
-                background: #334155;
-            }
-
-        html.dark-theme .entity-page .entity-btn-primary {
-            background: var(--admin-sea);
-            border-color: var(--admin-sea);
-        }
-
-            html.dark-theme .entity-page .entity-btn-primary:hover {
-                background: var(--admin-sea-bright);
-                border-color: var(--admin-sea-bright);
-            }
-
-        html.dark-theme .entity-page .entity-table thead tr {
+        html.dark-theme .entity-page .entity-form-input {
             background: #0f172a;
-        }
-
-        html.dark-theme .entity-page .entity-table thead th {
-            color: var(--entity-muted);
-        }
-
-        html.dark-theme .entity-page .entity-table tbody tr {
-            border-color: var(--entity-border);
-        }
-
-            html.dark-theme .entity-page .entity-table tbody tr:hover {
-                background: var(--entity-hover);
-            }
-
-        html.dark-theme .entity-page .entity-table tbody td {
-            color: var(--entity-text);
-        }
-
-        html.dark-theme .entity-page .entity-name {
-            color: var(--entity-text);
-        }
-
-        html.dark-theme .entity-page .text-muted {
-            color: var(--entity-muted) !important;
-        }
-
-        html.dark-theme .entity-page .entity-table-footer {
-            border-color: var(--entity-border);
-        }
-
-        html.dark-theme .entity-page .entity-footer-info {
-            color: var(--entity-muted);
-        }
-
-        html.dark-theme .entity-page .entity-action-btn {
-            background: #1e293b;
-            border-color: var(--entity-border);
-            color: var(--entity-muted);
-        }
-
-            html.dark-theme .entity-page .entity-action-btn:hover {
-                border-color: var(--admin-sea);
-                color: #93c5fd;
-                background: var(--entity-accent-light);
-            }
-
-        html.dark-theme .entity-page .entity-page-btn {
-            background: #1e293b;
             border-color: var(--entity-border);
             color: var(--entity-text);
         }
 
-            html.dark-theme .entity-page .entity-page-btn.active,
-            html.dark-theme .entity-page .entity-page-btn:hover {
-                background: var(--admin-sea);
-                border-color: var(--admin-sea);
-                color: #fff;
-            }
-
-    html.dark-theme .custom-pagination .custom-page-link {
-        background: #1e293b;
-        border-color: #334155;
-        color: #cbd5e1;
-    }
-
-        html.dark-theme .custom-pagination .custom-page-link:hover {
-            background: #334155;
-            border-color: #475569;
-            color: #f1f5f9;
-        }
-
-    html.dark-theme .custom-pagination .active .custom-page-link,
-    html.dark-theme .custom-pagination .custom-page-item.active .custom-page-link {
-        background: var(--admin-sea);
-        border-color: var(--admin-sea);
-        color: #fff;
-    }
-
-    html.dark-theme .custom-pagination .disabled .custom-page-link,
-    html.dark-theme .custom-pagination .custom-page-item.disabled .custom-page-link {
-        background: #0f172a;
-        color: #475569;
-        border-color: #334155;
-    }
-
-    /* Create / Update form pages */
-    html.dark-theme .entity-page .entity-form-wrapper {
-        background: var(--bg-card);
-        border-color: var(--entity-border);
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
-    }
-
-    html.dark-theme .entity-page .entity-form-header {
-        border-color: var(--entity-border);
-    }
-
-    html.dark-theme .entity-page .entity-form-title {
-        color: var(--entity-text);
-    }
-
-    html.dark-theme .entity-page .entity-form-subtitle {
-        color: var(--entity-muted);
-    }
-
-    html.dark-theme .entity-page .entity-form-label {
-        color: var(--entity-text);
-    }
-
-    html.dark-theme .entity-page .entity-form-input,
-    html.dark-theme .entity-page .entity-form-select,
-    html.dark-theme .entity-page .entity-form-textarea {
-        background: #0f172a;
-        border-color: var(--entity-border);
-        color: var(--entity-text);
-    }
-
-        html.dark-theme .entity-page .entity-form-input::placeholder,
-        html.dark-theme .entity-page .entity-form-textarea::placeholder {
-            color: #64748b;
-        }
-
-        html.dark-theme .entity-page .entity-form-input:focus,
-        html.dark-theme .entity-page .entity-form-select:focus,
-        html.dark-theme .entity-page .entity-form-textarea:focus {
-            border-color: var(--admin-sea);
-            box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25);
-            background: #0f172a;
-        }
-
-    html.dark-theme .entity-page .entity-form-footer {
-        border-color: var(--entity-border);
-    }
-
-    html.dark-theme .entity-page .entity-switch-card {
-        background: #0f172a;
-        border-color: var(--entity-border);
-    }
-
-        html.dark-theme .entity-page .entity-switch-card h6,
-        html.dark-theme .entity-page .entity-switch-title {
-            color: var(--entity-text);
-        }
-
-        html.dark-theme .entity-page .entity-switch-card small,
-        html.dark-theme .entity-page .entity-switch-desc {
-            color: var(--entity-muted);
-        }
-
-    /* Toggle */
-    /* Toggle */
-    html.dark-theme .custom-bs-switch {
-        background-color: #0f172a !important;
-        border-color: #334155 !important;
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%2394a3b8'/%3e%3c/svg%3e") !important;
-    }
-
-        html.dark-theme .custom-bs-switch:checked {
-            background-color: var(--admin-sea) !important;
-            border-color: var(--admin-sea) !important;
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%23fff'/%3e%3c/svg%3e") !important;
-        }
-
-            html.dark-theme .custom-bs-switch:focus,
-            html.dark-theme .custom-bs-switch:active,
-            html.dark-theme .custom-bs-switch:focus-visible,
-            html.dark-theme .custom-bs-switch:checked:focus {
-                box-shadow: none !important;
-                border-color: var(--admin-sea) !important;
-            }
-
-        html.dark-theme .custom-bs-switch:not(:checked):focus {
-            background-color: #0f172a !important;
-            border-color: #475569 !important;
-        }
-
-    html.dark-theme .entity-page .text-danger {
-        color: #f87171 !important;
-    }
-
-    /* Search / filter */
-    html.dark-theme .custom-search-group {
-        background-color: #1e293b;
-        border-color: #334155;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
-    }
-
-        html.dark-theme .custom-search-group:focus-within {
-            border-color: #475569;
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
-        }
-
-        html.dark-theme .custom-search-group .form-control {
-            background: transparent !important;
-            color: #e2e8f0 !important;
-        }
-
-            html.dark-theme .custom-search-group .form-control::placeholder {
+            html.dark-theme .entity-page .entity-form-input::placeholder {
                 color: #64748b;
             }
 
-    html.dark-theme .search-icon-btn {
-        color: #94a3b8;
-    }
+            html.dark-theme .entity-page .entity-form-input:focus {
+                border-color: var(--admin-sea);
+                box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25);
+                background: #0f172a;
+            }
 
-        html.dark-theme .search-icon-btn:hover,
-        html.dark-theme .search-icon-btn:focus-visible {
-            color: #fd7e14;
+        html.dark-theme .entity-page .entity-form-footer {
+            border-color: var(--entity-border);
         }
 
-    html.dark-theme .search-clear-btn {
-        color: #64748b;
-    }
-
-        html.dark-theme .search-clear-btn:hover,
-        html.dark-theme .search-clear-btn:focus-visible {
-            color: #cbd5e1;
-            background-color: #334155;
+        html.dark-theme .entity-page .entity-switch-card {
+            background: #0f172a;
+            border-color: var(--entity-border);
         }
 
-    html.dark-theme .search-filter-divider {
-        background-color: #334155;
-    }
+            html.dark-theme .entity-page .entity-switch-card h6 {
+                color: var(--entity-text);
+            }
 
-    html.dark-theme .btn-filter {
-        color: #cbd5e1;
-        background: transparent;
-    }
+            html.dark-theme .entity-page .entity-switch-card small {
+                color: var(--entity-muted);
+            }
 
-        html.dark-theme .btn-filter:hover,
-        html.dark-theme .btn-filter.show {
-            background-color: #334155;
-            color: #93c5fd;
+        /* Toggle */
+        /* Toggle */
+        html.dark-theme .custom-bs-switch {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%2394a3b8'/%3e%3c/svg%3e") !important;
         }
 
-    html.dark-theme .dropdown-menu {
-        background: #1e293b;
-        border: 1px solid #334155;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+            html.dark-theme .custom-bs-switch:checked {
+                background-color: var(--admin-sea) !important;
+                border-color: var(--admin-sea) !important;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='7' fill='%23fff'/%3e%3c/svg%3e") !important;
+            }
 
-    html.dark-theme .dropdown-header {
-        color: #94a3b8;
-    }
+                html.dark-theme .custom-bs-switch:focus,
+                html.dark-theme .custom-bs-switch:active,
+                html.dark-theme .custom-bs-switch:focus-visible,
+                html.dark-theme .custom-bs-switch:checked:focus {
+                    box-shadow: none !important;
+                    border-color: var(--admin-sea) !important;
+                }
 
-    html.dark-theme .custom-check-item:hover {
-        background-color: #334155;
-    }
+            html.dark-theme .custom-bs-switch:not(:checked):focus {
+                background-color: #0f172a !important;
+                border-color: #475569 !important;
+            }
 
-    html.dark-theme .form-check-label {
-        color: #cbd5e1;
-    }
-
-    html.dark-theme .btn-apply {
-        background-color: var(--admin-sea);
-    }
-
-        html.dark-theme .btn-apply:hover {
-            background-color: var(--admin-sea-bright);
+        html.dark-theme .entity-page .text-danger {
+            color: #f87171 !important;
         }
 
-    /* --------------------------------------------------------------------------
-   Login (auth) — toggle yok, panel teması miras alınır
-   -------------------------------------------------------------------------- */
-    html.dark-theme body.auth-page {
-        background: #0f172a;
-    }
-
-    html.dark-theme .register-card {
-        background: #1e293b;
-        border-color: #334155;
-    }
-
-    html.dark-theme .brand-name,
-    html.dark-theme .register-title {
-        color: #f1f5f9;
-    }
-
-    html.dark-theme .form-label {
-        color: #94a3b8;
-    }
-
-    html.dark-theme .form-control {
-        background: #0f172a !important;
-        border-color: #334155 !important;
-        color: #e2e8f0 !important;
-    }
-
-        html.dark-theme .form-control:focus {
-            border-color: var(--admin-sea) !important;
-            background: #0f172a !important;
-            box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
+        /* Search / filter */
+        html.dark-theme .custom-search-group {
+            background-color: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
         }
 
-    html.dark-theme .password-group .toggle-password-btn {
-        background: #0f172a !important;
-        border: 1px solid #334155 !important;
-        border-left: none !important;
-        color: #94a3b8;
-    }
+            html.dark-theme .custom-search-group:focus-within {
+                border-color: #475569;
+                box-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+            }
 
-        html.dark-theme .password-group .toggle-password-btn i {
+            html.dark-theme .custom-search-group .form-control {
+                background: transparent !important;
+                color: #e2e8f0 !important;
+            }
+
+                html.dark-theme .custom-search-group .form-control::placeholder {
+                    color: #64748b;
+                }
+
+        html.dark-theme .search-icon-btn {
             color: #94a3b8;
         }
 
-        html.dark-theme .password-group .toggle-password-btn:hover {
-            background: #1e293b !important;
-            border-color: #475569 !important;
-            color: #e2e8f0;
+            html.dark-theme .search-icon-btn:hover,
+            html.dark-theme .search-icon-btn:focus-visible {
+                color: #fd7e14;
+            }
+
+        html.dark-theme .search-clear-btn {
+            color: #64748b;
         }
+
+            html.dark-theme .search-clear-btn:hover,
+            html.dark-theme .search-clear-btn:focus-visible {
+                color: #cbd5e1;
+                background-color: #334155;
+            }
+
+        html.dark-theme .search-filter-divider {
+            background-color: #334155;
+        }
+
+        html.dark-theme .btn-filter {
+            color: #cbd5e1;
+            background: transparent;
+        }
+
+            html.dark-theme .btn-filter:hover,
+            html.dark-theme .btn-filter.show {
+                background-color: #334155;
+                color: #93c5fd;
+            }
+
+        html.dark-theme .dropdown-menu {
+            background: #1e293b;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        html.dark-theme .dropdown-header {
+            color: #94a3b8;
+        }
+
+        html.dark-theme .custom-check-item:hover {
+            background-color: #334155;
+        }
+
+        html.dark-theme .form-check-label {
+            color: #cbd5e1;
+        }
+
+        html.dark-theme .btn-apply {
+            background-color: var(--admin-sea);
+        }
+
+            html.dark-theme .btn-apply:hover {
+                background-color: var(--admin-sea-bright);
+            }
+
+        /* --------------------------------------------------------------------------
+   Login (auth) — toggle yok, panel teması miras alınır
+   -------------------------------------------------------------------------- */
+        html.dark-theme body.auth-page {
+            background: #0f172a;
+        }
+
+        html.dark-theme .register-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        html.dark-theme .brand-name,
+        html.dark-theme .register-title {
+            color: #f1f5f9;
+        }
+
+        html.dark-theme .form-label {
+            color: #94a3b8;
+        }
+
+        html.dark-theme .form-control {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+            html.dark-theme .form-control:focus {
+                border-color: var(--admin-sea) !important;
+                background: #0f172a !important;
+                box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
+            }
+
+        html.dark-theme .password-group .toggle-password-btn {
+            background: transparent !important;
+            border: none !important;
+            color: #94a3b8;
+        }
+
+            html.dark-theme .password-group .toggle-password-btn i {
+                color: #94a3b8;
+            }
+
+            html.dark-theme .password-group .toggle-password-btn:hover {
+                background: rgba(148, 163, 184, 0.12) !important;
+                color: #e2e8f0;
+            }
+
+                html.dark-theme .password-group .toggle-password-btn:hover i {
+                    color: #e2e8f0;
+                }
 
         html.dark-theme .password-group .form-control:focus + .toggle-password-btn {
-            border-color: var(--admin-sea) !important;
-            background: #0f172a !important;
+            background: transparent !important;
+            border: none !important;
         }
 
-    html.dark-theme body.auth-page .register-card .form-check-label,
-    html.dark-theme body.auth-page .register-card .form-check .text-muted {
-        color: #cbd5e1 !important;
-    }
-
-    html.dark-theme body.auth-page .form-check-input {
-        background-color: #0f172a;
-        border-color: #64748b;
-    }
-
-        html.dark-theme body.auth-page .form-check-input:checked {
-            background-color: var(--admin-sea);
-            border-color: var(--admin-sea);
+        html.dark-theme body.auth-page .register-card .form-check-label,
+        html.dark-theme body.auth-page .register-card .form-check .text-muted {
+            color: #cbd5e1 !important;
         }
 
-    html.dark-theme .validation-summary-errors {
-        background-color: rgba(239, 68, 68, 0.12);
-        border-color: #7f1d1d;
-        color: #fca5a5;
-    }
-
-    html.dark-theme .auth-loading-overlay {
-        background: rgba(15, 23, 42, 0.88);
-    }
-
-    html.dark-theme .auth-loading-spinner {
-        border-color: #334155;
-        border-top-color: var(--admin-sea);
-    }
-
-    html.dark-theme .auth-loading-text {
-        color: #cbd5e1;
-    }
-
-    html.dark-theme .btn-register {
-        background: linear-gradient(135deg, #1c5fa8, #0b63ce) !important;
-    }
-
-    html.dark-theme #drop-zone-default h4 {
-        color: var(--text-main) !important;
-        font-weight: 400 !important;
-    }
-
-    html.dark-theme #drop-zone-default p,
-    html.dark-theme #drop-zone-default p span {
-        color: var(--text-muted) !important;
-    }
-
-    html.dark-theme #drop-zone-default small {
-        color: var(--text-muted) !important;
-    }
-
-    html.dark-theme #file-name {
-        color: var(--text-muted) !important;
-    }
-
-
-    /* Toast */
-    html.dark-theme body .admin-custom-toast {
-        background-color: var(--entity-card-bg, #1e293b) !important;
-        border-radius: 4px !important; /* Görseldeki köşeli yapıya uyum için */
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3) !important; /* Alt barın üstünde kalması için yukarı doğru gölge */
-    }
-
-        html.dark-theme body .admin-custom-toast .toast-header,
-        html.dark-theme body .admin-custom-toast .toast-body {
-            background-color: transparent !important; /* Ana kart rengini bozmasın diye şeffaf */
-            color: var(--entity-text, #e2e8f0) !important;
+        html.dark-theme body.auth-page .form-check-input {
+            background-color: #0f172a;
+            border-color: #64748b;
         }
 
-        html.dark-theme body .admin-custom-toast .toast-body {
-            color: #94a3b8 !important; /* İçerik metni biraz daha soft gri */
+            html.dark-theme body.auth-page .form-check-input:checked {
+                background-color: var(--admin-sea);
+                border-color: var(--admin-sea);
+            }
+
+        html.dark-theme .validation-summary-errors {
+            background-color: rgba(239, 68, 68, 0.12);
+            border-color: #7f1d1d;
+            color: #fca5a5;
         }
 
-    html.dark-theme .entity-page .select2-container--default .select2-selection--single {
-        background-color: #0f172a !important; /* --bg-main */
-        border-color: var(--entity-border) !important;
-    }
+        html.dark-theme .auth-loading-overlay {
+            background: rgba(15, 23, 42, 0.88);
+        }
 
-    html.dark-theme .select2-container--default .select2-dropdown {
-        background-color: #0f172a !important;
-        border-color: var(--entity-border) !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
-    }
+        html.dark-theme .auth-loading-spinner {
+            border-color: #334155;
+            border-top-color: var(--admin-sea);
+        }
 
-    html.dark-theme .select2-container--default .select2-search--dropdown .select2-search__field {
-        background-color: #1e293b !important; /* --bg-card */
-        border-color: var(--entity-border) !important;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2394a3b8' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") !important; /* Dark mode için açık renkli büyüteç */
-    }
+        html.dark-theme .auth-loading-text {
+            color: #cbd5e1;
+        }
 
-    html.dark-theme .select2-container--default.select2-container--open .select2-selection--single {
-        border-color: var(--admin-sea, #1c5fa8) !important;
-        box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
-    }
+        html.dark-theme .btn-register {
+            background: linear-gradient(135deg, #1c5fa8, #0b63ce) !important;
+        }
 
-    html.dark-theme .select2-container--default .select2-results__option--highlighted[aria-selected],
-    html.dark-theme .select2-container--default .select2-results__option[aria-selected="true"] {
-        background-color: rgba(28, 95, 168, 0.22) !important; /* Dark mode accent light */
-        color: #93c5fd !important;
-    }
+        html.dark-theme #drop-zone-default h4 {
+            color: var(--text-main) !important;
+            font-weight: 400 !important;
+        }
+
+        html.dark-theme #drop-zone-default p,
+        html.dark-theme #drop-zone-default p span {
+            color: var(--text-muted) !important;
+        }
+
+        html.dark-theme #drop-zone-default small {
+            color: var(--text-muted) !important;
+        }
+
+        html.dark-theme #file-name {
+            color: var(--text-muted) !important;
+        }
+
+
+        /* Toast */
+        html.dark-theme body .admin-custom-toast {
+            background-color: var(--entity-card-bg, #1e293b) !important;
+            border-radius: 4px !important; /* Görseldeki köşeli yapıya uyum için */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3) !important; /* Alt barın üstünde kalması için yukarı doğru gölge */
+        }
+
+            html.dark-theme body .admin-custom-toast .toast-header,
+            html.dark-theme body .admin-custom-toast .toast-body {
+                background-color: transparent !important; /* Ana kart rengini bozmasın diye şeffaf */
+                color: var(--entity-text, #e2e8f0) !important;
+            }
+
+            html.dark-theme body .admin-custom-toast .toast-body {
+                color: #94a3b8 !important; /* İçerik metni biraz daha soft gri */
+            }
+
+        html.dark-theme .entity-page .select2-container--default .select2-selection--single {
+            background-color: #0f172a !important; /* --bg-main */
+            border-color: var(--entity-border) !important;
+        }
+
+        html.dark-theme .select2-container--default .select2-dropdown {
+            background-color: #0f172a !important;
+            border-color: var(--entity-border) !important;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+        }
+
+        html.dark-theme .select2-container--default .select2-search--dropdown .select2-search__field {
+            background-color: #1e293b !important; /* --bg-card */
+            border-color: var(--entity-border) !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2394a3b8' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") !important; /* Dark mode için açık renkli büyüteç */
+        }
+
+        html.dark-theme .select2-container--default.select2-container--open .select2-selection--single {
+            border-color: var(--admin-sea, #1c5fa8) !important;
+            box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
+        }
+
+        html.dark-theme .select2-container--default .select2-results__option--highlighted[aria-selected],
+        html.dark-theme .select2-container--default .select2-results__option[aria-selected="true"] {
+            background-color: rgba(28, 95, 168, 0.22) !important; /* Dark mode accent light */
+            color: #93c5fd !important;
+        }
 
 /* Sonuç Bulunamadı Metni Alanı */
 .select2-container--default .select2-results__message {
@@ -720,10 +701,7 @@ html.dark-theme .modal-backdrop.show {
 html.dark-theme .order-detail-modal .modal-content {
     background: linear-gradient(165deg, #1a3358 0%, #152a45 45%, #122238 100%);
     border: 1px solid rgba(28, 95, 168, 0.45);
-    box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(126, 184, 240, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(126, 184, 240, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     color: #e2e8f0;
 }
 
@@ -749,14 +727,14 @@ html.dark-theme .order-detail-modal .modal-body {
     background: transparent;
 }
 
-html.dark-theme .order-detail-modal .modal-body p {
-    color: #cbd5e1;
-    margin-bottom: 0.55rem;
-}
-
-    html.dark-theme .order-detail-modal .modal-body p strong {
-        color: #e2e8f0;
+    html.dark-theme .order-detail-modal .modal-body p {
+        color: #cbd5e1;
+        margin-bottom: 0.55rem;
     }
+
+        html.dark-theme .order-detail-modal .modal-body p strong {
+            color: #e2e8f0;
+        }
 
 html.dark-theme .order-detail-modal .border-end {
     border-color: rgba(28, 95, 168, 0.35) !important;
@@ -793,14 +771,14 @@ html.dark-theme .order-detail-modal .modal-footer {
     border-top: 1px solid rgba(28, 95, 168, 0.3);
 }
 
-html.dark-theme .order-detail-modal .modal-footer .btn-secondary {
-    background: rgba(28, 95, 168, 0.25);
-    border-color: rgba(126, 184, 240, 0.35);
-    color: #e8f0fb;
-}
-
-    html.dark-theme .order-detail-modal .modal-footer .btn-secondary:hover {
-        background: var(--admin-sea);
-        border-color: var(--admin-sea);
-        color: #fff;
+    html.dark-theme .order-detail-modal .modal-footer .btn-secondary {
+        background: rgba(28, 95, 168, 0.25);
+        border-color: rgba(126, 184, 240, 0.35);
+        color: #e8f0fb;
     }
+
+        html.dark-theme .order-detail-modal .modal-footer .btn-secondary:hover {
+            background: var(--admin-sea);
+            border-color: var(--admin-sea);
+            color: #fff;
+        }

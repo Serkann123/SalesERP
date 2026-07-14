@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.PaymentDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -24,6 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _invoiceService = invoiceService;
         }
 
+        [Authorize(Policy = AppPermissions.Payment.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _paymentService.GetFilteredAsync(req);
@@ -41,7 +43,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_PaymentTable", pagedList);
         }
 
-        [Authorize(Policy = "Payment.Create")]
+        [Authorize(Policy = AppPermissions.Payment.Create)]
         [HttpGet]
         public async Task<IActionResult> CreatePayment()
         {
@@ -50,7 +52,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Payment.Create")]
+        [Authorize(Policy = AppPermissions.Payment.Create)]
         [HttpPost]
         public async Task<IActionResult> CreatePayment(CreatePaymentDto createPaymentDto)
         {
@@ -75,7 +77,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createPaymentDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Payment.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeletePayment([FromHashids] int id)
         {
@@ -87,7 +89,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Payment.Update")]
+        [Authorize(Policy = AppPermissions.Payment.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdatePayment([FromHashids] int id)
         {
@@ -101,7 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Payment.Update")]
+        [Authorize(Policy = AppPermissions.Payment.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto)
         {

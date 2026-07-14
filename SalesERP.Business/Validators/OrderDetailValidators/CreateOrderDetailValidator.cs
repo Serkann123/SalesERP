@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SalesERP.DTO.OrderDetailDto;
+﻿using SalesERP.DTO.OrderDetailDto;
 using SalesERP.Shared.Validators.OrderDetail;
 
 namespace SalesERP.Business.Validators.OrderDetailValidators
@@ -15,9 +14,6 @@ namespace SalesERP.Business.Validators.OrderDetailValidators
                 x => x.UnitPrice,
                 x => x.TotalPrice
             );
-
-        RuleFor(x => x.Status)
-                .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");
         }
     }
 }

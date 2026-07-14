@@ -23,10 +23,5 @@ namespace SalesERP.DataAccess.EntityFramework
                 .OrderBy(x => x.ProductId)
                 .ToListAsync();
         }
-
-        public IQueryable<Product> GetProductsQueryWithCategory()
-        {
-            return _context.Products.Include(x => x.Category).AsQueryable();
-        }
     }
 }

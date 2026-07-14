@@ -80,16 +80,17 @@
                 aria-labelledby="userMenuToggle"
                 style="min-width: 160px; margin-top: 8px; transform: translateY(-10px); transition: all .2s ease;">
                 <li>
-                    <a asp-area="Admin" asp-controller="Login" asp-action="Logout"
-                       class="dropdown-item d-flex align-items-center gap-2 px-3 py-2 rounded-2 text-danger fw-medium"
-                       style="font-size: 14px; transition: background-color .2s ease;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                            <polyline points="16 17 21 12 16 7"></polyline>
-                            <line x1="21" y1="12" x2="9" y2="12"></line>
-                        </svg>
-                        <span>Çıkış</span>
-                    </a>
+                    <form asp-area="Admin" asp-controller="Login" asp-action="Logout"
+                          method="post" class="m-0">
+
+                        <button type="submit"
+                                class="dropdown-item d-flex align-items-center gap-2 px-3 py-2 rounded-2 text-danger fw-medium border-0 bg-transparent w-100"
+                                style="font-size:14px; transition:background-color .2s ease;">
+                            <i class="bi bi-box-arrow-left"
+                               style="font-size:16px;"></i>
+                            <span>Çıkış</span>
+                        </button>
+                    </form>
                 </li>
             </ul>
         </div>

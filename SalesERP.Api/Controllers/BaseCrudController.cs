@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
 using SalesERP.Entity.Abstract;
@@ -7,6 +8,7 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public abstract class BaseCrudController<TEntity, TResultDto, TCreateDto, TUpdateDto, TGetDto>
         : BaseFilterController<TEntity, TResultDto>
         where TEntity : class, IDeletable

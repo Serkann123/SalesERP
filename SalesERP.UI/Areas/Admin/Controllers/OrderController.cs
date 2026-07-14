@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.OrderDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -26,6 +27,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _userService = userService;
         }
 
+        [Authorize(Policy = AppPermissions.Order.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _orderService.GetFilteredAsync(req);
@@ -43,7 +45,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_OrderTable", pagedList);
         }
 
-        [Authorize(Policy = "Order.Create")]
+        [Authorize(Policy = AppPermissions.Order.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateOrder()
         {
@@ -52,7 +54,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Order.Create")]
+        [Authorize(Policy = AppPermissions.Order.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateOrder(CreateOrderDto createOrderDto)
         {
@@ -77,7 +79,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createOrderDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Order.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteOrder([FromHashids] int id)
         {
@@ -89,7 +91,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Order.Update")]
+        [Authorize(Policy = AppPermissions.Order.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateOrder([FromHashids] int id)
         {
@@ -103,7 +105,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Order.Update")]
+        [Authorize(Policy = AppPermissions.Order.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateOrder(UpdateOrderDto updateOrderDto)
         {

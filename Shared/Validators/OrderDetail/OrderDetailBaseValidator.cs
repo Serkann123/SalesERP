@@ -36,7 +36,7 @@ namespace SalesERP.Shared.Validators.OrderDetail
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThanOrEqualTo(0)
+                .GreaterThan(0)
                 .WithMessage("Geçersiz sipariş detay ID.");
         }
     }

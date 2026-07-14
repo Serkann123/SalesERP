@@ -11,10 +11,5 @@ namespace SalesERP.Business.Concrete
         {
             _productDal = productDal;
         }
-
-        public IQueryable<Product> TGetProductsQueryWithCategory()
-        {
-            return _productDal.GetProductsQueryWithCategory();
-        }
     }
 }

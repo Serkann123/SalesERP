@@ -1,0 +1,1147 @@
+﻿.role-permission-page {
+    --permission-bg: #f5f7fb;
+    --permission-surface: #ffffff;
+    --permission-surface-soft: #f8fafc;
+    --permission-text: #172033;
+    --permission-muted: #64748b;
+    --permission-border: #e2e8f0;
+    --permission-primary: #2563eb;
+    --permission-primary-dark: #1d4ed8;
+    --permission-primary-soft: #eff6ff;
+    --permission-success: #0f9f6e;
+    --permission-success-soft: #ecfdf5;
+    --permission-danger: #dc2626;
+    --permission-danger-soft: #fef2f2;
+    --permission-purple: #7c3aed;
+    --permission-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+    min-height: calc(100vh - 70px);
+    padding: 28px;
+    color: var(--permission-text);
+    background: var(--permission-bg);
+}
+
+.permission-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 30px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 20px;
+    background: radial-gradient( circle at 90% 10%, rgba(96, 165, 250, 0.22), transparent 34% ), linear-gradient( 135deg, #172554 0%, #1e3a8a 52%, #2563eb 100% );
+    box-shadow: 0 18px 40px rgba(30, 58, 138, 0.18);
+}
+
+.permission-hero-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.permission-hero-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    place-items: center;
+    color: #ffffff;
+    font-size: 27px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(12px);
+}
+
+.permission-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #bfdbfe;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.permission-hero h1 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+}
+
+.permission-hero p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+    .permission-hero p strong {
+        color: #ffffff;
+    }
+
+.permission-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 17px;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+    .permission-back-button:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
+.permission-toolbar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.permission-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 12px;
+    flex: 1;
+}
+
+.permission-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 14px 16px;
+    border: 1px solid var(--permission-border);
+    border-radius: 14px;
+    background: var(--permission-surface);
+    box-shadow: var(--permission-shadow);
+}
+
+.permission-stat-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+    .permission-stat-icon.blue {
+        color: var(--permission-primary);
+        background: var(--permission-primary-soft);
+    }
+
+    .permission-stat-icon.green {
+        color: var(--permission-success);
+        background: var(--permission-success-soft);
+    }
+
+    .permission-stat-icon.purple {
+        color: var(--permission-purple);
+        background: #f5f3ff;
+    }
+
+.permission-stat-value,
+.permission-stat-label {
+    display: block;
+}
+
+.permission-stat-value {
+    color: var(--permission-text);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.permission-stat-label {
+    margin-top: 3px;
+    color: var(--permission-muted);
+    font-size: 12px;
+}
+
+.permission-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(360px, 100%);
+    padding: 0 14px;
+    border: 1px solid var(--permission-border);
+    border-radius: 14px;
+    background: var(--permission-surface);
+    box-shadow: var(--permission-shadow);
+}
+
+    .permission-search > i {
+        color: var(--permission-muted);
+        font-size: 16px;
+    }
+
+    .permission-search input {
+        width: 100%;
+        height: 100%;
+        min-height: 76px;
+        padding: 0 34px 0 12px;
+        color: var(--permission-text);
+        border: 0;
+        outline: none;
+        background: transparent;
+    }
+
+        .permission-search input::placeholder {
+            color: var(--permission-muted);
+        }
+
+    .permission-search button {
+        position: absolute;
+        right: 13px;
+        display: none;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        color: var(--permission-muted);
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+    }
+
+        .permission-search button.show {
+            display: grid;
+            place-items: center;
+        }
+
+        .permission-search button:hover {
+            color: var(--permission-text);
+            background: var(--permission-surface-soft);
+        }
+
+.permission-actions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 17px;
+    margin-bottom: 14px;
+    border: 1px solid var(--permission-border);
+    border-radius: 14px;
+    background: var(--permission-surface);
+}
+
+.permission-actions-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--permission-muted);
+    font-size: 13px;
+}
+
+    .permission-actions-info i {
+        color: var(--permission-primary);
+    }
+
+.permission-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.permission-action-button,
+.group-select-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 12px;
+    color: var(--permission-primary);
+    font-size: 12px;
+    font-weight: 650;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    background: var(--permission-primary-soft);
+    transition: all 0.18s ease;
+}
+
+    .permission-action-button:hover,
+    .group-select-button:hover {
+        color: #ffffff;
+        border-color: var(--permission-primary);
+        background: var(--permission-primary);
+    }
+
+    .permission-action-button.danger {
+        color: var(--permission-danger);
+        border-color: #fecaca;
+        background: var(--permission-danger-soft);
+    }
+
+        .permission-action-button.danger:hover {
+            color: #ffffff;
+            border-color: var(--permission-danger);
+            background: var(--permission-danger);
+        }
+
+.permission-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .permission-accordion .accordion-item {
+        overflow: hidden;
+        border: 1px solid var(--permission-border);
+        border-radius: 16px !important;
+        background: var(--permission-surface);
+        box-shadow: var(--permission-shadow);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+        .permission-accordion .accordion-item.has-selection {
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+.permission-group-button {
+    min-height: 78px;
+    padding: 15px 18px;
+    color: var(--permission-text);
+    background: var(--permission-surface) !important;
+    box-shadow: none !important;
+}
+
+    .permission-group-button:not(.collapsed) {
+        color: var(--permission-text);
+        border-bottom: 1px solid var(--permission-border);
+        background: linear-gradient( 90deg, var(--permission-primary-soft), var(--permission-surface) ) !important;
+    }
+
+    .permission-group-button::after {
+        margin-left: 16px;
+    }
+
+.permission-group-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    margin-right: 13px;
+    place-items: center;
+    color: var(--permission-primary);
+    font-size: 19px;
+    border-radius: 12px;
+    background: var(--permission-primary-soft);
+}
+
+.permission-group-title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+}
+
+    .permission-group-title strong {
+        color: var(--permission-text);
+        font-size: 14px;
+    }
+
+    .permission-group-title small {
+        color: var(--permission-muted);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+.permission-group-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 54px;
+    padding: 6px 10px;
+    margin-left: auto;
+    color: var(--permission-primary);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: var(--permission-primary-soft);
+}
+
+.permission-group-body {
+    padding: 0;
+    background: var(--permission-surface);
+}
+
+.permission-group-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 17px;
+    color: var(--permission-muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--permission-border);
+    background: var(--permission-surface-soft);
+}
+
+    .permission-group-toolbar > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+.group-select-button {
+    min-height: 32px;
+    padding: 0 10px;
+}
+
+    .group-select-button.selected {
+        color: var(--permission-danger);
+        border-color: #fecaca;
+        background: var(--permission-danger-soft);
+    }
+
+.permission-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.permission-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 103px;
+    padding: 17px;
+    cursor: pointer;
+    border-right: 1px solid var(--permission-border);
+    border-bottom: 1px solid var(--permission-border);
+    background: var(--permission-surface);
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .permission-item:nth-child(even) {
+        border-right: 0;
+    }
+
+    .permission-item:hover {
+        z-index: 1;
+        background: var(--permission-surface-soft);
+        box-shadow: inset 3px 0 0 var(--permission-primary);
+    }
+
+.permission-checkbox-wrapper {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.permission-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.permission-custom-checkbox {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    color: transparent;
+    font-size: 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    background: var(--permission-surface);
+    transition: all 0.18s ease;
+}
+
+.permission-checkbox:checked +
+.permission-custom-checkbox {
+    color: #ffffff;
+    border-color: var(--permission-primary);
+    background: var(--permission-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.permission-checkbox:focus-visible +
+.permission-custom-checkbox {
+    outline: 2px solid var(--permission-primary);
+    outline-offset: 3px;
+}
+
+.permission-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.permission-title {
+    color: var(--permission-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.permission-code {
+    display: inline-flex;
+    width: fit-content;
+    padding: 3px 7px;
+    margin-top: 6px;
+    color: var(--permission-primary);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 10px;
+    border-radius: 6px;
+    background: var(--permission-primary-soft);
+}
+
+.permission-description {
+    margin-top: 7px;
+    color: var(--permission-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.permission-status {
+    color: var(--permission-border);
+    font-size: 18px;
+    transition: color 0.18s ease;
+}
+
+.permission-item:has(.permission-checkbox:checked)
+.permission-status {
+    color: var(--permission-success);
+}
+
+.permission-item:has(.permission-checkbox:checked) {
+    background: linear-gradient( 90deg, rgba(37, 99, 235, 0.055), var(--permission-surface) );
+}
+
+.permission-hidden {
+    display: none !important;
+}
+
+.permission-empty-search {
+    display: none;
+    padding: 55px 20px;
+    margin-top: 15px;
+    text-align: center;
+    border: 1px dashed var(--permission-border);
+    border-radius: 16px;
+    background: var(--permission-surface);
+}
+
+    .permission-empty-search.show {
+        display: block;
+    }
+
+.permission-empty-icon {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 13px;
+    place-items: center;
+    color: var(--permission-muted);
+    font-size: 22px;
+    border-radius: 16px;
+    background: var(--permission-surface-soft);
+}
+
+.permission-empty-search h3 {
+    margin-bottom: 5px;
+    color: var(--permission-text);
+    font-size: 16px;
+}
+
+.permission-empty-search p {
+    margin: 0;
+    color: var(--permission-muted);
+    font-size: 13px;
+}
+
+.permission-save-bar {
+    position: sticky;
+    bottom: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 18px;
+    margin-top: 20px;
+    border: 1px solid var(--permission-border);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.15);
+    backdrop-filter: blur(16px);
+}
+
+    .permission-save-bar > div:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .permission-save-bar strong {
+        color: var(--permission-text);
+        font-size: 13px;
+    }
+
+    .permission-save-bar span {
+        color: var(--permission-muted);
+        font-size: 11px;
+    }
+
+.permission-save-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.permission-cancel-button,
+.permission-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.18s ease;
+}
+
+.permission-cancel-button {
+    color: var(--permission-muted);
+    border: 1px solid var(--permission-border);
+    background: var(--permission-surface);
+}
+
+    .permission-cancel-button:hover {
+        color: var(--permission-text);
+        background: var(--permission-surface-soft);
+    }
+
+.permission-save-button {
+    color: #ffffff;
+    border: 1px solid var(--permission-primary);
+    background: linear-gradient( 135deg, var(--permission-primary), var(--permission-primary-dark) );
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+    .permission-save-button:hover {
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 11px 24px rgba(37, 99, 235, 0.3);
+    }
+
+
+/* =========================================================
+   ROLE PERMISSIONS - SOFT NAVY DARK THEME
+   Sidebar renklerine uyumlu, hafif canlı
+   ========================================================= */
+
+html.dark-theme .role-permission-page {
+    --permission-bg: #101a2d;
+    --permission-surface: #1b2a40;
+    --permission-surface-soft: #162338;
+    --permission-surface-hover: #20344f;
+    --permission-surface-selected: #234567;
+    --permission-text: #dce6f1;
+    --permission-muted: #8da9c7;
+    --permission-border: #314b68;
+    --permission-border-soft: rgba(72, 105, 139, 0.6);
+    --permission-primary: #69afe3;
+    --permission-primary-dark: #347fb7;
+    --permission-primary-soft: rgba(73, 147, 203, 0.14);
+    --permission-success: #57d8ae;
+    --permission-success-soft: rgba(87, 216, 174, 0.11);
+    --permission-danger: #ff6b7c;
+    --permission-danger-soft: rgba(255, 107, 124, 0.1);
+    --permission-purple: #9faaf1;
+    --permission-shadow: 0 12px 30px rgba(3, 10, 24, 0.25);
+    min-height: calc(100vh - 70px);
+    color: var(--permission-text);
+    background: radial-gradient( circle at 88% 4%, rgba(60, 120, 174, 0.08), transparent 29% ), var(--permission-bg);
+}
+
+/* Sayfa dış zemini */
+html.dark-theme body {
+    background: #101a2d;
+}
+
+/* =========================================================
+   ÜST BAŞLIK
+   ========================================================= */
+
+html.dark-theme .permission-hero {
+    border: 1px solid #315b80;
+    background: linear-gradient( 135deg, #244f78 0%, #203f62 55%, #1a334f 100% );
+    box-shadow: 0 15px 34px rgba(2, 9, 22, 0.3);
+}
+
+html.dark-theme .permission-hero-icon {
+    color: #dceeff;
+    border: 1px solid rgba(180, 213, 240, 0.2);
+    background: rgba(17, 39, 63, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.dark-theme .permission-eyebrow {
+    color: #91bddf;
+}
+
+html.dark-theme .permission-hero h1 {
+    color: #f1f6fb;
+}
+
+html.dark-theme .permission-hero p {
+    color: #b3c8dc;
+}
+
+    html.dark-theme .permission-hero p strong {
+        color: #edf5fc;
+    }
+
+html.dark-theme .permission-back-button {
+    color: #d5e5f3;
+    border-color: rgba(173, 207, 235, 0.27);
+    background: rgba(17, 38, 61, 0.3);
+}
+
+    html.dark-theme .permission-back-button:hover {
+        color: #ffffff;
+        border-color: rgba(190, 220, 244, 0.42);
+        background: rgba(15, 34, 55, 0.5);
+    }
+
+/* =========================================================
+   İSTATİSTİK KARTLARI
+   ========================================================= */
+
+html.dark-theme .permission-stat {
+    border-color: var(--permission-border-soft);
+    background: #1b2a40;
+    box-shadow: 0 10px 24px rgba(3, 10, 24, 0.22);
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+    html.dark-theme .permission-stat:hover {
+        border-color: #456b8e;
+        background: #1e3049;
+        transform: translateY(-1px);
+    }
+
+html.dark-theme .permission-stat-value {
+    color: #e4ecf5;
+}
+
+html.dark-theme .permission-stat-label {
+    color: #849fbc;
+}
+
+html.dark-theme .permission-stat-icon.blue {
+    color: #75b8e8;
+    background: rgba(76, 148, 201, 0.14);
+}
+
+html.dark-theme .permission-stat-icon.green {
+    color: #57d8ae;
+    background: rgba(87, 216, 174, 0.1);
+}
+
+html.dark-theme .permission-stat-icon.purple {
+    color: #a8b1ee;
+    background: rgba(126, 137, 213, 0.12);
+}
+
+/* =========================================================
+   ARAMA ALANI
+   ========================================================= */
+
+html.dark-theme .permission-search {
+    border-color: var(--permission-border-soft);
+    background: #1b2a40;
+    box-shadow: 0 10px 24px rgba(3, 10, 24, 0.22);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    html.dark-theme .permission-search:focus-within {
+        border-color: #5184ad;
+        box-shadow: 0 0 0 3px rgba(91, 157, 207, 0.1), 0 10px 24px rgba(3, 10, 24, 0.22);
+    }
+
+    html.dark-theme .permission-search > i {
+        color: #79a9d0;
+    }
+
+    html.dark-theme .permission-search input {
+        color: #e1eaf3;
+        background: transparent;
+    }
+
+        html.dark-theme .permission-search input::placeholder {
+            color: #718ba7;
+        }
+
+    html.dark-theme .permission-search button {
+        color: #829db9;
+    }
+
+        html.dark-theme .permission-search button:hover {
+            color: #e8f1f9;
+            background: #24364e;
+        }
+
+/* =========================================================
+   TOPLU İŞLEM ALANI
+   ========================================================= */
+
+html.dark-theme .permission-actions-bar {
+    color: var(--permission-text);
+    border-color: var(--permission-border-soft);
+    background: #1b2a40;
+    box-shadow: 0 8px 20px rgba(3, 10, 24, 0.18);
+}
+
+html.dark-theme .permission-actions-info {
+    color: #91a8bf;
+}
+
+    html.dark-theme .permission-actions-info i {
+        color: #69afe3;
+    }
+
+html.dark-theme .permission-action-button,
+html.dark-theme .group-select-button {
+    color: #78b8e5;
+    border-color: rgba(81, 145, 193, 0.43);
+    background: rgba(67, 137, 189, 0.12);
+}
+
+    html.dark-theme .permission-action-button:hover,
+    html.dark-theme .group-select-button:hover {
+        color: #eef7ff;
+        border-color: #4f91c1;
+        background: #346f9d;
+    }
+
+    html.dark-theme .permission-action-button.danger,
+    html.dark-theme .group-select-button.selected {
+        color: #ff8290;
+        border-color: rgba(255, 107, 124, 0.3);
+        background: rgba(255, 107, 124, 0.08);
+    }
+
+        html.dark-theme .permission-action-button.danger:hover,
+        html.dark-theme .group-select-button.selected:hover {
+            color: #ffffff;
+            border-color: #ca5966;
+            background: #a94450;
+        }
+
+/* =========================================================
+   ACCORDION
+   ========================================================= */
+
+html.dark-theme .permission-accordion .accordion-item {
+    color: var(--permission-text);
+    border-color: #31506e;
+    background: #1b2a40;
+    box-shadow: 0 12px 28px rgba(3, 10, 24, 0.23);
+}
+
+    html.dark-theme
+    .permission-accordion
+    .accordion-item.has-selection {
+        border-color: #417eaa;
+        box-shadow: 0 12px 28px rgba(3, 10, 24, 0.23), 0 0 0 1px rgba(91, 166, 218, 0.05);
+    }
+
+/* Accordion başlığı */
+html.dark-theme .permission-group-button,
+html.dark-theme .permission-group-button.collapsed {
+    color: var(--permission-text);
+    background: #1b2a40 !important;
+}
+
+    html.dark-theme .permission-group-button:hover {
+        background: #20344d !important;
+    }
+
+    html.dark-theme .permission-group-button:not(.collapsed) {
+        color: #edf4fb;
+        border-bottom-color: #365b7d;
+        background: linear-gradient( 90deg, #234363 0%, #203650 48%, #1b2a40 100% ) !important;
+    }
+
+    html.dark-theme .permission-group-button:focus {
+        border-color: #4e8abb;
+        box-shadow: inset 0 0 0 1px rgba(93, 167, 220, 0.12);
+    }
+
+    /* Bootstrap accordion oku */
+    html.dark-theme .permission-group-button::after {
+        filter: invert(71%) sepia(20%) saturate(823%) hue-rotate(166deg) brightness(95%);
+    }
+
+/* Grup ikonu */
+html.dark-theme .permission-group-icon {
+    color: #73b4e4;
+    border: 1px solid rgba(105, 175, 227, 0.18);
+    background: linear-gradient( 145deg, rgba(67, 137, 190, 0.18), rgba(50, 100, 143, 0.11) );
+}
+
+html.dark-theme .permission-group-title strong {
+    color: #e5edf5;
+}
+
+html.dark-theme .permission-group-title small {
+    color: #89a3be;
+}
+
+/* Seçili / toplam sayacı */
+html.dark-theme .permission-group-count {
+    color: #7cb8e4;
+    border: 1px solid rgba(91, 157, 207, 0.18);
+    background: rgba(67, 137, 189, 0.11);
+}
+
+/* Accordion iç gövdesi */
+html.dark-theme .permission-group-body {
+    color: var(--permission-text);
+    background: #1b2a40;
+}
+
+/* Grup izinleri çubuğu */
+html.dark-theme .permission-group-toolbar {
+    color: #8fa8c0;
+    border-bottom-color: #314d69;
+    background: #152239;
+}
+
+    html.dark-theme .permission-group-toolbar > span i {
+        color: #6fa8d2;
+    }
+
+/* =========================================================
+   PERMISSION SATIRLARI
+   ========================================================= */
+
+html.dark-theme .permission-list {
+    background: #1b2a40;
+}
+
+html.dark-theme .permission-item {
+    min-height: 82px;
+    padding: 13px 20px;
+    color: var(--permission-text);
+    border-right-color: #314d69;
+    border-bottom-color: #314d69;
+    background: #1b2a40;
+    transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+    html.dark-theme .permission-item:hover {
+        background: #203751;
+        box-shadow: inset 3px 0 0 #69afe3;
+    }
+
+    /* Seçili permission satırı */
+    html.dark-theme
+    .permission-item:has(.permission-checkbox:checked) {
+        background: linear-gradient( 90deg, rgba(53, 119, 169, 0.27), #1d334d 76% );
+    }
+
+        html.dark-theme
+        .permission-item:has(.permission-checkbox:checked):hover {
+            background: linear-gradient( 90deg, rgba(58, 134, 190, 0.31), #203951 76% );
+        }
+
+/* Permission başlığı */
+html.dark-theme .permission-title {
+    color: #e2eaf3;
+}
+
+/* Permission teknik adı */
+html.dark-theme .permission-code {
+    color: #79b9e7;
+    border: 1px solid rgba(76, 148, 201, 0.14);
+    background: rgba(67, 137, 189, 0.12);
+}
+
+/* Açıklama */
+html.dark-theme .permission-description {
+    color: #899fb7;
+}
+
+/* Sağ kalkan */
+html.dark-theme .permission-status {
+    color: #486a88;
+}
+
+html.dark-theme
+.permission-item:has(.permission-checkbox:checked)
+.permission-status {
+    color: #57d8ae;
+    filter: drop-shadow(0 0 4px rgba(87, 216, 174, 0.14));
+}
+
+/* =========================================================
+   CHECKBOX
+   ========================================================= */
+
+html.dark-theme .permission-custom-checkbox {
+    color: transparent;
+    border-color: #4e6d89;
+    background: #142238;
+}
+
+html.dark-theme
+.permission-checkbox:checked +
+.permission-custom-checkbox {
+    color: #f5fbff;
+    border-color: #579fd3;
+    background: linear-gradient( 135deg, #478fc4, #347bb1 );
+    box-shadow: 0 0 0 4px rgba(79, 157, 211, 0.12);
+}
+
+html.dark-theme
+.permission-checkbox:focus-visible +
+.permission-custom-checkbox {
+    outline-color: #69afe3;
+}
+
+/* =========================================================
+   ARAMADA SONUÇ YOK
+   ========================================================= */
+
+html.dark-theme .permission-empty-search {
+    border-color: #345571;
+    background: #1b2a40;
+}
+
+html.dark-theme .permission-empty-icon {
+    color: #78add3;
+    background: #152239;
+}
+
+html.dark-theme .permission-empty-search h3 {
+    color: #dfe8f2;
+}
+
+html.dark-theme .permission-empty-search p {
+    color: #899fb7;
+}
+
+/* =========================================================
+   ALT KAYDETME ALANI
+   ========================================================= */
+
+html.dark-theme .permission-save-bar {
+    border-color: #365f82;
+    background: linear-gradient( 135deg, rgba(24, 42, 65, 0.98), rgba(17, 32, 52, 0.98) );
+    box-shadow: 0 18px 42px rgba(2, 8, 20, 0.45);
+    backdrop-filter: blur(18px);
+}
+
+    html.dark-theme .permission-save-bar strong {
+        color: #e3ebf4;
+    }
+
+    html.dark-theme .permission-save-bar span {
+        color: #8ea5bd;
+    }
+
+/* Vazgeç */
+html.dark-theme .permission-cancel-button {
+    color: #bacbdd;
+    border-color: #436989;
+    background: #1b3049;
+}
+
+    html.dark-theme .permission-cancel-button:hover {
+        color: #eef6fc;
+        border-color: #5680a3;
+        background: #233d5a;
+    }
+
+/* Kaydet */
+html.dark-theme .permission-save-button {
+    color: #f7fbff;
+    border-color: #4a8cbe;
+    background: linear-gradient( 135deg, #4289bd, #2f6f9f );
+    box-shadow: 0 8px 20px rgba(5, 43, 76, 0.38);
+}
+
+    html.dark-theme .permission-save-button:hover {
+        color: #ffffff;
+        border-color: #5c9dca;
+        background: linear-gradient( 135deg, #4d97cb, #397eaf );
+        transform: translateY(-1px);
+        box-shadow: 0 11px 25px rgba(5, 49, 88, 0.46);
+    }
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+html.dark-theme
+.role-permission-page::-webkit-scrollbar,
+html.dark-theme
+.role-permission-page *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+html.dark-theme
+.role-permission-page::-webkit-scrollbar-track,
+html.dark-theme
+.role-permission-page *::-webkit-scrollbar-track {
+    background: #142238;
+}
+
+html.dark-theme
+.role-permission-page::-webkit-scrollbar-thumb,
+html.dark-theme
+.role-permission-page *::-webkit-scrollbar-thumb {
+    border: 2px solid #142238;
+    border-radius: 999px;
+    background: #405b77;
+}
+
+    html.dark-theme
+    .role-permission-page::-webkit-scrollbar-thumb:hover,
+    html.dark-theme
+    .role-permission-page *::-webkit-scrollbar-thumb:hover {
+        background: #527493;
+    }
+
+/* =========================================================
+   MOBİL
+   ========================================================= */
+
+@media (max-width: 768px) {
+    html.dark-theme .role-permission-page {
+        background: #101a2d;
+    }
+
+    html.dark-theme .permission-save-bar {
+        background: rgba(19, 35, 56, 0.98);
+    }
+}

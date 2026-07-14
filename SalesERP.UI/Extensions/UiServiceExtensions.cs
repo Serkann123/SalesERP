@@ -1,47 +1,78 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
+using SalesERP.UI.Authentication;
+using SalesERP.UI.Authorization;
 using SalesERP.UI.Services.Authorization;
+using SalesERP.UI.Services.Implementations.Authentication;
 using SalesERP.UI.Services.Implementations.Infrastructure;
+using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
 using SalesERP.UI.Validators.CategoryValidator;
 using SalesERP.UI.ViewModel.Comon;
+using System.Security.Claims;
+using System.Text;
 
 namespace SalesERP.UI.Extensions;
 
 public static class UiServiceExtensions
 {
-    public static IServiceCollection AddUiLayerServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddUiLayerServices(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
-        // 1. Temel MVC Servisleri
+        // 1. MVC
         services.AddControllersWithViews();
 
-        // 2. HttpClient Kayıtları
+        // 2. API adresi
+        var apiBaseUrl = configuration["ApiSettings:BaseUrl"]
+            ?? throw new InvalidOperationException("ApiSettings:BaseUrl bulunamadı.");
+
+        // 3. HttpContext ve token handler
+        services.AddHttpContextAccessor();
+        services.AddTransient<AccessTokenHandler>();
+
+        // Normal API istekleri: access token otomatik eklenir.
         services.AddHttpClient("SalesERPAPI", client =>
         {
-            client.BaseAddress = new Uri("https://localhost:7177/api/");
+            client.BaseAddress = new Uri(apiBaseUrl);
+        })
+        .AddHttpMessageHandler<AccessTokenHandler>();
+
+        // Login, refresh ve revoke istekleri
+        services.AddHttpClient("SalesERPAuthAPI", client =>
+        {
+            client.BaseAddress = new Uri(apiBaseUrl);
         });
 
-        // 3. Katman Servisleri
+        // 4. Authentication servisleri
+        services.AddScoped<IAuthApiService, AuthApiService>();
+        services.AddScoped<AuthCookieService>();
+
+        // 5. Katman servisleri
         services.AddServiceExtensions();
 
-        // 4. Veritabanı Bağlantısı
+        // 6. Veritabanı
         services.AddDbContext<SalesERPContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
-                   .UseSnakeCaseNamingConvention());
+                .UseSnakeCaseNamingConvention());
 
-        // 5. FluentValidation
+        // 7. FluentValidation
         services.AddFluentValidationAutoValidation();
         services.AddFluentValidationClientsideAdapters();
         services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
-        // 7. Singleton Altyapı Servisleri
+        // 8. Altyapı servisleri
         services.AddSingleton<ILocationProvider, LocationProvider>();
         services.AddSingleton<IHashProvider, HashProvider>();
 
-        // 8. Identity Ayarları (Şifre Politikaları)
+        // 9. Identity: kullanıcı, parola ve rol yönetimi için kalıyor.
         services.AddIdentity<AppUser, AppRole>(options =>
         {
             options.Password.RequiredLength = 6;
@@ -52,102 +83,107 @@ public static class UiServiceExtensions
         })
         .AddEntityFrameworkStores<SalesERPContext>();
 
-        // 9. Cookie Yapılandırması
-        services.ConfigureApplicationCookie(options =>
+        // 10. JWT ayarları
+        var issuer = configuration["Jwt:Issuer"]
+            ?? throw new InvalidOperationException("Jwt:Issuer bulunamadı.");
+
+        var audience = configuration["Jwt:Audience"]
+            ?? throw new InvalidOperationException("Jwt:Audience bulunamadı.");
+
+        var signingKey = configuration["Jwt:SigningKey"]
+            ?? throw new InvalidOperationException("Jwt:SigningKey bulunamadı.");
+
+        services.AddAuthentication(options =>
         {
-            options.LoginPath = "/Admin/Login/Index";
-            options.LogoutPath = "/Admin/Login/Logout";
-            options.ExpireTimeSpan = TimeSpan.FromDays(30);
+            options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = issuer,
+
+                ValidateAudience = true,
+                ValidAudience = audience,
+
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(signingKey)),
+
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
+
+                NameClaimType = ClaimTypes.Name,
+                RoleClaimType = ClaimTypes.Role
+            };
+
+            options.Events = new JwtBearerEvents
+            {
+                OnMessageReceived = context =>
+                {
+                    var authorization =
+                        context.Request.Headers.Authorization.ToString();
+
+                    if (!authorization.StartsWith(
+                            "Bearer ",
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        context.Token = context.Request.Cookies[
+                            AuthCookieNames.AccessToken];
+                    }
+
+                    return Task.CompletedTask;
+                },
+
+                OnChallenge = context =>
+                {
+                    if (!context.Response.HasStarted)
+                    {
+                        context.HandleResponse();
+
+                        var returnUrl = context.Request.PathBase
+                                        + context.Request.Path
+                                        + context.Request.QueryString;
+
+                        var loginUrl = "/Admin/Login/Index?returnUrl="
+                                       + Uri.EscapeDataString(returnUrl);
+
+                        context.Response.Redirect(loginUrl);
+                    }
+
+                    return Task.CompletedTask;
+                }
+            };
         });
 
-        // 10. Yetkilendirme Politikaları (Authorization Policies)
+        // 11. Dinamik permission sistemi
+        services.AddSingleton<IAuthorizationPolicyProvider,
+            PermissionPolicyProvider>();
+
+        services.AddScoped<IAuthorizationHandler,
+            PermissionAuthorizationHandler>();
+
+        // 12. Rol politikaları
         services.AddAuthorization(options =>
         {
-            options.AddPolicy("OnlyAdmin", policy =>
-                policy.RequireRole("Admin"));
+            options.AddPolicy("OnlyAdmin",
+                policy => policy.RequireRole("Admin"));
 
-            options.AddPolicy("SuperAdminOnly", policy =>
-                policy.RequireRole("Admin"));
+            options.AddPolicy("SuperAdminOnly",
+                policy => policy.RequireRole("Admin"));
 
             options.AddPolicy("AdminOrFieldSales", policy =>
-                 policy.RequireRole("Admin", "SalesRepresentative"));
-
-
-            // Category
-            options.AddPolicy("Category.Create", policy =>
-                policy.RequireRole("Admin", "Manager"));
-
-            options.AddPolicy("Category.Update", policy =>
-                policy.RequireRole("Admin", "Manager"));
-
-            // Product
-            options.AddPolicy("Product.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "PurchasingOfficer"));
-
-            options.AddPolicy("Product.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "PurchasingOfficer"));
-
-            // Customer
-            options.AddPolicy("Customer.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
-
-            options.AddPolicy("Customer.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
-
-            // Order
-            options.AddPolicy("Order.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "SalesRepresentative"));
-
-            options.AddPolicy("Order.Update", policy =>
-                policy.RequireRole("Admin", "Manager"));
-
-            // Invoice
-            options.AddPolicy("Invoice.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            options.AddPolicy("Invoice.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            // Payment
-            options.AddPolicy("Payment.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            options.AddPolicy("Payment.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            // ProductEntry
-            options.AddPolicy("ProductEntry.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "WarehouseOfficer", "PurchasingOfficer"));
-
-            options.AddPolicy("ProductEntry.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
-
-            // StockMovement
-            options.AddPolicy("StockMovement.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
-
-            options.AddPolicy("StockMovement.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "WarehouseOfficer"));
-
-            // Installment
-            options.AddPolicy("Installment.Create", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            options.AddPolicy("Installment.Update", policy =>
-                policy.RequireRole("Admin", "Manager", "AccountingOfficer"));
-
-            // OrderDetail
-            options.AddPolicy("OrderDetail.Create", policy =>
-                policy.RequireRole("Admin", "Manager"));
-
-            options.AddPolicy("OrderDetail.Update", policy =>
-                policy.RequireRole("Admin", "Manager"));
+                policy.RequireRole("Admin", "SalesRepresentative"));
         });
 
-        // 11. Options Pattern Kontrolleri (FileUpload)
-        services.Configure<FileUploadOptions>(configuration.GetSection("FileUpload"));
+        // 13. Dosya ayarları
+        services.Configure<FileUploadOptions>(
+            configuration.GetSection("FileUpload"));
 
-       services.AddScoped<TableActionAuthorizationService>();
+        services.AddScoped<TableActionAuthorizationService>();
 
         return services;
     }

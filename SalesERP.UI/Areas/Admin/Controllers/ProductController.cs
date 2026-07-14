@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Areas.Admin.Controllers;
 using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Enums;
@@ -30,6 +31,7 @@ public class ProductController : BaseController
         _fileUploadOptions = fileUploadOptions.Value;
     }
 
+    [Authorize(Policy = AppPermissions.Product.Read)]
     public async Task<IActionResult> Index(BaseFilterRequest req)
     {
         var pagedList = await _productService.GetFilteredAsync(req);
@@ -47,7 +49,7 @@ public class ProductController : BaseController
         return ViewOrPartial("_ProductTable", pagedList);
     }
 
-    [Authorize(Policy = "Product.Create")]
+    [Authorize(Policy = AppPermissions.Product.Create)]
     [HttpGet]
     public async Task<IActionResult> CreateProduct()
     {
@@ -56,7 +58,7 @@ public class ProductController : BaseController
         return View();
     }
 
-    [Authorize(Policy = "Product.Create")]
+    [Authorize(Policy = AppPermissions.Product.Create)]
     [HttpPost]
     public async Task<IActionResult> CreateProduct(CreateProductDto createProductDto)
     {
@@ -81,7 +83,7 @@ public class ProductController : BaseController
         return View(createProductDto);
     }
 
-    [Authorize(Policy = "OnlyAdmin")]
+    [Authorize(Policy = AppPermissions.Product.Delete)]
     [HttpPost]
     public async Task<IActionResult> DeleteProduct([FromHashids] int id)
     {
@@ -98,7 +100,7 @@ public class ProductController : BaseController
         return RedirectToAction(nameof(Index));
     }
 
-    [Authorize(Policy = "Product.Update")]
+    [Authorize(Policy = AppPermissions.Product.Update)]
     [HttpGet]
     public async Task<IActionResult> UpdateProduct([FromHashids] int id)
     {
@@ -112,7 +114,7 @@ public class ProductController : BaseController
         return View(value);
     }
 
-    [Authorize(Policy = "Product.Update")]
+    [Authorize(Policy = AppPermissions.Product.Update)]
     [HttpPost]
     public async Task<IActionResult> UpdateProduct(UpdateProductDto updateProductDto)
     {

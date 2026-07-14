@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SalesERP.DTO.OrderDto;
+﻿using SalesERP.DTO.OrderDto;
 using SalesERP.Shared.Validators.Order;
 
 namespace SalesERP.Business.Validators.OrderValidators
@@ -17,9 +16,6 @@ namespace SalesERP.Business.Validators.OrderValidators
                 x => x.DeliveryAddress,
                 x => x.Description
             );
-
-            RuleFor(x => x.Status)
-                .NotEmpty().WithMessage("Sipariş durumu belirtilmelidir.");
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.InstallmentDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -24,6 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _invoiceService = invoiceService;
         }
 
+        [Authorize(Policy = AppPermissions.Installment.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _installmentService.GetFilteredAsync(req);
@@ -42,7 +44,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_InstallmentTable", pagedList);
         }
 
-        [Authorize(Policy = "Installment.Create")]
+        [Authorize(Policy = AppPermissions.Installment.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateInstallment()
         {
@@ -51,7 +53,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Installment.Create")]
+        [Authorize(Policy = AppPermissions.Installment.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateInstallment(CreateInstallmentDto createInstallmentDto)
         {
@@ -76,7 +78,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createInstallmentDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Installment.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteInstallment([FromHashids] int id)
         {
@@ -88,7 +90,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Installment.Update")]
+        [Authorize(Policy = AppPermissions.Installment.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateInstallment([FromHashids] int id)
         {
@@ -102,7 +104,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Installment.Update")]
+        [Authorize(Policy = AppPermissions.Installment.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateInstallment(UpdateInstallmentDto updateInstallmentDto)
         {

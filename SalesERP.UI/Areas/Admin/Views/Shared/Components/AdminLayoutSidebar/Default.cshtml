@@ -1,99 +1,154 @@
-﻿@using Microsoft.AspNetCore.Authorization
-@inject IAuthorizationService AuthorizationService
+﻿@using SalesERP.UI.ViewModel.Sidebar
+@model SidebarViewModel
 
-@{
-    var isAdmin = (await AuthorizationService.AuthorizeAsync(User, "OnlyAdmin")).Succeeded;
-}
+<aside class="admin-sidebar border-end" id="adminSidebar">
 
-<aside class="admin-sidebar border-end">
+    <span class="sidebar-section-label sidebar-section-label--first">
+        Satış & Stok Yönetimi
+    </span>
 
-    <span class="sidebar-section-label sidebar-section-label--first">Satış & Stok Yönetimi</span>
-
-    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link" title="Dashboard">
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+       class="sidebar-link" title="Dashboard">
         <i class="bi bi-speedometer2"></i>
         <span class="sidebar-link-label">Dashboard</span>
     </a>
 
-    @if (isAdmin)
+    @if (Model.CanAccessFieldSales)
     {
-        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="sidebar-link" title="Saha Ekibi Paneli">
+        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index"
+           class="sidebar-link" title="Saha Ekibi Paneli">
             <i class="bi bi-people"></i>
             <span class="sidebar-link-label">Saha Ekibi Paneli</span>
         </a>
     }
 
-    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="sidebar-link" title="Kategoriler">
-        <i class="bi bi-tags"></i>
-        <span class="sidebar-link-label">Kategoriler</span>
-    </a>
+    @if (Model.CanViewCategories)
+    {
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index"
+           class="sidebar-link" title="Kategoriler">
+            <i class="bi bi-tags"></i>
+            <span class="sidebar-link-label">Kategoriler</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="sidebar-link" title="Ürün Yönetimi">
-        <i class="bi bi-box-seam"></i>
-        <span class="sidebar-link-label">Ürün Yönetimi</span>
-    </a>
+    @if (Model.CanViewProducts)
+    {
+        <a asp-area="Admin" asp-controller="Product" asp-action="Index"
+           class="sidebar-link" title="Ürün Yönetimi">
+            <i class="bi bi-box-seam"></i>
+            <span class="sidebar-link-label">Ürün Yönetimi</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="Customer" asp-action="Index" class="sidebar-link" title="Müşteriler">
-        <i class="bi bi-people"></i>
-        <span class="sidebar-link-label">Müşteriler</span>
-    </a>
+    @if (Model.CanViewCustomers)
+    {
+        <a asp-area="Admin" asp-controller="Customer" asp-action="Index"
+           class="sidebar-link" title="Müşteriler">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-link-label">Müşteriler</span>
+        </a>
+    }
 
-    <span class="sidebar-section-label">Finansal İşlemler</span>
+    @if (Model.ShowFinanceSection)
+    {
+        <span class="sidebar-section-label">Finansal İşlemler</span>
+    }
 
-    <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="sidebar-link" title="Siparişler">
-        <i class="bi bi-cart-check"></i>
-        <span class="sidebar-link-label">Siparişler</span>
-    </a>
+    @if (Model.CanViewOrders)
+    {
+        <a asp-area="Admin" asp-controller="Order" asp-action="Index"
+           class="sidebar-link" title="Siparişler">
+            <i class="bi bi-cart-check"></i>
+            <span class="sidebar-link-label">Siparişler</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="OrderDetail" asp-action="Index" class="sidebar-link" title="Sipariş Detayları">
-        <i class="bi bi-list-ul"></i>
-        <span class="sidebar-link-label">Detaylar</span>
-    </a>
+    @if (Model.CanViewOrderDetails)
+    {
+        <a asp-area="Admin" asp-controller="OrderDetail" asp-action="Index"
+           class="sidebar-link" title="Sipariş Detayları">
+            <i class="bi bi-list-ul"></i>
+            <span class="sidebar-link-label">Detaylar</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="Invoice" asp-action="Index" class="sidebar-link" title="Faturalar">
-        <i class="bi bi-file-earmark-spreadsheet"></i>
-        <span class="sidebar-link-label">Faturalar</span>
-    </a>
+    @if (Model.CanViewInvoices)
+    {
+        <a asp-area="Admin" asp-controller="Invoice" asp-action="Index"
+           class="sidebar-link" title="Faturalar">
+            <i class="bi bi-file-earmark-spreadsheet"></i>
+            <span class="sidebar-link-label">Faturalar</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="Payment" asp-action="Index" class="sidebar-link" title="Ödemeler">
-        <i class="bi bi-credit-card"></i>
-        <span class="sidebar-link-label">Ödemeler</span>
-    </a>
+    @if (Model.CanViewPayments)
+    {
+        <a asp-area="Admin" asp-controller="Payment" asp-action="Index"
+           class="sidebar-link" title="Ödemeler">
+            <i class="bi bi-credit-card"></i>
+            <span class="sidebar-link-label">Ödemeler</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="Installment" asp-action="Index" class="sidebar-link" title="Taksit Takibi">
-        <i class="bi bi-calendar3"></i>
-        <span class="sidebar-link-label">Taksit Takibi</span>
-    </a>
+    @if (Model.CanViewInstallments)
+    {
+        <a asp-area="Admin" asp-controller="Installment" asp-action="Index"
+           class="sidebar-link" title="Taksit Takibi">
+            <i class="bi bi-calendar3"></i>
+            <span class="sidebar-link-label">Taksit Takibi</span>
+        </a>
+    }
 
-    <span class="sidebar-section-label">Depo & Lojistik</span>
+    @if (Model.ShowStockSection)
+    {
+        <span class="sidebar-section-label">Depo & Lojistik</span>
+    }
 
-    <a asp-area="Admin" asp-controller="ProductEntry" asp-action="Index" class="sidebar-link" title="Stok Kabul">
-        <i class="bi bi-arrow-down-left-square"></i>
-        <span class="sidebar-link-label">Stok Kabul</span>
-    </a>
+    @if (Model.CanViewProductEntries)
+    {
+        <a asp-area="Admin" asp-controller="ProductEntry" asp-action="Index"
+           class="sidebar-link" title="Stok Kabul">
+            <i class="bi bi-arrow-down-left-square"></i>
+            <span class="sidebar-link-label">Stok Kabul</span>
+        </a>
+    }
 
-    <a asp-area="Admin" asp-controller="StockMovement" asp-action="Index" class="sidebar-link" title="Stok Hareketleri">
-        <i class="bi bi-arrow-left-right"></i>
-        <span class="sidebar-link-label">Stok Hareketleri</span>
-    </a>
+    @if (Model.CanViewStockMovements)
+    {
+        <a asp-area="Admin" asp-controller="StockMovement" asp-action="Index"
+           class="sidebar-link" title="Stok Hareketleri">
+            <i class="bi bi-arrow-left-right"></i>
+            <span class="sidebar-link-label">Stok Hareketleri</span>
+        </a>
+    }
 
-    @if (isAdmin)
+    @if (Model.ShowSystemSection)
     {
         <span class="sidebar-section-label">Sistem</span>
+    }
 
-        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="sidebar-link" title="Kullanıcılar">
+    @if (Model.CanViewUsers)
+    {
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index"
+           class="sidebar-link" title="Kullanıcılar">
             <i class="bi bi-person-gear"></i>
             <span class="sidebar-link-label">Kullanıcılar</span>
         </a>
+    }
 
-        <a asp-area="Admin" asp-controller="Roles" asp-action="Index" class="sidebar-link" title="Roller">
+    @if (Model.CanViewRoles)
+    {
+        <a asp-area="Admin" asp-controller="Roles" asp-action="Index"
+           class="sidebar-link" title="Roller">
             <i class="bi bi-shield-lock"></i>
             <span class="sidebar-link-label">Roller</span>
         </a>
     }
 
-    <a asp-area="Admin" asp-controller="Login" asp-action="Logout" class="sidebar-link mt-auto" title="Çıkış Yap" style="color: #f43f5e">
-        <i class="bi bi-box-arrow-left"></i>
-        <span class="sidebar-link-label">Çıkış Yap</span>
-    </a>
-
+    <form asp-area="Admin" asp-controller="Login" asp-action="Logout" method="post" class="mt-auto">
+        <button type="submit" class="sidebar-link w-100 text-start" title="Çıkış Yap" style="color:#f43f5e; background: none; border: none;">
+            <i class="bi bi-box-arrow-left"></i>
+            <span class="sidebar-link-label">Çıkış Yap</span>
+        </button>
+    </form>
 </aside>

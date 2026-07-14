@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -25,6 +26,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _locationProvider = locationProvider;
         }
 
+        [Authorize(Policy = AppPermissions.Customer.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _customerService.GetFilteredAsync(req);
@@ -41,7 +43,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_CustomerTable", pagedList);
         }
 
-        [Authorize(Policy = "Customer.Create")]
+        [Authorize(Policy = AppPermissions.Customer.Create)]
         [HttpGet]
         public IActionResult CreateCustomer()
         {
@@ -49,7 +51,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Customer.Create")]
+        [Authorize(Policy = AppPermissions.Customer.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateCustomer(CreateCustomerDto createCustomerDto)
         {
@@ -72,7 +74,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createCustomerDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Customer.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteCustomer([FromHashids] int id)
         {
@@ -84,7 +86,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Customer.Update")]
+        [Authorize(Policy = AppPermissions.Customer.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateCustomer([FromHashids] int id)
         {
@@ -97,7 +99,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Customer.Update")]
+        [Authorize(Policy = AppPermissions.Customer.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto)
         {

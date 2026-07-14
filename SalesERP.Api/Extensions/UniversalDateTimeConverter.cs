@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace SalesERP.Api.Extensions
 {
-    // Bu zaten senin yazdığın (DateTime için)
     public class UniversalDateTimeConverter : JsonConverter<DateTime>
     {
         public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
@@ -13,7 +12,6 @@ namespace SalesERP.Api.Extensions
             writer.WriteStringValue(value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"));
     }
 
-    // BUNU DA EKLE (DateTime? yani Nullable tarihleri de kurtarmak için)
     public class UniversalNullableDateTimeConverter : JsonConverter<DateTime?>
     {
         public override DateTime? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

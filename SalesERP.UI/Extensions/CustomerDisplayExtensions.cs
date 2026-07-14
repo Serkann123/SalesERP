@@ -1,4 +1,4 @@
-using SalesERP.UI.Enums;
+using SalesERP.Entity.Enum;
 
 namespace SalesERP.UI.Extensions
 {
@@ -13,11 +13,18 @@ namespace SalesERP.UI.Extensions
             _ => "type-other"
         };
 
-        public static CustomerTypeEnum ToCustomerType(this int customerType)
+        public static string GetSectorIcon(
+           this CustomerTypeEnum type)
         {
-            return Enum.IsDefined(typeof(CustomerTypeEnum), customerType)
-                ? (CustomerTypeEnum)customerType
-                : CustomerTypeEnum.Other;
+            return type switch
+            {
+                CustomerTypeEnum.Grocery =>"bi-cart3",
+                CustomerTypeEnum.Stationery => "bi-pencil",
+                CustomerTypeEnum.LiquorStore =>"bi-cup-straw",
+                CustomerTypeEnum.CafeRestaurant =>"bi-cup-hot",
+
+                _ => "bi-shop"
+            };
         }
 
         public static string ToGoogleMapsUrl(this string? address, string? district, string? city)

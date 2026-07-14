@@ -1,45 +1,46 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SalesERP.UI.Services.Authorization;
 using SalesERP.UI.ViewModel.Tables;
 
-namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents
+namespace SalesERP.UI.Areas.Admin
+    .ViewComponents.AdminTableComponents
 {
     public class TableActionViewComponent : ViewComponent
     {
-        private readonly IAuthorizationService _authorizationService;
+        private readonly TableActionAuthorizationService
+            _authorizationService;
 
-        private static readonly Dictionary<string, string> SpecialPolicies = new()
-        {
-            { "Users", "SuperAdminOnly" },
-            { "Roles", "SuperAdminOnly" }
-        };
-
-        public TableActionViewComponent(IAuthorizationService authorizationService)
+        public TableActionViewComponent(
+            TableActionAuthorizationService authorizationService)
         {
             _authorizationService = authorizationService;
         }
 
         public async Task<IViewComponentResult> InvokeAsync(int id)
         {
-            var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+            var controller = ViewContext.RouteData
+                .Values["controller"]?.ToString();
 
-            var updatePolicy = SpecialPolicies.TryGetValue(controller!, out var specialPolicy)
-                ? specialPolicy
-                : $"{controller}.Update";
+            if (string.IsNullOrWhiteSpace(controller))
+                return View(new TableActionViewModel());
 
-            var canUpdate = (await _authorizationService
-                .AuthorizeAsync(UserClaimsPrincipal, updatePolicy))
-                .Succeeded;
+            var canUpdate = await _authorizationService
+                .CanAsync(
+                    UserClaimsPrincipal,
+                    controller,
+                    "Update");
 
-            var canDelete = (await _authorizationService
-                .AuthorizeAsync(UserClaimsPrincipal, "OnlyAdmin"))
-                .Succeeded;
+            var canDelete = await _authorizationService
+                .CanAsync(
+                    UserClaimsPrincipal,
+                    controller,
+                    "Delete");
 
             var model = new TableActionViewModel
             {
                 ControllerName = controller,
-                DeleteAction = "Delete" + controller,
-                UpdateAction = "Update" + controller,
+                UpdateAction = $"Update{controller}",
+                DeleteAction = $"Delete{controller}",
                 RouteId = id,
                 CanUpdate = canUpdate,
                 CanDelete = canDelete

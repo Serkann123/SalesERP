@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SalesERP.DTO.PaymentDto;
+﻿using SalesERP.DTO.PaymentDto;
 using SalesERP.Shared.Validators.Payment;
 
 namespace SalesERP.Business.Validators.PaymentValidators
@@ -15,9 +14,6 @@ namespace SalesERP.Business.Validators.PaymentValidators
                 x => x.PaymentType,
                 x => x.Description
             );
-
-        RuleFor(x => x.Status)
-                .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");
         }
     }
 }

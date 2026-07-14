@@ -34,7 +34,7 @@ namespace SalesERP.Shared.Validators.StockMovement
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz stok hareketi ID.");
+                .GreaterThan(0).WithMessage("Geçersiz stok hareketi ID.");
         }
     }
 }

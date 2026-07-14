@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.PaymentDto
 {
-    public class CreatePaymentDto : BaseCreateDto
+    public class CreatePaymentDto
     {
         public int InvoiceId { get; set; }
         public DateTime PaymentDate { get; set; }

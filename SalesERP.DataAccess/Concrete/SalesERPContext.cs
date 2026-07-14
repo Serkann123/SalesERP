@@ -21,10 +21,18 @@ namespace SalesERP.DataAccess.Concrete
         public DbSet<Invoice> Invoices { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Installment> Installments { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            // ENTITY CONFIGURATIONS
+            modelBuilder.ApplyConfigurationsFromAssembly(
+                typeof(SalesERPContext).Assembly
+            );
 
             // SEEDS
             var seedTypes = typeof(SalesERPContext).Assembly.GetTypes()

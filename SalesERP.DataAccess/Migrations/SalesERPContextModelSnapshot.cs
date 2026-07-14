@@ -199,8 +199,8 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("concurrency_stamp");
 
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("description");
 
                     b.Property<string>("Name")
@@ -308,7 +308,8 @@ namespace SalesERP.DataAccess.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("name");
 
                     b.Property<string>("NormalizedEmail")
@@ -339,7 +340,8 @@ namespace SalesERP.DataAccess.Migrations
 
                     b.Property<string>("Surname")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("surname");
 
                     b.Property<bool>("TwoFactorEnabled")
@@ -368,16 +370,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a323f462-66aa-4c75-bf01-e962f29fa828",
+                            ConcurrencyStamp = "5cd40202-cf2b-400e-b85b-4c22a6029627",
                             Email = "admin@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "System",
                             NormalizedEmail = "ADMIN@SALESERP.COM",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEA9u7awyoMW370VUUu/LUugouhqdS4OlDTDO5PGxxpxqKUOeG/fgd88+hWMgAKYCKQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJKdC1Rcn00oDetBcJGnt4m3ldzLD7ZbIzJeuRaI5+T7xP6tCQZYiI94DTHbVS/pOw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "8369798c-cf13-4980-a7aa-38b0e4edd888",
+                            SecurityStamp = "68c887db-c864-4fa5-9089-68a0757899bb",
                             Surname = "Admin",
                             TwoFactorEnabled = false,
                             UserName = "admin"
@@ -386,16 +388,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 2,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "2082cfde-7c2f-43b4-9242-ca29552d8408",
+                            ConcurrencyStamp = "e2024c80-bbfc-45bc-979e-28fe2d66313d",
                             Email = "manager@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Manager",
                             NormalizedEmail = "MANAGER@SALESERP.COM",
                             NormalizedUserName = "MANAGER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEP/y+gDOtkrETdzVVgJMyYWTO/iBlDgIotJcq254dmQMH+Y+Im0uVvQsg9dShwM3Mg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEK2gY9wM69/PMlJvwt1bik97hXO/UtTQEllP62DHHjU7x+mvdzC3avv7mA4Fio0FwQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "1198be37-329d-4dfb-b887-3293d1da551d",
+                            SecurityStamp = "27e66f8a-bd39-402f-a85e-2e7a2a8ff418",
                             Surname = "User",
                             TwoFactorEnabled = false,
                             UserName = "manager"
@@ -404,16 +406,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 3,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "c29c23a1-849b-468e-92c7-ebc95e10e912",
+                            ConcurrencyStamp = "b3803f25-4e25-4890-9bd2-41e5ae8ec327",
                             Email = "sales@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Sales",
                             NormalizedEmail = "SALES@SALESERP.COM",
                             NormalizedUserName = "SALES",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHZ/h7vXg0fBbBvry7UCPjj7VBZ55ZNSrh+RMmt5YEqCEFQ0Rzn+3DNA/gbURnBQHA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDEFSTVwdW5qRFQ1wYU4gg/+qBFcPF+FquRLbt/u3miRzGpdeV3jTvvnu9ARqYkH/w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "71420353-e3af-45f9-930e-e82e007d484f",
+                            SecurityStamp = "18540313-a34c-4ba0-a5bf-dc848e6d93c6",
                             Surname = "Representative",
                             TwoFactorEnabled = false,
                             UserName = "sales"
@@ -422,16 +424,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 4,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "0246ad9e-2f62-4b3a-be4f-6f440092bed6",
+                            ConcurrencyStamp = "38ef3d63-ec85-4ae2-a737-71d7bf50f5d5",
                             Email = "warehouse@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Warehouse",
                             NormalizedEmail = "WAREHOUSE@SALESERP.COM",
                             NormalizedUserName = "WAREHOUSE",
-                            PasswordHash = "AQAAAAIAAYagAAAAEMt+XROdFNVnFaaGYpPWGPYf4GZdHASzr3fzc0HpT0Jv9ZAtBdJ4TDBZZ7ZRQyfUVw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFGfFWXUkuo9ws+fDpP2IOLFJQN8fhpdAZOrk1EAg437pZejvyn7Ranl8ZTIbaSSmw==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "5ff2a5fa-d0ae-4b8e-8a8c-885eb47aca28",
+                            SecurityStamp = "75d1b1b7-9647-4d2f-90d0-0858097d6119",
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "warehouse"
@@ -440,16 +442,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 5,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "cb3c6a64-b18e-46fe-84e8-1138181cf026",
+                            ConcurrencyStamp = "7fa8c38c-c241-4a31-abbe-82dd0b55865f",
                             Email = "purchasing@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Purchasing",
                             NormalizedEmail = "PURCHASING@SALESERP.COM",
                             NormalizedUserName = "PURCHASING",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHqbNfM4mUiPzn6gm5yoo4Z89R+oP3NkQvyfxaWHPU30VIE073tYsV/rvl0m1BWeQQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBb7YhxO/mfcUTcT9aQmdSL/HcPi+Ih291kZUKtgyg8JM8z3aQCL9MJ/AfRHXp1bnA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "35c48ec7-f377-427a-b4ed-36ade8d78c15",
+                            SecurityStamp = "4a203615-d898-488b-88ae-60c60da413d3",
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "purchasing"
@@ -458,16 +460,16 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 6,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "112ae9f4-7a1e-45ab-810e-b17afd60b625",
+                            ConcurrencyStamp = "b7b140b9-df96-44db-a219-7c5d2f394d81",
                             Email = "accounting@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Accounting",
                             NormalizedEmail = "ACCOUNTING@SALESERP.COM",
                             NormalizedUserName = "ACCOUNTING",
-                            PasswordHash = "AQAAAAIAAYagAAAAEJw7CdMvXQik1Kn+vOB80iMK1v5OGmT2KF3Yi44MfKLP4bs3aV7L1orI+AG5QtJ2Jg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFnhpACeapp3Qu/hHL4VbMKwjfOg2WVLX6D+4NdVV5quna9hoJOw6DH249NPI+LmYQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "56ee7f32-fe20-4957-ae15-d3d29feffbf5",
+                            SecurityStamp = "8b5aa568-84b8-401b-9931-471bdb31bd5d",
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "accounting"
@@ -484,21 +486,28 @@ namespace SalesERP.DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("CategoryId"));
 
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("description");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("name");
 
                     b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
+                        .HasDefaultValue(true)
                         .HasColumnName("status");
 
                     b.HasKey("CategoryId")
                         .HasName("pk_categories");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_categories_name");
 
                     b.ToTable("categories", (string)null);
 
@@ -586,39 +595,52 @@ namespace SalesERP.DataAccess.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
                         .HasColumnName("address");
 
                     b.Property<string>("City")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("city");
 
                     b.Property<int>("CustomerType")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
+                        .HasDefaultValue(5)
                         .HasColumnName("customer_type");
 
                     b.Property<string>("District")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("district");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
                     b.Property<string>("Phone")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("phone");
 
                     b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
+                        .HasDefaultValue(true)
                         .HasColumnName("status");
 
                     b.HasKey("CustomerId")
                         .HasName("pk_customers");
+
+                    b.HasIndex("Phone")
+                        .IsUnique()
+                        .HasDatabaseName("ix_customers_phone");
 
                     b.ToTable("customers", (string)null);
 
@@ -4038,6 +4060,337 @@ namespace SalesERP.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SalesERP.Entity.Concrete.Permission", b =>
+                {
+                    b.Property<int>("PermissionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("permission_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PermissionId"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("display_name");
+
+                    b.Property<string>("GroupName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("group_name");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("name");
+
+                    b.HasKey("PermissionId")
+                        .HasName("pk_permissions");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("ix_permissions_name");
+
+                    b.ToTable("permissions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            PermissionId = 1,
+                            DisplayName = "Kategorileri Görüntüleme",
+                            GroupName = "Kategori Yönetimi",
+                            Name = "Category.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 2,
+                            DisplayName = "Kategori Ekleme",
+                            GroupName = "Kategori Yönetimi",
+                            Name = "Category.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 3,
+                            DisplayName = "Kategori Güncelleme",
+                            GroupName = "Kategori Yönetimi",
+                            Name = "Category.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 4,
+                            DisplayName = "Kategori Silme",
+                            GroupName = "Kategori Yönetimi",
+                            Name = "Category.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 5,
+                            DisplayName = "Ürünleri Görüntüleme",
+                            GroupName = "Ürün Yönetimi",
+                            Name = "Product.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 6,
+                            DisplayName = "Ürün Ekleme",
+                            GroupName = "Ürün Yönetimi",
+                            Name = "Product.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 7,
+                            DisplayName = "Ürün Güncelleme",
+                            GroupName = "Ürün Yönetimi",
+                            Name = "Product.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 8,
+                            DisplayName = "Ürün Silme",
+                            GroupName = "Ürün Yönetimi",
+                            Name = "Product.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 9,
+                            DisplayName = "Müşterileri Görüntüleme",
+                            GroupName = "Müşteri Yönetimi",
+                            Name = "Customer.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 10,
+                            DisplayName = "Müşteri Ekleme",
+                            GroupName = "Müşteri Yönetimi",
+                            Name = "Customer.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 11,
+                            DisplayName = "Müşteri Güncelleme",
+                            GroupName = "Müşteri Yönetimi",
+                            Name = "Customer.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 12,
+                            DisplayName = "Müşteri Silme",
+                            GroupName = "Müşteri Yönetimi",
+                            Name = "Customer.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 13,
+                            DisplayName = "Siparişleri Görüntüleme",
+                            GroupName = "Sipariş Yönetimi",
+                            Name = "Order.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 14,
+                            DisplayName = "Sipariş Oluşturma",
+                            GroupName = "Sipariş Yönetimi",
+                            Name = "Order.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 15,
+                            DisplayName = "Sipariş Güncelleme",
+                            GroupName = "Sipariş Yönetimi",
+                            Name = "Order.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 16,
+                            DisplayName = "Sipariş Silme",
+                            GroupName = "Sipariş Yönetimi",
+                            Name = "Order.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 17,
+                            DisplayName = "Faturaları Görüntüleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Invoice.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 18,
+                            DisplayName = "Fatura Oluşturma",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Invoice.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 19,
+                            DisplayName = "Fatura Güncelleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Invoice.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 20,
+                            DisplayName = "Fatura Silme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Invoice.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 21,
+                            DisplayName = "Ödemeleri Görüntüleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Payment.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 22,
+                            DisplayName = "Ödeme Oluşturma",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Payment.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 23,
+                            DisplayName = "Ödeme Güncelleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Payment.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 24,
+                            DisplayName = "Ödeme Silme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Payment.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 25,
+                            DisplayName = "Ürün Girişlerini Görüntüleme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "ProductEntry.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 26,
+                            DisplayName = "Ürün Girişi Oluşturma",
+                            GroupName = "Stok Yönetimi",
+                            Name = "ProductEntry.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 27,
+                            DisplayName = "Ürün Girişi Güncelleme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "ProductEntry.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 28,
+                            DisplayName = "Ürün Girişi Silme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "ProductEntry.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 29,
+                            DisplayName = "Stok Hareketlerini Görüntüleme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "StockMovement.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 30,
+                            DisplayName = "Stok Hareketi Oluşturma",
+                            GroupName = "Stok Yönetimi",
+                            Name = "StockMovement.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 31,
+                            DisplayName = "Stok Hareketi Güncelleme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "StockMovement.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 32,
+                            DisplayName = "Stok Hareketi Silme",
+                            GroupName = "Stok Yönetimi",
+                            Name = "StockMovement.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 33,
+                            DisplayName = "Kullanıcıları Görüntüleme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "User.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 34,
+                            DisplayName = "Kullanıcı Oluşturma",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "User.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 35,
+                            DisplayName = "Kullanıcı Güncelleme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "User.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 36,
+                            DisplayName = "Kullanıcı Silme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "User.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 37,
+                            DisplayName = "Rolleri Görüntüleme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Role.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 38,
+                            DisplayName = "Rol Oluşturma",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Role.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 39,
+                            DisplayName = "Rol Güncelleme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Role.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 40,
+                            DisplayName = "Rol Silme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Role.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 41,
+                            DisplayName = "Rol Yetkilerini Yönetme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Role.ManagePermissions"
+                        });
+                });
+
             modelBuilder.Entity("SalesERP.Entity.Concrete.Product", b =>
                 {
                     b.Property<int>("ProductId")
@@ -4052,30 +4405,37 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("category_id");
 
                     b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
                         .HasColumnName("description");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
                         .HasColumnName("image_url");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
                         .HasColumnName("name");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("numeric")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("price");
 
                     b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
+                        .HasDefaultValue(true)
                         .HasColumnName("status");
 
                     b.Property<int>("StockQuantity")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
+                        .HasDefaultValue(0)
                         .HasColumnName("stock_quantity");
 
                     b.HasKey("ProductId")
@@ -5184,6 +5544,74 @@ namespace SalesERP.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SalesERP.Entity.Concrete.RefreshToken", b =>
+                {
+                    b.Property<long>("RefreshTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("refresh_token_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefreshTokenId"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at_utc");
+
+                    b.Property<string>("ReplacedByTokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("replaced_by_token_hash");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoked_at_utc");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("token_hash");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("RefreshTokenId")
+                        .HasName("pk_refresh_tokens");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique()
+                        .HasDatabaseName("ix_refresh_tokens_token_hash");
+
+                    b.HasIndex("UserId", "ExpiresAtUtc")
+                        .HasDatabaseName("ix_refresh_tokens_user_id_expires_at_utc");
+
+                    b.ToTable("refresh_tokens", (string)null);
+                });
+
+            modelBuilder.Entity("SalesERP.Entity.Concrete.RolePermission", b =>
+                {
+                    b.Property<int>("RoleId")
+                        .HasColumnType("integer")
+                        .HasColumnName("role_id");
+
+                    b.Property<int>("PermissionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("permission_id");
+
+                    b.HasKey("RoleId", "PermissionId")
+                        .HasName("pk_role_permissions");
+
+                    b.HasIndex("PermissionId")
+                        .HasDatabaseName("ix_role_permissions_permission_id");
+
+                    b.ToTable("role_permissions", (string)null);
+                });
+
             modelBuilder.Entity("SalesERP.Entity.Concrete.StockMovement", b =>
                 {
                     b.Property<int>("StockMovementId")
@@ -5889,6 +6317,39 @@ namespace SalesERP.DataAccess.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("SalesERP.Entity.Concrete.RefreshToken", b =>
+                {
+                    b.HasOne("SalesERP.Entity.Concrete.AppUser", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_refresh_tokens_users_user_id");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SalesERP.Entity.Concrete.RolePermission", b =>
+                {
+                    b.HasOne("SalesERP.Entity.Concrete.Permission", "Permission")
+                        .WithMany("RolePermissions")
+                        .HasForeignKey("PermissionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_permissions_permissions_permission_id");
+
+                    b.HasOne("SalesERP.Entity.Concrete.AppRole", "Role")
+                        .WithMany("RolePermissions")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_role_permissions_roles_role_id");
+
+                    b.Navigation("Permission");
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("SalesERP.Entity.Concrete.StockMovement", b =>
                 {
                     b.HasOne("SalesERP.Entity.Concrete.Product", "Product")
@@ -5901,9 +6362,16 @@ namespace SalesERP.DataAccess.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("SalesERP.Entity.Concrete.AppRole", b =>
+                {
+                    b.Navigation("RolePermissions");
+                });
+
             modelBuilder.Entity("SalesERP.Entity.Concrete.AppUser", b =>
                 {
                     b.Navigation("Orders");
+
+                    b.Navigation("RefreshTokens");
                 });
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.Category", b =>
@@ -5928,6 +6396,11 @@ namespace SalesERP.DataAccess.Migrations
                     b.Navigation("Invoices");
 
                     b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("SalesERP.Entity.Concrete.Permission", b =>
+                {
+                    b.Navigation("RolePermissions");
                 });
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.Product", b =>

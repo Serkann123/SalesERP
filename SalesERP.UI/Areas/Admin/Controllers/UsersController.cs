@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -15,7 +16,7 @@ using SalesERP.UI.WebHelpers;
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Policy = "SuperAdminOnly")]
+    [Authorize]
     public class UsersController : BaseController
     {
         private readonly IUserService _userService;
@@ -48,6 +49,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             RequiresMultipart = true
         };
 
+        [Authorize(Policy = AppPermissions.User.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _userService.GetFilteredAsync(req);
@@ -65,6 +67,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_UserTable", pagedList);
         }
 
+        [Authorize(Policy = AppPermissions.User.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateUsers()
         {
@@ -73,6 +76,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
+        [Authorize(Policy = AppPermissions.User.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateUsers(CreateUserDto createUserDto)
         {
@@ -96,6 +100,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createUserDto);
         }
 
+        [Authorize(Policy = AppPermissions.User.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteUsers([FromHashids] int id)
         {
@@ -112,6 +117,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Policy = AppPermissions.User.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateUsers([FromHashids] int id)
         {
@@ -125,6 +131,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(user);
         }
 
+        [Authorize(Policy = AppPermissions.User.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateUsers(UpdateUserDto updateUserDto)
         {

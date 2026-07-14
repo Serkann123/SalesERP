@@ -1,7 +1,23 @@
-﻿@model IPagedList<ResultRoleDto>
+﻿@using Microsoft.AspNetCore.Authorization
+@using SalesERP.Shared.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@model IPagedList<ResultRoleDto>
 
 @{
-    var showActions = ViewData["ShowActions"] as bool? ?? false;
+    var showActions =
+        ViewData["ShowActions"] as bool? ?? false;
+
+    var canManagePermissions =
+        (await AuthorizationService.AuthorizeAsync(
+            User,
+            AppPermissions.Role.ManagePermissions))
+        .Succeeded;
+
+    var showActionColumn =
+        showActions || canManagePermissions;
+
+    ViewData["ShowActions"] = showActionColumn;
 }
 
 <table class="entity-table">
@@ -10,7 +26,8 @@
             <th>#</th>
             <th>Rol Adı</th>
             <th>Açıklama</th>
-            @if (showActions)
+
+            @if (showActionColumn)
             {
                 <th class="text-end">İşlemler</th>
             }
@@ -27,18 +44,44 @@
                         @item.Id
                     </td>
 
-                    <td>@item.Name</td>
-
                     <td>
-                        <span class="text-muted small">
-                            @(string.IsNullOrEmpty(item.Description) ? "Açıklama yok" : item.Description)
+                        <span class="entity-name">
+                            @item.Name
                         </span>
                     </td>
 
-                    @if (showActions)
+                    <td>
+                        <span class="text-muted small">
+                            @(string.IsNullOrWhiteSpace(item.Description)
+                                                ? "Açıklama yok"
+                                                : item.Description)
+                </span>
+            </td>
+
+            @if (showActionColumn)
                     {
                         <td class="text-end">
-                            @await Component.InvokeAsync("TableAction", new { id = item.Id })
+                            <div class="d-flex align-items-center justify-content-end gap-1">
+                                @if (canManagePermissions)
+                                {
+                                    <secure-a asp-area="Admin"
+                                              asp-controller="Roles"
+                                              asp-action="ManagePermissions"
+                                              asp-hashed-id="@item.Id"
+                                              class="entity-action-btn"
+                                              title="Yetkileri Yönet">
+
+                                        <i class="bi bi-shield-lock"></i>
+                                    </secure-a>
+                                }
+
+                                @if (showActions)
+                                {
+                                    @await Component.InvokeAsync(
+                                    "TableAction",
+                                        new { id = item.Id })
+                                        }
+                            </div>
                         </td>
                     }
                 </tr>
@@ -46,7 +89,8 @@
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="4" />
+            <partial name="Tables/_EmptyTableState"
+                     model="4" />
         }
     </tbody>
 </table>

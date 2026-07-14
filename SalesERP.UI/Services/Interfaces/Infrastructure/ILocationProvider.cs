@@ -1,5 +1,4 @@
-﻿
-using SalesERP.UI.Dtos.FilteredDto;
+﻿using SalesERP.UI.Dtos.FilteredDto;
 
 namespace SalesERP.UI.Services.Interfaces.Infrastructure
 {

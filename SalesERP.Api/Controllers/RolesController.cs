@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Api.Extensions;
 using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.RolesDto;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 
 namespace SalesERP.Api.Controllers
 {
@@ -23,10 +25,11 @@ namespace SalesERP.Api.Controllers
 
         private IQueryable<AppRole> GetQuery()
         {
-            return _roleManager.Roles.AsQueryable();
+            return _roleManager.Roles.OrderBy(x => x.Name);
         }
 
         [HttpGet("Filter")]
+        [Authorize(Policy = AppPermissions.Role.Read)]
         public async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
         {
             var query = GetQuery();

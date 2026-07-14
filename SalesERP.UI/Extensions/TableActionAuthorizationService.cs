@@ -7,25 +7,41 @@ namespace SalesERP.UI.Services.Authorization
     {
         private readonly IAuthorizationService _authorizationService;
 
-        private static readonly Dictionary<string, string> SpecialPolicies = new()
+        private static readonly Dictionary<string, string> ResourceNames = new()
         {
-            { "Users", "SuperAdminOnly" },
-            { "Roles", "SuperAdminOnly" }
+            { "Roles", "Role" },
+            { "Users", "User" }
         };
 
-        public TableActionAuthorizationService(IAuthorizationService authorizationService)
+        public TableActionAuthorizationService(
+            IAuthorizationService authorizationService)
         {
             _authorizationService = authorizationService;
         }
 
-        public async Task<bool> CanShowActionsAsync(ClaimsPrincipal user, string controller)
+        public async Task<bool> CanAsync(
+            ClaimsPrincipal user,
+            string controller,
+            string operation)
         {
-            var updatePolicy = SpecialPolicies.TryGetValue(controller, out var specialPolicy)
-                ? specialPolicy
-                : $"{controller}.Update";
+            var resource = ResourceNames.TryGetValue(
+                controller, out var resourceName)
+                ? resourceName
+                : controller;
 
-            var canUpdate = (await _authorizationService.AuthorizeAsync(user, updatePolicy)).Succeeded;
-            var canDelete = (await _authorizationService.AuthorizeAsync(user, "OnlyAdmin")).Succeeded;
+            var policy = $"{resource}.{operation}";
+
+            return (await _authorizationService.AuthorizeAsync(user, policy))
+                .Succeeded;
+        }
+
+        public async Task<bool> CanShowActionsAsync(
+            ClaimsPrincipal user,
+            string controller)
+        {
+            var canUpdate = await CanAsync(user, controller, "Update");
+
+            var canDelete = await CanAsync(user, controller, "Delete");
 
             return canUpdate || canDelete;
         }

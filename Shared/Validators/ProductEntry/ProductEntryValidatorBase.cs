@@ -35,7 +35,7 @@ namespace SalesERP.Shared.Validators.ProductEntry
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz stok kabul ID.");
+                .GreaterThan(0).WithMessage("Geçersiz stok kabul ID.");
         }
     }
 }

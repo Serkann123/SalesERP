@@ -40,7 +40,7 @@ namespace SalesERP.Shared.Validators.Invoice
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz fatura ID'si.");
+                .GreaterThan(0).WithMessage("Geçersiz fatura ID'si.");
         }
     }
 }

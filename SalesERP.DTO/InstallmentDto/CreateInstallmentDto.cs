@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.InstallmentDto
 {
-    public class CreateInstallmentDto : BaseCreateDto
+    public class CreateInstallmentDto
     {
         public int InvoiceId { get; set; }
         public int? InstallmentNumber { get; set; }

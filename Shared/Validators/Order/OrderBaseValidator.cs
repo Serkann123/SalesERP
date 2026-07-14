@@ -44,8 +44,7 @@ namespace SalesERP.Shared.Validators.Order
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .NotEmpty().WithMessage("Güncellenecek sipariş ID'si belirtilmelidir.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz sipariş ID.");
+                .GreaterThan(0).WithMessage("Geçersiz sipariş ID.");
         }
     }
 }

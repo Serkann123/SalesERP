@@ -10,4 +10,8 @@
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SalesERP.Entity\SalesERP.Entity.csproj" />
+  </ItemGroup>
+
 </Project>

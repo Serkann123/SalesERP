@@ -1,4 +1,6 @@
-﻿namespace SalesERP.UI.ViewModel.FieldSales
+﻿using SalesERP.Entity.Enum;
+
+namespace SalesERP.UI.ViewModel.FieldSales
 {
     public class CartCustomerViewModel
     {
@@ -9,7 +11,7 @@
         public string District { get; set; }
         public string Address { get; set; }
 
-        public int CustomerType { get; set; }
+        public CustomerTypeEnum CustomerType { get; set; }
 
         public string CityDistrict
         {

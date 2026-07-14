@@ -1,63 +1,86 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SalesERP.Entity.Concrete;
+using SalesERP.UI.Authentication;
 using SalesERP.UI.Dtos.IdentityDto;
+using SalesERP.UI.Services.Interfaces.Business;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
-namespace SalesERP.UI.Areas.Admin.Controllers
+namespace SalesERP.UI.Areas.Admin.Controllers;
+
+[Area("Admin")]
+public class LoginController : Controller
 {
-    [Area("Admin")]
-    public class LoginController : Controller
+    private readonly IAuthApiService _authApiService;
+    private readonly AuthCookieService _authCookieService;
+
+    public LoginController(IAuthApiService authApiService, AuthCookieService authCookieService)
     {
-        private readonly SignInManager<AppUser> _signInManager;
-        private readonly UserManager<AppUser> _userManager;
+        _authApiService = authApiService;
+        _authCookieService = authCookieService;
+    }
 
-        public LoginController(SignInManager<AppUser> signInManager, UserManager<AppUser> userManager)
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult Index(string? returnUrl = null)
+    {
+        if (User.Identity?.IsAuthenticated == true)
+            return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+
+        ViewData["ReturnUrl"] = returnUrl;
+        return View(new LoginDto());
+    }
+
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> Index(LoginDto loginDto, string? returnUrl = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (!ModelState.IsValid)
         {
-            _signInManager = signInManager;
-            _userManager = userManager;
-        }
-
-        [HttpGet]
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Index(LoginDto loginDto)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(loginDto);
-            }
-
-            var result = await _signInManager.PasswordSignInAsync(
-                loginDto.UserName, loginDto.Password, loginDto.RememberMe, false);
-
-            if (result.Succeeded)
-            {
-                var user = await _userManager.FindByNameAsync(loginDto.UserName);
-
-                if (user != null)
-                {
-                    if (await _userManager.IsInRoleAsync(user, "SalesRepresentative"))
-                    {
-                        return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
-                    }
-
-                    return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
-                }
-            }
-
-            ModelState.AddModelError("", "Geçersiz Email veya şifre.");
+            ViewData["ReturnUrl"] = returnUrl;
             return View(loginDto);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Logout()
+        var tokenResponse = await _authApiService.LoginAsync(loginDto, cancellationToken);
+
+        if (tokenResponse is null)
         {
-            await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Login", new { area = "Admin" });
+            ViewData["ReturnUrl"] = returnUrl;
+            ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
+            return View(loginDto);
         }
+
+        _authCookieService.WriteTokenCookies(tokenResponse);
+
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
+
+        if (HasRole(tokenResponse.AccessToken, "SalesRepresentative"))
+            return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
+
+        return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Logout(CancellationToken cancellationToken)
+    {
+        var refreshToken = _authCookieService.GetRefreshToken();
+
+        if (!string.IsNullOrWhiteSpace(refreshToken))
+            await _authApiService.RevokeAsync(refreshToken, cancellationToken);
+
+        _authCookieService.DeleteTokenCookies();
+
+        return RedirectToAction("Index", "Login", new { area = "Admin" });
+    }
+
+    private static bool HasRole(string accessToken, string role)
+    {
+        var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(accessToken);
+
+        return jwtToken.Claims.Any(x =>
+            (x.Type == ClaimTypes.Role || x.Type == "role") &&
+            x.Value == role);
     }
 }

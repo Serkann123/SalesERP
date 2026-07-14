@@ -9,6 +9,5 @@ namespace SalesERP.UI.Services.Interfaces.Business
         UpdateProductDto>
     {
         Task<IPagedList<ResultProductDto>> FieldSalesCatalogGetFiltered(FieldSalesCatalogFilterRequestDto req);
-        Task<List<ResultProductDto>> ResultProductsWithCategoryAsync();
     }
 }

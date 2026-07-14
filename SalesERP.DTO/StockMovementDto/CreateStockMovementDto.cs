@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.StockMovementDto
 {
-    public class CreateStockMovementDto : BaseCreateDto
+    public class CreateStockMovementDto
     {
         public int ProductId { get; set; }
         public string MovementType { get; set; }

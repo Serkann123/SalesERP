@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.InvoiceDto
 {
-    public class CreateInvoiceDto : BaseCreateDto
+    public class CreateInvoiceDto
     {
         public int OrderId { get; set; }
         public string InvoiceNumber { get; set; }

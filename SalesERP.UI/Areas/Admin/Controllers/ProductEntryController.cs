@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.ProductEntryDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -24,6 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _productService = productService;
         }
 
+        [Authorize(Policy = AppPermissions.ProductEntry.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _productEntryService.GetFilteredAsync(req);
@@ -41,7 +43,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_ProductEntryTable", pagedList);
         }
 
-        [Authorize(Policy = "ProductEntry.Create")]
+        [Authorize(Policy = AppPermissions.ProductEntry.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateProductEntry()
         {
@@ -50,7 +52,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "ProductEntry.Create")]
+        [Authorize(Policy = AppPermissions.ProductEntry.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateProductEntry(CreateProductEntryDto createProductEntryDto)
         {
@@ -75,7 +77,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createProductEntryDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.ProductEntry.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteProductEntry([FromHashids] int id)
         {
@@ -87,7 +89,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "ProductEntry.Update")]
+        [Authorize(Policy = AppPermissions.ProductEntry.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateProductEntry([FromHashids] int id)
         {
@@ -101,7 +103,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "ProductEntry.Update")]
+        [Authorize(Policy = AppPermissions.ProductEntry.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateProductEntry(UpdateProductEntryDto updateProductEntryDto)
         {

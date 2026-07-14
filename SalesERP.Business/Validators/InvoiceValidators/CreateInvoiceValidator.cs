@@ -19,9 +19,6 @@ namespace SalesERP.Business.Validators.InvoiceValidators
 
             RuleFor(x => x.InvoiceStatus)
                 .NotNull().WithMessage("Fatura süreç durumu belirtilmelidir.");
-
-            RuleFor(x => x.Status)
-                .NotNull().WithMessage("Sistem kayıt durumu belirtilmelidir.");
         }
     }
 }

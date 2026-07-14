@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.InvoiceDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -24,6 +25,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _orderService = orderService;
         }
 
+        [Authorize(Policy = AppPermissions.Invoice.Read)]
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
             var pagedList = await _invoiceService.GetFilteredAsync(req);
@@ -44,7 +46,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_InvoiceTable", pagedList);
         }
 
-        [Authorize(Policy = "Invoice.Create")]
+        [Authorize(Policy = AppPermissions.Invoice.Create)]
         [HttpGet]
         public async Task<IActionResult> CreateInvoice()
         {
@@ -53,7 +55,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Invoice.Create")]
+        [Authorize(Policy = AppPermissions.Invoice.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateInvoice(CreateInvoiceDto createInvoiceDto)
         {
@@ -78,7 +80,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createInvoiceDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Invoice.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteInvoice([FromHashids] int id)
         {
@@ -90,7 +92,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Invoice.Update")]
+        [Authorize(Policy = AppPermissions.Invoice.Update)]
         [HttpGet]
         public async Task<IActionResult> UpdateInvoice([FromHashids] int id)
         {
@@ -104,7 +106,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Invoice.Update")]
+        [Authorize(Policy = AppPermissions.Invoice.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto)
         {

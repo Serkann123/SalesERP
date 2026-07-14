@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SalesERP.DTO.ProductEntryDto;
+﻿using SalesERP.DTO.ProductEntryDto;
 using SalesERP.Shared.Validators.ProductEntry;
 
 namespace SalesERP.Business.Validators.ProductEntryValidators
@@ -15,9 +14,6 @@ namespace SalesERP.Business.Validators.ProductEntryValidators
                 x => x.PurchasePrice,
                 x => x.SupplierName
             );
-
-            RuleFor(x => x.Status)
-                    .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
         }
     }
 }

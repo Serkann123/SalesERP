@@ -30,7 +30,7 @@ namespace SalesERP.Shared.Validators.Installment
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThanOrEqualTo(0).WithMessage("Geçersiz taksit ID'si.");
+                .GreaterThan(0).WithMessage("Geçersiz taksit ID'si.");
         }
     }
 }

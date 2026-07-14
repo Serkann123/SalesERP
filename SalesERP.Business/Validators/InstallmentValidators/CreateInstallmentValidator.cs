@@ -17,9 +17,6 @@ namespace SalesERP.Business.Validators.InstallmentValidators
 
             RuleFor(x => x.IsPaid)
                  .NotNull().WithMessage("Ödeme durumu belirtilmelidir.");
-
-            RuleFor(x => x.Status)
-                .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
         }
     }
 }

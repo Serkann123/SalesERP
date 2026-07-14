@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using SalesERP.DTO.StockMovementDto;
+﻿using SalesERP.DTO.StockMovementDto;
 using SalesERP.Shared.Validators.StockMovement;
 
 namespace SalesERP.Business.Validators.StockMovementValidators
@@ -15,9 +14,6 @@ namespace SalesERP.Business.Validators.StockMovementValidators
                 x => x.Date,
                 x => x.Description
             );
-
-            RuleFor(x => x.Status)
-                .NotNull().WithMessage("Kayıt durumu belirtilmelidir.");
         }
     }
 }

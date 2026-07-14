@@ -1,5 +1,4 @@
-﻿
-namespace SalesERP.UI.Services.Implementations.Infrastructure
+﻿namespace SalesERP.UI.Services.Implementations.Infrastructure
 {
     public abstract class BaseCrudService<TResultDto, TCreateDto, TUpdateDto>
        : BaseFilterService<TResultDto>

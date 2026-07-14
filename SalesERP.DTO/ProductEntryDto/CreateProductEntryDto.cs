@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.ProductEntryDto
 {
-    public class CreateProductEntryDto : BaseCreateDto
+    public class CreateProductEntryDto
     {
         public int ProductId { get; set; }
         public int Quantity { get; set; }

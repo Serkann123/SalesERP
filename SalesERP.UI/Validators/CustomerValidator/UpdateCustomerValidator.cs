@@ -14,7 +14,8 @@ namespace SalesERP.UI.Validators.CustomerValidator
                 x => x.Phone,
                 x => x.Address,
                 x => x.City,
-                x => x.District);
+                x => x.District,
+                x => x.CustomerType);
         }
     }
 }

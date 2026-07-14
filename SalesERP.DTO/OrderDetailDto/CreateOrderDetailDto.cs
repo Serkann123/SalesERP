@@ -1,6 +1,6 @@
 namespace SalesERP.DTO.OrderDetailDto
 {
-    public class CreateOrderDetailDto : BaseCreateDto
+    public class CreateOrderDetailDto
     {
         public int OrderId { get; set; }
         public int ProductId { get; set; }

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.CategoryDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
@@ -22,6 +23,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _categoryService = categoryService;
         }
 
+
+        [Authorize(Policy = AppPermissions.Category.Read)]
+
         public async Task<IActionResult> Index(BaseFilterRequest req)
         {
 
@@ -39,7 +43,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return ViewOrPartial("_CategoryTable", pagedList);
         }
 
-        [Authorize(Policy = "Category.Create")]
+        [Authorize( Policy = AppPermissions.Category.Create)]
         [HttpGet]
         public IActionResult CreateCategory()
         {
@@ -47,7 +51,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-        [Authorize(Policy = "Category.Create")]
+
+        [Authorize(Policy = AppPermissions.Category.Create)]
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
@@ -70,7 +75,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(createCategoryDto);
         }
 
-        [Authorize(Policy = "OnlyAdmin")]
+        [Authorize(Policy = AppPermissions.Category.Delete)]
         [HttpPost]
         public async Task<IActionResult> DeleteCategory([FromHashids] int id)
         {
@@ -82,7 +87,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize(Policy = "Category.Update")]
+        [Authorize(Policy = AppPermissions.Category.Update)]
+
         [HttpGet]
         public async Task<IActionResult> UpdateCategory([FromHashids] int id)
         {
@@ -95,7 +101,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View(value);
         }
 
-        [Authorize(Policy = "Category.Update")]
+        [Authorize(Policy = AppPermissions.Category.Update)]
         [HttpPost]
         public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
         {

@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using SalesERP.Entity.Abstract;
+using System.ComponentModel.DataAnnotations;
 
 namespace SalesERP.Entity.Concrete
 {
     public class AppRole : IdentityRole<int>
     {
-        public string Description { get; set; }
+        [MaxLength(200)]
+        public string? Description { get; set; }
+        public List<RolePermission> RolePermissions { get; set; }
     }
 }

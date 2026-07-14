@@ -14,11 +14,6 @@ namespace SalesERP.UI.Services.Implementations.Business
         {
         }
 
-        public async Task<List<ResultProductDto>> ResultProductsWithCategoryAsync()
-        {
-            return await _httpClient.GetFromJsonAsync<List<ResultProductDto>>("Product/WithCategory");
-        }
-
         public async Task<IPagedList<ResultProductDto>> FieldSalesCatalogGetFiltered(FieldSalesCatalogFilterRequestDto req)
         {
             return await GetFieldSalesPagedListAsync<ResultProductDto, FieldSalesCatalogFilterRequestDto>
