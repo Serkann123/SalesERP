@@ -26,20 +26,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Payment.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _paymentService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columnList = new FilterColumnBuilder<Payment>()
+            var columnBuilder = new FilterColumnBuilder<Payment>()
                 .Add(x => x.PaymentType, "Ödeme Türü")
                 .Add(x => x.Amount, "Tutar")
-                .Add(x => x.Description, "Açýklama")
-                .Columns;
+                .Add(x => x.Description, "Açýklama");
 
-            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, columnList);
+            request = columnBuilder.BuildGridifyRequest(request, "PaymentDate desc");
 
+            var pagedList = await _paymentService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, columnBuilder.Columns);
             return ViewOrPartial("_PaymentTable", pagedList);
         }
 

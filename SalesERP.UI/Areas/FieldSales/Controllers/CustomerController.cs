@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.CustomerDto;
+using SalesERP.Entity.Concrete;
+using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
+using SalesERP.UI.ViewModel.Comon;
 using SalesERP.UI.ViewModel.Filters;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
@@ -14,20 +17,41 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
         private readonly ICustomerService _customerService;
         private readonly ILocationProvider _locationProvider;
 
-        public CustomerController(ICustomerService customerService, ILocationProvider locationProvider)
+        public CustomerController(
+            ICustomerService customerService,
+            ILocationProvider locationProvider)
         {
             _customerService = customerService;
             _locationProvider = locationProvider;
         }
 
-        public async Task<IActionResult> Index(FieldSalesCustomerFilterRequestDto req)
+        public async Task<IActionResult> Index(
+            GridifyRequest request,
+            string? city,
+            string? district)
         {
-            req.SearchFields = new List<string> { "Name" };
+            request.PageSize = 12;
 
-            req.PageSize = 12;
+            var columnBuilder = new FilterColumnBuilder<Customer>()
+                .Add(x => x.Name, "Müşteri Adı");
 
-            var pagedList = await _customerService.FieldSalesGetFiltered(req);
-            ViewBag.CurrentRequest = req;
+            var cityFilter = string.IsNullOrWhiteSpace(city)
+                ? string.Empty : $"City={city}";
+
+            var districtFilter = string.IsNullOrWhiteSpace(district)
+                ? string.Empty : $"District={district}";
+
+            columnBuilder.BuildGridifyRequest(
+                request,
+                defaultOrderBy: "Name",
+                cityFilter,
+                districtFilter);
+
+            var pagedList = await _customerService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+            ViewBag.City = city;
+            ViewBag.District = district;
 
             return ViewOrPartial("_CustomerResultWrapper", pagedList);
         }
@@ -35,17 +59,31 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
         [HttpGet]
         public IActionResult GetCities()
         {
-            var cities = _locationProvider.GetCities();
-            return Json(cities);
+            return Json(_locationProvider.GetCities());
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetCustomTable(FieldSalesCustomerFilterRequestDto req)
+        public async Task<IActionResult> GetCustomTable(
+            GridifyRequest request,
+            string? city,
+            string? district)
         {
-            req.PageSize = 12;
+            request.PageSize = 12;
 
-            var pagedList = await _customerService.FieldSalesGetFiltered(req);
-            ViewBag.CurrentRequest = req;
+            var columnBuilder = new FilterColumnBuilder<Customer>()
+                .Add(x => x.Name, "Müşteri Adı");
+
+            columnBuilder.BuildGridifyRequest(
+                request,
+                defaultOrderBy: "Name",
+                string.IsNullOrWhiteSpace(city) ? "" : $"City={city}",
+                string.IsNullOrWhiteSpace(district) ? "" : $"District={district}");
+
+            var pagedList = await _customerService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+            ViewBag.City = city;
+            ViewBag.District = district;
 
             return PartialView("_CustomerTablePartial", pagedList);
         }
@@ -53,17 +91,18 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
         [HttpGet]
         public async Task<IActionResult> AutocompleteSearch(string query)
         {
-            return await HandleAutocompleteAsync<FieldSalesCustomerFilterRequestDto, ResultCustomerDto, CustomerAutocompleteDataViewModel>(
+            return await HandleAutocompleteAsync<
+                ResultCustomerDto,
+                CustomerAutocompleteDataViewModel>(
                 query,
-                getFilteredDataFunc: async (req) => await _customerService.FieldSalesGetFiltered(req),
-                mapValueFunc: (item) => item.Name,
-                mapDataFunc: (item) => new CustomerAutocompleteDataViewModel
+                request => _customerService.GetAllAsync(request),
+                item => new CustomerAutocompleteDataViewModel
                 {
                     Phone = item.Phone,
                     City = item.City,
                     District = item.District
-                }
-            );
+                },
+                item => item.Name);
         }
     }
 }

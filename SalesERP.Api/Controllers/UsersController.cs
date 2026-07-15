@@ -1,56 +1,50 @@
 ﻿using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Api.Extensions;
-using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.UserDto;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 
-namespace SalesERP.Api.Controllers
+namespace SalesERP.Api.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class UsersController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class UsersController : ControllerBase
+    private readonly UserManager<AppUser> _userManager;
+    private readonly IMapper _mapper;
+
+    public UsersController(IMapper mapper, UserManager<AppUser> userManager)
     {
-        private readonly UserManager<AppUser> _userManager;
-        private readonly IMapper _mapper;
+        _mapper = mapper;
+        _userManager = userManager;
+    }
 
-        public UsersController(IMapper mapper, UserManager<AppUser> userManager)
+    private IQueryable<AppUser> GetQuery()
+    {
+        return _userManager.Users.OrderBy(x => x.UserName);
+    }
+
+    [HttpGet]
+    [Authorize(Policy = AppPermissions.User.Read)]
+    public async Task<IActionResult> GetAll([FromQuery] GridifyQuery query,
+        CancellationToken cancellationToken)
+    {
+        var result = await GetQuery().GridifyToPagedResultAsync
+            <AppUser, ResultUserDto>(query, _mapper, cancellationToken);
+
+        foreach (var userDto in result.Data)
         {
-            _userManager = userManager;
-            _mapper = mapper;
+            var appUser = await _userManager.FindByIdAsync(userDto.Id.ToString());
+            if (appUser is null) continue;
+
+            var roles = await _userManager.GetRolesAsync(appUser);
+            userDto.Roles = roles.ToList();
         }
 
-        private IQueryable<AppUser> GetQuery()
-        {
-            return _userManager.Users
-                .OrderBy(x => x.UserName);
-        }
-
-        [HttpGet("Filter")]
-        [Authorize(Policy = AppPermissions.User.Read)]
-        public async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
-        {
-            var query = GetQuery();
-
-            var pagedResult = await FilterHelper.GetFilteredPagedAsync<AppUser, ResultUserDto>(query, filterDto, _mapper);
-
-            if (pagedResult.Data == null || !pagedResult.Data.Any())
-                return NotFound(new { Message = "Kayıt bulunamadı" });
-
-            foreach (var userDto in pagedResult.Data)
-            {
-                var appUser = await _userManager.FindByIdAsync(userDto.Id.ToString());
-                if (appUser != null)
-                {
-                    var roles = await _userManager.GetRolesAsync(appUser);
-                    userDto.Roles = roles.ToList();
-                }
-            }
-
-            return Ok(pagedResult);
-        }
+        return Ok(result);
     }
 }

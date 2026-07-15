@@ -7,10 +7,8 @@ namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.FieldSalesUIViewComponents
     {
         public IViewComponentResult Invoke(IPagedList model)
         {
-            if (model == null || model.TotalItemCount <= 12)
-            {
+            if (model == null || model.PageCount <= 1)
                 return Content(string.Empty);
-            }
 
             return View(model);
         }

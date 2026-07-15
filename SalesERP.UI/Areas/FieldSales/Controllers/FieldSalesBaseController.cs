@@ -10,7 +10,9 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
         protected bool IsAjaxRequest()
             => Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
-        protected IActionResult ViewOrPartial<TModel>(string partialViewName, TModel model)
+        protected IActionResult ViewOrPartial<TModel>(
+            string partialViewName,
+            TModel model)
         {
             if (IsAjaxRequest())
                 return PartialView(partialViewName, model);
@@ -18,37 +20,51 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
             return View(model);
         }
 
-        protected async Task<IActionResult> HandleAutocompleteAsync<TFilter, TSource, TTargetData>(
-            string query,
-            Func<TFilter, Task<IPagedList<TSource>>> getFilteredDataFunc,
-            Func<TSource, TTargetData> mapDataFunc,
-            Func<TSource, string> mapValueFunc
-
-            ) where TTargetData : class where TFilter : BaseFilterRequest, new()
+        protected async Task<IActionResult>
+            HandleAutocompleteAsync<TSource, TTargetData>(
+                string query,
+                Func<GridifyRequest, Task<IPagedList<TSource>>> getDataFunc,
+                Func<TSource, TTargetData> mapDataFunc,
+                Func<TSource, string> mapValueFunc,
+                string searchField = "Name")
+            where TTargetData : class
         {
             if (string.IsNullOrWhiteSpace(query))
-            {
                 return Json(new AutocompleteResponseViewModel<TTargetData>());
-            }
 
-            var req = new TFilter
+            var search = Escape(query.Trim());
+
+            var request = new GridifyRequest
             {
-                Search = query,
-                SearchFields = new List<string> { "Name" }
+                Page = 1,
+                PageSize = 10,
+                Filter = $"{searchField}=*{search}",
+                OrderBy = searchField
             };
 
-            var sourceList = await getFilteredDataFunc(req);
+            var sourceList = await getDataFunc(request);
 
             var response = new AutocompleteResponseViewModel<TTargetData>
             {
-                Suggestions = sourceList.Select(item => new AutocompleteSuggestionViewModel<TTargetData>
-                {
-                    Value = mapValueFunc(item),
-                    Data = mapDataFunc(item)
-                }).ToList()
+                Suggestions = sourceList.Select(item =>
+                    new AutocompleteSuggestionViewModel<TTargetData>
+                    {
+                        Value = mapValueFunc(item),
+                        Data = mapDataFunc(item)
+                    }).ToList()
             };
 
             return Json(response);
+        }
+
+        private static string Escape(string value)
+        {
+            return value
+                .Replace("\\", "\\\\")
+                .Replace(",", "\\,")
+                .Replace("|", "\\|")
+                .Replace("(", "\\(")
+                .Replace(")", "\\)");
         }
     }
 }

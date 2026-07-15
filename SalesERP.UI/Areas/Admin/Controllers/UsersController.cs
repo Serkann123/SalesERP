@@ -33,37 +33,21 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _fileUploadOptions = fileUploadOptions.Value;
         }
 
-        private static readonly CreateFormConfigViewModel _createFormConfig = new()
-        {
-            Title = "Kullanıcı Ekle",
-            Subtitle = "Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
-            RequiresMultipart = true
-        };
-
-        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
-        {
-            Title = "Kullanıcı Düzenle",
-            Subtitle = "Kullanıcı bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
-            HashedId = entityId,
-            IdPropertyName = "Id",
-            RequiresMultipart = true
-        };
-
         [Authorize(Policy = AppPermissions.User.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _userService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columnList = new FilterColumnBuilder<AppUser>()
+            var columnBuilder = new FilterColumnBuilder<AppUser>()
               .Add(x => x.UserName, "Kullanıcı Adı")
               .Add(x => x.Email, "E-Posta")
-              .Add(x => x.Name, "Ad")
-              .Columns;
+              .Add(x => x.Name, "Ad");
 
-            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, columnList);
+            request = columnBuilder.BuildGridifyRequest(request, "UserName");
 
+            var pagedList = await _userService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, columnBuilder.Columns);
             return ViewOrPartial("_UserTable", pagedList);
         }
 
@@ -200,5 +184,21 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return false;
             }
         }
+
+        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        {
+            Title = "Kullanıcı Ekle",
+            Subtitle = "Kullanıcı bilgilerini girerek yeni kayıt oluşturabilirsiniz.",
+            RequiresMultipart = true
+        };
+
+        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        {
+            Title = "Kullanıcı Düzenle",
+            Subtitle = "Kullanıcı bilgilerini güncelleyerek kayıtları modernize edebilirsiniz.",
+            HashedId = entityId,
+            IdPropertyName = "Id",
+            RequiresMultipart = true
+        };
     }
 }

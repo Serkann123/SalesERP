@@ -34,19 +34,36 @@ document.addEventListener("submit", async (e) => {
 });
 
 window.addEventListener("popstate", async () => {
-    // 1. Arama kutusunu temizle
+    const parameters = new URLSearchParams(window.location.search);
     const searchInput = document.getElementById("searchInput");
-    if (searchInput) searchInput.value = "";
+    const clearButton = document.getElementById("searchClearBtn");
+    const selectedFields = parameters.getAll("SearchFields");
 
-    const searchClearBtn = document.getElementById("searchClearBtn");
-    if (searchClearBtn) searchClearBtn.classList.add("d-none");
+    if (searchInput) {
+        searchInput.value = parameters.get("Search") || "";
+    }
 
-    // 2. Formun içindeki tüm işaretli sütun checkbox'larını bul ve temizle
-    document.querySelectorAll(".search-filter-container input[name='SearchFields']")
-        .forEach(cb => cb.checked = false);
+    if (clearButton) {
+        clearButton.classList.toggle(
+            "d-none",
+            !searchInput?.value
+        );
+    }
 
-    // FIX: Sonsuz döngüyü engellemek için doğrudan saf fetch yapıldı (loadTable çağrılmadı)
-    const response = await fetch(window.location.href, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+    document
+        .querySelectorAll("input[name='SearchFields']")
+        .forEach(checkbox => {
+            checkbox.checked = selectedFields.includes(checkbox.value);
+        });
+
+    const response = await fetch(window.location.href, {
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        }
+    });
+
+    if (!response.ok) return;
+
     const html = await response.text();
     document.getElementById("tableAjaxContent").innerHTML = html;
 });

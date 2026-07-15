@@ -1,8 +1,8 @@
 using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.ProductDto;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
@@ -28,16 +28,9 @@ namespace SalesERP.Api.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Product.Read)]
-        public override Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
+        public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
         {
-            return base.GetFiltered(filterDto);
-        }
-
-
-        [Authorize(Policy = AppPermissions.Product.Read)]
-        public override Task<IActionResult> GetAll()
-        {
-            return base.GetAll();
+            return base.GetAll(query);
         }
 
 
@@ -66,21 +59,6 @@ namespace SalesERP.Api.Controllers
         public override Task<IActionResult> Delete(int id)
         {
             return base.Delete(id);
-        }
-
-
-        [HttpGet("FieldSalesCatalogGetFiltered")]
-        [Authorize(Policy = AppPermissions.Product.Read)]
-        public async Task<IActionResult> FieldSalesCatalogGetFiltered([FromQuery] FieldSalesCatalogFilterRequestDto filterDto)
-        {
-            var query = _productService.TGetQueryable(x => x.Category);
-
-            if (filterDto.CategoryId.HasValue)
-            {
-                query = query.Where(x => x.CategoryId == filterDto.CategoryId.Value);
-            }
-
-            return await GetFilteredResult(query, filterDto, x => x.Name);
         }
     }
 }

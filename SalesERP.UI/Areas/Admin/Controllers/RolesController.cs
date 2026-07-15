@@ -28,17 +28,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Role.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _roleService.GetFilteredAsync(req);
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<AppRole>()
+            var columnBuilder = new FilterColumnBuilder<AppRole>()
                 .Add(x => x.Name, "Rol Adı")
-                .Add(x => x.Description, "Açıklama")
-                .Columns;
+                .Add(x => x.Description, "Açıklama");
 
-            SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "Name");
+
+            var pagedList = await _roleService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_RoleTable", pagedList);
         }

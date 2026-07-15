@@ -26,19 +26,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.ProductEntry.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _productEntryService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<ProductEntry>()
+            var columnBuilder = new FilterColumnBuilder<ProductEntry>()
                 .Add(x => x.Product.Name, "Ürün")
                 .Add(x => x.SupplierName, "Tedarikçi")
-                .Add(x => x.Quantity, "Miktar")
-                .Columns;
+                .Add(x => x.Quantity, "Miktar");
 
-            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "EntryDate desc");
+
+            var pagedList = await _productEntryService.GetAllAsync(request);
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_ProductEntryTable", pagedList);
         }

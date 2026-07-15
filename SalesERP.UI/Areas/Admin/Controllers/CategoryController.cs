@@ -26,19 +26,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Category.Read)]
 
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-
-            var pagedList = await _categoryService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<Category>()
+            var columnBuilder = new FilterColumnBuilder<Category>()
                 .Add(x => x.Name, "Kategori Adı")
-                .Add(x => x.Description, "Açıklama")
-                .Columns;
+                .Add(x => x.Description, "Açıklama");
 
-            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "Name");
+
+            var pagedList = await _categoryService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_CategoryTable", pagedList);
         }

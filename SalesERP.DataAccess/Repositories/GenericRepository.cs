@@ -21,10 +21,17 @@ namespace SalesERP.DataAccess.Repositories
         {
             var primaryKey = GetPrimaryKeyName();
 
-            return await _dbSet
-                .Where(x => x.Status == true)
-                .OrderBy(e => EF.Property<object>(e, primaryKey))
-                .ToListAsync();
+            IQueryable<T> query = _dbSet.Where(x => x.Status);
+
+            if (primaryKey is not null)
+            {
+                query = query.OrderBy(
+                    entity => EF.Property<object>(
+                        entity,
+                        primaryKey));
+            }
+
+            return await query.ToListAsync();
         }
 
         public async Task<T> GetByIdAsync(int id)
@@ -58,7 +65,7 @@ namespace SalesERP.DataAccess.Repositories
 
         public IQueryable<T> GetQueryable(params Expression<Func<T, object>>[] includes)
         {
-            IQueryable<T> query = _context.Set<T>().AsQueryable();
+            IQueryable<T> query = _dbSet.Where(x => x.Status);
 
             // Dışarıdan gönderilen ne kadar Include varsa sorguya ekliyoruz
             if (includes != null)

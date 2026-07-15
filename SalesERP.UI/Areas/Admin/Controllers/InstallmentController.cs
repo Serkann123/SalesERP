@@ -26,20 +26,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Installment.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _installmentService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<Installment>()
+            var columnBuilder = new FilterColumnBuilder<Installment>()
                 .Add(x => x.InstallmentNumber, "Taksit No")
                 .Add(x => x.Amount, "Tutar")
-                .Add(x => x.DueDate, "Vade Tarihi")
-                .Columns;
+                .Add(x => x.DueDate, "Vade Tarihi");
 
+            request = columnBuilder.BuildGridifyRequest(request, "DueDate desc");
 
-            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.Count, columns);
+            var pagedList = await _installmentService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_InstallmentTable", pagedList);
         }

@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.Entity.Abstract;
 
@@ -9,23 +11,35 @@ namespace SalesERP.Api.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public abstract class BaseCrudController<TEntity, TResultDto, TCreateDto, TUpdateDto, TGetDto>
-        : BaseFilterController<TEntity, TResultDto>
+    public abstract class BaseCrudController<TEntity, TResultDto,
+        TCreateDto, TUpdateDto, TGetDto> : ControllerBase
         where TEntity : class, IDeletable
     {
+
         protected readonly IGenericService<TEntity> _service;
+        protected readonly IMapper _mapper;
 
         protected BaseCrudController(IGenericService<TEntity> service, IMapper mapper)
-            : base(service, mapper)
         {
             _service = service;
+            _mapper = mapper;
+        }
+
+        protected virtual IQueryable<TEntity> GetQuery()
+        {
+            return _service.TGetQueryable();
         }
 
         [HttpGet]
-        public virtual async Task<IActionResult> GetAll()
+        public virtual async Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
         {
-            var values = await _service.TGetAllAsync();
-            return Ok(_mapper.Map<List<TResultDto>>(values));
+            var result = await GetQuery()
+            .GridifyToPagedResultAsync<TEntity, TResultDto>(
+                query,
+                _mapper,
+                HttpContext.RequestAborted);
+
+            return Ok(result);
         }
 
         [HttpGet("{id}")]

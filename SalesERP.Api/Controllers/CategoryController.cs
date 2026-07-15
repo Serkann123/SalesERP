@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
@@ -24,22 +25,14 @@ public class CategoryController : BaseCrudController<Category, ResultCategoryDto
 
     protected override IQueryable<Category> GetQuery()
     {
-        return _genericService.TGetQueryable().OrderBy(x => x.Name);
+        return _categoryService.TGetQueryable().OrderBy(x => x.Name);
     }
 
     [Authorize(Policy = AppPermissions.Category.Read)]
-    public override Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
+    public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
     {
-        return base.GetFiltered(filterDto);
+        return base.GetAll(query);
     }
-
-
-    [Authorize(Policy = AppPermissions.Category.Read)]
-    public override Task<IActionResult> GetAll()
-    {
-        return base.GetAll();
-    }
-
 
     [Authorize(Policy = AppPermissions.Category.Read)]
     public override Task<IActionResult> GetById(int id)

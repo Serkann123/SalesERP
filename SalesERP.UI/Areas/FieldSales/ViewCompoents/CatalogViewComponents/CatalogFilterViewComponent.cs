@@ -1,14 +1,24 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel.Filters;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using SalesERP.UI.ViewModel.Comon;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
 {
-    public class CatalogFilterViewComponent:ViewComponent
+    public class CatalogFilterViewComponent : ViewComponent
     {
-        public IViewComponentResult Invoke(FieldSalesCatalogFilterRequestDto req)
+        public IViewComponentResult Invoke(
+            GridifyRequest? request,
+            IEnumerable<SelectListItem>? categories,
+            int? categoryId,
+            int? customerId,
+            string? customerName)
         {
-            var model = req ?? new FieldSalesCatalogFilterRequestDto();
-            return View(model);
+            ViewBag.Categories = categories;
+            ViewBag.CategoryId = categoryId;
+            ViewBag.CustomerId = customerId;
+            ViewBag.CustomerName = customerName;
+
+            return View(request ?? new GridifyRequest());
         }
     }
 }

@@ -26,19 +26,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.StockMovement.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _stockMovementService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<StockMovement>()
+            var columnBuilder = new FilterColumnBuilder<StockMovement>()
                 .Add(x => x.Product.Name, "Ürün")
                 .Add(x => x.MovementType, "Hareket Türü")
-                .Add(x => x.Quantity, "Miktar")
-                .Columns;
+                .Add(x => x.Quantity, "Miktar");
 
-            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "Date desc");
+
+            var pagedList = await _stockMovementService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_StockMovementTable", pagedList);
         }

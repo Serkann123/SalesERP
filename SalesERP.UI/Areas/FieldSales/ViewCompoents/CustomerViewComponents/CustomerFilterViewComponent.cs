@@ -1,15 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModel.Comon;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CustomerViewComponents
 {
-    public class CustomerFilterViewComponent: ViewComponent
+    public class CustomerFilterViewComponent : ViewComponent
     {
-        public IViewComponentResult Invoke(FieldSalesCustomerFilterRequestDto req)
+        public IViewComponentResult Invoke(
+            GridifyRequest? request,
+            string? city,
+            string? district)
         {
-            var model = req ?? new FieldSalesCustomerFilterRequestDto();
+            ViewBag.City = city;
+            ViewBag.District = district;
 
-            return View(model);
+            return View(request ?? new GridifyRequest());
         }
     }
 }

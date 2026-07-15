@@ -28,20 +28,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Order.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _orderService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<Order>()
+            var columnBuilder = new FilterColumnBuilder<Order>()
                 .Add(x => x.Customer.Name, "Müþteri")
                 .Add(x => x.OrderStatus, "Sipariþ Durumu")
-                .Add(x => x.TotalAmount, "Toplam Tutar")
-                .Columns;
+                .Add(x => x.TotalAmount, "Toplam Tutar");
 
-            SetTableHeader("Sipariþ Listesi", "Sipariþ Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "OrderDate desc");
 
+            var pagedList = await _orderService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Sipariþ Listesi", "Sipariþ Ekle", pagedList.Count, columnBuilder.Columns);
             return ViewOrPartial("_OrderTable", pagedList);
         }
 

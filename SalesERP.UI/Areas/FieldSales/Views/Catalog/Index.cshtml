@@ -15,7 +15,14 @@
         CustomerName = ViewBag.CustomerName
         })
 
-    @await Component.InvokeAsync("CatalogFilter", new { req = ViewBag.CurrentRequest })
+    @await Component.InvokeAsync("CatalogFilter", new
+        {
+        request = ViewBag.CurrentRequest,
+        categories = ViewBag.Categories,
+        categoryId = ViewBag.CategoryId,
+        customerId = ViewBag.CustomerId,
+        customerName = ViewBag.CustomerName
+        })
 
     <div id="tableAjaxContent">
         @await Html.PartialAsync("_CatalogResultWrapper", Model)
@@ -64,8 +71,8 @@
 
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.devbridge-autocomplete/1.4.11/jquery.autocomplete.min.js"></script>
-    <script src="~/fieldsales/js/fieldsales-autocomplete.js" asp-append-version="true"></script>
-    <script src="~/FieldSales/js/fieldsales-cart.js" asp-append-version="true"></script>
+    <script src="~/FieldSales/js/fieldsales-autocomplete.js"></script>
+    <script src="~/FieldSales/js/fieldsales-cart.js"></script>
 
     <script>
         $(document).ready(function () {

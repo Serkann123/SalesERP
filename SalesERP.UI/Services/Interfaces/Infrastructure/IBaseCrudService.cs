@@ -1,9 +1,12 @@
-﻿namespace SalesERP.UI.Services.Interfaces.Infrastructure
+﻿using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
+
+namespace SalesERP.UI.Services.Interfaces.Infrastructure
 {
     public interface IBaseCrudService<TResultDto, TCreateDto, TUpdateDto>
-        : IFilteredService<TResultDto>
         where TResultDto : class
     {
+        Task<IPagedList<TResultDto>> GetAllAsync(GridifyRequest request);
         Task<List<TResultDto>> GetAllAsync();
         Task<TUpdateDto?> GetByIdAsync(int id);
         Task<(bool ok, HttpResponseMessage? response)> CreateAsync(TCreateDto createDto);

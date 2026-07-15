@@ -27,18 +27,19 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Customer.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _customerService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<Customer>()
+            var columnBuilder = new FilterColumnBuilder<Customer>()
                 .Add(x => x.Name, "Müşteri Adı")
-                .Add(x => x.City, "Şehir")
-                .Columns;
+                .Add(x => x.City, "Şehir");
 
-            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, columns);
+            request = columnBuilder.BuildGridifyRequest(request, "Name");
+
+            var pagedList = await _customerService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_CustomerTable", pagedList);
         }

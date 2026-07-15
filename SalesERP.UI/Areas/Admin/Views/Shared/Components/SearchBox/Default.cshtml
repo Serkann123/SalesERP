@@ -3,17 +3,22 @@
 @model List<FilterColumnViewModel>
 
 @{
-    var currentRequest = ViewContext.ViewBag.CurrentRequest as BaseFilterRequest;
+    var currentRequest = ViewContext.ViewBag.CurrentRequest as GridifyRequest;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-    var hasSearchText = !string.IsNullOrEmpty(currentRequest?.Search);
+    var hasSearchText = !string.IsNullOrWhiteSpace(currentRequest?.Search);
 }
 
 <div class="search-filter-container">
+    <form id="searchForm"
+          asp-area="Admin"
+          asp-controller="@currentController"
+          asp-action="@currentAction"
+          method="get">
 
-    <form asp-area="Admin" asp-controller="@currentController" asp-action="@currentAction" method="get">
+        <input type="hidden" name="Page" value="1" />
+
         <div class="custom-search-group">
-
             <button type="submit" class="search-icon-btn" aria-label="Ara">
                 <i class="bi bi-search"></i>
             </button>
@@ -25,7 +30,7 @@
                        class="form-control"
                        placeholder="Ara..."
                        id="searchInput"
-                       autocomplete="off">
+                       autocomplete="off" />
 
                 <button type="button"
                         class="btn search-clear-btn @(hasSearchText ? "" : "d-none")"
@@ -38,8 +43,10 @@
             <div class="search-filter-divider"></div>
 
             <div class="dropdown">
-                <button type="button" class="btn btn-filter dropdown-toggle"
-                        data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                <button type="button"
+                        class="btn btn-filter dropdown-toggle"
+                        data-bs-toggle="dropdown"
+                        data-bs-auto-close="outside">
                     <i class="bi bi-funnel-fill"></i>
                     <span>Filtrele</span>
                 </button>
@@ -51,24 +58,35 @@
 
                     @foreach (var item in Model)
                     {
-                        bool isChecked = currentRequest?.SearchFields != null && currentRequest.SearchFields.Contains(item.PropertyName);
+                        var inputId = $"searchField_{item.PropertyName.Replace(".", "_")}";
+
+                        var isChecked = currentRequest?.SearchFields?.Contains(
+                        item.PropertyName,
+                        StringComparer.OrdinalIgnoreCase) == true;
 
                         <li>
                             <div class="custom-check-item">
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="SearchFields"
+                                       value="@item.PropertyName"
+                                       id="@inputId"
+                                       checked="@isChecked" />
 
-                                <input type="checkbox" class="form-check-input" name="SearchFields"
-                                       value="@item.PropertyName" id="@item.PropertyName"
-                                       @(isChecked ? "checked" : "")>
-
-                                <label class="form-check-label" for="@item.PropertyName">@item.DisplayName</label>
+                                <label class="form-check-label" for="@inputId">
+                                    @item.DisplayName
+                                </label>
                             </div>
                         </li>
                     }
 
-                    <li><hr class="dropdown-divider"></li>
+                    <li><hr class="dropdown-divider" /></li>
 
                     <li>
-                        <button class="btn btn-primary btn-apply w-100">Filtreyi Uygula</button>
+                        <button type="submit"
+                                class="btn btn-primary btn-apply w-100">
+                            Filtreyi Uygula
+                        </button>
                     </li>
                 </ul>
             </div>
@@ -78,21 +96,25 @@
 
 <script>
     (function () {
+        const form = document.getElementById("searchForm");
         const input = document.getElementById("searchInput");
-        const clearBtn = document.getElementById("searchClearBtn");
-        if (!input || !clearBtn) return;
+        const clearButton = document.getElementById("searchClearBtn");
 
-        function toggleClearBtn() {
-            clearBtn.classList.toggle("d-none", input.value.length === 0);
+        if (!form || !input || !clearButton) return;
+
+        function toggleClearButton() {
+            clearButton.classList.toggle(
+                "d-none",
+                input.value.trim().length === 0
+            );
         }
 
-        clearBtn.addEventListener("click", function () {
+        clearButton.addEventListener("click", function () {
             input.value = "";
-            toggleClearBtn();
-            input.dispatchEvent(new Event("input", { bubbles: true }));
-            input.focus();
+            toggleClearButton();
+            form.requestSubmit();
         });
 
-        input.addEventListener("input", toggleClearBtn);
+        input.addEventListener("input", toggleClearButton);
     })();
 </script>

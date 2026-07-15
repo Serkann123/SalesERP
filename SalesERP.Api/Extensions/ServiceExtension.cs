@@ -23,6 +23,11 @@ namespace SalesERP.Api.Extensions
             this IServiceCollection services,
             IConfiguration configuration)
         {
+
+            // Gridify EntityFramework uyumluluk katmanını etkinleştir
+            Gridify.GridifyGlobalConfiguration
+                   .EnableEntityFrameworkCompatibilityLayer();
+
             // 1. Veritabanı
             services.AddDbContext<SalesERPContext>(options =>
                 options.UseNpgsql(

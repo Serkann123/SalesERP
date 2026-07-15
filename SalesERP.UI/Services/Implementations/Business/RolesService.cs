@@ -4,14 +4,16 @@ using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class RolesService : BaseFilterService<ResultRoleDto>, IRoleService
+    public class RolesService : BaseService, IRoleService
     {
         private readonly RoleManager<AppRole> _roleManager;
-        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager) 
-            : base(httpClientFactory, "Roles")
+        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager)
+            :base(httpClientFactory)
         {
             _roleManager = roleManager;
         }
@@ -37,6 +39,11 @@ namespace SalesERP.UI.Services.Implementations.Business
             var roles = await _roleManager.Roles.OrderBy(x => x.Id).ToListAsync();
             // Select içindeki (ResultRoleDto) conversion ifadesi implicit operatörü tetikler.
             return roles.Select(role => (ResultRoleDto)role).ToList();
+        }
+
+        public Task<IPagedList<ResultRoleDto>> GetAllAsync(GridifyRequest request)
+        {
+            return GetPagedListAsync<ResultRoleDto>("Roles", request);
         }
 
         public async Task<UpdateRoleDto?> GetByIdAsync(int id)

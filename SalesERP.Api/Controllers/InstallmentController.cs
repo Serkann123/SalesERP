@@ -1,8 +1,8 @@
 using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Business.Abstract;
-using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.InstallmentDto;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
@@ -28,11 +28,7 @@ namespace SalesERP.Api.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Installment.Read)]
-        public override Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto) => base.GetFiltered(filterDto);
-
-
-        [Authorize(Policy = AppPermissions.Installment.Read)]
-        public override Task<IActionResult> GetAll() => base.GetAll();
+        public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query) => base.GetAll(query);
 
 
         [Authorize(Policy = AppPermissions.Installment.Read)]

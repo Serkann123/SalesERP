@@ -32,19 +32,20 @@ public class ProductController : BaseController
     }
 
     [Authorize(Policy = AppPermissions.Product.Read)]
-    public async Task<IActionResult> Index(BaseFilterRequest req)
+    public async Task<IActionResult> Index(GridifyRequest request)
     {
-        var pagedList = await _productService.GetFilteredAsync(req);
-
-        ViewBag.CurrentRequest = req;
-
-        var columns = new FilterColumnBuilder<Product>()
+        var columnBuilder = new FilterColumnBuilder<Product>()
             .Add(x => x.Name, "Ürün Adı")
             .Add(x => x.Price, "Fiyatı")
-            .Add(x => x.Description, "Açıklama")
-            .Columns;
+            .Add(x => x.Description, "Açıklama");
 
-        SetTableHeader("Ürün Listesi", "Ürün Ekle", pagedList.Count, columns);
+        request = columnBuilder.BuildGridifyRequest(request, "Name");
+
+        var pagedList = await _productService.GetAllAsync(request);
+
+        ViewBag.CurrentRequest = request;
+
+        SetTableHeader("Ürün Listesi", "Ürün Ekle", pagedList.Count, columnBuilder.Columns);
 
         return ViewOrPartial("_ProductTable", pagedList);
     }

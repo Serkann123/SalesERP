@@ -1,60 +1,90 @@
-﻿@model FieldSalesCustomerFilterRequestDto
+﻿@model GridifyRequest
 
 <div class="search-filter-container">
-<div class="toolbar-custom mb-4">
-    <form id="filterForm" method="get" asp-area="FieldSales" asp-controller="Customer" asp-action="Index"
-          class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3">
+    <div class="toolbar-custom mb-4">
+        <form id="filterForm" method="get"
+              asp-area="FieldSales"
+              asp-controller="Customer"
+              asp-action="Index"
+              class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3">
 
-        <div class="position-relative flex-grow-1" style="min-width: 240px;">
-            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted pointer-events-none" style="z-index: 5;">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-            </span>
-            <input type="text" asp-for="Search" id="searchInput" class="form-control rounded-3" placeholder="Müşteri ara.."
-                   value="@Model?.Search" style="height: 44px; padding-left: 42px; font-size: 13.5px;">
-        </div>
+            <input type="hidden" name="Page" value="1" />
 
-        <div class="filter-sep-custom"></div>
+            <div class="position-relative flex-grow-1" style="min-width: 240px;">
+                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted pointer-events-none" style="z-index: 5;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
 
-        <div style="min-width: 180px;">
-            <select asp-for="City" id="cityFilter" class="form-select rounded-3" style="height: 44px; font-size: 13.5px; cursor: pointer;">
-                <option value="">Tüm şehirler</option>
-            </select>
-        </div>
+                <input asp-for="Search"
+                       id="searchInput"
+                       class="form-control rounded-3"
+                       placeholder="Müşteri ara..."
+                       style="height: 44px; padding-left: 42px; font-size: 13.5px;" />
+            </div>
 
-        <div style="min-width: 180px;">
-            <select asp-for="District" id="districtFilter" class="form-select rounded-3" style="height: 44px; font-size: 13.5px; cursor: pointer;">
-                <option value="">Tüm ilçeler</option>
-            </select>
-        </div>
+            <div class="filter-sep-custom"></div>
 
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary px-3 rounded-3 fw-medium text-white" style="height: 44px; font-size: 13px; background-color: #3b82f6; border: 0;">Filtrele</button>
-            <button type="button" class="btn btn-light px-3 rounded-3 fw-medium border text-secondary d-flex align-items-center gap-2" onclick="clearFilters()" style="height: 44px; font-size: 13px; background-color: transparent;">Temizle</button>
-        </div>
-    </form>
-</div>
+            <div style="min-width: 180px;">
+                <select name="city"
+                        id="cityFilter"
+                        class="form-select rounded-3"
+                        style="height: 44px; font-size: 13.5px; cursor: pointer;">
+                    <option value="">Tüm şehirler</option>
+                </select>
+            </div>
+
+            <div style="min-width: 180px;">
+                <select name="district"
+                        id="districtFilter"
+                        class="form-select rounded-3"
+                        style="height: 44px; font-size: 13.5px; cursor: pointer;">
+                    <option value="">Tüm ilçeler</option>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit"
+                        class="btn btn-primary px-3 rounded-3 fw-medium text-white"
+                        style="height: 44px; font-size: 13px; background-color: #3b82f6; border: 0;">
+                    Filtrele
+                </button>
+
+                <button type="button"
+                        class="btn btn-light px-3 rounded-3 fw-medium border text-secondary d-flex align-items-center gap-2"
+                        onclick="clearFilters()"
+                        style="height: 44px; font-size: 13px; background-color: transparent;">
+                    Temizle
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script src="~/AdminUI/js/city-district.js"></script>
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+        const selectedCity = @Json.Serialize(ViewBag.City);
+        const selectedDistrict = @Json.Serialize(ViewBag.District);
+
         initCityDistrict(
             "#cityFilter",
             "#districtFilter",
             "/FieldSales/Customer/GetCities",
-            "@Model?.City",
-            "@Model?.District"
+            selectedCity,
+            selectedDistrict
         );
     });
 
     function clearFilters() {
         document.getElementById("searchInput").value = "";
         document.getElementById("cityFilter").value = "";
-        document.getElementById("districtFilter").innerHTML = '<option value="">Tüm ilçeler</option>';
+        document.getElementById("districtFilter").innerHTML =
+            '<option value="">Tüm ilçeler</option>';
+
         document.getElementById("filterForm").requestSubmit();
     }
 </script>

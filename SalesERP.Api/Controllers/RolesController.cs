@@ -1,46 +1,37 @@
 ﻿using AutoMapper;
+using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Api.Extensions;
-using SalesERP.DTO.FilterDto;
 using SalesERP.DTO.RolesDto;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 
-namespace SalesERP.Api.Controllers
+namespace SalesERP.Api.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class RolesController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class RolesController : ControllerBase
+    private readonly RoleManager<AppRole> _roleManager;
+    private readonly IMapper _mapper;
+
+    public RolesController(IMapper mapper, RoleManager<AppRole> roleManager)
     {
-        private readonly RoleManager<AppRole> _roleManager;
-        private readonly IMapper _mapper;
+        _mapper = mapper;
+        _roleManager = roleManager;
+    }
 
-        public RolesController(IMapper mapper, RoleManager<AppRole> roleManager)
-        {
-            _roleManager = roleManager;
-            _mapper = mapper;
-        }
+    private IQueryable<AppRole> GetQuery() => _roleManager.Roles.OrderBy(x => x.Name);
 
-        private IQueryable<AppRole> GetQuery()
-        {
-            return _roleManager.Roles.OrderBy(x => x.Name);
-        }
-
-        [HttpGet("Filter")]
-        [Authorize(Policy = AppPermissions.Role.Read)]
-        public async Task<IActionResult> GetFiltered([FromQuery] BaseFilterRequestDto filterDto)
-        {
-            var query = GetQuery();
-
-            var pagedResult = await FilterHelper.GetFilteredPagedAsync<AppRole, ResultRoleDto>
-                (query, filterDto, _mapper);
-
-            if (pagedResult.Data == null || !pagedResult.Data.Any())
-                return NotFound(new { Message = "Kayıt bulunamadı" });
-
-            return Ok(pagedResult);
-        }
+    [HttpGet]
+    [Authorize(Policy = AppPermissions.Role.Read)]
+    public async Task<IActionResult> GetAll([FromQuery] GridifyQuery query,
+        CancellationToken cancellationToken)
+    {
+        var result = await GetQuery().GridifyToPagedResultAsync
+            <AppRole, ResultRoleDto>(query, _mapper, cancellationToken);
+        return Ok(result);
     }
 }

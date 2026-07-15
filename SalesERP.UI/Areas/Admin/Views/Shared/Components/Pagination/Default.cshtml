@@ -1,17 +1,36 @@
 ﻿@model IPagedList
 
+@{
+    object BuildRouteValues(int page)
+    {
+        var values = new Dictionary<string, object?>(
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var query in Context.Request.Query)
+        {
+            if (query.Key.Equals("page", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            values[query.Key] = query.Value.ToArray();
+        }
+
+        values["page"] = page;
+        return values;
+    }
+}
+
 <div class="entity-footer-info">
-    <span id="footerInfo">@Model.TotalItemCount kayıttan @Model.FirstItemOnPage - @Model.LastItemOnPage arası gösteriliyor</span>
+    <span id="footerInfo">
+        @Model.TotalItemCount kayıttan
+        @Model.FirstItemOnPage - @Model.LastItemOnPage arası gösteriliyor
+    </span>
 </div>
 
 @Html.PagedListPager(
-    Model,page => Url.Action(ViewContext.RouteData.Values["action"]?.ToString(),
-        new
-        {
-            page = page,
-            search = Context.Request.Query["search"]
-        }
-    ),
+    Model,
+    page => Url.Action(
+        ViewContext.RouteData.Values["action"]?.ToString(),
+        BuildRouteValues(page))!,
     new PagedListRenderOptions
     {
         DisplayLinkToFirstPage = PagedListDisplayMode.IfNeeded,
@@ -23,5 +42,4 @@
         UlElementClasses = new[] { "custom-pagination" },
         LiElementClasses = new[] { "custom-page-item" },
         PageClasses = new[] { "custom-page-link" }
-    }
-)
+    })

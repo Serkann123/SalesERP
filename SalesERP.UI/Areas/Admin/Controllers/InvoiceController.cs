@@ -26,22 +26,23 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.Invoice.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _invoiceService.GetFilteredAsync(req);
-
-            ViewBag.CurrentRequest = req;
-
-            var columns = new FilterColumnBuilder<Invoice>()
+            var columnBuilder = new FilterColumnBuilder<Invoice>()
             .Add(x => x.InvoiceNumber, "Fatura No")
             .Add(x => x.Order.Customer.Name, "Müþteri Adý")
             .Add(x => x.Order.User.UserName, "Oluþturan Kullanýcý")
             .Add(x => x.InvoiceStatus, "Fatura Durumu")
-            .Add(x => x.TotalAmount, "Toplam Tutar")
-            .Columns;
+            .Add(x => x.TotalAmount, "Toplam Tutar");
+
+            request = columnBuilder.BuildGridifyRequest(request, "Date desc");
+
+            var pagedList = await _invoiceService.GetAllAsync(request);
+
+            ViewBag.CurrentRequest = request;
 
             // 2. Metodumuza gönderiyoruz
-            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, columns);
+            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_InvoiceTable", pagedList);
         }

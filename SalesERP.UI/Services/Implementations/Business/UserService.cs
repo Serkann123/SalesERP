@@ -4,15 +4,17 @@ using SalesERP.Entity.Concrete;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
+using SalesERP.UI.ViewModel.Comon;
+using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Business
 {
-    public class UserService : BaseFilterService<ResultUserDto>, IUserService
+    public class UserService : BaseService, IUserService
     {
         private readonly UserManager<AppUser> _userManager;
 
         public UserService(UserManager<AppUser> userManager, IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "Users")
+         : base(httpClientFactory)
         {
             _userManager = userManager;
         }
@@ -65,6 +67,11 @@ namespace SalesERP.UI.Services.Implementations.Business
             }
 
             return resultUserDtos;
+        }
+
+        public Task<IPagedList<ResultUserDto>> GetAllAsync(GridifyRequest request)
+        {
+            return GetPagedListAsync<ResultUserDto>("Users", request);
         }
 
         public async Task<UpdateUserDto?> GetByIdAsync(int id)

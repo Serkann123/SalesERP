@@ -28,21 +28,21 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         }
 
         [Authorize(Policy = AppPermissions.OrderDetail.Read)]
-        public async Task<IActionResult> Index(BaseFilterRequest req)
+        public async Task<IActionResult> Index(GridifyRequest request)
         {
-            var pagedList = await _orderDetailService.GetFilteredAsync(req);
+            var columnBuilder = new FilterColumnBuilder<OrderDetail>()
+              .Add(x => x.Product.Name, "Ürün")
+              .Add(x => x.Quantity, "Adet")
+              .Add(x => x.TotalPrice, "Toplam Fiyat")
+              .Add(x => x.UnitPrice, "Birim Fiyat");
 
-            ViewBag.CurrentRequest = req;
+            request = columnBuilder.BuildGridifyRequest(request, "OrderDetailId desc");
 
-            var columns = new FilterColumnBuilder<OrderDetail>()
-                .Add(x => x.Product.Name, "Ürün")
-                .Add(x => x.Quantity, "Adet")
-                .Add(x => x.TotalPrice, "Toplam Fiyat")
-                .Add(x=>x.Quantity,"Adet")
-                .Add(x => x.UnitPrice, "Birim Fiyat")
-                .Columns;
+            var pagedList = await _orderDetailService.GetAllAsync(request);
 
-            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.Count, columns);
+            ViewBag.CurrentRequest = request;
+
+            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.Count, columnBuilder.Columns);
 
             return ViewOrPartial("_OrderDetailTable", pagedList);
         }

@@ -14,7 +14,12 @@
         BackButtonTitle = "Dashboard'a Dön"
         })
 
-    @await Component.InvokeAsync("CustomerFilter", new { req = ViewBag.CurrentRequest })
+    @await Component.InvokeAsync("CustomerFilter", new
+        {
+        request = ViewBag.CurrentRequest,
+        city = ViewBag.City,
+        district = ViewBag.District
+        })
 
     <div id="tableAjaxContent">
         @await Html.PartialAsync("_CustomerResultWrapper", Model)
@@ -23,7 +28,7 @@
 
 @section Scripts {
     <script src="~/jquery.devbridge-autocomplete/jquery.autocomplete.min.js"></script>
-    <script src="~/fieldsales/js/fieldsales-autocomplete.js"></script>
+    <script src="~/FieldSales/js/fieldsales-autocomplete.js"></script>
 
     <script>
         $(document).ready(function () {
@@ -60,8 +65,24 @@
             });
         });
 
-        function startOrder(id, name) {
-            showToast('Sipariş başlatıldı: ' + name, '/FieldSales/Catalog/Index?customerId=' + id, 'success');
+               function startOrder(id, name) {
+            showToast(
+                "Sipariş başlatıldı",
+                `${name} için ürün kataloğuna yönlendiriliyorsunuz`,
+                "success"
+            );
+
+            setTimeout(() => {
+                const url = new URL(
+                    "/FieldSales/Catalog/Index",
+                    window.location.origin
+                );
+
+                url.searchParams.set("customerId", id);
+                url.searchParams.set("customerName", name);
+
+                window.location.href = url.toString();
+            }, 600);
         }
     </script>
 }
