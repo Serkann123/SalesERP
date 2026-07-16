@@ -4,8 +4,6 @@
     ViewData["Title"] = "Sepet ve Sipariş Onayı";
 }
 
-<link rel="stylesheet" href="~/FieldSales/css/cart.css" asp-append-version="true" />
-
 <div id="cartPage" class="container-fluid px-3 px-md-5 py-4">
 
     @await Html.PartialAsync("_PageHeader", new PageHeaderViewModel
@@ -73,14 +71,4 @@
 
 @section Scripts {
     <script src="/FieldSales/js/fieldsales-cart.js" asp-append-version="true"></script>
-
-    <script>
-        $(document).ready(function () {
-            if (typeof CartPageHandler !== 'undefined') {
-                CartPageHandler.init();
-            } else {
-                console.error("CartPageHandler nesnesi yüklenemedi! fieldsales-cart.js dosyasını kontrol edin.");
-            }
-        });
-    </script>
 }

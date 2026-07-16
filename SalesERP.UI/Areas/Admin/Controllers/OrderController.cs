@@ -31,8 +31,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> Index(GridifyRequest request)
         {
             var columnBuilder = new FilterColumnBuilder<Order>()
-                .Add(x => x.Customer.Name, "Müþteri")
-                .Add(x => x.OrderStatus, "Sipariþ Durumu")
+                .Add(x => x.Customer.Name, "MÃ¼ÅŸteri")
+                .Add(x => x.OrderStatus, "SipariÅŸ Durumu")
                 .Add(x => x.TotalAmount, "Toplam Tutar");
 
             request = columnBuilder.BuildGridifyRequest(request, "OrderDate desc");
@@ -41,7 +41,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Sipariþ Listesi", "Sipariþ Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("SipariÅŸ Listesi", "SipariÅŸ Ekle", pagedList.Count, columnBuilder.Columns);
             return ViewOrPartial("_OrderTable", pagedList);
         }
 
@@ -69,12 +69,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Sipariþ baþarýyla eklendi", ToastType.Success);
+                this.AddToast("SipariÅŸ baÅŸarÄ±yla eklendi", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
             await LoadSelectListsAsync();
-            await ApplyApiErrorsAsync(response, "Sipariþ eklenirken bir hata oluþtu!");
+            await ApplyApiErrorsAsync(response, "SipariÅŸ eklenirken bir hata oluÅŸtu!");
             SetCreateFormConfig(_createFormConfig);
             return View(createOrderDto);
         }
@@ -85,7 +85,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _orderService.DeleteAsync(id);
 
-            this.AddToast(result ? "Sipariþ silme iþlemi baþarýlý" : "Sipariþ silinemedi!",
+            this.AddToast(result ? "SipariÅŸ silme iÅŸlemi baÅŸarÄ±lÄ±" : "SipariÅŸ silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
             return RedirectToAction(nameof(Index));
@@ -120,12 +120,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Sipariþ güncellendi.", ToastType.Success);
+                this.AddToast("SipariÅŸ gÃ¼ncellendi.", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
             await LoadSelectListsAsync();
-            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            await ApplyApiErrorsAsync(response, "GÃ¼ncelleme sÄ±rasÄ±nda bir hata meydana geldi.");
             SetUpdateFormConfig(UpdateFormConfig(updateOrderDto.OrderId));
             return View(updateOrderDto);
         }
@@ -141,14 +141,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()
         {
-            Title = "Sipariþ Ekle",
-            Subtitle = "Sipariþ bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+            Title = "SipariÅŸ Ekle",
+            Subtitle = "SipariÅŸ bilgilerini girerek yeni kayÄ±t oluÅŸturabilirsiniz."
         };
 
         private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
         {
-            Title = "Sipariþ Düzenle",
-            Subtitle = "Sipariþ bilgilerini güncelleyebilirsiniz.",
+            Title = "SipariÅŸ DÃ¼zenle",
+            Subtitle = "SipariÅŸ bilgilerini gÃ¼ncelleyebilirsiniz.",
             HashedId = entityId,
             IdPropertyName = "OrderId"
         };

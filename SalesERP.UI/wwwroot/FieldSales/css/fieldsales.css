@@ -674,6 +674,27 @@ body {
    Katalog Sepet Sidebar
    ========================================================================== */
 
+/* Sepet arka plan overlay - dışarı tıklayınca kapatmak için */
+.catalog-cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1039;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    animation: overlayFadeIn 0.25s ease both;
+}
+
+.catalog-cart-overlay.is-active {
+    display: block;
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
 .catalog-cart-sidebar {
     position: fixed;
     top: 0;
@@ -687,24 +708,26 @@ body {
     background: #ffffff;
     border-left: 1px solid #e8ecf3;
     box-shadow: -8px 0 30px rgba(15, 23, 42, 0.12);
-    transform: translateX(0);
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity   0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    visibility: hidden;
 }
 
     .catalog-cart-sidebar.is-hidden {
-        display: none;
-    }
-
-    .catalog-cart-sidebar:not(.is-open) {
         transform: translateX(100%);
-        pointer-events: none;
         opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
     }
 
     .catalog-cart-sidebar.is-open {
         transform: translateX(0);
-        pointer-events: auto;
         opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
     }
 
 .catalog-cart-header {
@@ -916,15 +939,26 @@ body {
     border-radius: 4px;
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     .catalog-cart-sidebar {
         width: 100vw;
+        border-left: 0;
+        border-radius: 0;
     }
+}
 
+@media (max-width: 575.98px) {
     .catalog-cart-toggle {
         right: 12px;
         width: 50px;
         height: 50px;
+    }
+
+    .catalog-cart-toggle-badge {
+        min-width: 18px;
+        height: 18px;
+        font-size: 10px;
+        line-height: 18px;
     }
 }
 

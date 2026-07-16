@@ -51,6 +51,9 @@ window.initCityDistrict = async function (
         }
 
     } catch (e) {
-        console.error('Şehir/ilçe yüklenemedi:', e);
+        // Şehir/ilçe yüklenemedi
+        if (typeof showToast === 'function') {
+            showToast('Hata', 'Şehir/ilçe bilgileri yüklenemedi.', 'error');
+        }
     }
 };

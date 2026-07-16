@@ -105,8 +105,6 @@ async function loadCustomerTable(table) {
         table.innerHTML = await response.text();
         isTableLoaded = true;
     } catch (error) {
-        console.error("Müşteri tablosu yüklenemedi:", error);
-
         table.innerHTML = `
             <div class="text-center text-danger p-5">
                 Müşteri verileri yüklenirken bir hata oluştu!
@@ -141,28 +139,15 @@ function clearFilters() {
     }
 }
 
-// FieldSales sepet özet bilgilerini güncelleme
 document.addEventListener("DOMContentLoaded", function () {
-    if (typeof CatalogCart === "undefined") return;
+    document.querySelectorAll("[data-layout-view]").forEach(button => {
+        button.addEventListener("click", () => {
+            toggleLayoutView(button.dataset.layoutView);
+        });
+    });
 
-    CatalogCart.init();
-
-    const cartItems = CatalogCart.getItems();
-    const summaryCount = document.getElementById("summaryCount");
-    const summaryTotal = document.getElementById("summaryTotal");
-    const sendOrderButton = document.getElementById("sendOrderButton");
-
-    if (summaryCount) {
-        summaryCount.textContent = CatalogCart.getTotalQuantity();
-    }
-
-    if (summaryTotal) {
-        summaryTotal.textContent = formatMoney(
-            CatalogCart.getTotalAmount()
-        );
-    }
-
-    if (sendOrderButton) {
-        sendOrderButton.disabled = cartItems.length === 0;
-    }
+    document.getElementById("clearFiltersButton")?.addEventListener(
+        "click",
+        clearFilters
+    );
 });

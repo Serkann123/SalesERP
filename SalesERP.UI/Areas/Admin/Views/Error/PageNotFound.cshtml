@@ -27,6 +27,14 @@
             Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir.
         </p>
 
+        @if (!string.IsNullOrWhiteSpace(originalPath))
+        {
+            <div class="error-path">
+                <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                <code>@originalPath</code>
+            </div>
+        }
+
         <div class="error-actions">
             <a href="@homeUrl" class="error-btn error-btn--primary">
                 <i class="bi bi-house-door"></i>

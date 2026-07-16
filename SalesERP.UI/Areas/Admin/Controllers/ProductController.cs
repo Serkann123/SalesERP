@@ -91,7 +91,7 @@ public class ProductController : BaseController
         var product = await _productService.GetByIdAsync(id);
         var result = await _productService.DeleteAsync(id);
 
-        if (result && product != null)
+        if (result && product != null && !string.IsNullOrWhiteSpace(product.ImageUrl))
             _fileService.Delete(product.ImageUrl);
 
         this.AddToast(

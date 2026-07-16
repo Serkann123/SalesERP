@@ -638,6 +638,11 @@ html.dark-theme {
             background: #64748b !important;
         }
 
+    /* Katalog sepet overlay */
+    html.dark-theme .catalog-cart-overlay {
+        background: rgba(0, 0, 0, 0.65) !important;
+    }
+
     /* Katalog sepet sidebar */
     html.dark-theme .catalog-cart-sidebar {
         background: #1e293b !important;

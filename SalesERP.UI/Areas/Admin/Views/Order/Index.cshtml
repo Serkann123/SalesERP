@@ -1,12 +1,12 @@
 @model IPagedList<ResultOrderDto>
 
 @{
-    ViewData["Title"] = "Sipariþler";
+    ViewData["Title"] = "SipariÅŸler";
 }
 
 @await Component.InvokeAsync("TableWrapper", new TableWrapperViewModel
 {
     TableModel = Model,
-    HeaderConfig = ViewBag.headerConfing,
+    HeaderConfig = ViewBag.HeaderConfig,
     TablePartialName = "_OrderTable"
 })

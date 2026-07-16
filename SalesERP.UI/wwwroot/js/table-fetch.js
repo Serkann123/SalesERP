@@ -1,9 +1,24 @@
 ﻿
 async function loadTable(url) {
-    const response = await fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
-    const html = await response.text();
-    document.getElementById("tableAjaxContent").innerHTML = html;
-    history.pushState(null, '', url);
+    const container = document.getElementById("tableAjaxContent");
+    if (!url || !container) return;
+
+    try {
+        const response = await fetch(url, { 
+            headers: { "X-Requested-With": "XMLHttpRequest" } 
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const html = await response.text();
+        container.innerHTML = html;
+        history.pushState(null, '', url);
+    } catch (error) {
+        console.error('Tablo yüklenirken hata:', error);
+        container.innerHTML = '<div class="alert alert-danger">Veriler yüklenirken bir hata oluştu.</div>';
+    }
 }
 
 function resolveUrl(source) {
@@ -56,16 +71,28 @@ window.addEventListener("popstate", async () => {
             checkbox.checked = selectedFields.includes(checkbox.value);
         });
 
-    const response = await fetch(window.location.href, {
-        headers: {
-            "X-Requested-With": "XMLHttpRequest"
+    try {
+        const response = await fetch(window.location.href, {
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
-    });
 
-    if (!response.ok) return;
-
-    const html = await response.text();
-    document.getElementById("tableAjaxContent").innerHTML = html;
+        const container = document.getElementById("tableAjaxContent");
+        if (container) {
+            container.innerHTML = await response.text();
+        }
+    } catch (error) {
+        console.error('Sayfa yüklenirken hata:', error);
+        const container = document.getElementById("tableAjaxContent");
+        if (container) {
+            container.innerHTML = '<div class="alert alert-danger">Veriler yüklenirken bir hata oluştu.</div>';
+        }
+    }
 });
 
 

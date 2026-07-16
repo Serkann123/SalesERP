@@ -4,26 +4,38 @@ const CatalogCart = (function () {
 
     let items = [];
     let isOpen = false;
+    let eventHandlersBound = false;
 
     function load() {
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
-            items = stored ? JSON.parse(stored) : [];
-        } catch {
+            const parsedItems = stored ? JSON.parse(stored) : [];
+            items = Array.isArray(parsedItems) ? parsedItems : [];
+        } catch (error) {
             items = [];
+            // localStorage bozuk, temizle
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch {}
         }
 
         try {
             const state = localStorage.getItem(STATE_KEY);
             isOpen = state ? JSON.parse(state).isOpen === true : false;
-        } catch {
+        } catch (error) {
             isOpen = false;
+            try {
+                localStorage.removeItem(STATE_KEY);
+            } catch {}
         }
     }
 
     function save() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        localStorage.setItem(STATE_KEY, JSON.stringify({ isOpen }));
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            localStorage.setItem(STATE_KEY, JSON.stringify({ isOpen }));
+        } catch {
+        }
     }
 
     function getTotalQuantity() {
@@ -40,6 +52,23 @@ const CatalogCart = (function () {
         return div.innerHTML;
     }
 
+    function getOverlay() {
+        let overlay = document.getElementById('catalogCartOverlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'catalogCartOverlay';
+            overlay.className = 'catalog-cart-overlay';
+            overlay.addEventListener('click', close);
+            document.body.appendChild(overlay);
+        }
+        return overlay;
+    }
+
+    function setOverlay(visible) {
+        const overlay = getOverlay();
+        overlay.classList.toggle('is-active', visible);
+    }
+
     function render() {
         const sidebar = document.getElementById('catalogCartSidebar');
         const toggle = document.getElementById('catalogCartToggle');
@@ -54,10 +83,11 @@ const CatalogCart = (function () {
         const hasItems = items.length > 0;
 
         if (!hasItems) {
-            sidebar.classList.add('is-hidden');
             sidebar.classList.remove('is-open');
+            sidebar.classList.add('is-hidden');
             toggle.classList.add('is-hidden');
             toggle.classList.remove('is-visible');
+            setOverlay(false);
             isOpen = false;
             save();
             return;
@@ -69,10 +99,12 @@ const CatalogCart = (function () {
             sidebar.classList.add('is-open');
             toggle.classList.remove('is-visible');
             toggle.classList.add('is-hidden');
+            setOverlay(true);
         } else {
             sidebar.classList.remove('is-open');
             toggle.classList.remove('is-hidden');
             toggle.classList.add('is-visible');
+            setOverlay(false);
         }
 
         if (badgeEl) badgeEl.textContent = totalQty;
@@ -191,7 +223,14 @@ const CatalogCart = (function () {
 
     function init() {
         load();
+
+        if (document.getElementById('catalogCartSidebar')) {
+            isOpen = false;
+        }
+
         render();
+
+        if (eventHandlersBound) return;
 
         const toggleBtn = document.getElementById('catalogCartToggle');
         const closeBtn = document.getElementById('catalogCartClose');
@@ -203,6 +242,15 @@ const CatalogCart = (function () {
         if (closeBtn) {
             closeBtn.addEventListener('click', close);
         }
+
+        // Escape tuşu ile kapat
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && isOpen) {
+                close();
+            }
+        });
+
+        eventHandlersBound = true;
     }
 
     return {
@@ -246,22 +294,13 @@ function addProductToCartFromModal() {
 }
 
 
-// Cart sayfasındaki sepet öğelerini render etmek için bir fonksiyon
-// Para formatlama yardımcısı (Eğer dosyanızda yoksa ekleyin, varsa silebilirsiniz)
-function formatMoney(amount) {
-    return amount.toLocaleString("tr-TR", {
-        style: "currency",
-        currency: "TRY"
-    });
-}
-
 // Sepet Sayfası Yönetici Modülü
 const CartPageHandler = (function () {
-
     function renderPageCart() {
         const container = document.getElementById('cartItems');
         const summaryCount = document.getElementById('summaryCount');
         const summaryTotal = document.getElementById('summaryTotal');
+        const sendOrderButton = document.getElementById('sendOrderButton');
 
         if (!container) return; // Eğer sepet sayfasında değilsek çalışmasın
 
@@ -276,6 +315,7 @@ const CartPageHandler = (function () {
                 </div>`;
             if (summaryCount) summaryCount.textContent = "0";
             if (summaryTotal) summaryTotal.textContent = "₺0,00";
+            if (sendOrderButton) sendOrderButton.disabled = true;
             return;
         }
 
@@ -299,7 +339,7 @@ const CartPageHandler = (function () {
                 <div class="d-flex align-items-center gap-4">
                     <div class="cart-qty d-flex align-items-center border rounded-3 bg-light">
                         <button type="button" class="btn btn-sm px-2 py-1 border-0" onclick="CartPageHandler.updateQuantity(${item.id}, -1)">−</button>
-                        <div class="px-2 fw-bold font-monospace" style="min-width: 25px; text-center: center;">${item.quantity}</div>
+                        <div class="px-2 fw-bold font-monospace" style="min-width: 25px; text-align: center;">${item.quantity}</div>
                         <button type="button" class="btn btn-sm px-2 py-1 border-0" onclick="CartPageHandler.updateQuantity(${item.id}, 1)">+</button>
                     </div>
                     <div class="text-end" style="min-width: 100px;">
@@ -312,6 +352,7 @@ const CartPageHandler = (function () {
         // Özet alanlarını güncelliyoruz
         if (summaryCount) summaryCount.textContent = CatalogCart.getTotalQuantity();
         if (summaryTotal) summaryTotal.textContent = formatMoney(CatalogCart.getTotalAmount());
+        if (sendOrderButton) sendOrderButton.disabled = false;
     }
 
     function updateQuantity(id, change) {
@@ -322,11 +363,7 @@ const CartPageHandler = (function () {
     }
 
     function init() {
-        // Sayfa açıldığında CatalogCart verilerini yükle ve arayüzü çiz
-        if (typeof CatalogCart !== 'undefined') {
-            CatalogCart.init();
-            renderPageCart();
-        }
+        renderPageCart();
     }
 
     return {
@@ -335,3 +372,17 @@ const CartPageHandler = (function () {
         refresh: renderPageCart
     };
 })();
+
+function initializeFieldSalesCart() {
+    CatalogCart.init();
+
+    if (document.getElementById("cartPage")) {
+        CartPageHandler.init();
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeFieldSalesCart, { once: true });
+} else {
+    initializeFieldSalesCart();
+}

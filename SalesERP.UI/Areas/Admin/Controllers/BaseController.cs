@@ -18,7 +18,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 Count = count,
                 FilterColumns = filters
             };
-            ViewBag.headerConfing = headerModel;
+            ViewBag.HeaderConfig = headerModel;
         }
 
         protected async Task ApplyApiErrorsAsync(HttpResponseMessage response, string toastMessage)

@@ -1,12 +1,12 @@
 @model IPagedList<ResultPaymentDto>
 
 @{
-    ViewData["Title"] = "Ödemeler";
+    ViewData["Title"] = "Ã–demeler";
 }
 
 @await Component.InvokeAsync("TableWrapper", new TableWrapperViewModel
 {
     TableModel = Model,
-    HeaderConfig = ViewBag.headerConfing,
+    HeaderConfig = ViewBag.HeaderConfig,
     TablePartialName = "_PaymentTable"
 })

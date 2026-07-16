@@ -1,4 +1,7 @@
 ﻿const FieldSalesAutocomplete = (function () {
+    function escapeHtml(value) {
+        return $('<div>').text(value ?? '').html();
+    }
 
     return {
         init: function (config) {
@@ -35,7 +38,20 @@
                     }
                 }
             });
+
+            $input
+                .off('focus.fieldsalesAutocomplete click.fieldsalesAutocomplete')
+                .on('focus.fieldsalesAutocomplete click.fieldsalesAutocomplete', function () {
+                    const instance = $input.data('autocomplete');
+
+                    if (instance && $input.val().length >= 1) {
+                        instance.currentValue = '';
+                        instance.search();
+                    }
+                });
         }
+        ,
+        escapeHtml: escapeHtml
     };
 
 })();

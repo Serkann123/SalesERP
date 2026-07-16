@@ -6,6 +6,9 @@
               asp-area="FieldSales"
               asp-controller="Customer"
               asp-action="Index"
+              data-cities-url="@Url.Action("GetCities", "Customer", new { area = "FieldSales" })"
+              data-selected-city="@ViewBag.City"
+              data-selected-district="@ViewBag.District"
               class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3">
 
             <input type="hidden" name="Page" value="1" />
@@ -54,7 +57,7 @@
 
                 <button type="button"
                         class="btn btn-light px-3 rounded-3 fw-medium border text-secondary d-flex align-items-center gap-2"
-                        onclick="clearFilters()"
+                        id="clearFiltersButton"
                         style="height: 44px; font-size: 13px; background-color: transparent;">
                     Temizle
                 </button>
@@ -62,29 +65,3 @@
         </form>
     </div>
 </div>
-
-<script src="~/AdminUI/js/city-district.js"></script>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const selectedCity = @Json.Serialize(ViewBag.City);
-        const selectedDistrict = @Json.Serialize(ViewBag.District);
-
-        initCityDistrict(
-            "#cityFilter",
-            "#districtFilter",
-            "/FieldSales/Customer/GetCities",
-            selectedCity,
-            selectedDistrict
-        );
-    });
-
-    function clearFilters() {
-        document.getElementById("searchInput").value = "";
-        document.getElementById("cityFilter").value = "";
-        document.getElementById("districtFilter").innerHTML =
-            '<option value="">Tüm ilçeler</option>';
-
-        document.getElementById("filterForm").requestSubmit();
-    }
-</script>

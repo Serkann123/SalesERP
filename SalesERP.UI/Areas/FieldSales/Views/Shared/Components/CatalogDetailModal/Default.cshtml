@@ -80,6 +80,7 @@
                     <button type="button"
                             class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 fw-bold flex-grow-1 rounded-3 text-white"
                             onclick="addProductToCartFromModal()"
+                            @((Model.StockQuantity ?? 0) <= 0 ? "disabled" : "")
                             style="height: 50px; font-size: 1.05rem; background: linear-gradient(135deg, #1c5fa8, #0b63ce); border: 0;">
                         <i class="fa-solid fa-basket-shopping"></i>
                         Sepete Ekle

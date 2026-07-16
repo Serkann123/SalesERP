@@ -8,6 +8,13 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     [AllowAnonymous]
     public class ErrorController : Controller
     {
+        [Route("Admin/Error/ServerError")]
+        public IActionResult ServerError()
+        {
+            Response.StatusCode = StatusCodes.Status500InternalServerError;
+            return View();
+        }
+
         public IActionResult PageNotFound()
         {
             var feature = HttpContext.Features.Get<IStatusCodeReExecuteFeature>();

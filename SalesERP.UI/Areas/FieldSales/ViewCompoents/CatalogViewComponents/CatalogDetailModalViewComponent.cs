@@ -15,6 +15,10 @@ namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
         public async Task<IViewComponentResult> InvokeAsync(int productId)
         {
             var value = await _productService.GetByIdAsync(productId);
+            
+            if (value == null)
+                return Content("Ürün bulunamadı");
+            
             return View(value);
         }
     }
