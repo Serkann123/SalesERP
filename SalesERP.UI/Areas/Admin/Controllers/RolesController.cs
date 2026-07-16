@@ -40,9 +40,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Rol Listesi", "Rol Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_RoleTable", pagedList);
+            return await ViewOrPartialAsync("_RoleTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Role.Create)]
@@ -80,8 +80,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Role.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateRoles([FromHashids] int id)
+        public async Task<IActionResult> UpdateRoles([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var role = await _roleService.GetByIdAsync(id);
 
             if (role == null)
@@ -93,8 +94,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Role.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateRoles(UpdateRoleDto dto)
+        public async Task<IActionResult> UpdateRoles(UpdateRoleDto dto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 SetUpdateFormConfig(UpdateFormConfig(dto.Id));
@@ -106,6 +108,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result.Succeeded)
             {
                 this.AddToast("Rol başarıyla güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 
@@ -118,13 +123,16 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Role.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteRoles([FromHashids] int id)
+        public async Task<IActionResult> DeleteRoles([FromHashids] int id, string? returnUrl)
         {
             var result = await _roleService.DeleteAsync(id);
 
             this.AddToast(
                 result.Succeeded ? "Rol silme işlemi başarılı." : "Rol silinemedi!",
                 result.Succeeded ? ToastType.Success : ToastType.Error);
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
 
             return RedirectToAction(nameof(Index));
         }

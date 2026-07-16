@@ -28,7 +28,12 @@ public static class UiServiceExtensions
         IConfiguration configuration)
     {
         // 1. MVC
-        services.AddControllersWithViews();
+        services.AddControllersWithViews(options =>
+        {
+            options.ModelBinderProviders.Insert(
+                0,
+                new TrimStringModelBinderProvider());
+        });
 
         // 2. API adresi
         var apiBaseUrl = configuration["ApiSettings:BaseUrl"]

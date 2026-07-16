@@ -1,14 +1,13 @@
-﻿@using SalesERP.UI.ViewModel.Tables
-@model TableActionViewModel
+﻿@model TableActionViewModel
 
 <div class="entity-action-btns">
-
     @if (Model.CanUpdate)
     {
         <secure-a asp-area="Admin"
                   asp-controller="@Model.ControllerName"
                   asp-action="@Model.UpdateAction"
                   asp-hashed-id="@Model.RouteId"
+                  asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
                   class="entity-action-btn"
                   title="Düzenle"
                   aria-label="Düzenle">
@@ -24,6 +23,9 @@
                      asp-hashed-id="@Model.RouteId"
                      method="post"
                      style="display:inline;">
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@(Context.Request.Path + Context.Request.QueryString)" />
 
             <button type="submit"
                     class="entity-action-btn entity-danger js-delete"
@@ -31,8 +33,6 @@
                     aria-label="Sil">
                 <i class="bi bi-trash"></i>
             </button>
-
         </secure-form>
     }
-
 </div>

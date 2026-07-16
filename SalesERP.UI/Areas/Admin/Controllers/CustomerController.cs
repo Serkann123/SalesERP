@@ -39,9 +39,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Müşteri Listesi", "Müşteri Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_CustomerTable", pagedList);
+            return await ViewOrPartialAsync("_CustomerTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Customer.Create)]
@@ -77,20 +77,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Customer.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteCustomer([FromHashids] int id)
+        public async Task<IActionResult> DeleteCustomer([FromHashids] int id, string? returnUrl)
         {
             var result = await _customerService.DeleteAsync(id);
 
             this.AddToast(result ? "Müşteri silme işlemi başarılı" : "Müşteri silinemedi!",
                result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Customer.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateCustomer([FromHashids] int id)
+        public async Task<IActionResult> UpdateCustomer([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _customerService.GetByIdAsync(id);
 
             if (value == null)
@@ -102,8 +106,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Customer.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto)
+        public async Task<IActionResult> UpdateCustomer(UpdateCustomerDto updateCustomerDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 SetUpdateFormConfig(UpdateFormConfig(updateCustomerDto.CustomerId));
@@ -115,6 +120,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Müşteri bilgileri güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

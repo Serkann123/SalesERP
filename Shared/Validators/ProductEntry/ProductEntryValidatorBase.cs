@@ -13,23 +13,24 @@ namespace SalesERP.Shared.Validators.ProductEntry
             Expression<Func<T, string?>> supplierNameSelector)
         {
             RuleFor(productIdSelector)
-                .NotEmpty().WithMessage("Ürün seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir ürün seçilmelidir.");
+                .NotNull().WithMessage("Ürün seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir ürün seçilmelidir.");
 
             RuleFor(supplierNameSelector)
                 .NotEmpty().WithMessage("Tedarikçi adı boş olamaz.")
-                .MaximumLength(200).WithMessage("Tedarikçi adı en fazla 200 karakter olabilir.");
+                .MaximumLength(200).WithMessage("Tedarikçi adı en fazla 200 karakter olabilir.")
+                .NoHtml("Tedarikçi adı HTML etiketi içeremez.");
 
             RuleFor(quantitySelector)
-                .NotEmpty().WithMessage("Miktar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Miktar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
 
             RuleFor(purchasePriceSelector)
-                .NotEmpty().WithMessage("Alış fiyatı boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Alış fiyatı 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Alış fiyatı boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Alış fiyatı 0'dan büyük olmalıdır.");
 
             RuleFor(entryDateSelector)
-                .NotEmpty().WithMessage("Giriş tarihi boş geçilemez.");
+                .NotNull().WithMessage("Giriş tarihi boş geçilemez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)

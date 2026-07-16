@@ -13,31 +13,30 @@ namespace SalesERP.Shared.Validators.OrderDetail
             Expression<Func<T, decimal?>> totalPriceSelector)
         {
             RuleFor(orderIdSelector)
-                .NotEmpty().WithMessage("Sipariş seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir sipariş seçilmelidir.");
+                .NotNull().WithMessage("Sipariş seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir sipariş seçilmelidir.");
 
             RuleFor(productIdSelector)
-                .NotEmpty().WithMessage("Ürün seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir ürün seçilmelidir.");
+                .NotNull().WithMessage("Ürün seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir ürün seçilmelidir.");
 
             RuleFor(quantitySelector)
-                .NotEmpty().WithMessage("Miktar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Miktar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
 
             RuleFor(unitPriceSelector)
-                .NotEmpty().WithMessage("Birim fiyat boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Birim fiyat 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Birim fiyat boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Birim fiyat 0'dan büyük olmalıdır.");
 
             RuleFor(totalPriceSelector)
-                .NotEmpty().WithMessage("Toplam fiyat boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Toplam fiyat 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Toplam fiyat boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Toplam fiyat 0'dan büyük olmalıdır.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThan(0)
-                .WithMessage("Geçersiz sipariş detay ID.");
+                .GreaterThan(0).WithMessage("Geçersiz sipariş detay ID.");
         }
     }
 }

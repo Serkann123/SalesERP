@@ -42,9 +42,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Sipariþ Detaylarý", "Sipariþ Detayý Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_OrderDetailTable", pagedList);
+            return await ViewOrPartialAsync("_OrderDetailTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.OrderDetail.Create)]
@@ -83,20 +83,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.OrderDetail.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteOrderDetail([FromHashids] int id)
+        public async Task<IActionResult> DeleteOrderDetail([FromHashids] int id, string? returnUrl)
         {
             var result = await _orderDetailService.DeleteAsync(id);
 
             this.AddToast(result ? "Sipariþ detayý silme iþlemi baþarýlý" : "Sipariþ detayý silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.OrderDetail.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateOrderDetail([FromHashids] int id)
+        public async Task<IActionResult> UpdateOrderDetail([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _orderDetailService.GetByIdAsync(id);
 
             if (value == null)
@@ -109,8 +113,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.OrderDetail.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateOrderDetail(UpdateOrderDetailDto updateOrderDetailDto)
+        public async Task<IActionResult> UpdateOrderDetail(UpdateOrderDetailDto updateOrderDetailDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadSelectListsAsync();
@@ -123,6 +128,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Sipariþ detayý güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

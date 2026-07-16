@@ -10,7 +10,6 @@ namespace SalesERP.UI.Dtos.ProductDto
         public string? Description { get; set; }
 
         // Category
-        public int CategoryId { get; set; }
         public string CategoryName { get; set; }
     }
 }

@@ -39,9 +39,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Taksit Listesi", "Taksit Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_InstallmentTable", pagedList);
+            return await ViewOrPartialAsync("_InstallmentTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Installment.Create)]
@@ -80,20 +80,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Installment.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteInstallment([FromHashids] int id)
+        public async Task<IActionResult> DeleteInstallment([FromHashids] int id, string? returnUrl)
         {
             var result = await _installmentService.DeleteAsync(id);
 
             this.AddToast(result ? "Taksit silme işlemi başarılı" : "Taksit silinemedi!",
                result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Installment.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateInstallment([FromHashids] int id)
+        public async Task<IActionResult> UpdateInstallment([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _installmentService.GetByIdAsync(id);
 
             if (value == null)
@@ -106,8 +110,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Installment.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateInstallment(UpdateInstallmentDto updateInstallmentDto)
+        public async Task<IActionResult> UpdateInstallment(UpdateInstallmentDto updateInstallmentDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadInvoicesAsync();
@@ -120,6 +125,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Taksit bilgileri güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

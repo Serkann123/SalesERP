@@ -1,5 +1,13 @@
-﻿@using SalesERP.UI.ViewModel.Tables
-@model TableWrapperViewModel
+﻿@model TableWrapperViewModel
+
+@{
+    var pagedList = Model.TableModel as IPagedList;
+}
+
+<div id="tableResultMeta"
+     data-total-count="@pagedList?.TotalItemCount"
+     class="d-none">
+</div>
 
 <div class="table-responsive">
     @await Html.PartialAsync(Model.TablePartialName, Model.TableModel)

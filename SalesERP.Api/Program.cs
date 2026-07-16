@@ -1,4 +1,12 @@
 using SalesERP.Api.Extensions;
+using System.Globalization;
+
+
+CultureInfo.DefaultThreadCurrentCulture =
+    CultureInfo.InvariantCulture;
+
+CultureInfo.DefaultThreadCurrentUICulture =
+    CultureInfo.GetCultureInfo("tr-TR");
 
 var builder = WebApplication.CreateBuilder(args);
 

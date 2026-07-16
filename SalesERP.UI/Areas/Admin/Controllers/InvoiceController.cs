@@ -42,9 +42,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             ViewBag.CurrentRequest = request;
 
             // 2. Metodumuza gönderiyoruz
-            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_InvoiceTable", pagedList);
+            return await ViewOrPartialAsync("_InvoiceTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Invoice.Create)]
@@ -83,20 +83,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Invoice.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteInvoice([FromHashids] int id)
+        public async Task<IActionResult> DeleteInvoice([FromHashids] int id, string? returnUrl)
         {
             var result = await _invoiceService.DeleteAsync(id);
 
             this.AddToast(result ? "Fatura silme iþlemi baþarýlý" : "Fatura silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Invoice.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateInvoice([FromHashids] int id)
+        public async Task<IActionResult> UpdateInvoice([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _invoiceService.GetByIdAsync(id);
 
             if (value == null)
@@ -109,8 +113,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Invoice.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto)
+        public async Task<IActionResult> UpdateInvoice(UpdateInvoiceDto updateInvoiceDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadOrdersAsync();
@@ -123,6 +128,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Fatura güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

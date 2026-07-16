@@ -39,8 +39,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.Count, columnBuilder.Columns);
-            return ViewOrPartial("_PaymentTable", pagedList);
+            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
+            return await ViewOrPartialAsync("_PaymentTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Payment.Create)]
@@ -79,20 +79,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Payment.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeletePayment([FromHashids] int id)
+        public async Task<IActionResult> DeletePayment([FromHashids] int id, string? returnUrl)
         {
             var result = await _paymentService.DeleteAsync(id);
 
             this.AddToast(result ? "Ödeme silme iþlemi baþarýlý" : "Ödeme silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Payment.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdatePayment([FromHashids] int id)
+        public async Task<IActionResult> UpdatePayment([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _paymentService.GetByIdAsync(id);
 
             if (value == null)
@@ -105,8 +109,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Payment.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto)
+        public async Task<IActionResult> UpdatePayment(UpdatePaymentDto updatePaymentDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadInvoicesAsync();
@@ -119,6 +124,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Ödeme güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

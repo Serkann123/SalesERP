@@ -13,22 +13,24 @@ namespace SalesERP.Shared.Validators.StockMovement
             Expression<Func<T, string?>> descriptionSelector)
         {
             RuleFor(productIdSelector)
-                .NotEmpty().WithMessage("Ürün seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir ürün seçilmelidir.");
+                .NotNull().WithMessage("Ürün seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir ürün seçilmelidir.");
 
             RuleFor(movementTypeSelector)
-                .NotEmpty().WithMessage("Hareket türü seçilmelidir.");
+                .NotEmpty().WithMessage("Hareket türü seçilmelidir.")
+                .NoHtml("Hareket türü HTML etiketi içeremez.");
 
             RuleFor(quantitySelector)
-                .NotEmpty().WithMessage("Miktar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Miktar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Miktar 0'dan büyük olmalıdır.");
 
             RuleFor(dateSelector)
-                .NotEmpty().WithMessage("Tarih boş geçilemez.");
+                .NotNull().WithMessage("Tarih boş geçilemez.");
 
             RuleFor(descriptionSelector)
                 .NotEmpty().WithMessage("Açıklama boş bırakılamaz.")
-                .MaximumLength(250).WithMessage("Açıklama en fazla 250 karakter olabilir.");
+                .MaximumLength(250).WithMessage("Açıklama en fazla 250 karakter olabilir.")
+                .NoHtml("Açıklama HTML etiketi içeremez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)

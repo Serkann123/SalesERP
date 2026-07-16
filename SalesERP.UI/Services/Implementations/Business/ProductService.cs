@@ -11,5 +11,10 @@ namespace SalesERP.UI.Services.Implementations.Business
             : base(httpClientFactory, "Product")
         {
         }
+
+        public Task<ProductDetailDto?> GetDetailAsync(int id)
+        {
+            return _httpClient.GetFromJsonAsync<ProductDetailDto>($"{_controllerName}/{id}");
+        }
     }
 }

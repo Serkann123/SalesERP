@@ -15,30 +15,33 @@ namespace SalesERP.Shared.Validators.Order
             Expression<Func<T, string?>> descriptionSelector)
         {
             RuleFor(customerIdSelector)
-                .NotEmpty().WithMessage("Müşteri seçmek zorunludur.")
-                .GreaterThanOrEqualTo(0).WithMessage("Müşteri seçmek zorunludur.");
+                .NotNull().WithMessage("Müşteri seçmek zorunludur.")
+                .GreaterThan(0).WithMessage("Geçerli bir müşteri seçilmelidir.");
 
             RuleFor(userIdSelector)
-                .NotEmpty().WithMessage("Sorumlu personel seçmek zorunludur.")
-                .GreaterThanOrEqualTo(0).WithMessage("Sorumlu personel seçmek zorunludur.");
+                .NotNull().WithMessage("Sorumlu personel seçmek zorunludur.")
+                .GreaterThan(0).WithMessage("Geçerli bir sorumlu personel seçilmelidir.");
 
             RuleFor(orderDateSelector)
-                .NotEmpty().WithMessage("Sipariş tarihi boş geçilemez.");
+                .NotNull().WithMessage("Sipariş tarihi boş geçilemez.");
 
             RuleFor(totalAmountSelector)
-                .NotEmpty().WithMessage("Toplam tutar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Toplam tutar negatif olamaz.");
+                .NotNull().WithMessage("Toplam tutar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Toplam tutar 0'dan büyük olmalıdır.");
 
             RuleFor(orderStatusSelector)
-                .NotEmpty().WithMessage("Sipariş durumu seçilmelidir.");
+                .NotEmpty().WithMessage("Sipariş durumu seçilmelidir.")
+                .NoHtml("Sipariş durumu HTML etiketi içeremez.");
 
             RuleFor(deliveryAddressSelector)
                 .NotEmpty().WithMessage("Teslimat adresi boş bırakılamaz.")
-                .MaximumLength(500).WithMessage("Teslimat adresi en fazla 500 karakter olabilir.");
+                .MaximumLength(500).WithMessage("Teslimat adresi en fazla 500 karakter olabilir.")
+                .NoHtml("Teslimat adresi HTML etiketi içeremez.");
 
             RuleFor(descriptionSelector)
                 .NotEmpty().WithMessage("Açıklama boş bırakılamaz.")
-                .MaximumLength(250).WithMessage("Açıklama 250 karakteri geçemez.");
+                .MaximumLength(250).WithMessage("Açıklama 250 karakteri geçemez.")
+                .NoHtml("Açıklama HTML etiketi içeremez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)

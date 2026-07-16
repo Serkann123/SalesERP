@@ -38,9 +38,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             var pagedList = await _productEntryService.GetAllAsync(request);
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Stok Kabul Listesi", "Stok Kabul Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_ProductEntryTable", pagedList);
+            return await ViewOrPartialAsync("_ProductEntryTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.ProductEntry.Create)]
@@ -79,20 +79,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.ProductEntry.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteProductEntry([FromHashids] int id)
+        public async Task<IActionResult> DeleteProductEntry([FromHashids] int id, string? returnUrl)
         {
             var result = await _productEntryService.DeleteAsync(id);
 
             this.AddToast(result ? "Stok kabul silme iþlemi baþarýlý" : "Stok kabul silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.ProductEntry.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateProductEntry([FromHashids] int id)
+        public async Task<IActionResult> UpdateProductEntry([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _productEntryService.GetByIdAsync(id);
 
             if (value == null)
@@ -105,8 +109,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.ProductEntry.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateProductEntry(UpdateProductEntryDto updateProductEntryDto)
+        public async Task<IActionResult> UpdateProductEntry(UpdateProductEntryDto updateProductEntryDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadProductsAsync();
@@ -119,6 +124,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Stok kabul güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

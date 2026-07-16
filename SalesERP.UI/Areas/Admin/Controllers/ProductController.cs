@@ -22,8 +22,11 @@ public class ProductController : BaseController
     private readonly IFileService _fileService;
     private readonly FileUploadOptions _fileUploadOptions;
 
-    public ProductController(IProductService productService, ICategoryService categoryService,
-        IFileService fileService, IOptions<FileUploadOptions> fileUploadOptions)
+    public ProductController(
+        IProductService productService,
+        ICategoryService categoryService,
+        IFileService fileService,
+        IOptions<FileUploadOptions> fileUploadOptions)
     {
         _productService = productService;
         _categoryService = categoryService;
@@ -37,17 +40,21 @@ public class ProductController : BaseController
         var columnBuilder = new FilterColumnBuilder<Product>()
             .Add(x => x.Name, "Ürün Adı")
             .Add(x => x.Price, "Fiyatı")
+            .Add(x => x.Category.Name, "Kategori")
             .Add(x => x.Description, "Açıklama");
 
         request = columnBuilder.BuildGridifyRequest(request, "Name");
-
         var pagedList = await _productService.GetAllAsync(request);
 
         ViewBag.CurrentRequest = request;
 
-        SetTableHeader("Ürün Listesi", "Ürün Ekle", pagedList.Count, columnBuilder.Columns);
+        SetTableHeader(
+            "Ürün Listesi",
+            "Ürün Ekle",
+            pagedList.TotalItemCount,
+            columnBuilder.Columns);
 
-        return ViewOrPartial("_ProductTable", pagedList);
+        return await ViewOrPartialAsync("_ProductTable", pagedList);
     }
 
     [Authorize(Policy = AppPermissions.Product.Create)]
@@ -61,16 +68,16 @@ public class ProductController : BaseController
 
     [Authorize(Policy = AppPermissions.Product.Create)]
     [HttpPost]
-    public async Task<IActionResult> CreateProduct(CreateProductDto createProductDto)
+    public async Task<IActionResult> CreateProduct(CreateProductDto dto)
     {
-        if (!ModelState.IsValid || !await TryUploadProductImageAsync(createProductDto))
+        if (!ModelState.IsValid || !await TryUploadProductImageAsync(dto))
         {
             await LoadCategoriesAsync();
             SetCreateFormConfig(_createFormConfig);
-            return View(createProductDto);
+            return View(dto);
         }
 
-        var (result, response) = await _productService.CreateAsync(createProductDto);
+        var (result, response) = await _productService.CreateAsync(dto);
 
         if (result)
         {
@@ -79,35 +86,44 @@ public class ProductController : BaseController
         }
 
         await LoadCategoriesAsync();
-        await ApplyApiErrorsAsync(response, "Ürün eklenirken bir hata oluştu!");
+
+        if (response is not null)
+            await ApplyApiErrorsAsync(response, "Ürün eklenirken bir hata oluştu!");
+        else
+            ModelState.AddModelError(string.Empty, "API tarafından yanıt alınamadı.");
+
         SetCreateFormConfig(_createFormConfig);
-        return View(createProductDto);
+        return View(dto);
     }
 
     [Authorize(Policy = AppPermissions.Product.Delete)]
     [HttpPost]
-    public async Task<IActionResult> DeleteProduct([FromHashids] int id)
+    public async Task<IActionResult> DeleteProduct([FromHashids] int id, string? returnUrl)
     {
         var product = await _productService.GetByIdAsync(id);
         var result = await _productService.DeleteAsync(id);
 
-        if (result && product != null && !string.IsNullOrWhiteSpace(product.ImageUrl))
+        if (result && product is not null && !string.IsNullOrWhiteSpace(product.ImageUrl))
             _fileService.Delete(product.ImageUrl);
 
         this.AddToast(
             result ? "Ürün silme işlemi başarılı" : "Ürün silinemedi!",
             result ? ToastType.Success : ToastType.Error);
 
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
+
         return RedirectToAction(nameof(Index));
     }
 
     [Authorize(Policy = AppPermissions.Product.Update)]
     [HttpGet]
-    public async Task<IActionResult> UpdateProduct([FromHashids] int id)
+    public async Task<IActionResult> UpdateProduct([FromHashids] int id, string? returnUrl)
     {
+        ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
         var value = await _productService.GetByIdAsync(id);
 
-        if (value == null)
+        if (value is null)
             return RedirectToAction(nameof(Index));
 
         await LoadCategoriesAsync();
@@ -117,58 +133,73 @@ public class ProductController : BaseController
 
     [Authorize(Policy = AppPermissions.Product.Update)]
     [HttpPost]
-    public async Task<IActionResult> UpdateProduct(UpdateProductDto updateProductDto)
+    public async Task<IActionResult> UpdateProduct(UpdateProductDto dto, string? returnUrl)
     {
-        if (!ModelState.IsValid || !await TryUpdateProductImageAsync(updateProductDto))
+        ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+        if (!ModelState.IsValid || !await TryUpdateProductImageAsync(dto))
         {
             await LoadCategoriesAsync();
-            SetUpdateFormConfig(UpdateFormConfig(updateProductDto.ProductId));
-            return View(updateProductDto);
+            SetUpdateFormConfig(UpdateFormConfig(dto.ProductId));
+            return View(dto);
         }
 
-        var (result, response) = await _productService.UpdateAsync(updateProductDto);
+        var (result, response) = await _productService.UpdateAsync(dto);
 
         if (result)
         {
             this.AddToast("Ürün bilgileri güncellendi.", ToastType.Success);
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         await LoadCategoriesAsync();
-        await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
-        SetUpdateFormConfig(UpdateFormConfig(updateProductDto.ProductId));
-        return View(updateProductDto);
+
+        if (response is not null)
+            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
+        else
+            ModelState.AddModelError(string.Empty, "API tarafından yanıt alınamadı.");
+
+        SetUpdateFormConfig(UpdateFormConfig(dto.ProductId));
+        return View(dto);
     }
 
     private async Task<bool> TryUploadProductImageAsync(CreateProductDto dto)
     {
-        if (dto.ImageFile == null) return true;
+        if (dto.ImageFile is null) return true;
 
         try
         {
-            dto.ImageUrl = await _fileService.UploadAsync(dto.ImageFile, _fileUploadOptions.ProductImagePath);
+            dto.ImageUrl = await _fileService.UploadAsync(
+                dto.ImageFile,
+                _fileUploadOptions.ProductImagePath);
+
             return true;
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError("ImageFile", ex.Message);
+            ModelState.AddModelError(nameof(dto.ImageFile), ex.Message);
             return false;
         }
     }
 
     private async Task<bool> TryUpdateProductImageAsync(UpdateProductDto dto)
     {
-        if (dto.ImageFile == null) return true;
+        if (dto.ImageFile is null) return true;
 
         try
         {
-            dto.ImageUrl = await _fileService.UpdateAsync(dto.ImageFile, dto.ImageUrl,
+            dto.ImageUrl = await _fileService.UpdateAsync(
+                dto.ImageFile,
+                dto.ImageUrl,
                 _fileUploadOptions.ProductImagePath);
+
             return true;
         }
         catch (ArgumentException ex)
         {
-            ModelState.AddModelError("ImageFile", ex.Message);
+            ModelState.AddModelError(nameof(dto.ImageFile), ex.Message);
             return false;
         }
     }
@@ -176,7 +207,10 @@ public class ProductController : BaseController
     private async Task LoadCategoriesAsync()
     {
         var categories = await _categoryService.GetAllAsync();
-        ViewBag.Categories = categories.ToSelectList(x => x.CategoryId, x => x.Name);
+
+        ViewBag.Categories = categories.ToSelectList(
+            x => x.CategoryId,
+            x => x.Name);
     }
 
     private static readonly CreateFormConfigViewModel _createFormConfig = new()

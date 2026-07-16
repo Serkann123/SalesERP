@@ -4,9 +4,9 @@ namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents
 {
     public class StatusSwitchViewComponent : ViewComponent
     {
-        public IViewComponentResult Invoke(bool status = false)
+        public IViewComponentResult Invoke(bool? status = null)
         {
-            return View(status);
+            return View(status ?? true);
         }
     }
 }

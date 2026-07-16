@@ -27,8 +27,12 @@ namespace SalesERP.DataAccess.Configurations
                 .IsRequired();
 
             builder.Property(x => x.StockQuantity)
-                .IsRequired()
-                .HasDefaultValue(0);
+                 .IsRequired()
+                 .HasDefaultValue(0);
+
+            builder.Property(x => x.RowVersion)
+                .IsRowVersion()
+                .IsConcurrencyToken();
 
             builder.Property(x => x.Description)
                 .IsRequired(false)

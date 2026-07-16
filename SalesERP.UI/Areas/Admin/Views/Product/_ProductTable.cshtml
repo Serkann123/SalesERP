@@ -4,15 +4,15 @@
     var showActions = ViewData["ShowActions"] as bool? ?? false;
 }
 
-<table class="entity-table">
+<table class="entity-table product-table">
     <thead>
         <tr>
             <th>#</th>
             <th>Ürün</th>
-            <th>Kategori</th>
             <th>Fiyat</th>
             <th>Stok</th>
             <th>Açıklama</th>
+
             @if (showActions)
             {
                 <th class="text-end">İşlemler</th>
@@ -25,14 +25,32 @@
         {
             @foreach (var item in Model)
             {
+                var stockClass = item.StockQuantity switch
+                {
+                    0 => "stock-empty",
+                    <= 10 => "stock-critical",
+                    <= 50 => "stock-low",
+                    <= 100 => "stock-medium",
+                    _ => "stock-good"
+                };
+
+                var stockLabel = item.StockQuantity switch
+                {
+                    0 => "Tükendi",
+                    <= 10 => "Kritik",
+                    <= 50 => "Az",
+                    <= 100 => "Orta",
+                    _ => "Yeterli"
+                };
+
                 <tr>
-                    <td style="font-weight:600; color:var(--entity-muted)">
+                    <td class="product-id">
                         @item.ProductId
                     </td>
 
                     <td>
-                        <div class="entity-info">
-                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        <div class="entity-info product-info">
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                             {
                                 <img src="@item.ImageUrl"
                                      class="entity-avatar object-fit-cover zoomable-image"
@@ -40,46 +58,65 @@
                             }
                             else
                             {
-                                <div class="entity-avatar" style="background:#eef2ff; color:#4f46e5;">
-                                    @item.Name.Substring(0, 1).ToUpper()
-                                </div>
-                            }
+                                <div class="entity-avatar product-placeholder">
+                                    @(string.IsNullOrWhiteSpace(item.Name)
+                                                            ? "?"
+                                                            : item.Name[..1].ToUpper())
+                    </div>
+                                        }
 
-                            <div>
-                                <div class="entity-name">@item.Name</div>
+                            <div class="product-content">
+                                <div class="entity-name product-name">
+                                    @item.Name
+                                </div>
+
+                                <div class="product-meta">
+                                    <i class="bi bi-tag"></i>
+                                    <span>@item.CategoryName</span>
+                                </div>
                             </div>
                         </div>
                     </td>
 
-                    <td>
-                        <span class="entity-col-tag">@item.CategoryName</span>
+                    <td class="product-price">
+                        @item.Price.ToString("N2") ₺
                     </td>
 
                     <td>
-                        <strong>@item.Price.ToString("N2") ₺</strong>
+                        <div class="stock-status @stockClass"
+                             title="@stockLabel stok">
+                            <span class="stock-dot"></span>
+
+                            <span class="stock-quantity">
+                                @item.StockQuantity adet
+                            </span>
+
+                            <span class="stock-label">
+                                @stockLabel
+                            </span>
+                        </div>
                     </td>
 
-                    <td>
-                        <span class="entity-col-tag">@item.StockQuantity adet</span>
-                    </td>
-
-                    <td>
-                        <span class="text-muted small">@item.Description</span>
+                    <td class="product-description"
+                        title="@item.Description">
+                        @item.Description
                     </td>
 
                     @if (showActions)
                     {
                         <td>
-                            @await Component.InvokeAsync("TableAction", new { id = item.ProductId })
-                        </td>
-                    }
+                            @await Component.InvokeAsync(
+                            "TableAction",
+                                new { id = item.ProductId })
+            </td>
+                        }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="7" />
+            <partial name="Tables/_EmptyTableState"
+                     model="@(showActions ? 6 : 5)" />
         }
-
     </tbody>
 </table>

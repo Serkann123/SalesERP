@@ -2,7 +2,6 @@ using AutoMapper;
 using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using SalesERP.Business.Abstract;
 using SalesERP.DTO.CustomerDto;
 using SalesERP.Entity.Concrete;
@@ -12,15 +11,25 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CustomerController : BaseCrudController<Customer, ResultCustomerDto,
-    CreateCustomerDto, UpdateCustomerDto, GetCustomerDto>
+    public class CustomerController
+        : BaseCrudController<
+            Customer,
+            ResultCustomerDto,
+            CreateCustomerDto,
+            UpdateCustomerDto,
+            GetCustomerDto>
     {
         private readonly ICustomerService _customerService;
+        private readonly ICustomerDal _customerDal;
 
-        public CustomerController(ICustomerService customerService, IMapper mapper)
+        public CustomerController(
+            ICustomerService customerService,
+            ICustomerDal customerDal,
+            IMapper mapper)
             : base(customerService, mapper)
         {
             _customerService = customerService;
+            _customerDal = customerDal;
         }
 
         protected override IQueryable<Customer> GetQuery()
@@ -28,13 +37,12 @@ namespace SalesERP.Api.Controllers
             return _customerService.TGetQueryable();
         }
 
-
         [Authorize(Policy = AppPermissions.Customer.Read)]
-        public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
+        public override Task<IActionResult> GetAll(
+            [FromQuery] GridifyQuery query)
         {
             return base.GetAll(query);
         }
-
 
         [Authorize(Policy = AppPermissions.Customer.Read)]
         public override Task<IActionResult> GetById(int id)
@@ -42,20 +50,50 @@ namespace SalesERP.Api.Controllers
             return base.GetById(id);
         }
 
-
         [Authorize(Policy = AppPermissions.Customer.Create)]
-        public override Task<IActionResult> Create(CreateCustomerDto createDto)
+        public override async Task<IActionResult> Create(
+            CreateCustomerDto createDto)
         {
-            return base.Create(createDto);
-        }
+            var phoneExists =
+                await _customerDal.ExistsByPhoneAsync(
+                    createDto.Phone
+                );
 
+            if (phoneExists)
+            {
+                ModelState.AddModelError(
+                    nameof(CreateCustomerDto.Phone),
+                    "Bu telefon numarasý baþka bir müþteride kullanýlýyor."
+                );
+
+                return ValidationProblem(ModelState);
+            }
+
+            return await base.Create(createDto);
+        }
 
         [Authorize(Policy = AppPermissions.Customer.Update)]
-        public override Task<IActionResult> Update(UpdateCustomerDto updateDto)
+        public override async Task<IActionResult> Update(
+            UpdateCustomerDto updateDto)
         {
-            return base.Update(updateDto);
-        }
+            var phoneExists =
+                await _customerDal.ExistsByPhoneAsync(
+                    updateDto.Phone,
+                    updateDto.CustomerId
+                );
 
+            if (phoneExists)
+            {
+                ModelState.AddModelError(
+                    nameof(UpdateCustomerDto.Phone),
+                    "Bu telefon numarasý baþka bir müþteride kullanýlýyor."
+                );
+
+                return ValidationProblem(ModelState);
+            }
+
+            return await base.Update(updateDto);
+        }
 
         [Authorize(Policy = AppPermissions.Customer.Delete)]
         public override Task<IActionResult> Delete(int id)

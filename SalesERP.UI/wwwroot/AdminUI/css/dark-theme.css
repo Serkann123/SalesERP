@@ -782,3 +782,23 @@ html.dark-theme .order-detail-modal .modal-footer {
             border-color: var(--admin-sea);
             color: #fff;
         }
+
+html.dark-theme .entity-page button.entity-danger {
+    border-color: rgba(239, 68, 68, .35) !important;
+    background: #1e293b !important;
+}
+
+    html.dark-theme .entity-page button.entity-danger .bi-trash,
+    html.dark-theme .entity-page button.entity-danger .bi-trash::before {
+        color: #ef4444 !important;
+    }
+
+    html.dark-theme .entity-page button.entity-danger:hover {
+        border-color: #dc3545 !important;
+        background: #dc3545 !important;
+    }
+
+        html.dark-theme .entity-page button.entity-danger:hover .bi-trash,
+        html.dark-theme .entity-page button.entity-danger:hover .bi-trash::before {
+            color: #fff !important;
+        }

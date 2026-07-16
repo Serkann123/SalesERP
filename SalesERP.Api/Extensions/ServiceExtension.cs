@@ -13,6 +13,7 @@ using SalesERP.Business.Validators.CategoryValidators;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
+using SalesERP.Shared.Serialization;
 using System.Text;
 
 namespace SalesERP.Api.Extensions
@@ -133,15 +134,14 @@ namespace SalesERP.Api.Extensions
             services.AddControllers()
                 .AddJsonOptions(options =>
                 {
-                    options.JsonSerializerOptions
-                        .Converters.Add(
-                            new UniversalDateTimeConverter()
-                        );
+                    options.JsonSerializerOptions.Converters.Add(
+                        new UniversalDateTimeConverter());
 
-                    options.JsonSerializerOptions
-                        .Converters.Add(
-                            new UniversalNullableDateTimeConverter()
-                        );
+                    options.JsonSerializerOptions.Converters.Add(
+                        new UniversalNullableDateTimeConverter());
+
+                    options.JsonSerializerOptions.Converters.Add(
+                        new TrimStringJsonConverter());
                 });
 
             // 11. Refresh token temizlik servisi

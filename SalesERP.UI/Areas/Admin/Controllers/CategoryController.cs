@@ -23,9 +23,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             _categoryService = categoryService;
         }
 
-
         [Authorize(Policy = AppPermissions.Category.Read)]
-
         public async Task<IActionResult> Index(GridifyRequest request)
         {
             var columnBuilder = new FilterColumnBuilder<Category>()
@@ -33,17 +31,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 .Add(x => x.Description, "Açıklama");
 
             request = columnBuilder.BuildGridifyRequest(request, "Name");
-
             var pagedList = await _categoryService.GetAllAsync(request);
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Kategori Listesi", "Kategori Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader(
+                "Kategori Listesi",
+                "Kategori Ekle",
+                pagedList.TotalItemCount,
+                columnBuilder.Columns);
 
-            return ViewOrPartial("_CategoryTable", pagedList);
+            return await ViewOrPartialAsync("_CategoryTable", pagedList);
         }
 
-        [Authorize( Policy = AppPermissions.Category.Create)]
+        [Authorize(Policy = AppPermissions.Category.Create)]
         [HttpGet]
         public IActionResult CreateCategory()
         {
@@ -51,18 +52,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             return View();
         }
 
-
         [Authorize(Policy = AppPermissions.Category.Create)]
         [HttpPost]
-        public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
+        public async Task<IActionResult> CreateCategory(CreateCategoryDto dto)
         {
             if (!ModelState.IsValid)
             {
                 SetCreateFormConfig(_createFormConfig);
-                return View(createCategoryDto);
+                return View(dto);
             }
 
-            var (result, response) = await _categoryService.CreateAsync(createCategoryDto);
+            var (result, response) = await _categoryService.CreateAsync(dto);
 
             if (result)
             {
@@ -70,32 +70,59 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            await ApplyApiErrorsAsync(response, "Kategori eklenirken bir hata oluştu!");
+            if (response is not null)
+            {
+                await ApplyApiErrorsAsync(
+                    response,
+                    "Kategori eklenirken bir hata oluştu!");
+            }
+            else
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "API tarafından yanıt alınamadı.");
+
+                this.AddToast(
+                    "Kategori eklenirken bir hata oluştu!",
+                    ToastType.Error);
+            }
+
             SetCreateFormConfig(_createFormConfig);
-            return View(createCategoryDto);
+            return View(dto);
         }
 
         [Authorize(Policy = AppPermissions.Category.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteCategory([FromHashids] int id)
+        public async Task<IActionResult> DeleteCategory([FromHashids] int id, string? returnUrl)
         {
             var result = await _categoryService.DeleteAsync(id);
 
-            this.AddToast(result ? "Kategori silme işlemi başarılı" : "Kategori silinemedi!",
-               result ? ToastType.Success : ToastType.Error);
+            this.AddToast(
+                result
+                    ? "Kategori silme işlemi başarılı."
+                    : _categoryService.DeleteErrorMessage
+                      ?? "Kategori silinemedi.",
+                result ? ToastType.Success : ToastType.Error);
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
 
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Category.Update)]
-
         [HttpGet]
-        public async Task<IActionResult> UpdateCategory([FromHashids] int id)
+        public async Task<IActionResult> UpdateCategory([FromHashids] int id, string? returnUrl)
         {
             var value = await _categoryService.GetByIdAsync(id);
 
-            if (value == null)
+            if (value is null)
                 return RedirectToAction(nameof(Index));
+
+            ViewData["ReturnUrl"] =
+               !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                   ? returnUrl
+                   : null;
 
             SetUpdateFormConfig(UpdateFormConfig(value.CategoryId));
             return View(value);
@@ -103,25 +130,53 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Category.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
+        public async Task<IActionResult> UpdateCategory(UpdateCategoryDto dto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] =
+               !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                   ? returnUrl
+                   : null;
+
             if (!ModelState.IsValid)
             {
-                SetUpdateFormConfig(UpdateFormConfig(updateCategoryDto.CategoryId));
-                return View(updateCategoryDto);
+                SetUpdateFormConfig(UpdateFormConfig(dto.CategoryId));
+                return View(dto);
             }
 
-            var (result, response) = await _categoryService.UpdateAsync(updateCategoryDto);
+            var (result, response) = await _categoryService.UpdateAsync(dto);
 
             if (result)
             {
-                this.AddToast("Kategori bilgileri güncellendi.", ToastType.Success);
+                this.AddToast(
+                    "Kategori bilgileri güncellendi.",
+                    ToastType.Success);
+
+                if (!string.IsNullOrWhiteSpace(returnUrl) &&
+                    Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 
-            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
-            SetUpdateFormConfig(UpdateFormConfig(updateCategoryDto.CategoryId));
-            return View(updateCategoryDto);
+            if (response is not null)
+            {
+                await ApplyApiErrorsAsync(
+                    response,
+                    "Güncelleme sırasında bir hata meydana geldi.");
+            }
+            else
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "API tarafından yanıt alınamadı.");
+
+                this.AddToast(
+                    "Güncelleme sırasında bir hata meydana geldi.",
+                    ToastType.Error);
+            }
+
+            SetUpdateFormConfig(UpdateFormConfig(dto.CategoryId));
+            return View(dto);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

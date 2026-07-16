@@ -41,8 +41,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Sipariş Listesi", "Sipariş Ekle", pagedList.Count, columnBuilder.Columns);
-            return ViewOrPartial("_OrderTable", pagedList);
+            SetTableHeader("Sipariş Listesi", "Sipariş Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
+            return await ViewOrPartialAsync("_OrderTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.Order.Create)]
@@ -81,20 +81,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Order.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteOrder([FromHashids] int id)
+        public async Task<IActionResult> DeleteOrder([FromHashids] int id, string? returnUrl)
         {
             var result = await _orderService.DeleteAsync(id);
 
             this.AddToast(result ? "Sipariş silme işlemi başarılı" : "Sipariş silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.Order.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateOrder([FromHashids] int id)
+        public async Task<IActionResult> UpdateOrder([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _orderService.GetByIdAsync(id);
 
             if (value == null)
@@ -107,8 +111,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.Order.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateOrder(UpdateOrderDto updateOrderDto)
+        public async Task<IActionResult> UpdateOrder(UpdateOrderDto updateOrderDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadSelectListsAsync();
@@ -121,6 +126,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Sipariş güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

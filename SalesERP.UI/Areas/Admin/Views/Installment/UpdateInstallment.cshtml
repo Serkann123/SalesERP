@@ -42,4 +42,4 @@
     </label>
 </div>
 
-@await Component.InvokeAsync("StatusSwitch", Model.Status)
+@await Component.InvokeAsync("StatusSwitch", new { status = Model.Status })

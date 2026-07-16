@@ -39,9 +39,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.Count, columnBuilder.Columns);
+            SetTableHeader("Stok Hareketleri", "Stok Hareketi Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
-            return ViewOrPartial("_StockMovementTable", pagedList);
+            return await ViewOrPartialAsync("_StockMovementTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.StockMovement.Create)]
@@ -80,20 +80,24 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.StockMovement.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteStockMovement([FromHashids] int id)
+        public async Task<IActionResult> DeleteStockMovement([FromHashids] int id, string? returnUrl)
         {
             var result = await _stockMovementService.DeleteAsync(id);
 
             this.AddToast(result ? "Stok hareketi silme iþlemi baþarýlý" : "Stok hareketi silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.StockMovement.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateStockMovement([FromHashids] int id)
+        public async Task<IActionResult> UpdateStockMovement([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var value = await _stockMovementService.GetByIdAsync(id);
 
             if (value == null)
@@ -106,8 +110,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.StockMovement.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateStockMovement(UpdateStockMovementDto updateStockMovementDto)
+        public async Task<IActionResult> UpdateStockMovement(UpdateStockMovementDto updateStockMovementDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid)
             {
                 await LoadProductsAsync();
@@ -120,6 +125,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result)
             {
                 this.AddToast("Stok hareketi güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 

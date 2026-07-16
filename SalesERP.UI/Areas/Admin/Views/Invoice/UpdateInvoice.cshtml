@@ -51,4 +51,4 @@
     <span asp-validation-for="InvoiceStatus" class="text-danger"></span>
 </div>
 
-@await Component.InvokeAsync("StatusSwitch", Model.Status)
+@await Component.InvokeAsync("StatusSwitch", new { status = Model.Status })

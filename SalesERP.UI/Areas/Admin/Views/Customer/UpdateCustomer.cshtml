@@ -53,7 +53,7 @@
     <span asp-validation-for="Address" class="text-danger"></span>
 </div>
 
-@await Component.InvokeAsync("StatusSwitch", Model.Status)
+@await Component.InvokeAsync("StatusSwitch", new { status = Model.Status })
 
 @section Scripts {
     <script src="~/AdminUI/js/city-district.js"></script>

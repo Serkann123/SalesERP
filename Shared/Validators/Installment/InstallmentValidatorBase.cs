@@ -12,25 +12,28 @@ namespace SalesERP.Shared.Validators.Installment
             Expression<Func<T, DateTime?>> dueDateSelector)
         {
             RuleFor(invoiceIdSelector)
-                .NotEmpty().WithMessage("Fatura seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir fatura seçilmelidir.");
+                .NotNull().WithMessage("Fatura seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir fatura seçilmelidir.");
 
             RuleFor(installmentNumberSelector)
-                .NotEmpty().WithMessage("Taksit numarası boş bırakılamaz.")
-                .InclusiveBetween(1, 120).WithMessage("Taksit numarası 1 ile 120 arasında olmalıdır.");
+                .NotNull().WithMessage("Taksit numarası boş bırakılamaz.")
+                .InclusiveBetween(1, 120)
+                .WithMessage("Taksit numarası 1 ile 120 arasında olmalıdır.");
 
             RuleFor(amountSelector)
-                .NotEmpty().WithMessage("Taksit tutarı boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Taksit tutarı negatif olamaz (0 veya daha büyük olmalıdır).");
+                .NotNull().WithMessage("Taksit tutarı boş bırakılamaz.")
+                .GreaterThan(0)
+                .WithMessage("Taksit tutarı 0'dan büyük olmalıdır.");
 
             RuleFor(dueDateSelector)
-                .NotEmpty().WithMessage("Vade tarihi boş geçilemez.");
+                .NotNull().WithMessage("Vade tarihi boş geçilemez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThan(0).WithMessage("Geçersiz taksit ID'si.");
+                .GreaterThan(0)
+                .WithMessage("Geçersiz taksit ID'si.");
         }
     }
 }

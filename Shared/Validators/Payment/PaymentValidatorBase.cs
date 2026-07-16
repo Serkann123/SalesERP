@@ -13,22 +13,24 @@ namespace SalesERP.Shared.Validators.Payment
             Expression<Func<T, string?>> descriptionSelector)
         {
             RuleFor(invoiceIdSelector)
-                .NotEmpty().WithMessage("Fatura seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir fatura seçilmelidir.");
+                .NotNull().WithMessage("Fatura seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir fatura seçilmelidir.");
 
             RuleFor(paymentDateSelector)
-                .NotEmpty().WithMessage("Ödeme tarihi boş geçilemez.");
+                .NotNull().WithMessage("Ödeme tarihi boş geçilemez.");
 
             RuleFor(amountSelector)
-                .NotEmpty().WithMessage("Ödeme tutarı boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Ödeme tutarı 0'dan büyük olmalıdır.");
+                .NotNull().WithMessage("Ödeme tutarı boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Ödeme tutarı 0'dan büyük olmalıdır.");
 
             RuleFor(paymentTypeSelector)
-                .NotEmpty().WithMessage("Ödeme türü seçilmelidir.");
+                .NotEmpty().WithMessage("Ödeme türü seçilmelidir.")
+                .NoHtml("Ödeme türü HTML etiketi içeremez.");
 
             RuleFor(descriptionSelector)
                 .NotEmpty().WithMessage("Açıklama boş bırakılamaz.")
-                .MaximumLength(500).WithMessage("Açıklama en fazla 500 karakter olabilir.");
+                .MaximumLength(500).WithMessage("Açıklama en fazla 500 karakter olabilir.")
+                .NoHtml("Açıklama HTML etiketi içeremez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)

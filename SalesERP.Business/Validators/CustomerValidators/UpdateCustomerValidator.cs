@@ -19,20 +19,6 @@ namespace SalesERP.Business.Validators.CustomerValidators
                 x => x.District,
                 x => x.CustomerType);
 
-            RuleFor(x => x.Phone).MustAsync(async (dto,phone,cancellationToken) =>
-               {
-                   if (string.IsNullOrWhiteSpace(phone))
-                       return true;
-
-                   var exists =
-                       await customerDal.ExistsByPhoneAsync(
-                           phone,
-                           dto.CustomerId);
-
-                   return !exists;
-               })
-               .WithMessage("Bu telefon numarası başka bir müşteride kullanılıyor.");
-
             RuleFor(x => x.Status)
                 .NotNull().WithMessage("Durum bilgisi belirtilmelidir.");
         }

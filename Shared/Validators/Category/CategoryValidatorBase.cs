@@ -13,10 +13,12 @@ namespace SalesERP.Shared.Validators.Category
             RuleFor(nameSelector)
                 .NotEmpty().WithMessage("Kategori adı boş geçilemez.")
                 .MinimumLength(2).WithMessage("Kategori adı en az 2 karakter olmalıdır.")
-                .MaximumLength(50).WithMessage("Kategori adı en fazla 50 karakter olabilir.");
+                .MaximumLength(50).WithMessage("Kategori adı en fazla 50 karakter olabilir.")
+                .NoHtml("Kategori adı HTML etiketi içeremez.");
 
             RuleFor(descriptionSelector)
-                .MaximumLength(200).WithMessage("Açıklama 200 karakterden fazla olamaz.");
+                .MaximumLength(200).WithMessage("Açıklama 200 karakterden fazla olamaz.")
+                .NoHtml("Açıklama HTML etiketi içeremez.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)

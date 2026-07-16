@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using SalesERP.Shared.Validators;
 using System.Linq.Expressions;
 
 namespace SalesERP.Shared.Validators.Invoice
@@ -14,33 +15,35 @@ namespace SalesERP.Shared.Validators.Invoice
             Expression<Func<T, decimal?>> netAmountSelector)
         {
             RuleFor(orderIdSelector)
-                .NotEmpty().WithMessage("Sipariş seçimi boş geçilemez.")
-                .GreaterThanOrEqualTo(0).WithMessage("Geçerli bir sipariş seçilmelidir.");
+                .NotNull().WithMessage("Sipariş seçimi boş geçilemez.")
+                .GreaterThan(0).WithMessage("Geçerli bir sipariş seçilmelidir.");
 
             RuleFor(invoiceNumberSelector)
                 .NotEmpty().WithMessage("Fatura numarası boş geçilemez.")
-                .MaximumLength(50).WithMessage("Fatura numarası en fazla 50 karakter olabilir.");
+                .MaximumLength(50).WithMessage("Fatura numarası en fazla 50 karakter olabilir.")
+                .NoHtml("Fatura numarası HTML etiketi içeremez.");
 
             RuleFor(dateSelector)
-                .NotEmpty().WithMessage("Fatura tarihi boş geçilemez.");
+                .NotNull().WithMessage("Fatura tarihi boş geçilemez.");
 
             RuleFor(totalAmountSelector)
-                .NotEmpty().WithMessage("Toplam tutar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Toplam tutar negatif olamaz (0 veya daha büyük olmalıdır).");
+                .NotNull().WithMessage("Toplam tutar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Toplam tutar 0'dan büyük olmalıdır.");
 
             RuleFor(taxAmountSelector)
-                .NotEmpty().WithMessage("Vergi tutarı boş bırakılamaz.")
+                .NotNull().WithMessage("Vergi tutarı boş bırakılamaz.")
                 .GreaterThanOrEqualTo(0).WithMessage("Vergi tutarı negatif olamaz.");
 
             RuleFor(netAmountSelector)
-                .NotEmpty().WithMessage("Net tutar boş bırakılamaz.")
-                .GreaterThanOrEqualTo(0).WithMessage("Net tutar negatif olamaz (0 veya daha büyük olmalıdır).");
+                .NotNull().WithMessage("Net tutar boş bırakılamaz.")
+                .GreaterThan(0).WithMessage("Net tutar 0'dan büyük olmalıdır.");
         }
 
         protected void AddIdRule(Expression<Func<T, int>> idSelector)
         {
             RuleFor(idSelector)
-                .GreaterThan(0).WithMessage("Geçersiz fatura ID'si.");
+                .GreaterThan(0)
+                .WithMessage("Geçersiz fatura ID'si.");
         }
     }
 }

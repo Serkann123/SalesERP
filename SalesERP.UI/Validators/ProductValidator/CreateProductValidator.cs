@@ -13,7 +13,6 @@ namespace SalesERP.UI.Validators.ProductValidator
                 x => x.Price,
                 x => x.ImageUrl,
                 x => x.CategoryId,
-                x => x.StockQuantity,
                 x => x.Description
             );
 

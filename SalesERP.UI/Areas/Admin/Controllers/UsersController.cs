@@ -47,8 +47,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.Count, columnBuilder.Columns);
-            return ViewOrPartial("_UserTable", pagedList);
+            SetTableHeader("Kullanıcı Listesi", "Kullanıcı Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
+            return await ViewOrPartialAsync("_UserTable", pagedList);
         }
 
         [Authorize(Policy = AppPermissions.User.Create)]
@@ -86,7 +86,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.User.Delete)]
         [HttpPost]
-        public async Task<IActionResult> DeleteUsers([FromHashids] int id)
+        public async Task<IActionResult> DeleteUsers([FromHashids] int id, string? returnUrl)
         {
             var user = await _userService.GetByIdAsync(id);
             var result = await _userService.DeleteAsync(id);
@@ -98,13 +98,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 result.Succeeded ? "Kullanıcı silme işlemi başarılı" : "Kullanıcı silinemedi!",
                 result.Succeeded ? ToastType.Success : ToastType.Error);
 
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction(nameof(Index));
         }
 
         [Authorize(Policy = AppPermissions.User.Update)]
         [HttpGet]
-        public async Task<IActionResult> UpdateUsers([FromHashids] int id)
+        public async Task<IActionResult> UpdateUsers([FromHashids] int id, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var user = await _userService.GetByIdAsync(id);
 
             if (user == null)
@@ -117,8 +121,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         [Authorize(Policy = AppPermissions.User.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateUsers(UpdateUserDto updateUserDto)
+        public async Task<IActionResult> UpdateUsers(UpdateUserDto updateUserDto, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             if (!ModelState.IsValid || !await TryUpdateUserImageAsync(updateUserDto))
             {
                 await LoadRolesAsync();
@@ -131,6 +136,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             if (result.Succeeded)
             {
                 this.AddToast("Kullanıcı başarıyla güncellendi.", ToastType.Success);
+                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    return LocalRedirect(returnUrl);
+
                 return RedirectToAction(nameof(Index));
             }
 
