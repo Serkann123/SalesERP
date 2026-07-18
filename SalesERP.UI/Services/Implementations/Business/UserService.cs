@@ -1,133 +1,207 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using SalesERP.Entity.Concrete;
+using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
+using System.Net;
 using X.PagedList;
 
-namespace SalesERP.UI.Services.Implementations.Business
+namespace SalesERP.UI.Services.Implementations.Business;
+
+public class UserService : BaseService, IUserService
 {
-    public class UserService : BaseService, IUserService
+    private const string Endpoint = "Users";
+
+    public UserService(IHttpClientFactory httpClientFactory)
+        : base(httpClientFactory)
     {
-        private readonly UserManager<AppUser> _userManager;
+    }
 
-        public UserService(UserManager<AppUser> userManager, IHttpClientFactory httpClientFactory)
-         : base(httpClientFactory)
+    public Task<IPagedList<ResultUserDto>> GetAllAsync(
+        GridifyRequest request)
+    {
+        return GetPagedListAsync<ResultUserDto>(
+            Endpoint,
+            request);
+    }
+
+    public async Task<List<ResultUserDto>> GetAllAsync()
+    {
+        var request = new GridifyRequest
         {
-            _userManager = userManager;
+            Page = 1,
+            PageSize = 100,
+            OrderBy = "UserName"
+        };
+
+        var result =
+            await GetPagedListAsync<ResultUserDto>(
+                Endpoint,
+                request);
+
+        return result.ToList();
+    }
+
+    public async Task<UpdateUserDto?> GetByIdAsync(int id)
+    {
+        if (id <= 0)
+            return null;
+
+        var response = await _httpClient.GetAsync(
+            $"{Endpoint}/{id}");
+
+        if (response.StatusCode ==
+            HttpStatusCode.NotFound)
+        {
+            return null;
         }
 
-        public async Task<IdentityResult> CreateAsync(CreateUserDto createUserDto)
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content
+            .ReadFromJsonAsync<UpdateUserDto>();
+    }
+
+    public async Task<IdentityResult> CreateAsync(
+        CreateUserDto dto)
+    {
+        var request = new
         {
-            // Implicit operatörü kullanarak CreateUserDto'yu AppUser'a otomatik çeviriyoruz.
-            AppUser appUser = createUserDto;
+            dto.Name,
+            dto.Surname,
+            dto.UserName,
+            dto.Password,
+            dto.PhoneNumber,
+            dto.ImageUrl,
+            dto.Email,
+            dto.RoleName
+        };
 
-            var result = await _userManager.CreateAsync(appUser, createUserDto.Password);
+        var response =
+            await _httpClient.PostAsJsonAsync(
+                Endpoint,
+                request);
 
-            if (result.Succeeded && !string.IsNullOrEmpty(createUserDto.RoleName))
+        return await ToIdentityResultAsync(response);
+    }
+
+    public async Task<IdentityResult> UpdateAsync(
+        UpdateUserDto dto)
+    {
+        var request = new
+        {
+            dto.Id,
+            dto.Name,
+            dto.Surname,
+            dto.UserName,
+            dto.Password,
+            dto.PhoneNumber,
+            dto.ImageUrl,
+            dto.Email,
+            dto.RoleName,
+            dto.Status
+        };
+
+        var response =
+            await _httpClient.PutAsJsonAsync(
+                $"{Endpoint}/{dto.Id}",
+                request);
+
+        return await ToIdentityResultAsync(response);
+    }
+
+    public async Task<IdentityResult> DeleteAsync(int id)
+    {
+        var response =
+            await _httpClient.DeleteAsync(
+                $"{Endpoint}/{id}");
+
+        return await ToIdentityResultAsync(response);
+    }
+
+    private static async Task<IdentityResult>
+        ToIdentityResultAsync(
+            HttpResponseMessage response)
+    {
+        if (response.IsSuccessStatusCode)
+            return IdentityResult.Success;
+
+        if (response.StatusCode ==
+            HttpStatusCode.BadRequest)
+        {
+            try
             {
-                await _userManager.AddToRoleAsync(appUser, createUserDto.RoleName);
-            }
+                var problem = await response.Content
+                    .ReadFromJsonAsync<
+                        ValidationProblemDetails>();
 
-            return result;
-        }
-
-        public async Task<IdentityResult> DeleteAsync(int id)
-        {
-            var user = await _userManager.FindByIdAsync(id.ToString());
-
-            if (user == null)
-                return IdentityResult.Failed(new IdentityError { Description = "Kullanýcý Bulunamadý" });
-
-            return await _userManager.DeleteAsync(user);
-        }
-
-        public async Task<List<ResultUserDto>> GetAllAsync()
-        {
-            var users = await _userManager.Users.OrderBy(x => x.Id).ToListAsync();
-            var resultUserDtos = new List<ResultUserDto>();
-
-            foreach (var user in users)
-            {
-                var roles = await _userManager.GetRolesAsync(user);
-
-                resultUserDtos.Add(new ResultUserDto
+                if (problem?.Errors is not null)
                 {
-                    Id = user.Id,
-                    Name = user.Name,
-                    Surname = user.Surname,
-                    UserName = user.UserName,
-                    PhoneNumber = user.PhoneNumber,
-                    ImageUrl = user.ImageUrl,
-                    Email = user.Email,
-                    Roles = roles.ToList()
-                });
+                    var errors = problem.Errors
+                        .SelectMany(error =>
+                            error.Value.Select(message =>
+                                new IdentityError
+                                {
+                                    Code = error.Key,
+                                    Description = message
+                                }))
+                        .ToArray();
+
+                    if (errors.Length > 0)
+                        return IdentityResult.Failed(
+                            errors);
+                }
             }
-
-            return resultUserDtos;
-        }
-
-        public Task<IPagedList<ResultUserDto>> GetAllAsync(GridifyRequest request)
-        {
-            return GetPagedListAsync<ResultUserDto>("Users", request);
-        }
-
-        public async Task<UpdateUserDto?> GetByIdAsync(int id)
-        {
-            var user = await _userManager.FindByIdAsync(id.ToString());
-
-            if (user == null) return null;
-
-            // AppUser nesnesi doðrudan UpdateUserDto türüne atanabilir hale geldi.
-            UpdateUserDto dto = user;
-
-            var roles = await _userManager.GetRolesAsync(user);
-            dto.RoleName = roles.FirstOrDefault();
-
-            return dto;
-        }
-
-        public async Task<IdentityResult> UpdateAsync(UpdateUserDto updateUserDto)
-        {
-            var user = await _userManager.FindByIdAsync(updateUserDto.Id.ToString());
-
-            if (user == null)
-                return IdentityResult.Failed(new IdentityError { Description = "Kullanýcý bulunamadý." });
-
-            user.Name = updateUserDto.Name;
-            user.Surname = updateUserDto.Surname;
-            user.UserName = updateUserDto.UserName;
-            user.PhoneNumber = updateUserDto.PhoneNumber;
-            user.ImageUrl = updateUserDto.ImageUrl;
-            user.Email = updateUserDto.Email;
-
-            var result = await _userManager.UpdateAsync(user);
-
-            // Password
-            if (result.Succeeded && !string.IsNullOrEmpty(updateUserDto.Password))
+            catch
             {
-                // Eski þifreyi sil
-                await _userManager.RemovePasswordAsync(user);
-
-                var passwordResult = await _userManager.AddPasswordAsync(user, updateUserDto.Password);
-                return passwordResult;
+                // Yanýt ValidationProblemDetails deðilse
+                // aþaðýdaki genel hata kullanýlýr.
             }
-
-            // Role
-            if (result.Succeeded && !string.IsNullOrEmpty(updateUserDto.RoleName))
-            {
-                var currentRoles = await _userManager.GetRolesAsync(user);
-
-                // Eski rolü sil
-                await _userManager.RemoveFromRolesAsync(user, currentRoles);
-
-                // Yeni rolü ekle
-                await _userManager.AddToRoleAsync(user, updateUserDto.RoleName);
-            }
-
-            return result;
         }
+
+        var content = await response.Content
+            .ReadAsStringAsync();
+
+        var message = response.StatusCode switch
+        {
+            HttpStatusCode.NotFound =>
+                "Kullanýcý bulunamadý.",
+
+            HttpStatusCode.Conflict =>
+                CleanMessage(
+                    content,
+                    "Bu iþlem gerçekleþtirilemedi."),
+
+            HttpStatusCode.Forbidden =>
+                "Bu iþlem için yetkiniz bulunmuyor.",
+
+            HttpStatusCode.Unauthorized =>
+                "Oturumunuz sona ermiþ olabilir.",
+
+            _ =>
+                CleanMessage(
+                    content,
+                    "Kullanýcý iþlemi sýrasýnda bir hata oluþtu.")
+        };
+
+        return IdentityResult.Failed(
+            new IdentityError
+            {
+                Code = response.StatusCode.ToString(),
+                Description = message
+            });
+    }
+
+    private static string CleanMessage(
+        string? content,
+        string defaultMessage)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+            return defaultMessage;
+
+        return content
+            .Trim()
+            .Trim('"');
     }
 }

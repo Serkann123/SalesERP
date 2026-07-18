@@ -1,6 +1,8 @@
 ﻿using SalesERP.UI.Dtos.Authentication;
 using SalesERP.UI.Dtos.IdentityDto;
 using SalesERP.UI.Services.Interfaces.Business;
+using System.Net; // EKLENDİ (HttpStatusCode için)
+using System.Net.Http.Json;
 
 namespace SalesERP.UI.Services.Implementations.Authentication;
 
@@ -22,6 +24,11 @@ public sealed class AuthApiService : IAuthApiService
             cancellationToken
         );
 
+        if (response.StatusCode == HttpStatusCode.TooManyRequests)
+        {
+            throw new HttpRequestException("RateLimitExceeded");
+        }
+
         if (!response.IsSuccessStatusCode)
             return null;
 
@@ -30,6 +37,7 @@ public sealed class AuthApiService : IAuthApiService
             );
     }
 
+    // RefreshAsync ve RevokeAsync metotlarına dokunmuyoruz, onlar aynen kalıyor...
     public async Task<TokenResponse?> RefreshAsync(
         string refreshToken,
         CancellationToken cancellationToken = default)

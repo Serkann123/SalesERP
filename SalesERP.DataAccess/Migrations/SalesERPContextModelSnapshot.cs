@@ -125,6 +125,10 @@ namespace SalesERP.DataAccess.Migrations
                     b.HasIndex("RoleId")
                         .HasDatabaseName("ix_asp_net_user_roles_role_id");
 
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_asp_net_user_roles_user_id");
+
                     b.ToTable("AspNetUserRoles", (string)null);
 
                     b.HasData(
@@ -213,12 +217,21 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnType("character varying(256)")
                         .HasColumnName("normalized_name");
 
+                    b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("status");
+
                     b.HasKey("Id")
                         .HasName("pk_asp_net_roles");
 
                     b.HasIndex("NormalizedName")
                         .IsUnique()
                         .HasDatabaseName("RoleNameIndex");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_asp_net_roles_status");
 
                     b.ToTable("AspNetRoles", (string)null);
 
@@ -228,42 +241,48 @@ namespace SalesERP.DataAccess.Migrations
                             Id = 1,
                             Description = "ERP sistemindeki tüm modüller üzerinde tam kontrol sağlar.",
                             Name = "Admin",
-                            NormalizedName = "ADMIN"
+                            NormalizedName = "ADMIN",
+                            Status = true
                         },
                         new
                         {
                             Id = 5,
                             Description = "Sistemi yönetir ve tüm verileri görür.",
                             Name = "Manager",
-                            NormalizedName = "MANAGER"
+                            NormalizedName = "MANAGER",
+                            Status = true
                         },
                         new
                         {
                             Id = 6,
                             Description = "Müşterilerden sipariş oluşturur.",
                             Name = "SalesRepresentative",
-                            NormalizedName = "SALESREPRESENTATIVE"
+                            NormalizedName = "SALESREPRESENTATIVE",
+                            Status = true
                         },
                         new
                         {
                             Id = 7,
                             Description = "Stok ve ürün hareketlerini yönetir.",
                             Name = "WarehouseOfficer",
-                            NormalizedName = "WAREHOUSEOFFICER"
+                            NormalizedName = "WAREHOUSEOFFICER",
+                            Status = true
                         },
                         new
                         {
                             Id = 8,
                             Description = "Tedarikçilerden ürün alımı yapar.",
                             Name = "PurchasingOfficer",
-                            NormalizedName = "PURCHASINGOFFICER"
+                            NormalizedName = "PURCHASINGOFFICER",
+                            Status = true
                         },
                         new
                         {
                             Id = 9,
                             Description = "Fatura, ödeme ve kasa işlemlerini yönetir.",
                             Name = "AccountingOfficer",
-                            NormalizedName = "ACCOUNTINGOFFICER"
+                            NormalizedName = "ACCOUNTINGOFFICER",
+                            Status = true
                         });
                 });
 
@@ -295,7 +314,8 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("email_confirmed");
 
                     b.Property<string>("ImageUrl")
-                        .HasColumnType("text")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
                         .HasColumnName("image_url");
 
                     b.Property<bool>("LockoutEnabled")
@@ -338,6 +358,12 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnType("text")
                         .HasColumnName("security_stamp");
 
+                    b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("status");
+
                     b.Property<string>("Surname")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -363,6 +389,9 @@ namespace SalesERP.DataAccess.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
 
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_asp_net_users_status");
+
                     b.ToTable("AspNetUsers", (string)null);
 
                     b.HasData(
@@ -370,16 +399,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 1,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "53241c68-fb6b-41fb-91f8-3571cb130f2b",
+                            ConcurrencyStamp = "bf81c3a9-3883-46cb-9b32-8f1224774c4f",
                             Email = "admin@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "System",
                             NormalizedEmail = "ADMIN@SALESERP.COM",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEK8bZTLzzo0ghENWwqXuFz6DG/1sSDJzxGOhaBCiXDbQfTFgHlElU5PCCE+kA/vW3A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELS6uiV+OPoPgJNQNGg1yL+bpwt21JAWwAdcrJarSEIOUFugNzWy8NI80bXZ5qdhDA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "8d37bde9-2398-4193-9339-03e82c8c62b2",
+                            SecurityStamp = "410585ba-efec-464c-8403-376525e97799",
+                            Status = true,
                             Surname = "Admin",
                             TwoFactorEnabled = false,
                             UserName = "admin"
@@ -388,16 +418,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 2,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "ab570af7-3a4c-4428-ac7d-ba32c651da26",
+                            ConcurrencyStamp = "427eefaa-420f-4f61-b37a-1705a4056426",
                             Email = "manager@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Manager",
                             NormalizedEmail = "MANAGER@SALESERP.COM",
                             NormalizedUserName = "MANAGER",
-                            PasswordHash = "AQAAAAIAAYagAAAAECK5OH59t/KIab1jIDep0coe5M+ila85NSBPwO3ZampPlnmv51EdlibwjphX/tT8xw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFyja5xwJevBhaI1/VntbnJP3Q4XQW1bqOrndw3RJch2BaJUf4s2Aq7Azqa4GLxtFQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "37642c73-b420-44ef-94c6-efbaac5e2033",
+                            SecurityStamp = "10459c88-95c4-4990-b442-8681948a129b",
+                            Status = true,
                             Surname = "User",
                             TwoFactorEnabled = false,
                             UserName = "manager"
@@ -406,16 +437,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 3,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "76684fc6-9b4f-4222-86e1-aec6a221b2e9",
+                            ConcurrencyStamp = "ab8c7da0-771b-4697-af4a-f5b8e10e03aa",
                             Email = "sales@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Sales",
                             NormalizedEmail = "SALES@SALESERP.COM",
                             NormalizedUserName = "SALES",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPvPT81XULL/WGyhvA+58WuEZUN+e3I/B5yjvrkkhf+8Mk0xrum21I/SERsXmVQQYA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDl8VYP3URG3+q7poT73G+ZPwJdAWQrMMAEBHA2ywt+uFJyIyHa7rp2PfUYKAiN1gA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "49af00d9-178e-4d5c-8062-bb304777951c",
+                            SecurityStamp = "a66da6e2-b9d5-4557-bc39-463a5b7d0da0",
+                            Status = true,
                             Surname = "Representative",
                             TwoFactorEnabled = false,
                             UserName = "sales"
@@ -424,16 +456,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 4,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "08973aed-4394-412d-ae67-e1cd04651b51",
+                            ConcurrencyStamp = "46e7decb-fc3f-486d-ba52-ef64725021d5",
                             Email = "warehouse@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Warehouse",
                             NormalizedEmail = "WAREHOUSE@SALESERP.COM",
                             NormalizedUserName = "WAREHOUSE",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIyFBkA7DEQ6S7alDNcapFQe+VFDzIbi6KyfEMsxT8Rh0TJfN9t4caHW4MmlFhI99A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIxVzSwtG+BdwZYFJi+LegRKKGX8psBOCBW/QHmpzsjOZbO6s3ZUkjStMwkGUZ3FpQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "07ad7e75-8641-406b-a2d6-b7e5c6c4a4f6",
+                            SecurityStamp = "b9de23cb-3138-4d4e-9c63-d582a47ff324",
+                            Status = true,
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "warehouse"
@@ -442,16 +475,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 5,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "88158ee8-0efb-4e25-89c3-f13bbeeef334",
+                            ConcurrencyStamp = "1dfb166b-f946-4958-9312-32af915a68fa",
                             Email = "purchasing@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Purchasing",
                             NormalizedEmail = "PURCHASING@SALESERP.COM",
                             NormalizedUserName = "PURCHASING",
-                            PasswordHash = "AQAAAAIAAYagAAAAED1GbqkEe68NL3S85umva+aS0TTE2nwDxIYRT6gL7cyHFhaA/Htca1Bj/laHn87jJQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELn7u4ZXCG3guQRwneTLmREDI1dJNe4QmaGaxWHlfXemYPajPA4/1kmDx4V2pPWSsQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "99bf2f14-ca45-4323-a77a-7b5afaa38e7f",
+                            SecurityStamp = "17b3076b-5e5c-4611-b06d-6599ff83ba4d",
+                            Status = true,
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "purchasing"
@@ -460,16 +494,17 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             Id = 6,
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e1a04ec9-49f9-4147-bff4-050f32c7f5d3",
+                            ConcurrencyStamp = "daa81ab7-4d13-4c0f-9a23-bc10dc3be2eb",
                             Email = "accounting@saleserp.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             Name = "Accounting",
                             NormalizedEmail = "ACCOUNTING@SALESERP.COM",
                             NormalizedUserName = "ACCOUNTING",
-                            PasswordHash = "AQAAAAIAAYagAAAAEJHZK1HAltd7YCIfC1Z0Xoj2Wz+y8nRy5fQBZ/Hkj35AN7teRAnqoORi5Ydi8JkHDA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBZTpnwuSnHn4v+s6hTiTNcreBN21L/BWMeEPkNKrhVRJRCi+lwuXzvepCdN8sUIKQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "58c6840c-3f1c-4a93-9508-afa1a9553637",
+                            SecurityStamp = "94ee0855-be9b-448a-98eb-ada31ca6cb72",
+                            Status = true,
                             Surname = "Officer",
                             TwoFactorEnabled = false,
                             UserName = "accounting"

@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateStockMovementDto>, IStockMovementService
     {
         public StockMovementService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "StockMovement")
+            : base(httpClientFactory, ApiEndpoints.StockMovement)
         {
         }
     }

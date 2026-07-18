@@ -64,8 +64,8 @@
                 "#City",
                 "#District",
                 "/Admin/Customer/GetCities",
-                "@Html.Raw(Model?.City)",
-                "@Html.Raw(Model?.District)"
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model?.City)),
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model?.District))
             );
         });
     </script>

@@ -12,62 +12,74 @@
     <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
 
     <div class="mb-3">
-        <label asp-for="UserName" class="form-label">Kullanıcı Adı</label>
-        <input type="text" asp-for="UserName" class="form-control" />
-        <span asp-validation-for="UserName" class="text-danger"></span>
+        <label asp-for="UserName"
+               class="form-label">
+            Kullanıcı Adı
+        </label>
+
+        <input asp-for="UserName" type="text" class="form-control" autocomplete="username"
+               spellcheck="false" />
+
+        <span asp-validation-for="UserName" x class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Password" class="form-label">Şifre</label>
-        <div class="password-group">
-            <input type="password" asp-for="Password" id="passwordInput" class="form-control" placeholder="••••••••" />
-            <button class="toggle-password-btn" type="button" id="togglePassword" tabindex="-1">
-                <i class="bi bi-eye" id="toggleIcon"></i>
-            </button>
-        </div>
+        <label asp-for="Password" class="form-label">
+            Şifre
+        </label>
+
+        <input asp-for="Password" type="password" class="form-control"
+               autocomplete="current-password"
+               placeholder="••••••••" />
+
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
 
     <div class="mb-4 form-check">
-        <input type="checkbox" asp-for="RememberMe" class="form-check-input">
-        <label asp-for="RememberMe" class="form-check-label small text-muted">Beni Hatırla</label>
+        <input asp-for="RememberMe" type="checkbox" class="form-check-input" />
+
+        <label asp-for="RememberMe" class="form-check-label small text-muted">
+            Beni Hatırla
+        </label>
     </div>
 
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"></div>
 
-    <button type="submit" class="btn btn-register" id="loginSubmitBtn">Giriş Yap</button>
+    <button type="submit" class="btn btn-register" id="loginSubmitBtn">
+        Giriş Yap
+    </button>
 </form>
 
 @section Scripts {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <partial name="_ValidationScriptsPartial" />
+
     <script>
-        document.getElementById('togglePassword').addEventListener('click', function () {
-            const passwordInput = document.getElementById('passwordInput');
-            const toggleIcon = document.getElementById('toggleIcon');
+        document.getElementById('loginForm')
+            ?.addEventListener('submit', function () {
+                if (window.jQuery) {
+                    const $form = jQuery(this);
 
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleIcon.className = 'bi bi-eye-slash';
-            } else {
-                passwordInput.type = 'password';
-                toggleIcon.className = 'bi bi-eye';
-            }
-        });
-
-        document.getElementById('loginForm').addEventListener('submit', function () {
-            if (window.jQuery) {
-                const $form = jQuery(this);
-                if ($form.data('validator') && !$form.valid()) {
-                    return;
+                    if ($form.data('validator') &&
+                        !$form.valid()) {
+                        return;
+                    }
                 }
-            }
 
-            const overlay = document.getElementById('authLoadingOverlay');
-            const submitBtn = document.getElementById('loginSubmitBtn');
+                const overlay =
+                    document.getElementById(
+                        'authLoadingOverlay');
 
-            overlay.classList.add('active');
-            submitBtn.disabled = true;
-        });
+                const submitButton =
+                    document.getElementById(
+                        'loginSubmitBtn');
+
+                overlay?.classList.add('active');
+
+                if (submitButton) {
+                    submitButton.disabled = true;
+                }
+            });
     </script>
 }

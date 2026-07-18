@@ -15,6 +15,8 @@ using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 using SalesERP.Shared.Serialization;
 using System.Text;
+using System.Text.Json;
+using System.Threading.RateLimiting;
 
 namespace SalesERP.Api.Extensions
 {
@@ -194,7 +196,109 @@ namespace SalesERP.Api.Extensions
 
             services.AddScoped<IAuthorizationHandler,
                 PermissionAuthorizationHandler>();
-         
+
+            services.AddRateLimiter(options =>
+            {
+                options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+                options.OnRejected = async (context, token) =>
+                {
+                    context.HttpContext.Response.ContentType = "application/json";
+                    await context.HttpContext.Response.WriteAsJsonAsync(new
+                    {
+                        message = "Çok fazla istekte bulundunuz. Lütfen daha sonra tekrar deneyin."
+                    }, cancellationToken: token);
+                };
+ 
+                options.AddPolicy(policyName: "LoginPolicy", httpContext =>
+                {
+                    var ipAddress = httpContext.Connection.RemoteIpAddress?.ToString() ?? "anonymous";
+                    var username = "unknown_user";
+
+                    // DÜZELTİLDİ: HasJsonContentType sonuna () eklendi
+                    if (httpContext.Request.Method == HttpMethods.Post && httpContext.Request.HasJsonContentType())
+                    {
+                        httpContext.Request.EnableBuffering();
+                        using (var reader = new StreamReader(httpContext.Request.Body, Encoding.UTF8, leaveOpen: true))
+                        {
+                            var body = reader.ReadToEndAsync().GetAwaiter().GetResult();
+                            httpContext.Request.Body.Position = 0;
+
+                            try
+                            {
+                                using (var jsonDoc = JsonDocument.Parse(body))
+                                {
+                                    if (jsonDoc.RootElement.TryGetProperty("userName", out var userProp) ||
+                                        jsonDoc.RootElement.TryGetProperty("username", out userProp))
+                                    {
+                                        username = userProp.GetString() ?? "unknown_user";
+                                    }
+                                }
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        partitionKey: $"{ipAddress}_{username}",
+                        factory: _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 5,
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0
+                        });
+                });
+
+                options.AddPolicy(policyName: "RefreshPolicy", httpContext =>
+                {
+                    var tokenKey = "anonymous_refresh";
+
+                    // DÜZELTİLDİ: HasJsonContentType sonuna () eklendi
+                    if (httpContext.Request.Method == HttpMethods.Post && httpContext.Request.HasJsonContentType())
+                    {
+                        httpContext.Request.EnableBuffering();
+                        using (var reader = new StreamReader(httpContext.Request.Body, Encoding.UTF8, leaveOpen: true))
+                        {
+                            var body = reader.ReadToEndAsync().GetAwaiter().GetResult();
+                            httpContext.Request.Body.Position = 0;
+
+                            try
+                            {
+                                using (var jsonDoc = JsonDocument.Parse(body))
+                                {
+                                    if (jsonDoc.RootElement.TryGetProperty("refreshToken", out var tokenProp) ||
+                                        jsonDoc.RootElement.TryGetProperty("refreshtoken", out tokenProp))
+                                    {
+                                        tokenKey = tokenProp.GetString() ?? "anonymous_refresh";
+                                    }
+                                }
+                            }
+                            catch { }
+                        }
+                    }
+
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        partitionKey: tokenKey,
+                        factory: _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = 3,
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0
+                        });
+                });
+            });
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("UiCorsPolicy", policy =>
+                {
+                    policy
+                        .WithOrigins("https://localhost:7153")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
+                });
+            });
+
             return services;
         }
     }

@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateInvoiceDto>, IInvoiceService
     {
         public InvoiceService(IHttpClientFactory httpClientFactory)
-           : base(httpClientFactory, "Invoice")
+           : base(httpClientFactory, ApiEndpoints.Invoice)
         {
         }
     }

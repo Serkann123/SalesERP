@@ -15,3 +15,5 @@
     <textarea asp-for="Description" class="entity-form-input" rows="4"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>
+
+@await Component.InvokeAsync("StatusSwitch", new { status = Model.Status })

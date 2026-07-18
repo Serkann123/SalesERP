@@ -1,74 +1,190 @@
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using SalesERP.Entity.Concrete;
+using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.Comon;
+using System.Net;
 using X.PagedList;
 
-namespace SalesERP.UI.Services.Implementations.Business
+namespace SalesERP.UI.Services.Implementations.Business;
+
+public class RolesService : BaseService, IRoleService
 {
-    public class RolesService : BaseService, IRoleService
+    private const string Endpoint = "Roles";
+
+    public RolesService(
+        IHttpClientFactory httpClientFactory)
+        : base(httpClientFactory)
     {
-        private readonly RoleManager<AppRole> _roleManager;
-        public RolesService(IHttpClientFactory httpClientFactory, RoleManager<AppRole> roleManager)
-            :base(httpClientFactory)
+    }
+
+    public Task<IPagedList<ResultRoleDto>> GetAllAsync(GridifyRequest request)
+    {
+        return GetPagedListAsync<ResultRoleDto>(
+            Endpoint,
+            request);
+    }
+
+    public async Task<List<ResultRoleDto>> GetAllAsync()
+    {
+        var request = new GridifyRequest
         {
-            _roleManager = roleManager;
+            Page = 1,
+            PageSize = 100,
+            OrderBy = "Name"
+        };
+
+        var result =
+            await GetPagedListAsync<ResultRoleDto>(
+                Endpoint,
+                request);
+
+        return result.ToList();
+    }
+
+    public async Task<UpdateRoleDto?> GetByIdAsync(int id)
+    {
+        if (id <= 0)
+            return null;
+
+        var response = await _httpClient.GetAsync(
+            $"{Endpoint}/{id}");
+
+        if (response.StatusCode ==
+            HttpStatusCode.NotFound)
+        {
+            return null;
         }
 
-        public async Task<IdentityResult> CreateAsync(CreateRoleDto createRoleDto)
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content
+            .ReadFromJsonAsync<UpdateRoleDto>();
+    }
+
+    public async Task<IdentityResult> CreateAsync(CreateRoleDto dto)
+    {
+        var request = new
         {
-            // CreateRoleDto otomatik olarak AppRole nesnesine dönüþüyor.
-            AppRole role = createRoleDto;
-            return await _roleManager.CreateAsync(role);
+            dto.Name,
+            dto.Description
+        };
+
+        var response =
+            await _httpClient.PostAsJsonAsync(
+                Endpoint,
+                request);
+
+        return await ToIdentityResultAsync(response);
+    }
+
+    public async Task<IdentityResult> UpdateAsync(UpdateRoleDto dto)
+    {
+        var request = new
+        {
+            dto.Id,
+            dto.Name,
+            dto.Description,
+            dto.Status
+        };
+
+        var response =
+            await _httpClient.PutAsJsonAsync(
+                $"{Endpoint}/{dto.Id}",
+                request);
+
+        return await ToIdentityResultAsync(response);
+    }
+
+    public async Task<IdentityResult> DeleteAsync(int id)
+    {
+        var response =
+            await _httpClient.DeleteAsync(
+                $"{Endpoint}/{id}");
+
+        return await ToIdentityResultAsync(response);
+    }
+
+    private static async Task<IdentityResult>
+        ToIdentityResultAsync(HttpResponseMessage response)
+    {
+        if (response.IsSuccessStatusCode)
+            return IdentityResult.Success;
+
+        if (response.StatusCode ==
+            HttpStatusCode.BadRequest)
+        {
+            try
+            {
+                var problem = await response.Content
+                    .ReadFromJsonAsync<
+                        ValidationProblemDetails>();
+
+                if (problem?.Errors is not null)
+                {
+                    var errors = problem.Errors
+                        .SelectMany(error =>
+                            error.Value.Select(message =>
+                                new IdentityError
+                                {
+                                    Code = error.Key,
+                                    Description = message
+                                }))
+                        .ToArray();
+
+                    if (errors.Length > 0)
+                    {
+                        return IdentityResult.Failed(
+                            errors);
+                    }
+                }
+            }
+            catch
+            {
+                // Genel hata aþaðýda oluþturulur.
+            }
         }
 
-        public async Task<IdentityResult> DeleteAsync(int id)
+        var content = await response.Content.ReadAsStringAsync();
+
+        var message = response.StatusCode switch
         {
-            var role = await _roleManager.FindByIdAsync(id.ToString());
-            if (role == null)
-                return IdentityResult.Failed(new IdentityError { Description = "Rol bulunamadý." });
+            HttpStatusCode.NotFound =>
+                "Rol bulunamadý.",
 
-            return await _roleManager.DeleteAsync(role);
-        }
+            HttpStatusCode.Conflict =>
+                CleanMessage(
+                    content,
+                    "Rol iþlemi gerçekleþtirilemedi."),
 
-        public async Task<List<ResultRoleDto>> GetAllAsync()
-        {
-            var roles = await _roleManager.Roles.OrderBy(x => x.Id).ToListAsync();
-            // Select içindeki (ResultRoleDto) conversion ifadesi implicit operatörü tetikler.
-            return roles.Select(role => (ResultRoleDto)role).ToList();
-        }
+            HttpStatusCode.Forbidden =>
+                "Bu iþlem için yetkiniz bulunmuyor.",
 
-        public Task<IPagedList<ResultRoleDto>> GetAllAsync(GridifyRequest request)
-        {
-            return GetPagedListAsync<ResultRoleDto>("Roles", request);
-        }
+            HttpStatusCode.Unauthorized =>
+                "Oturumunuz sona ermiþ olabilir.",
 
-        public async Task<UpdateRoleDto?> GetByIdAsync(int id)
-        {
-            var role = await _roleManager.FindByIdAsync(id.ToString());
+            _ =>
+                CleanMessage(
+                    content,
+                    "Rol iþlemi sýrasýnda bir hata oluþtu.")
+        };
 
-            if (role == null)
-                return null;
+        return IdentityResult.Failed(
+            new IdentityError
+            {
+                Code = response.StatusCode.ToString(),
+                Description = message
+            });
+    }
 
-            // Veritabanýndan gelen AppRole, UpdateRoleDto'ya doðrudan atanabiliyor.
-            UpdateRoleDto dto = role;
-            return dto;
-        }
+    private static string CleanMessage(
+        string? content,
+        string defaultMessage)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+            return defaultMessage;
 
-        public async Task<IdentityResult> UpdateAsync(UpdateRoleDto updateRoleDto)
-        {
-            var role = await _roleManager.FindByIdAsync(updateRoleDto.Id.ToString());
-
-            if (role == null)
-                return IdentityResult.Failed(new IdentityError { Description = "Rol bulunamadý." });
-
-            role.Name = updateRoleDto.Name;
-            role.Description = updateRoleDto.Description;
-
-            return await _roleManager.UpdateAsync(role);
-        }
+        return content.Trim().Trim('"');
     }
 }

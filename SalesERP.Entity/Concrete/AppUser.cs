@@ -1,17 +1,17 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
+using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class AppUser : IdentityUser<int>
+    public class AppUser : IdentityUser<int>, IDeletable
     {
-        [MaxLength(50)]
         public string Name { get; set; }
 
-        [MaxLength(50)]
         public string Surname { get; set; }
 
         public string? ImageUrl { get; set; }
+        public bool Status { get; set; } = true;
+
         public List<Order> Orders { get; set; }
         public List<RefreshToken> RefreshTokens { get; set; }
     }

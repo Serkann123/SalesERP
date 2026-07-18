@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
+using SalesERP.Entity.Abstract;
 
 namespace SalesERP.Entity.Concrete
 {
-    public class AppRole : IdentityRole<int>
+    public class AppRole : IdentityRole<int>, IDeletable
     {
-        [MaxLength(200)]
         public string? Description { get; set; }
+        public bool Status { get; set; } = true;
+
         public List<RolePermission> RolePermissions { get; set; }
     }
 }

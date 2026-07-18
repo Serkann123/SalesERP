@@ -8,7 +8,8 @@ namespace SalesERP.Api.Mappings
     {
         public RolesMapping()
         {
-            CreateMap<AppRole, ResultRoleDto>().ReverseMap();
+            CreateMap<AppRole, ResultRoleDto>();
+            CreateMap<AppRole, GetRoleDto>();
         }
     }
 }

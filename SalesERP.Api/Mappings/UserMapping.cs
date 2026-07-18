@@ -8,7 +8,11 @@ namespace SalesERP.Api.Mappings
     {
         public UserMapping()
         {
-            CreateMap<AppUser, ResultUserDto>().ReverseMap();
+            CreateMap<AppUser, ResultUserDto>()
+            .ForMember(x => x.RoleName, options => options.Ignore());
+
+            CreateMap<AppUser, GetUserDto>()
+                .ForMember(x => x.RoleName, options => options.Ignore());
         }
     }
 }

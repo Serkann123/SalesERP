@@ -23,8 +23,44 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+else
+{
+    app.UseHsts();
+}
+
+// API güvenlik baþlýklarý
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        var headers = context.Response.Headers;
+
+        headers["X-Content-Type-Options"] = "nosniff";
+        headers["X-Frame-Options"] = "DENY";
+        headers["Referrer-Policy"] = "no-referrer";
+        headers["Permissions-Policy"] =
+            "camera=(), microphone=(), geolocation=()";
+
+        if (!context.Request.Path.StartsWithSegments("/swagger"))
+        {
+            headers["Content-Security-Policy"] =
+                "default-src 'none'; frame-ancestors 'none';";
+        }
+
+        return Task.CompletedTask;
+    });
+
+    await next();
+});
+
+
 app.UseHttpsRedirection();
+
+app.UseCors("UiCorsPolicy");
+app.UseRateLimiter();
+
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 app.Run();

@@ -34,7 +34,7 @@ public class LoginController : Controller
     [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> Index(LoginDto loginDto, string? returnUrl = null,
-        CancellationToken cancellationToken = default)
+    CancellationToken cancellationToken = default)
     {
         if (!ModelState.IsValid)
         {
@@ -42,27 +42,38 @@ public class LoginController : Controller
             return View(loginDto);
         }
 
-        var tokenResponse = await _authApiService.LoginAsync(loginDto, cancellationToken);
+        try
+        {
+            var tokenResponse = await _authApiService.LoginAsync(loginDto, cancellationToken);
 
-        if (tokenResponse is null)
+            // Eğer 429 değilse ama şifre yanlışsa yine buraya düşüp "şifre hatalı" diyecek
+            if (tokenResponse is null)
+            {
+                ViewData["ReturnUrl"] = returnUrl;
+                ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
+                return View(loginDto);
+            }
+
+            _authCookieService.WriteTokenCookies(tokenResponse);
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
+            if (HasRole(tokenResponse.AccessToken, "SalesRepresentative"))
+                return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
+
+            return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+        }
+        catch (HttpRequestException ex) when (ex.Message == "RateLimitExceeded")
         {
             ViewData["ReturnUrl"] = returnUrl;
-            ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
+            ModelState.AddModelError(string.Empty, "Çok fazla deneme yaptınız. Lütfen 1 dakika sonra tekrar deneyin.");
             return View(loginDto);
         }
-
-        _authCookieService.WriteTokenCookies(tokenResponse);
-
-        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
-            return LocalRedirect(returnUrl);
-
-        if (HasRole(tokenResponse.AccessToken, "SalesRepresentative"))
-            return RedirectToAction("Index", "Customer", new { area = "FieldSales" });
-
-        return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<IActionResult> Logout(CancellationToken cancellationToken)
     {
         var refreshToken = _authCookieService.GetRefreshToken();

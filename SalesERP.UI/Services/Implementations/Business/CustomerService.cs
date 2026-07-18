@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateCustomerDto>, ICustomerService
     {
         public CustomerService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "Customer")
+            : base(httpClientFactory, ApiEndpoints.Customer)
         {
         }
     }

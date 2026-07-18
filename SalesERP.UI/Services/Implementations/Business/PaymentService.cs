@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdatePaymentDto>, IPaymentService
     {
         public PaymentService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "Payment")
+            : base(httpClientFactory, ApiEndpoints.Payment)
         {
         }
     }

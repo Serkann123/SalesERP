@@ -6,50 +6,84 @@
 
 <div class="entity-form-group">
     <label asp-for="Name" class="entity-form-label">Ad</label>
-    <input asp-for="Name" class="entity-form-input" />
-    <span asp-validation-for="Name" class="text-danger"></span>
+    <input asp-for="Name"
+           class="entity-form-input"
+           autocomplete="given-name" />
+    <span asp-validation-for="Name"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Surname" class="entity-form-label">Soyad</label>
-    <input asp-for="Surname" class="entity-form-input" />
-    <span asp-validation-for="Surname" class="text-danger"></span>
+    <label asp-for="Surname"
+           class="entity-form-label">Soyad</label>
+    <input asp-for="Surname"
+           class="entity-form-input"
+           autocomplete="family-name" />
+    <span asp-validation-for="Surname"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="UserName" class="entity-form-label">Kullanıcı Adı</label>
-    <input asp-for="UserName" class="entity-form-input" />
-    <span asp-validation-for="UserName" class="text-danger"></span>
+    <label asp-for="UserName"
+           class="entity-form-label">Kullanıcı Adı</label>
+    <input asp-for="UserName"
+           class="entity-form-input"
+           autocomplete="username" />
+    <span asp-validation-for="UserName"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="RoleName" class="entity-form-label">Rol</label>
-    <select asp-for="RoleName" asp-items="ViewBag.Roles" data-placeholder="Rol seçiniz"
-            class="entity-form-input select2-searchable" style="width: 100%;">
+    <label asp-for="RoleName"
+           class="entity-form-label">Rol</label>
+
+    <select asp-for="RoleName"
+            asp-items="ViewBag.Roles"
+            data-placeholder="Rol seçiniz"
+            class="entity-form-input select2-searchable"
+            style="width:100%">
         <option value=""></option>
     </select>
-    <span asp-validation-for="RoleName" class="text-danger"></span>
+
+    <span asp-validation-for="RoleName"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Email" class="entity-form-label">E-posta</label>
-    <input asp-for="Email" class="entity-form-input" />
-    <span asp-validation-for="Email" class="text-danger"></span>
+    <label asp-for="Email"
+           class="entity-form-label">E-posta</label>
+    <input asp-for="Email"
+           type="email"
+           class="entity-form-input"
+           autocomplete="email" />
+    <span asp-validation-for="Email"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Password" class="entity-form-label">Şifre</label>
-    <input asp-for="Password" class="entity-form-input" />
-    <span asp-validation-for="Password" class="text-danger"></span>
+    <label asp-for="Password"
+           class="entity-form-label">Şifre</label>
+    <input asp-for="Password"
+           type="password"
+           class="entity-form-input"
+           autocomplete="new-password" />
+    <span asp-validation-for="Password"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="PhoneNumber" class="entity-form-label">Telefon Numarası</label>
-    <input asp-for="PhoneNumber" class="entity-form-input" />
-    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    <label asp-for="PhoneNumber"
+           class="entity-form-label">Telefon Numarası</label>
+    <input asp-for="PhoneNumber"
+           type="tel"
+           class="entity-form-input"
+           autocomplete="tel" />
+    <span asp-validation-for="PhoneNumber"
+          class="text-danger"></span>
 </div>
 
-@await Component.InvokeAsync("ImageUpload", new ImageUploadViewModel
+@await Component.InvokeAsync("ImageUpload",
+new ImageUploadViewModel
 {
     LabelText = "Profil Fotoğrafı"
 })

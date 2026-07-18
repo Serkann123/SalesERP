@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using SalesERP.Api.Authentication;
 using SalesERP.Entity.Concrete;
 
@@ -22,6 +23,7 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting("LoginPolicy")]
     public async Task<ActionResult<TokenResponse>> Login(LoginRequest request,
         CancellationToken cancellationToken)
     {
@@ -64,6 +66,7 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("refresh")]
+    [EnableRateLimiting("LoginPolicy")]
     public async Task<ActionResult<TokenResponse>> Refresh(
         RefreshRequest request,
         CancellationToken cancellationToken)
@@ -87,6 +90,7 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("revoke")]
+
     public async Task<IActionResult> Revoke(
         RevokeRequest request,
         CancellationToken cancellationToken)

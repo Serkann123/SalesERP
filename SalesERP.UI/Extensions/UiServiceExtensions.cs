@@ -2,6 +2,7 @@
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using SalesERP.DataAccess.Concrete;
@@ -30,6 +31,11 @@ public static class UiServiceExtensions
         // 1. MVC
         services.AddControllersWithViews(options =>
         {
+            // POST, PUT, PATCH ve DELETE isteklerinde
+            // CSRF token doğrulamasını merkezi olarak zorunlu yapar.
+            options.Filters.Add(
+                new AutoValidateAntiforgeryTokenAttribute());
+
             options.ModelBinderProviders.Insert(
                 0,
                 new TrimStringModelBinderProvider());

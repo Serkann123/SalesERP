@@ -11,7 +11,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         public string? DeleteErrorMessage { get; private set; }
 
         public CategoryService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "Category")
+            : base(httpClientFactory, ApiEndpoints.Category)
         {
         }
 

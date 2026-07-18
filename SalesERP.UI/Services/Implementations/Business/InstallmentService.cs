@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateInstallmentDto>, IInstallmentService
     {
         public InstallmentService(IHttpClientFactory httpClientFactory)
-           : base(httpClientFactory, "Installment")
+           : base(httpClientFactory, ApiEndpoints.Installment)
         {
         }
     }

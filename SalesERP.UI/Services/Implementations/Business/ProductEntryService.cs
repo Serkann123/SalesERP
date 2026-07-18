@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateProductEntryDto>, IProductEntryService
     {
         public ProductEntryService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, "ProductEntry")
+            : base(httpClientFactory, ApiEndpoints.ProductEntry)
         {
         }
     }

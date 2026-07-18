@@ -10,8 +10,8 @@ namespace SalesERP.UI.Services.Interfaces.Business
         Task<IPagedList<ResultRoleDto>> GetAllAsync(GridifyRequest request);
         Task<List<ResultRoleDto>> GetAllAsync();
         Task<UpdateRoleDto?> GetByIdAsync(int id);
-        Task<IdentityResult> CreateAsync(CreateRoleDto createRoleDto);
-        Task<IdentityResult> UpdateAsync(UpdateRoleDto updateRoleDto);
+        Task<IdentityResult> CreateAsync(CreateRoleDto dto);
+        Task<IdentityResult> UpdateAsync(UpdateRoleDto dto);
         Task<IdentityResult> DeleteAsync(int id);
     }
 }

@@ -1,35 +1,95 @@
-﻿@using SalesERP.UI.ViewModel.Forms
-@model ImageUploadViewModel
+﻿@model ImageUploadViewModel
 
 <div class="entity-form-group">
-    <label class="entity-form-label">@Model.LabelText</label>
+    <label class="entity-form-label">
+        @Model.LabelText
+    </label>
 
-    <div class="image-drop-area" id="drop-zone" onclick="document.getElementById('ImageFile').click()" style="overflow: hidden; padding: 0;">
+    <div class="image-drop-area"
+         id="drop-zone"
+         onclick="document.getElementById('ImageFile').click()"
+         style="overflow: hidden; padding: 0;">
 
-        <input type="file" name="ImageFile" id="ImageFile" accept="image/*" hidden />
+        <input type="file"
+               name="ImageFile"
+               id="ImageFile"
+               accept=".jpg,.jpeg,.png,.webp"
+               hidden />
 
-        <div id="drop-zone-default" style="padding: 20px; display: @(Model.HasExistingImage ? "none" : "block");">
+        <div id="drop-zone-default"
+             style="padding: 20px; display: @(Model.HasExistingImage ? "none" : "block");">
+
             <div class="image-drop-icon">
                 <i class="bi bi-cloud-arrow-up-fill"></i>
             </div>
-            <h4 class="fw-normal">Resminizi Sürükleyip Bırakın</h4>
-            <p>veya <span>dosya seçin</span></p>
-            <small>İzin verilen türler: JPG, PNG, WEBP. Maksimum boyut: 10 MB.</small>
-            <div id="file-name" class="image-file-name">Dosya seçilmedi</div>
+
+            <h4 class="fw-normal">
+                Resminizi Sürükleyip Bırakın
+            </h4>
+
+            <p>
+                veya <span>dosya seçin</span>
+            </p>
+
+            <small>
+                İzin verilen türler: JPG, PNG, WEBP.
+                Maksimum boyut: 10 MB.
+            </small>
+
+            <div id="file-name" class="image-file-name">
+                Dosya seçilmedi
+            </div>
         </div>
 
         <div id="drop-zone-preview"
-             style="display: @(Model.HasExistingImage ? "block" : "none"); width: 100%; height: 260px; position: relative;">
+             style="display: @(Model.HasExistingImage ? "block" : "none");
+                    width: 100%;
+                    height: 260px;
+                    position: relative;">
 
-            <img id="preview-image" class="component-preview-image" src="@(Model.HasExistingImage? Model.ExistingImageUrl: "#")" alt="Önizleme" style="width: 100%; height: 100%; display: block; object-fit:contain;" />
+            <img id="preview-image"
+                 class="component-preview-image"
+                 src="@(Model.HasExistingImage? Model.ExistingImageUrl: "#")"
+                 alt="Önizleme"
+                 style="width: 100%;
+                        height: 100%;
+                        display: block;
+                        object-fit: contain;" />
 
-            <button type="button" id="btn-remove-image" class="btn btn-danger btn-sm" style="position: absolute; top: 14px; right: 14px; z-index: 10; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <button type="button"
+                    id="btn-remove-image"
+                    class="btn btn-danger btn-sm"
+                    style="position: absolute;
+                           top: 14px;
+                           right: 14px;
+                           z-index: 10;
+                           border-radius: 50%;
+                           width: 42px;
+                           height: 42px;
+                           display: flex;
+                           align-items: center;
+                           justify-content: center;
+                           padding: 0;">
+
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
     </div>
 
-    <span class="text-danger field-validation-valid" data-valmsg-for="ImageFile" data-valmsg-replace="true"></span>
+    @if (ViewData.ModelState.TryGetValue(
+        "ImageFile",
+        out var imageFileState) &&
+        imageFileState.Errors.Count > 0)
+    {
+        <div class="text-danger mt-2">
+            @foreach (var error in imageFileState.Errors)
+            {
+                <span class="d-block">
+                    @error.ErrorMessage
+                </span>
+            }
+        </div>
+    }
 </div>
 
 <script>

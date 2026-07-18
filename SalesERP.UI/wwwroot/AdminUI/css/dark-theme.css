@@ -557,29 +557,6 @@ html.dark-theme {
                 box-shadow: 0 0 0 3px rgba(28, 95, 168, 0.25) !important;
             }
 
-        html.dark-theme .password-group .toggle-password-btn {
-            background: transparent !important;
-            border: none !important;
-            color: #94a3b8;
-        }
-
-            html.dark-theme .password-group .toggle-password-btn i {
-                color: #94a3b8;
-            }
-
-            html.dark-theme .password-group .toggle-password-btn:hover {
-                background: rgba(148, 163, 184, 0.12) !important;
-                color: #e2e8f0;
-            }
-
-                html.dark-theme .password-group .toggle-password-btn:hover i {
-                    color: #e2e8f0;
-                }
-
-        html.dark-theme .password-group .form-control:focus + .toggle-password-btn {
-            background: transparent !important;
-            border: none !important;
-        }
 
         html.dark-theme body.auth-page .register-card .form-check-label,
         html.dark-theme body.auth-page .register-card .form-check .text-muted {

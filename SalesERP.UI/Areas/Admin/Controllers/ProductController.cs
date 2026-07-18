@@ -68,31 +68,55 @@ public class ProductController : BaseController
 
     [Authorize(Policy = AppPermissions.Product.Create)]
     [HttpPost]
-    public async Task<IActionResult> CreateProduct(CreateProductDto dto)
+    public async Task<IActionResult> CreateProduct(
+    CreateProductDto dto)
     {
-        if (!ModelState.IsValid || !await TryUploadProductImageAsync(dto))
+        if (!ModelState.IsValid ||
+            !await TryUploadProductImageAsync(dto))
         {
             await LoadCategoriesAsync();
             SetCreateFormConfig(_createFormConfig);
+
             return View(dto);
         }
 
-        var (result, response) = await _productService.CreateAsync(dto);
+        var (result, response) =
+            await _productService.CreateAsync(dto);
 
         if (result)
         {
-            this.AddToast("Ürün başarıyla eklendi", ToastType.Success);
+            this.AddToast(
+                "Ürün başarıyla eklendi",
+                ToastType.Success);
+
             return RedirectToAction(nameof(Index));
+        }
+
+        // Görsel yüklendi ancak API kaydı başarısız olduysa
+        // sunucuda sahipsiz dosya bırakma.
+        if (dto.ImageFile is not null)
+        {
+            _fileService.Delete(dto.ImageUrl);
+            dto.ImageUrl = null;
         }
 
         await LoadCategoriesAsync();
 
         if (response is not null)
-            await ApplyApiErrorsAsync(response, "Ürün eklenirken bir hata oluştu!");
+        {
+            await ApplyApiErrorsAsync(
+                response,
+                "Ürün eklenirken bir hata oluştu!");
+        }
         else
-            ModelState.AddModelError(string.Empty, "API tarafından yanıt alınamadı.");
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "API tarafından yanıt alınamadı.");
+        }
 
         SetCreateFormConfig(_createFormConfig);
+
         return View(dto);
     }
 
@@ -133,35 +157,106 @@ public class ProductController : BaseController
 
     [Authorize(Policy = AppPermissions.Product.Update)]
     [HttpPost]
-    public async Task<IActionResult> UpdateProduct(UpdateProductDto dto, string? returnUrl)
+    public async Task<IActionResult> UpdateProduct(
+    UpdateProductDto dto,
+    string? returnUrl)
     {
-        ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
-        if (!ModelState.IsValid || !await TryUpdateProductImageAsync(dto))
+        ViewData["ReturnUrl"] =
+            !string.IsNullOrWhiteSpace(returnUrl) &&
+            Url.IsLocalUrl(returnUrl)
+                ? returnUrl
+                : null;
+
+        var currentProduct =
+            await _productService.GetByIdAsync(dto.ProductId);
+
+        if (currentProduct is null)
+            return NotFound();
+
+        var oldImageUrl = currentProduct.ImageUrl;
+        dto.ImageUrl = oldImageUrl;
+
+        string? newImageUrl = null;
+
+        if (ModelState.IsValid && dto.ImageFile is not null)
         {
+            try
+            {
+                newImageUrl = await _fileService.UploadAsync(
+                    dto.ImageFile,
+                    _fileUploadOptions.ProductImagePath);
+
+                dto.ImageUrl = newImageUrl;
+            }
+            catch (ArgumentException exception)
+            {
+                ModelState.AddModelError(
+                    nameof(dto.ImageFile),
+                    exception.Message);
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            if (newImageUrl is not null)
+            {
+                _fileService.Delete(newImageUrl);
+                dto.ImageUrl = oldImageUrl;
+            }
+
             await LoadCategoriesAsync();
-            SetUpdateFormConfig(UpdateFormConfig(dto.ProductId));
+
+            SetUpdateFormConfig(
+                UpdateFormConfig(dto.ProductId));
+
             return View(dto);
         }
 
-        var (result, response) = await _productService.UpdateAsync(dto);
+        var (result, response) =
+            await _productService.UpdateAsync(dto);
 
         if (result)
         {
-            this.AddToast("Ürün bilgileri güncellendi.", ToastType.Success);
-            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            if (newImageUrl is not null)
+                _fileService.Delete(oldImageUrl);
+
+            this.AddToast(
+                "Ürün bilgileri güncellendi.",
+                ToastType.Success);
+
+            if (!string.IsNullOrWhiteSpace(returnUrl) &&
+                Url.IsLocalUrl(returnUrl))
+            {
                 return LocalRedirect(returnUrl);
+            }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        if (newImageUrl is not null)
+        {
+            _fileService.Delete(newImageUrl);
+            dto.ImageUrl = oldImageUrl;
         }
 
         await LoadCategoriesAsync();
 
         if (response is not null)
-            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
+        {
+            await ApplyApiErrorsAsync(
+                response,
+                "Güncelleme sırasında bir hata meydana geldi.");
+        }
         else
-            ModelState.AddModelError(string.Empty, "API tarafından yanıt alınamadı.");
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "API tarafından yanıt alınamadı.");
+        }
 
-        SetUpdateFormConfig(UpdateFormConfig(dto.ProductId));
+        SetUpdateFormConfig(
+            UpdateFormConfig(dto.ProductId));
+
         return View(dto);
     }
 
@@ -173,26 +268,6 @@ public class ProductController : BaseController
         {
             dto.ImageUrl = await _fileService.UploadAsync(
                 dto.ImageFile,
-                _fileUploadOptions.ProductImagePath);
-
-            return true;
-        }
-        catch (ArgumentException ex)
-        {
-            ModelState.AddModelError(nameof(dto.ImageFile), ex.Message);
-            return false;
-        }
-    }
-
-    private async Task<bool> TryUpdateProductImageAsync(UpdateProductDto dto)
-    {
-        if (dto.ImageFile is null) return true;
-
-        try
-        {
-            dto.ImageUrl = await _fileService.UpdateAsync(
-                dto.ImageFile,
-                dto.ImageUrl,
                 _fileUploadOptions.ProductImagePath);
 
             return true;

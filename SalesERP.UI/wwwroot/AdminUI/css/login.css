@@ -126,47 +126,7 @@
         gap: 8px;
     }
 
-/* Şifre alanı ve göz butonu */
-.password-group {
-    position: relative;
-}
 
-    .password-group .form-control {
-        width: 100%;
-        padding-right: 42px;
-    }
-
-    .password-group .toggle-password-btn {
-        position: absolute;
-        top: 50%;
-        right: 8px;
-        transform: translateY(-50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 30px;
-        height: 30px;
-        background: transparent !important;
-        border: none !important;
-        border-radius: 8px;
-        padding: 0;
-        cursor: pointer;
-        transition: background-color 0.15s ease;
-    }
-
-        .password-group .toggle-password-btn:hover {
-            background: #eef1f5 !important;
-        }
-
-        .password-group .toggle-password-btn i {
-            color: #9a9aa2;
-            font-size: 16px;
-            transition: color 0.15s ease;
-        }
-
-        .password-group .toggle-password-btn:hover i {
-            color: #1c5fa8;
-        }
 
 .auth-loading-overlay {
     position: fixed;
