@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CustomerViewComponents
 {

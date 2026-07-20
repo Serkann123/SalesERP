@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModels.Common;
+using SalesERP.UI.ViewModels.Filters;
 using X.PagedList;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers

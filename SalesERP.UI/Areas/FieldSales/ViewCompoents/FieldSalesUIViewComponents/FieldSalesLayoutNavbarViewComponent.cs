@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
-using SalesERP.UI.ViewModel;
+using SalesERP.UI.ViewModels.Layout;
 using System.Security.Claims;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.FieldSalesUIViewComponents

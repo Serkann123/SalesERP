@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Shared.Authorization;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.FieldSales;
+using SalesERP.UI.ViewModels.FieldSales;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {

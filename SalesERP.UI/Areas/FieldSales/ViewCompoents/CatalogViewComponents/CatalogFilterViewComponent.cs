@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
 {

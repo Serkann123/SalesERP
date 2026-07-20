@@ -1,5 +1,5 @@
 using SalesERP.UI.Authentication;
-using SalesERP.UI.Extensions;
+using SalesERP.UI.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 

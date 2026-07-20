@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SalesERP.UI.Dtos.RoleDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 using System.Net;
 using X.PagedList;
 

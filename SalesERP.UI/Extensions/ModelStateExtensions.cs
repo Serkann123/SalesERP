@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 using System.Net;
 
 namespace SalesERP.UI.Extensions

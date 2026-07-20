@@ -1,4 +1,4 @@
-﻿using SalesERP.UI.ViewModel.Comon;
+﻿using SalesERP.UI.ViewModels.Common;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Interfaces.Infrastructure

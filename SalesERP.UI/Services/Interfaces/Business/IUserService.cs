@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using SalesERP.UI.Dtos.UserDto;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Interfaces.Business;

@@ -2,12 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
+using SalesERP.UI.Builders.Filtering;
 using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
-using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Filters;
+using SalesERP.UI.ViewModels.Common;
+using SalesERP.UI.ViewModels.Filters;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {

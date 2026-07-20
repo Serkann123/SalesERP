@@ -2,13 +2,14 @@
 using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
+using SalesERP.UI.Builders.Filtering;
 using SalesERP.UI.Dtos.CustomerDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.Services.Interfaces.Infrastructure;
-using SalesERP.UI.ViewModel.Comon;
-using SalesERP.UI.ViewModel.Forms;
+using SalesERP.UI.ViewModels.Common;
+using SalesERP.UI.ViewModels.Forms;
 using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers

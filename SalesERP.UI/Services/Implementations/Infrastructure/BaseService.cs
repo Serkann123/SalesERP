@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.WebUtilities;
 using SalesERP.UI.Dtos.FilteredDto;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Infrastructure

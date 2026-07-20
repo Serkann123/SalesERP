@@ -1,5 +1,5 @@
 ﻿using SalesERP.UI.Services.Interfaces.Infrastructure;
-using SalesERP.UI.ViewModel.Comon;
+using SalesERP.UI.ViewModels.Common;
 using X.PagedList;
 
 namespace SalesERP.UI.Services.Implementations.Infrastructure

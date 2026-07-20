@@ -2,9 +2,9 @@
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Authorization;
-using SalesERP.UI.ViewModel.Filters;
-using SalesERP.UI.ViewModel.Forms;
-using SalesERP.UI.ViewModel.Tables;
+using SalesERP.UI.ViewModels.Filters;
+using SalesERP.UI.ViewModels.Forms;
+using SalesERP.UI.ViewModels.Tables;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
 {
