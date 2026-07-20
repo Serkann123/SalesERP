@@ -17,12 +17,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class PaymentController : BaseController
     {
         private readonly IPaymentService _paymentService;
-        private readonly IInvoiceService _invoiceService;
+        private readonly ILookupService _lookupService;
 
-        public PaymentController(IPaymentService paymentService, IInvoiceService invoiceService)
+        public PaymentController(IPaymentService paymentService, ILookupService lookupService)
         {
             _paymentService = paymentService;
-            _invoiceService = invoiceService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.Payment.Read)]
@@ -138,8 +138,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadInvoicesAsync()
         {
-            var invoices = await _invoiceService.GetAllAsync();
-            ViewBag.Invoices = invoices.ToSelectList(x => x.InvoiceId, x => $"{x.InvoiceNumber} ({x.TotalAmount:N2} ?)");
+            var invoices = await _lookupService.GetPaymentInvoicesAsync();
+
+            ViewBag.Invoices = invoices.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

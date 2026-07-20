@@ -17,12 +17,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class ProductEntryController : BaseController
     {
         private readonly IProductEntryService _productEntryService;
-        private readonly IProductService _productService;
+        private readonly ILookupService _lookupService;
 
-        public ProductEntryController(IProductEntryService productEntryService, IProductService productService)
+        public ProductEntryController(IProductEntryService productEntryService,
+            ILookupService lookupService
+            )
         {
             _productEntryService = productEntryService;
-            _productService = productService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.ProductEntry.Read)]
@@ -138,8 +140,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadProductsAsync()
         {
-            var products = await _productService.GetAllAsync();
-            ViewBag.Products = products.ToSelectList(x => x.ProductId, x => x.Name);
+            var products = await _lookupService.GetProductEntryProductsAsync();
+
+            ViewBag.Products = products.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

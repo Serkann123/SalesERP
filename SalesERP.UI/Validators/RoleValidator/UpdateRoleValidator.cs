@@ -1,20 +1,18 @@
-﻿using FluentValidation;
-using SalesERP.UI.Dtos.RoleDto;
+﻿using SalesERP.UI.Dtos.RoleDto;
+using SalesERP.Shared.Validators.RoleValidator;
 
 namespace SalesERP.UI.Validators.RoleValidator
 {
-    public class UpdateRoleValidator:AbstractValidator<UpdateRoleDto>
+    public class UpdateRoleValidator : RoleValidatorBase<UpdateRoleDto>
     {
         public UpdateRoleValidator()
         {
-            RuleFor(x => x.Id)
-                .GreaterThan(0).WithMessage("Geçerli bir Id giriniz.");
+            AddIdRule(x => x.Id);
 
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("Rol Adı zorunludur.");
-
-            RuleFor(x => x.Description)
-                .MaximumLength(200).WithMessage("Açıklama 200 karakterden fazla olamaz");
+            AddCommonRules(
+                x => x.Name,
+                x => x.Description
+            );
         }
     }
 }

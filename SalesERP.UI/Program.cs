@@ -37,20 +37,27 @@ app.Use(async (context, next) =>
             : "'self'";
 
         headers["Content-Security-Policy"] =
-     "default-src 'self'; " +
-     "script-src 'self' 'unsafe-inline'; " +
-     "style-src 'self' 'unsafe-inline' " +
-         "https://fonts.googleapis.com; " +
-     "font-src 'self' data: " +
-         "https://fonts.gstatic.com; " +
+       "default-src 'self'; " +
 
-     "img-src * data: blob:; " +
+       "script-src 'self' 'unsafe-inline' " +
+           "https://cdnjs.cloudflare.com; " +
 
-     $"connect-src {connectSources}; " +
-     "object-src 'none'; " +
-     "base-uri 'self'; " +
-     "form-action 'self'; " +
-     "frame-ancestors 'none';";
+       "style-src 'self' 'unsafe-inline' " +
+           "https://fonts.googleapis.com " +
+           "https://cdnjs.cloudflare.com; " +
+
+       "font-src 'self' data: " +
+           "https://fonts.gstatic.com " +
+           "https://cdnjs.cloudflare.com; " +
+
+       "img-src * data: blob:; " +
+
+       $"connect-src {connectSources}; " +
+
+       "object-src 'none'; " +
+       "base-uri 'self'; " +
+       "form-action 'self'; " +
+       "frame-ancestors 'none';";
 
         return Task.CompletedTask;
     });

@@ -17,14 +17,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class OrderController : BaseController
     {
         private readonly IOrderService _orderService;
-        private readonly ICustomerService _customerService;
-        private readonly IUserService _userService;
+        private readonly ILookupService _lookupService;
 
-        public OrderController(IOrderService orderService, ICustomerService customerService, IUserService userService)
+        public OrderController(IOrderService orderService, ILookupService lookupService)
         {
             _orderService = orderService;
-            _customerService = customerService;
-            _userService = userService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.Order.Read)]
@@ -140,11 +138,17 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadSelectListsAsync()
         {
-            var customers = await _customerService.GetAllAsync();
-            ViewBag.Customers = customers.ToSelectList(x => x.CustomerId, x => x.Name);
+            var customers = await _lookupService.GetOrderCustomersAsync();
 
-            var users = await _userService.GetAllAsync();
-            ViewBag.Users = users.ToSelectList(x => x.Id, x => $"{x.Name} {x.Surname}");
+            ViewBag.Customers = customers.ToSelectList(
+                x => x.Value,
+                x => x.Text);
+
+            var users = await _lookupService.GetOrderUsersAsync();
+
+            ViewBag.Users = users.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

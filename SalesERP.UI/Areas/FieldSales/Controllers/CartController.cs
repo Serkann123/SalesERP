@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModel.FieldSales;
 
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {
     [Area("FieldSales")]
-    [Authorize(Policy = "AdminOrFieldSales")]
+    [Authorize(Policy = AppPermissions.FieldSales.Access)]
     public class CartController : Controller
     {
         private readonly ICustomerService _customerService;

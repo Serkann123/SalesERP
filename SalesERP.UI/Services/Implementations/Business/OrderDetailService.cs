@@ -8,7 +8,7 @@ namespace SalesERP.UI.Services.Implementations.Business
         UpdateOrderDetailDto>, IOrderDetailService
     {
         public OrderDetailService(IHttpClientFactory httpClientFactory)
-            : base(httpClientFactory, ApiEndpoints.Invoice)
+            : base(httpClientFactory, ApiEndpoints.OrderDetail)
         {
         }
     }

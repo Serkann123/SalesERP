@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using SalesERP.DataAccess.Authorization;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 using SalesERP.UI.Authentication;
-using SalesERP.UI.Authorization;
 using SalesERP.UI.Services.Authorization;
 using SalesERP.UI.Services.Implementations.Authentication;
 using SalesERP.UI.Services.Implementations.Infrastructure;
@@ -64,6 +64,7 @@ public static class UiServiceExtensions
 
         // 4. Authentication servisleri
         services.AddScoped<IAuthApiService, AuthApiService>();
+        services.AddScoped<IPermissionChecker, EfPermissionChecker>();
         services.AddScoped<AuthCookieService>();
 
         // 5. Katman servisleri
@@ -78,6 +79,9 @@ public static class UiServiceExtensions
         services.AddFluentValidationAutoValidation();
         services.AddFluentValidationClientsideAdapters();
         services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
+
+        // UI authorization altyapısı
+        services.AddAuthorization();
 
         // 8. Altyapı servisleri
         services.AddSingleton<ILocationProvider, LocationProvider>();
@@ -176,19 +180,6 @@ public static class UiServiceExtensions
 
         services.AddScoped<IAuthorizationHandler,
             PermissionAuthorizationHandler>();
-
-        // 12. Rol politikaları
-        services.AddAuthorization(options =>
-        {
-            options.AddPolicy("OnlyAdmin",
-                policy => policy.RequireRole("Admin"));
-
-            options.AddPolicy("SuperAdminOnly",
-                policy => policy.RequireRole("Admin"));
-
-            options.AddPolicy("AdminOrFieldSales", policy =>
-                policy.RequireRole("Admin", "SalesRepresentative"));
-        });
 
         // 13. Dosya ayarları
         services.Configure<FileUploadOptions>(

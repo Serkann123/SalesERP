@@ -11,9 +11,19 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Phone" class="entity-form-label">Telefon Numarasý</label>
-    <input asp-for="Phone" type="tel" class="entity-form-input" />
-    <span asp-validation-for="Phone" class="text-danger"></span>
+    <label asp-for="Phone" class="entity-form-label">
+        Telefon Numarasý
+    </label>
+
+    <input asp-for="Phone" type="tel" class="entity-form-input"
+           autocomplete="tel"
+           inputmode="numeric"
+           maxlength="17"
+           placeholder="0 (5__) ___ __ __"
+           data-phone-mask />
+
+    <span asp-validation-for="Phone"
+          class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
@@ -56,10 +66,11 @@
 @await Component.InvokeAsync("StatusSwitch", new { status = Model.Status })
 
 @section Scripts {
+    <script src="~/AdminUI/js/user-phone-mask.js"></script>
     <script src="~/AdminUI/js/city-district.js"></script>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function(){
             initCityDistrict(
                 "#City",
                 "#District",

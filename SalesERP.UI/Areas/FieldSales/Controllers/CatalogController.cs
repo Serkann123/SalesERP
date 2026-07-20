@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.Dtos.ProductDto;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
@@ -11,7 +12,7 @@ using SalesERP.UI.ViewModel.Filters;
 namespace SalesERP.UI.Areas.FieldSales.Controllers
 {
     [Area("FieldSales")]
-    [Authorize(Policy = "AdminOrFieldSales")]
+    [Authorize(Policy = AppPermissions.FieldSales.Access)]
     public class CatalogController : FieldSalesBaseController
     {
         private readonly IProductService _productService;

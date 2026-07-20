@@ -18,11 +18,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     {
         private readonly IInvoiceService _invoiceService;
         private readonly IOrderService _orderService;
+        private readonly ILookupService _lookupService;
 
-        public InvoiceController(IInvoiceService invoiceService, IOrderService orderService)
+        public InvoiceController(IInvoiceService invoiceService, IOrderService orderService,
+           ILookupService lookupService)
         {
             _invoiceService = invoiceService;
             _orderService = orderService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.Invoice.Read)]
@@ -142,8 +145,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadOrdersAsync()
         {
-            var orders = await _orderService.GetAllAsync();
-            ViewBag.Orders = orders.ToSelectList(x => x.OrderId, x => $"#{x.OrderId}");
+            var orders = await _lookupService.GetInvoiceOrdersAsync();
+
+            ViewBag.Orders = orders.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

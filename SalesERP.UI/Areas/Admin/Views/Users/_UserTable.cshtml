@@ -1,4 +1,5 @@
-﻿@model IPagedList<ResultUserDto>
+﻿@using SalesERP.Shared.Utilities
+@model IPagedList<ResultUserDto>
 
 @{
     var showActions = ViewData["ShowActions"] as bool? ?? false;
@@ -82,16 +83,14 @@
                         @(string.IsNullOrWhiteSpace(item.Email)
                                             ? "Belirtilmedi"
                                             : item.Email)
-                                                     </span>
-                                                 </td>
-
-                <td>
-                    <span class="text-muted small">
-                        @(string.IsNullOrWhiteSpace(item.PhoneNumber)
-                                            ? "Belirtilmedi"
-                                            : item.PhoneNumber)
                 </span>
             </td>
+
+                    <td>
+                        <span class="text-muted small">
+                            @PhoneNumberUtility.Format(item.PhoneNumber)
+                        </span>
+                    </td>
 
             @if (showActions)
                     {

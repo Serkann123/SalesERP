@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Shared.Utilities;
 using SalesERP.UI.Dtos.UserDto;
 using SalesERP.UI.Services.Implementations.Infrastructure;
 using SalesERP.UI.Services.Interfaces.Business;
@@ -72,7 +73,7 @@ public class UserService : BaseService, IUserService
             dto.Surname,
             dto.UserName,
             dto.Password,
-            dto.PhoneNumber,
+            PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber),
             dto.ImageUrl,
             dto.Email,
             dto.RoleName
@@ -96,7 +97,7 @@ public class UserService : BaseService, IUserService
             dto.Surname,
             dto.UserName,
             dto.Password,
-            dto.PhoneNumber,
+            PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber),
             dto.ImageUrl,
             dto.Email,
             dto.RoleName,

@@ -4,6 +4,7 @@ using SalesERP.Business.Abstract;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.DTO.UserDto;
 using SalesERP.Entity.Concrete;
+using SalesERP.Shared.Utilities;
 
 namespace SalesERP.Business.Concrete;
 
@@ -113,7 +114,7 @@ public class UserManagementManager
             Name = dto.Name!,
             Surname = dto.Surname!,
             UserName = dto.UserName,
-            PhoneNumber = dto.PhoneNumber,
+            PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber),
             ImageUrl = dto.ImageUrl,
             Email = dto.Email,
             Status = true
@@ -230,7 +231,7 @@ public class UserManagementManager
         user.Name = dto.Name!;
         user.Surname = dto.Surname!;
         user.UserName = dto.UserName;
-        user.PhoneNumber = dto.PhoneNumber;
+        user.PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber);
         user.ImageUrl = dto.ImageUrl;
         user.Email = dto.Email;
 

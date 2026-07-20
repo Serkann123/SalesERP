@@ -73,11 +73,19 @@
 
 <div class="entity-form-group">
     <label asp-for="PhoneNumber"
-           class="entity-form-label">Telefon Numarası</label>
+           class="entity-form-label">
+        Telefon Numarası
+    </label>
+
     <input asp-for="PhoneNumber"
            type="tel"
            class="entity-form-input"
-           autocomplete="tel" />
+           autocomplete="tel"
+           inputmode="numeric"
+           maxlength="17"
+           placeholder="0 (5__) ___ __ __"
+           data-phone-mask />
+
     <span asp-validation-for="PhoneNumber"
           class="text-danger"></span>
 </div>
@@ -87,3 +95,7 @@ new ImageUploadViewModel
 {
     LabelText = "Profil Fotoğrafı"
 })
+
+@section Scripts {
+    <script src="~/AdminUI/js/user-phone-mask.js"></script>
+}

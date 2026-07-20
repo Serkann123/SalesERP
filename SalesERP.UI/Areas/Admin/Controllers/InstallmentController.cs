@@ -17,12 +17,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class InstallmentController : BaseController
     {
         private readonly IInstallmentService _installmentService;
-        private readonly IInvoiceService _invoiceService;
+        private readonly ILookupService _lookupService;
 
-        public InstallmentController(IInstallmentService installmentService, IInvoiceService invoiceService)
+        public InstallmentController(IInstallmentService installmentService,
+            ILookupService lookupService
+            )
         {
             _installmentService = installmentService;
-            _invoiceService = invoiceService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.Installment.Read)]
@@ -139,8 +141,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadInvoicesAsync()
         {
-            var invoices = await _invoiceService.GetAllAsync();
-            ViewBag.Invoices = invoices.ToSelectList(x => x.InvoiceId, x => $"{x.InvoiceNumber} ({x.TotalAmount:N2} ₺)");
+            var invoices = await _lookupService.GetInstallmentInvoicesAsync();
+
+            ViewBag.Invoices = invoices.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

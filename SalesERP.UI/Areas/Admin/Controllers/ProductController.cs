@@ -18,18 +18,18 @@ using SalesERP.UI.WebHelpers;
 public class ProductController : BaseController
 {
     private readonly IProductService _productService;
-    private readonly ICategoryService _categoryService;
     private readonly IFileService _fileService;
     private readonly FileUploadOptions _fileUploadOptions;
+    private readonly ILookupService _lookupService;
 
     public ProductController(
-        IProductService productService,
-        ICategoryService categoryService,
-        IFileService fileService,
-        IOptions<FileUploadOptions> fileUploadOptions)
+     IProductService productService,
+     ILookupService lookupService,
+     IFileService fileService,
+     IOptions<FileUploadOptions> fileUploadOptions)
     {
         _productService = productService;
-        _categoryService = categoryService;
+        _lookupService = lookupService;
         _fileService = fileService;
         _fileUploadOptions = fileUploadOptions.Value;
     }
@@ -281,11 +281,11 @@ public class ProductController : BaseController
 
     private async Task LoadCategoriesAsync()
     {
-        var categories = await _categoryService.GetAllAsync();
+        var categories = await _lookupService.GetProductCategoriesAsync();
 
         ViewBag.Categories = categories.ToSelectList(
-            x => x.CategoryId,
-            x => x.Name);
+            x => x.Value,
+            x => x.Text);
     }
 
     private static readonly CreateFormConfigViewModel _createFormConfig = new()

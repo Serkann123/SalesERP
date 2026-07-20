@@ -1,46 +1,62 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Shared.Authorization;
 using SalesERP.UI.ViewModel.Filters;
 using SalesERP.UI.ViewModel.Tables;
 
-namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents
-{
-    public class TableListHeaderViewComponent : ViewComponent
-    {
-        private readonly IAuthorizationService _authorizationService;
+namespace SalesERP.UI.Areas.Admin.ViewComponents.AdminTableComponents;
 
-        private static readonly Dictionary<string, string> SpecialPolicies = new()
+public class TableListHeaderViewComponent : ViewComponent
+{
+    private readonly IAuthorizationService _authorizationService;
+
+    public TableListHeaderViewComponent(IAuthorizationService authorizationService)
+    {
+        _authorizationService = authorizationService;
+    }
+
+    public async Task<IViewComponentResult> InvokeAsync(TableListHeaderViewModel model)
+    {
+        model ??= new TableListHeaderViewModel
         {
-            { "Users", "SuperAdminOnly" },
-            { "Roles", "SuperAdminOnly" }
+            FilterColumns = new List<FilterColumnViewModel>()
         };
 
-        public TableListHeaderViewComponent(IAuthorizationService authorizationService)
+        var controllerName = ViewContext.RouteData.Values["controller"]?.ToString();
+
+        model.ControllerName = controllerName;
+        model.ActionName = string.IsNullOrWhiteSpace(controllerName)
+            ? null
+            : $"Create{controllerName}";
+
+        var createPermission = GetCreatePermission(controllerName);
+
+        model.CanCreate =
+            !string.IsNullOrWhiteSpace(createPermission) &&
+            (await _authorizationService.AuthorizeAsync(
+                UserClaimsPrincipal,
+                createPermission)).Succeeded;
+
+        return View(model);
+    }
+
+    private static string? GetCreatePermission(string? controllerName)
+    {
+        return controllerName?.ToLowerInvariant() switch
         {
-            _authorizationService = authorizationService;
-        }
-
-        public async Task<IViewComponentResult> InvokeAsync(TableListHeaderViewModel model)
-        {
-            model ??= new TableListHeaderViewModel
-            {
-                FilterColumns = new List<FilterColumnViewModel>()
-            };
-
-            var controller = ViewContext.RouteData.Values["controller"]?.ToString();
-
-            model.ControllerName = controller;
-            model.ActionName = "Create" + controller;
-
-            var createPolicy = SpecialPolicies.TryGetValue(controller!, out var specialPolicy)
-                ? specialPolicy
-                : $"{controller}.Create";
-
-            model.CanCreate = (await _authorizationService
-                .AuthorizeAsync(UserClaimsPrincipal, createPolicy))
-                .Succeeded;
-
-            return View(model);
-        }
+            "category" => AppPermissions.Category.Create,
+            "product" => AppPermissions.Product.Create,
+            "customer" => AppPermissions.Customer.Create,
+            "order" => AppPermissions.Order.Create,
+            "orderdetail" => AppPermissions.OrderDetail.Create,
+            "invoice" => AppPermissions.Invoice.Create,
+            "payment" => AppPermissions.Payment.Create,
+            "installment" => AppPermissions.Installment.Create,
+            "productentry" => AppPermissions.ProductEntry.Create,
+            "stockmovement" => AppPermissions.StockMovement.Create,
+            "users" => AppPermissions.User.Create,
+            "roles" => AppPermissions.Role.Create,
+            _ => null
+        };
     }
 }

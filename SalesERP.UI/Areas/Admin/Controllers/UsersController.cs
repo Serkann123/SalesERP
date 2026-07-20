@@ -19,16 +19,20 @@ namespace SalesERP.UI.Areas.Admin.Controllers;
 public class UsersController : BaseController
 {
     private readonly IUserService _userService;
-    private readonly IRoleService _roleService;
+    private readonly ILookupService _lookupService;
     private readonly IFileService _fileService;
     private readonly FileUploadOptions _fileUploadOptions;
 
-    public UsersController(IUserService userService, IRoleService roleService, IFileService fileService, IOptions<FileUploadOptions> fileUploadOptions)
+    public UsersController(IUserService userService,
+        IFileService fileService,
+        IOptions<FileUploadOptions> fileUploadOptions,
+        ILookupService lookupService
+        )
     {
         _userService = userService;
-        _roleService = roleService;
         _fileService = fileService;
         _fileUploadOptions = fileUploadOptions.Value;
+        _lookupService = lookupService;
     }
 
     [HttpGet]
@@ -265,11 +269,11 @@ public class UsersController : BaseController
 
     private async Task LoadRolesAsync()
     {
-        var roles = await _roleService.GetAllAsync();
+        var roles = await _lookupService.GetUserRolesAsync();
 
         ViewBag.Roles = roles.ToSelectList(
-            x => x.Name,
-            x => x.Name);
+            x => x.Value,
+            x => x.Text);
     }
 
     private async Task LoadUserErrorsAsync<TModel>(

@@ -63,7 +63,9 @@ public class RoleManagementManager : IRoleManagementService
         return await _roleManager.CreateAsync(role);
     }
 
-    public async Task<IdentityResult> UpdateAsync(UpdateRoleDto dto, CancellationToken cancellationToken)
+    public async Task<IdentityResult> UpdateAsync(
+      UpdateRoleDto dto,
+      CancellationToken cancellationToken)
     {
         var role = await _context.Roles
             .FirstOrDefaultAsync(
@@ -71,9 +73,14 @@ public class RoleManagementManager : IRoleManagementService
                 cancellationToken);
 
         if (role is null)
-            return Failed("RoleNotFound", "Rol bulunamadı.");
+        {
+            return Failed(
+                "RoleNotFound",
+                "Rol bulunamadı.");
+        }
 
-        var protectedRole = IsProtectedRole(role.Name);
+        var protectedRole =
+            IsProtectedRole(role.Name);
 
         if (protectedRole &&
             !string.Equals(
@@ -86,11 +93,27 @@ public class RoleManagementManager : IRoleManagementService
                 $"{role.Name} sistem rolünün adı değiştirilemez.");
         }
 
-        if (protectedRole && dto.Status == false)
+        if (protectedRole &&
+            dto.Status == false)
         {
             return Failed(
                 "ProtectedRoleStatus",
                 $"{role.Name} sistem rolü pasif hâle getirilemez.");
+        }
+
+        if (dto.Status == false)
+        {
+            var assignedToUser =
+                await _context.UserRoles.AnyAsync(
+                    x => x.RoleId == role.Id,
+                    cancellationToken);
+
+            if (assignedToUser)
+            {
+                return Failed(
+                    "RoleAssignedToUser",
+                    "Kullanıcılara atanmış bir rol pasif hâle getirilemez.");
+            }
         }
 
         role.Name = dto.Name;

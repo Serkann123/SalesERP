@@ -136,31 +136,6 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             UserId = 1,
                             RoleId = 1
-                        },
-                        new
-                        {
-                            UserId = 2,
-                            RoleId = 5
-                        },
-                        new
-                        {
-                            UserId = 3,
-                            RoleId = 6
-                        },
-                        new
-                        {
-                            UserId = 4,
-                            RoleId = 7
-                        },
-                        new
-                        {
-                            UserId = 5,
-                            RoleId = 8
-                        },
-                        new
-                        {
-                            UserId = 6,
-                            RoleId = 9
                         });
                 });
 
@@ -242,46 +217,6 @@ namespace SalesERP.DataAccess.Migrations
                             Description = "ERP sistemindeki tüm modüller üzerinde tam kontrol sağlar.",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
-                            Status = true
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Description = "Sistemi yönetir ve tüm verileri görür.",
-                            Name = "Manager",
-                            NormalizedName = "MANAGER",
-                            Status = true
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Description = "Müşterilerden sipariş oluşturur.",
-                            Name = "SalesRepresentative",
-                            NormalizedName = "SALESREPRESENTATIVE",
-                            Status = true
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Description = "Stok ve ürün hareketlerini yönetir.",
-                            Name = "WarehouseOfficer",
-                            NormalizedName = "WAREHOUSEOFFICER",
-                            Status = true
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Description = "Tedarikçilerden ürün alımı yapar.",
-                            Name = "PurchasingOfficer",
-                            NormalizedName = "PURCHASINGOFFICER",
-                            Status = true
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Description = "Fatura, ödeme ve kasa işlemlerini yönetir.",
-                            Name = "AccountingOfficer",
-                            NormalizedName = "ACCOUNTINGOFFICER",
                             Status = true
                         });
                 });
@@ -413,101 +348,6 @@ namespace SalesERP.DataAccess.Migrations
                             Surname = "Admin",
                             TwoFactorEnabled = false,
                             UserName = "admin"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "427eefaa-420f-4f61-b37a-1705a4056426",
-                            Email = "manager@saleserp.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            Name = "Manager",
-                            NormalizedEmail = "MANAGER@SALESERP.COM",
-                            NormalizedUserName = "MANAGER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFyja5xwJevBhaI1/VntbnJP3Q4XQW1bqOrndw3RJch2BaJUf4s2Aq7Azqa4GLxtFQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "10459c88-95c4-4990-b442-8681948a129b",
-                            Status = true,
-                            Surname = "User",
-                            TwoFactorEnabled = false,
-                            UserName = "manager"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "ab8c7da0-771b-4697-af4a-f5b8e10e03aa",
-                            Email = "sales@saleserp.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            Name = "Sales",
-                            NormalizedEmail = "SALES@SALESERP.COM",
-                            NormalizedUserName = "SALES",
-                            PasswordHash = "AQAAAAIAAYagAAAAEDl8VYP3URG3+q7poT73G+ZPwJdAWQrMMAEBHA2ywt+uFJyIyHa7rp2PfUYKAiN1gA==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "a66da6e2-b9d5-4557-bc39-463a5b7d0da0",
-                            Status = true,
-                            Surname = "Representative",
-                            TwoFactorEnabled = false,
-                            UserName = "sales"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "46e7decb-fc3f-486d-ba52-ef64725021d5",
-                            Email = "warehouse@saleserp.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            Name = "Warehouse",
-                            NormalizedEmail = "WAREHOUSE@SALESERP.COM",
-                            NormalizedUserName = "WAREHOUSE",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIxVzSwtG+BdwZYFJi+LegRKKGX8psBOCBW/QHmpzsjOZbO6s3ZUkjStMwkGUZ3FpQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "b9de23cb-3138-4d4e-9c63-d582a47ff324",
-                            Status = true,
-                            Surname = "Officer",
-                            TwoFactorEnabled = false,
-                            UserName = "warehouse"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "1dfb166b-f946-4958-9312-32af915a68fa",
-                            Email = "purchasing@saleserp.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            Name = "Purchasing",
-                            NormalizedEmail = "PURCHASING@SALESERP.COM",
-                            NormalizedUserName = "PURCHASING",
-                            PasswordHash = "AQAAAAIAAYagAAAAELn7u4ZXCG3guQRwneTLmREDI1dJNe4QmaGaxWHlfXemYPajPA4/1kmDx4V2pPWSsQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "17b3076b-5e5c-4611-b06d-6599ff83ba4d",
-                            Status = true,
-                            Surname = "Officer",
-                            TwoFactorEnabled = false,
-                            UserName = "purchasing"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "daa81ab7-4d13-4c0f-9a23-bc10dc3be2eb",
-                            Email = "accounting@saleserp.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            Name = "Accounting",
-                            NormalizedEmail = "ACCOUNTING@SALESERP.COM",
-                            NormalizedUserName = "ACCOUNTING",
-                            PasswordHash = "AQAAAAIAAYagAAAAEBZTpnwuSnHn4v+s6hTiTNcreBN21L/BWMeEPkNKrhVRJRCi+lwuXzvepCdN8sUIKQ==",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "94ee0855-be9b-448a-98eb-ada31ca6cb72",
-                            Status = true,
-                            Surname = "Officer",
-                            TwoFactorEnabled = false,
-                            UserName = "accounting"
                         });
                 });
 
@@ -2460,7 +2300,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 359.60m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2472,7 +2312,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1449.50m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2484,7 +2324,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1499.40m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2496,7 +2336,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 959.20m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2520,7 +2360,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Pending",
                             Status = true,
                             TotalAmount = 2998.80m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2532,7 +2372,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1048.50m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2544,7 +2384,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Cancelled",
                             Status = true,
                             TotalAmount = 4498.00m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2556,7 +2396,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 389.70m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2580,7 +2420,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1249.50m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2592,7 +2432,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 449.40m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2604,7 +2444,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1279.20m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2616,7 +2456,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Pending",
                             Status = true,
                             TotalAmount = 899.00m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2640,7 +2480,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 5248.50m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2652,7 +2492,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 3398.00m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2664,7 +2504,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 569.70m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2676,7 +2516,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 459.60m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2700,7 +2540,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1199.40m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2712,7 +2552,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1239.20m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2724,7 +2564,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Cancelled",
                             Status = false,
                             TotalAmount = 1599.00m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2736,7 +2576,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 598.80m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2760,7 +2600,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 3198.00m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2772,7 +2612,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 569.70m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2784,7 +2624,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 519.60m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2796,7 +2636,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 848.75m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2820,7 +2660,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Pending",
                             Status = true,
                             TotalAmount = 799.20m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2832,7 +2672,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 7999.00m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2844,7 +2684,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 5398.80m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2856,7 +2696,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 598.50m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2880,7 +2720,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 898.50m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2892,7 +2732,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1140.00m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2904,7 +2744,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 424.50m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2916,7 +2756,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1079.40m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -2940,7 +2780,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Cancelled",
                             Status = false,
                             TotalAmount = 1499.00m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -2952,7 +2792,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 4798.80m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -2964,7 +2804,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 5248.50m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -2976,7 +2816,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 4300.00m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -3000,7 +2840,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 799.60m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -3012,7 +2852,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Pending",
                             Status = true,
                             TotalAmount = 649.50m,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
@@ -3024,7 +2864,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 419.40m,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
@@ -3036,7 +2876,7 @@ namespace SalesERP.DataAccess.Migrations
                             OrderStatus = "Delivered",
                             Status = true,
                             TotalAmount = 1919.20m,
-                            UserId = 5
+                            UserId = 1
                         },
                         new
                         {
@@ -4423,6 +4263,69 @@ namespace SalesERP.DataAccess.Migrations
                             DisplayName = "Rol Yetkilerini Yönetme",
                             GroupName = "Sistem Yönetimi",
                             Name = "Role.ManagePermissions"
+                        },
+                        new
+                        {
+                            PermissionId = 42,
+                            DisplayName = "Sipariş Detaylarını Görüntüleme",
+                            GroupName = "Sipariş Detay Yönetimi",
+                            Name = "OrderDetail.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 43,
+                            DisplayName = "Sipariş Detayı Oluşturma",
+                            GroupName = "Sipariş Detay Yönetimi",
+                            Name = "OrderDetail.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 44,
+                            DisplayName = "Sipariş Detayı Güncelleme",
+                            GroupName = "Sipariş Detay Yönetimi",
+                            Name = "OrderDetail.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 45,
+                            DisplayName = "Sipariş Detayı Silme",
+                            GroupName = "Sipariş Detay Yönetimi",
+                            Name = "OrderDetail.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 46,
+                            DisplayName = "Taksitleri Görüntüleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Installment.Read"
+                        },
+                        new
+                        {
+                            PermissionId = 47,
+                            DisplayName = "Taksit Oluşturma",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Installment.Create"
+                        },
+                        new
+                        {
+                            PermissionId = 48,
+                            DisplayName = "Taksit Güncelleme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Installment.Update"
+                        },
+                        new
+                        {
+                            PermissionId = 49,
+                            DisplayName = "Taksit Silme",
+                            GroupName = "Finans Yönetimi",
+                            Name = "Installment.Delete"
+                        },
+                        new
+                        {
+                            PermissionId = 50,
+                            DisplayName = "Saha Satış Ekranına Erişim",
+                            GroupName = "Saha Satış Yönetimi",
+                            Name = "FieldSales.Access"
                         });
                 });
 
@@ -5652,6 +5555,258 @@ namespace SalesERP.DataAccess.Migrations
                         .HasDatabaseName("ix_role_permissions_permission_id");
 
                     b.ToTable("role_permissions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 1
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 2
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 3
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 4
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 5
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 6
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 7
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 8
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 9
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 10
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 11
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 12
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 13
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 14
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 15
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 16
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 17
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 18
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 19
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 20
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 21
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 22
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 23
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 24
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 25
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 26
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 27
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 28
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 29
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 30
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 31
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 32
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 33
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 34
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 35
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 36
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 37
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 38
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 39
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 40
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 41
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 42
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 43
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 44
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 45
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 46
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 47
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 48
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 49
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 50
+                        });
                 });
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.StockMovement", b =>

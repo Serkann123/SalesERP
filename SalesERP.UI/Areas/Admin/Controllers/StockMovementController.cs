@@ -17,12 +17,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class StockMovementController : BaseController
     {
         private readonly IStockMovementService _stockMovementService;
-        private readonly IProductService _productService;
+        private readonly ILookupService _lookupService;
 
-        public StockMovementController(IStockMovementService stockMovementService, IProductService productService)
+        public StockMovementController(IStockMovementService stockMovementService,
+            ILookupService lookupService
+            )
         {
             _stockMovementService = stockMovementService;
-            _productService = productService;
+            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.StockMovement.Read)]
@@ -139,8 +141,11 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private async Task LoadProductsAsync()
         {
-            var products = await _productService.GetAllAsync();
-            ViewBag.Products = products.ToSelectList(x => x.ProductId, x => x.Name);
+            var products = await _lookupService.GetStockMovementProductsAsync();
+
+            ViewBag.Products = products.ToSelectList(
+                x => x.Value,
+                x => x.Text);
         }
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()

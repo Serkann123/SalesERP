@@ -12,5 +12,6 @@
         public const string Product = "Product";
         public const string ProductEntry = "ProductEntry";
         public const string StockMovement = "StockMovement";
+        public const string Lookup = "Lookup";
     }
 }

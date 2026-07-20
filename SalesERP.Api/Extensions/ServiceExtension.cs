@@ -2,14 +2,16 @@
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using SalesERP.Api.Authentication;
-using SalesERP.Api.Authorization;
 using SalesERP.Api.BackgroundServices;
+using SalesERP.Api.Identity;
 using SalesERP.Api.Mappings;
 using SalesERP.Business.Validators.CategoryValidators;
+using SalesERP.DataAccess.Authorization;
 using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
@@ -58,10 +60,13 @@ namespace SalesERP.Api.Extensions
             >();
 
             // 5. Identity
-            // Kullanıcı, parola ve rol yönetimi için kalıyor.
+            // Kullanıcı, parola ve rol yönetimi
+
             services.AddIdentityCore<AppUser>()
                 .AddRoles<AppRole>()
-                .AddEntityFrameworkStores<SalesERPContext>();
+                .AddErrorDescriber<TurkishIdentityErrorDescriber>()
+                .AddEntityFrameworkStores<SalesERPContext>()
+                .AddDefaultTokenProviders();
 
             // 6. JWT ayarlarını configuration'dan oku
             services.AddOptions<JwtOptions>()
@@ -127,10 +132,7 @@ namespace SalesERP.Api.Extensions
             services.AddAuthorization();
 
             // 9. Token servisi
-            services.AddScoped<
-                IAuthTokenService,
-                AuthTokenService
-            >();
+            services.AddScoped<IAuthTokenService, AuthTokenService>();
 
             // 10. Controller ve JSON ayarları
             services.AddControllers()
@@ -191,11 +193,11 @@ namespace SalesERP.Api.Extensions
                 );
             });
 
-            services.AddSingleton<IAuthorizationPolicyProvider,
-                 PermissionPolicyProvider>();
+            services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
 
-            services.AddScoped<IAuthorizationHandler,
-                PermissionAuthorizationHandler>();
+            services.AddScoped<IPermissionChecker, EfPermissionChecker>();
+
+            services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
             services.AddRateLimiter(options =>
             {
@@ -208,7 +210,7 @@ namespace SalesERP.Api.Extensions
                         message = "Çok fazla istekte bulundunuz. Lütfen daha sonra tekrar deneyin."
                     }, cancellationToken: token);
                 };
- 
+
                 options.AddPolicy(policyName: "LoginPolicy", httpContext =>
                 {
                     var ipAddress = httpContext.Connection.RemoteIpAddress?.ToString() ?? "anonymous";

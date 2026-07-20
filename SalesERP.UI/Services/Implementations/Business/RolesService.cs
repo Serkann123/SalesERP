@@ -28,19 +28,8 @@ public class RolesService : BaseService, IRoleService
 
     public async Task<List<ResultRoleDto>> GetAllAsync()
     {
-        var request = new GridifyRequest
-        {
-            Page = 1,
-            PageSize = 100,
-            OrderBy = "Name"
-        };
-
-        var result =
-            await GetPagedListAsync<ResultRoleDto>(
-                Endpoint,
-                request);
-
-        return result.ToList();
+        return await _httpClient.GetFromJsonAsync<List<ResultRoleDto>>(
+            $"{Endpoint}/options") ?? [];
     }
 
     public async Task<UpdateRoleDto?> GetByIdAsync(int id)
