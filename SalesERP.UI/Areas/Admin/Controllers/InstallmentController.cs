@@ -87,7 +87,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _installmentService.DeleteAsync(id);
 
-            this.AddToast(result ? "Taksit silme işlemi başarılı" : "Taksit silinemedi!",
+            this.AddToast(result ? "Taksit silme işlemi başarılı" : _installmentService.LastErrorMessage ?? "Taksit silinemedi!",
                result ? ToastType.Success : ToastType.Error);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))

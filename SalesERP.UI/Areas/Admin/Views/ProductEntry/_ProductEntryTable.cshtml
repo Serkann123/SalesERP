@@ -8,15 +8,14 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Ürün Bilgisi</th>
-            <th>Kategori</th>
-            <th>Tedarikçi</th>
+            <th>ÃœrÃ¼n Bilgisi</th>
+            <th>TedarikÃ§i</th>
             <th>Miktar</th>
-            <th>Alýþ Fiyatý</th>
-            <th>Giriþ Tarihi</th>
+            <th>AlÄ±ÅŸ FiyatÄ±</th>
+            <th>GiriÅŸ Tarihi</th>
             @if (showActions)
             {
-                <th class="text-end">Ýþlemler</th>
+                <th class="text-end">Ä°ÅŸlemler</th>
             }
         </tr>
     </thead>
@@ -35,19 +34,18 @@
                                 <img src="@item.ProductImageUrl"
                                      alt="@item.ProductName"
                                      class="rounded me-2 zoomable-image"
-                                     style="width: 35px; height: 35px; object-fit: cover;" />
+                                     style="width:35px;height:35px;object-fit:cover;" data-product-image data-fallback-class="product-image-placeholder rounded me-2" />
+                            }
+                            else
+                            {
+                                <div class="product-image-placeholder rounded me-2" style="width:35px;height:35px;" aria-label="GÃ¶rsel yok"><i class="bi bi-image"></i></div>
                             }
                             <div>
                                 <div class="entity-name" style="font-weight:600;">@item.ProductName</div>
-                                <small class="text-muted">Güncel Stok: @item.ProductStockQuantity adet</small>
+                                <small class="d-block text-muted"><i class="bi bi-tag me-1"></i>@item.CategoryName</small>
+                                <small class="text-muted">GÃ¼ncel Stok: @item.ProductStockQuantity adet</small>
                             </div>
                         </div>
-                    </td>
-
-                    <td>
-                        <span class="badge bg-light text-secondary border px-2 py-1" style="font-size: 0.8rem; font-weight: 500;">
-                            @item.CategoryName
-                        </span>
                     </td>
 
                     <td>
@@ -79,7 +77,7 @@
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="8" />
+            <partial name="Tables/_EmptyTableState" model="7" />
         }
     </tbody>
 </table>

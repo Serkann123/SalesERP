@@ -45,6 +45,7 @@ namespace SalesERP.Api.Controllers
         [HttpGet("{id}")]
         public virtual async Task<IActionResult> GetById(int id)
         {
+            if (id <= 0) return BadRequest("Geçersiz kayıt ID bilgisi.");
             var value = await _service.TGetByIdAsync(id);
             if (value == null) return NotFound("Kayıt bulunamadı.");
             return Ok(_mapper.Map<TGetDto>(value));
@@ -67,11 +68,12 @@ namespace SalesERP.Api.Controllers
         [HttpDelete("{id}")]
         public virtual async Task<IActionResult> Delete(int id)
         {
+            if (id <= 0) return BadRequest("Geçersiz kayıt ID bilgisi.");
             var entity = await _service.TGetByIdAsync(id);
             if (entity == null) return NotFound("Silinecek kayıt bulunamadı.");
 
             await _service.TDeleteAsync(entity);
-            return Ok("Kayıt Başarıyla Slindi");
+            return Ok("Kayıt başarıyla silindi.");
         }
     }
 }

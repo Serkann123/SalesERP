@@ -8,15 +8,15 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Fatura / Sipariþ No</th>
-            <th>Müþteri / Personel</th>
-            <th>Ödeme Tarihi</th>
-            <th>Ödenen Tutar / Fatura Toplamý</th>
-            <th>Ödeme Türü</th>
-            <th>Açýklama</th>
+            <th>Fatura / SipariÅŸ No</th>
+            <th>MÃ¼ÅŸteri / Personel</th>
+            <th>Ã–deme Tarihi</th>
+            <th>Ã–denen Tutar / Fatura ToplamÄ±</th>
+            <th>Ã–deme TÃ¼rÃ¼</th>
+            <th>AÃ§Ä±klama</th>
             @if (showActions)
             {
-                <th class="text-end">Ýþlemler</th>
+                <th class="text-end">Ä°ÅŸlemler</th>
             }
         </tr>
     </thead>
@@ -30,9 +30,9 @@
 
                     <td>
                         <div class="entity-info">
-                            <span class="entity-col-tag" title="Fatura Numarasý">@item.InvoiceNumber</span>
+                            <span class="entity-col-tag" title="Fatura NumarasÄ±">@item.InvoiceNumber</span>
                             <div class="small text-muted mt-1">
-                                <strong>Sipariþ No:</strong> #@item.OrderId
+                                <strong>SipariÅŸ No:</strong> #@item.OrderId
                             </div>
                             <small class="text-muted text-opacity-50">(Fatura ID: #@item.InvoiceId)</small>
                         </div>
@@ -42,7 +42,7 @@
                         <div class="small">
                             @item.CustomerName
                         </div>
-                        <div class="small text-muted mt-1" title="Ýþlemi Yapan Personel">
+                        <div class="small text-muted mt-1" title="Ä°ÅŸlemi Yapan Personel">
                             <i class="bi bi-person small"></i> @item.UserName
                         </div>
                     </td>
@@ -52,9 +52,9 @@
                     </td>
 
                     <td>
-                        <strong class="text-success" title="Ödenen Tutar">@item.Amount.ToString("C2")</strong>
+                        <strong class="text-success" title="Ã–denen Tutar">@item.Amount.ToString("C2")</strong>
                         <div class="small text-muted mt-1">
-                            <strong>Fatura Gen. Toplamý:</strong> @item.TotalAmount.ToString("C2")
+                            <strong>Fatura Gen. ToplamÄ±:</strong> @item.TotalAmount.ToString("C2")
                         </div>
                     </td>
 

@@ -6,6 +6,7 @@ using System.Security.Claims;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.FieldSalesUIViewComponents
 {
+    [NonViewComponent]
     public class FieldSalesLayoutNavbarViewComponent : ViewComponent
     {
         private readonly UserManager<AppUser> _userManager;

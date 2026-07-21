@@ -93,8 +93,6 @@ public class ProductController : BaseController
             return RedirectToAction(nameof(Index));
         }
 
-        // Görsel yüklendi ancak API kaydı başarısız olduysa
-        // sunucuda sahipsiz dosya bırakma.
         if (dto.ImageFile is not null)
         {
             _fileService.Delete(dto.ImageUrl);
@@ -103,18 +101,7 @@ public class ProductController : BaseController
 
         await LoadCategoriesAsync();
 
-        if (response is not null)
-        {
-            await ApplyApiErrorsAsync(
-                response,
-                "Ürün eklenirken bir hata oluştu!");
-        }
-        else
-        {
-            ModelState.AddModelError(
-                string.Empty,
-                "API tarafından yanıt alınamadı.");
-        }
+        await ApplyApiErrorsAsync(response, "Ürün eklenirken bir hata oluştu!");
 
         SetCreateFormConfig(_createFormConfig);
 
@@ -125,14 +112,10 @@ public class ProductController : BaseController
     [HttpPost]
     public async Task<IActionResult> DeleteProduct([FromHashids] int id, string? returnUrl)
     {
-        var product = await _productService.GetByIdAsync(id);
         var result = await _productService.DeleteAsync(id);
 
-        if (result && product is not null && !string.IsNullOrWhiteSpace(product.ImageUrl))
-            _fileService.Delete(product.ImageUrl);
-
         this.AddToast(
-            result ? "Ürün silme işlemi başarılı" : "Ürün silinemedi!",
+            result ? "Ürün silme işlemi başarılı" : _productService.LastErrorMessage ?? "Ürün silinemedi!",
             result ? ToastType.Success : ToastType.Error);
 
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -242,18 +225,9 @@ public class ProductController : BaseController
 
         await LoadCategoriesAsync();
 
-        if (response is not null)
-        {
-            await ApplyApiErrorsAsync(
-                response,
-                "Güncelleme sırasında bir hata meydana geldi.");
-        }
-        else
-        {
-            ModelState.AddModelError(
-                string.Empty,
-                "API tarafından yanıt alınamadı.");
-        }
+        await ApplyApiErrorsAsync(
+            response,
+            "Güncelleme sırasında bir hata meydana geldi.");
 
         SetUpdateFormConfig(
             UpdateFormConfig(dto.ProductId));

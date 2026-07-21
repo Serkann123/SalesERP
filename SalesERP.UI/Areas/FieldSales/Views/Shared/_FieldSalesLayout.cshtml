@@ -17,6 +17,28 @@
     <div class="toast-container" id="toastContainer"></div>
 
     @await Component.InvokeAsync("FieldSalesLayoutScript")
+    @if (TempData["ErrorMessage"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                showToast(
+                    'Hata',
+                    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(errorMessage)),
+                    'error');
+            });
+        </script>
+    }
+    @if (TempData["SuccessMessage"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
+    {
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                showToast(
+                    'Başarılı',
+                    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(successMessage)),
+                    'success');
+            });
+        </script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

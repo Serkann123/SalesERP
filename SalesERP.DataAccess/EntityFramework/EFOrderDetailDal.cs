@@ -15,7 +15,7 @@ namespace SalesERP.DataAccess.EntityFramework
             _context = context;
         }
 
-        // 1. Tüm listeleme iþlemleri için include eklenmiþ hali
+        // 1. TÃ¼m listeleme iÅŸlemleri iÃ§in include eklenmiÅŸ hali
         public override async Task<List<OrderDetail>> GetAllAsync()
         {
             return await _context.OrderDetails

@@ -1,30 +1,25 @@
-﻿@{
+@{
     ViewData["Title"] = "Saha Satış Paneli";
 }
 
-<main class="container-fluid px-3 px-md-5 py-4">
-    <section class="mb-4">
-        <h1 class="h3 fw-bold text-dark mb-2">Saha Satış Paneli</h1>
-        <p class="text-secondary mb-0">Sipariş oluşturmak için önce bir müşteri seçin.</p>
-    </section>
+<main class="container-fluid px-3 px-md-5 py-4 field-dashboard">
+    <header class="field-dashboard-heading">
+        <span>SAHA SATIŞ</span>
+        <h1>Çalışma alanı</h1>
+        <p>İşlem yapmak istediğiniz bölümü seçin.</p>
+    </header>
 
-    <section class="row g-4">
-        <div class="col-12 col-md-6 col-xl-4">
-            <a asp-area="FieldSales"
-               asp-controller="Customer"
-               asp-action="Index"
-               class="card h-100 border border-light-subtle rounded-4 shadow-sm text-decoration-none bg-white">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <span class="rounded-3 bg-primary-subtle text-primary p-3">
-                            <i class="bi bi-people fs-4" aria-hidden="true"></i>
-                        </span>
-                        <i class="bi bi-arrow-right text-secondary" aria-hidden="true"></i>
-                    </div>
-                    <h2 class="h5 fw-bold text-dark">Müşteri Seç</h2>
-                    <p class="text-secondary mb-0">Müşterileri filtreleyin ve yeni sipariş için seçim yapın.</p>
-                </div>
-            </a>
-        </div>
+    <section class="field-dashboard-cards">
+        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index" class="field-dashboard-card customer-card">
+            <span class="field-card-icon"><i class="bi bi-people"></i></span>
+            <span class="field-card-content"><small>SAHA İŞLEMLERİ</small><strong>Müşteriler</strong><span>Müşteri listenizi görüntüleyin ve yönetin.</span></span>
+            <i class="bi bi-arrow-right field-card-arrow"></i>
+        </a>
+
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="field-dashboard-card admin-card">
+            <span class="field-card-icon"><i class="bi bi-speedometer2"></i></span>
+            <span class="field-card-content"><small>YÖNETİM</small><strong>Admin Paneli</strong><span>Yetkiniz bulunan yönetim ekranına geçin.</span></span>
+            <i class="bi bi-arrow-right field-card-arrow"></i>
+        </a>
     </section>
 </main>

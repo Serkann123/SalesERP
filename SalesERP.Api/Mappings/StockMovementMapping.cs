@@ -10,8 +10,6 @@ namespace SalesERP.Api.Mappings
         {
             CreateMap<StockMovement, ResultStockMovementDto>().ReverseMap();
             CreateMap<StockMovement, GetStockMovementDto>().ReverseMap();
-            CreateMap<StockMovement, CreateStockMovementDto>().ReverseMap();
-            CreateMap<StockMovement, UpdateStockMovementDto>().ReverseMap();
         }
     }
 }

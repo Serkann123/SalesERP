@@ -39,7 +39,13 @@ namespace SalesERP.UI.Services.Authorization
             ClaimsPrincipal user,
             string controller)
         {
+            if (controller is "StockMovement" or "OrderDetail")
+                return false;
+
             var canUpdate = await CanAsync(user, controller, "Update");
+
+            if (controller == "Order")
+                return canUpdate;
 
             var canDelete = await CanAsync(user, controller, "Delete");
 

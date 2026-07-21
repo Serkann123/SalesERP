@@ -34,15 +34,12 @@
             url: '/FieldSales/Customer/AutocompleteSearch',
 
             formatTemplate: function (suggestion, value) {
-                var phone    = escapeHtml(suggestion.data.phone    || '');
                 var city     = escapeHtml(suggestion.data.city     || '');
                 var district = escapeHtml(suggestion.data.district || '');
 
                 return '<div class="autocomplete-item-content">'
                      +   '<div class="autocomplete-title">' + escapeHtml(value) + '</div>'
                      +   '<div class="autocomplete-meta">'
-                     +     '<span class="autocomplete-phone">'    + phone    + '</span>'
-                     +     '<span class="autocomplete-divider">&bull;</span>'
                      +     '<span class="autocomplete-location">' + city + ' / ' + district + '</span>'
                      +   '</div>'
                      + '</div>';

@@ -30,9 +30,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> Index(GridifyRequest request)
         {
             var columnBuilder = new FilterColumnBuilder<Payment>()
-                .Add(x => x.PaymentType, "Ödeme Türü")
+                .Add(x => x.PaymentType, "Ã–deme TÃ¼rÃ¼")
                 .Add(x => x.Amount, "Tutar")
-                .Add(x => x.Description, "Açýklama");
+                .Add(x => x.Description, "AÃ§Ä±klama");
 
             request = columnBuilder.BuildGridifyRequest(request, "PaymentDate desc");
 
@@ -40,7 +40,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            SetTableHeader("Ödeme Listesi", "Ödeme Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
+            SetTableHeader("Ã–deme Listesi", "Ã–deme Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
             return await ViewOrPartialAsync("_PaymentTable", pagedList);
         }
 
@@ -68,12 +68,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Ödeme baþarýyla eklendi", ToastType.Success);
+                this.AddToast("Ã–deme baÅŸarÄ±yla eklendi", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
             await LoadInvoicesAsync();
-            await ApplyApiErrorsAsync(response, "Ödeme eklenirken bir hata oluþtu!");
+            await ApplyApiErrorsAsync(response, "Ã–deme eklenirken bir hata oluÅŸtu!");
             SetCreateFormConfig(_createFormConfig);
             return View(createPaymentDto);
         }
@@ -84,7 +84,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _paymentService.DeleteAsync(id);
 
-            this.AddToast(result ? "Ödeme silme iþlemi baþarýlý" : "Ödeme silinemedi!",
+            this.AddToast(result ? "Ã–deme silme iÅŸlemi baÅŸarÄ±lÄ±" : _paymentService.LastErrorMessage ?? "Ã–deme silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -124,7 +124,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Ödeme güncellendi.", ToastType.Success);
+                this.AddToast("Ã–deme gÃ¼ncellendi.", ToastType.Success);
                 if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
 
@@ -132,7 +132,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadInvoicesAsync();
-            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            await ApplyApiErrorsAsync(response, "GÃ¼ncelleme sÄ±rasÄ±nda bir hata meydana geldi.");
             SetUpdateFormConfig(UpdateFormConfig(updatePaymentDto.PaymentId));
             return View(updatePaymentDto);
         }
@@ -148,14 +148,14 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
         private static readonly CreateFormConfigViewModel _createFormConfig = new()
         {
-            Title = "Ödeme Ekle",
-            Subtitle = "Ödeme bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+            Title = "Ã–deme Ekle",
+            Subtitle = "Ã–deme bilgilerini girerek yeni kayÄ±t oluÅŸturabilirsiniz."
         };
 
         private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
         {
-            Title = "Ödeme Düzenle",
-            Subtitle = "Ödeme bilgilerini güncelleyebilirsiniz.",
+            Title = "Ã–deme DÃ¼zenle",
+            Subtitle = "Ã–deme bilgilerini gÃ¼ncelleyebilirsiniz.",
             HashedId = entityId,
             IdPropertyName = "PaymentId"
         };

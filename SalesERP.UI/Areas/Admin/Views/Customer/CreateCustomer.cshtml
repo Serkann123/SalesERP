@@ -1,18 +1,18 @@
 @model CreateCustomerDto
 
 @{
-    ViewData["Title"] = "Müþteri Ekle";
+    ViewData["Title"] = "MÃ¼ÅŸteri Ekle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="Name" class="entity-form-label">Müþteri Adý / Unvaný</label>
+    <label asp-for="Name" class="entity-form-label">MÃ¼ÅŸteri AdÄ± / UnvanÄ±</label>
     <input asp-for="Name" class="entity-form-input" />
     <span asp-validation-for="Name" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
     <label asp-for="Phone" class="entity-form-label">
-        Telefon Numarasý
+        Telefon NumarasÄ±
     </label>
 
     <input asp-for="Phone" type="tel" class="entity-form-input"
@@ -26,11 +26,11 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="CustomerType" class="entity-form-label">Dükkan Türü / Sektör</label>
+    <label asp-for="CustomerType" class="entity-form-label">DÃ¼kkan TÃ¼rÃ¼ / SektÃ¶r</label>
     <select asp-for="CustomerType"
             asp-items="Html.GetEnumSelectList<SalesERP.Entity.Enum.CustomerTypeEnum>()"
             class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
-        <option value="">Sektör Seçiniz</option>
+        <option value="">SektÃ¶r SeÃ§iniz</option>
     </select>
     <span asp-validation-for="CustomerType" class="text-danger"></span>
 </div>
@@ -38,8 +38,8 @@
 <div class="row">
     <div class="col-md-6">
         <div class="entity-form-group">
-            <label asp-for="City" class="entity-form-label">Þehir</label>
-            <select asp-for="City" id="City" data-placeholder="Þehir Seçiniz" class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
+            <label asp-for="City" class="entity-form-label">Åžehir</label>
+            <select asp-for="City" id="City" data-placeholder="Åžehir SeÃ§iniz" class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
                 <option value=""></option>
             </select>
             <span asp-validation-for="City" class="text-danger"></span>
@@ -47,8 +47,8 @@
     </div>
     <div class="col-md-6">
         <div class="entity-form-group">
-            <label asp-for="District" class="entity-form-label">Ýlçe</label>
-            <select asp-for="District" id="District" data-placeholder="Ýlçe Seçiniz" class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
+            <label asp-for="District" class="entity-form-label">Ä°lÃ§e</label>
+            <select asp-for="District" id="District" data-placeholder="Ä°lÃ§e SeÃ§iniz" class="entity-form-input select2-searchable" style="width: 100%; cursor: pointer;">
                 <option value=""></option>
             </select>
             <span asp-validation-for="District" class="text-danger"></span>
@@ -57,7 +57,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Address" class="entity-form-label">Açýk Adres</label>
+    <label asp-for="Address" class="entity-form-label">AÃ§Ä±k Adres</label>
     <textarea asp-for="Address" class="entity-form-input" rows="4"></textarea>
     <span asp-validation-for="Address" class="text-danger"></span>
 </div>

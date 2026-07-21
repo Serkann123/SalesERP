@@ -12,9 +12,17 @@ namespace SalesERP.UI.Services.Implementations.Business
         {
         }
 
-        public Task<ProductDetailDto?> GetDetailAsync(int id)
+        public async Task<ProductDetailDto?> GetDetailAsync(int id)
         {
-            return _httpClient.GetFromJsonAsync<ProductDetailDto>($"{_controllerName}/{id}");
+            if (id <= 0)
+                return null;
+
+            var response = await _httpClient.GetAsync($"{_controllerName}/{id}");
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                return null;
+
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadFromJsonAsync<ProductDetailDto>();
         }
     }
 }

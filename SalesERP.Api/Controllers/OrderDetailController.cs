@@ -2,6 +2,7 @@ using AutoMapper;
 using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.DTO.OrderDetailDto;
 using SalesERP.Entity.Concrete;
@@ -11,44 +12,47 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class OrderDetailController : BaseCrudController<OrderDetail, ResultOrderDetailDto,
-    CreateOrderDetailDto, UpdateOrderDetailDto, GetOrderDetailDto>
+    [Authorize]
+    public class OrderDetailController : ControllerBase
     {
-        private readonly IOrderDetailService _orderDetailService;
+        private readonly IOrderDetailService _service;
+        private readonly IMapper _mapper;
 
-        public OrderDetailController(IOrderDetailService orderDetailService, IMapper mapper)
-            : base(orderDetailService, mapper)
+        public OrderDetailController(IOrderDetailService service, IMapper mapper)
         {
-            _orderDetailService = orderDetailService;
+            _service = service;
+            _mapper = mapper;
         }
 
-        protected override IQueryable<OrderDetail> GetQuery()
+        [HttpGet]
+        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
+        public async Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
         {
-            return _orderDetailService.TGetQueryable(
-             x => x.Product,
-             x => x.Order,
-             x => x.Order.Customer,
-             x => x.Order.User
-            );
+            var result = await _service.TGetQueryable(
+                    x => x.Product,
+                    x => x.Order,
+                    x => x.Order.Customer,
+                    x => x.Order.User)
+                .GridifyToPagedResultAsync<OrderDetail, ResultOrderDetailDto>(
+                    query,
+                    _mapper,
+                    HttpContext.RequestAborted);
+
+            return Ok(result);
         }
 
+        [HttpGet("{id:int}")]
         [Authorize(Policy = AppPermissions.OrderDetail.Read)]
-        public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query) => base.GetAll(query);
+        public async Task<IActionResult> GetById(int id)
+        {
+            if (id <= 0)
+                return BadRequest(new { message = "Geçersiz sipariş detayı ID bilgisi." });
 
+            var detail = await _service.TGetByIdAsync(id);
 
-        [Authorize(Policy = AppPermissions.OrderDetail.Read)]
-        public override Task<IActionResult> GetById(int id) => base.GetById(id);
-
-
-        [Authorize(Policy = AppPermissions.OrderDetail.Create)]
-        public override Task<IActionResult> Create(CreateOrderDetailDto createDto) => base.Create(createDto);
-
-
-        [Authorize(Policy = AppPermissions.OrderDetail.Update)]
-        public override Task<IActionResult> Update(UpdateOrderDetailDto updateDto) => base.Update(updateDto);
-
-
-        [Authorize(Policy = AppPermissions.OrderDetail.Delete)]
-        public override Task<IActionResult> Delete(int id) => base.Delete(id);
+            return detail is null
+                ? NotFound(new { message = "Sipariş detayı bulunamadı." })
+                : Ok(_mapper.Map<GetOrderDetailDto>(detail));
+        }
     }
 }

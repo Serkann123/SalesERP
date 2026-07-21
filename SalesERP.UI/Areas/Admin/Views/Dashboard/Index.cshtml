@@ -1,4 +1,110 @@
-﻿
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
 
+<div class="container-fluid py-4 px-3 px-lg-4">
 
-<h1>Admin Dashboardı</h1>
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <a asp-controller="Order"
+               asp-action="Index"
+               class="dashboard-card">
+
+                <i class="bi bi-receipt"></i>
+
+                <div>
+                    <small>Siparişler</small>
+                    <strong>Onay ve sevkiyat</strong>
+                </div>
+
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="dashboard-card">
+
+                <i class="bi bi-box-seam"></i>
+
+                <div>
+                    <small>Ürünler</small>
+                    <strong>Fiyat ve stok</strong>
+                </div>
+
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <a asp-controller="ProductEntry"
+               asp-action="Index"
+               class="dashboard-card">
+
+                <i class="bi bi-box-arrow-in-down"></i>
+
+                <div>
+                    <small>Stok Kabul</small>
+                    <strong>Yeni girişler</strong>
+                </div>
+
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <a asp-controller="Customer"
+               asp-action="Index"
+               class="dashboard-card">
+
+                <i class="bi bi-people"></i>
+
+                <div>
+                    <small>Müşteriler</small>
+                    <strong>Firma yönetimi</strong>
+                </div>
+
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <h2 class="h5 fw-bold">Hızlı İşlemler</h2>
+
+            <p class="text-muted">
+                Günlük operasyonlarda en sık kullanılan sayfalar.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="ProductEntry"
+                   asp-action="CreateProductEntry"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Stok kabul et
+                </a>
+
+                <a asp-controller="Order"
+                   asp-action="Index"
+                   class="btn btn-light border">
+                    Bekleyen siparişleri aç
+                </a>
+
+                <a asp-controller="Invoice"
+                   asp-action="Index"
+                   class="btn btn-light border">
+                    Faturaları görüntüle
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>

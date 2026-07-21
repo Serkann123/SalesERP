@@ -100,7 +100,6 @@ namespace SalesERP.UI.Areas.FieldSales.Controllers
                 request => _customerService.GetAllAsync(request),
                 item => new CustomerAutocompleteDataViewModel
                 {
-                    Phone = item.Phone,
                     City = item.City,
                     District = item.District
                 },

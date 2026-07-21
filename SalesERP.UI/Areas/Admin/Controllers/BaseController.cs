@@ -15,8 +15,16 @@ public class BaseController : Controller
         ViewBag.HeaderConfig = new TableListHeaderViewModel { Title = title, ButtonText = buttonText, Count = count, FilterColumns = filters };
     }
 
-    protected async Task ApplyApiErrorsAsync(HttpResponseMessage response, string defaultToastMessage)
+    protected async Task ApplyApiErrorsAsync(HttpResponseMessage? response, string defaultToastMessage)
     {
+        if (response is null)
+        {
+            const string connectionMessage = "API bağlantısı kurulamadı. Lütfen tekrar deneyin.";
+            ModelState.AddModelError(string.Empty, connectionMessage);
+            this.AddToast(connectionMessage, ToastType.Error);
+            return;
+        }
+
         await this.AddApiErrorsToModelStateAsync(response);
         var apiErrorMessage = ModelState.Values.SelectMany(x => x.Errors).Select(x => x.ErrorMessage).FirstOrDefault(x => !string.IsNullOrWhiteSpace(x));
         this.AddToast(apiErrorMessage ?? defaultToastMessage, ToastType.Error);

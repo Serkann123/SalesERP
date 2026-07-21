@@ -30,7 +30,8 @@ public class AdminLayoutSidebarViewComponent : ViewComponent
             CanViewStockMovements = await CanAsync(AppPermissions.StockMovement.Read),
             CanViewUsers = await CanAsync(AppPermissions.User.Read),
             CanViewRoles = await CanAsync(AppPermissions.Role.Read),
-            CanAccessFieldSales = await CanAsync(AppPermissions.FieldSales.Access)
+            CanAccessFieldSales = await CanAsync(AppPermissions.FieldSales.Access),
+            CanManageRestore = await CanAsync(AppPermissions.Restore.Manage)
         };
 
         return View(model);

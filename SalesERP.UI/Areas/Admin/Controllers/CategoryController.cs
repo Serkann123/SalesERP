@@ -71,22 +71,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            if (response is not null)
-            {
-                await ApplyApiErrorsAsync(
-                    response,
-                    "Kategori eklenirken bir hata oluştu!");
-            }
-            else
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "API tarafından yanıt alınamadı.");
-
-                this.AddToast(
-                    "Kategori eklenirken bir hata oluştu!",
-                    ToastType.Error);
-            }
+            await ApplyApiErrorsAsync(
+                response,
+                "Kategori eklenirken bir hata oluştu!");
 
             SetCreateFormConfig(_createFormConfig);
             return View(dto);
@@ -101,7 +88,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             this.AddToast(
                 result
                     ? "Kategori silme işlemi başarılı."
-                    : _categoryService.DeleteErrorMessage
+                    : _categoryService.LastErrorMessage
                       ?? "Kategori silinemedi.",
                 result ? ToastType.Success : ToastType.Error);
 
@@ -159,22 +146,9 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            if (response is not null)
-            {
-                await ApplyApiErrorsAsync(
-                    response,
-                    "Güncelleme sırasında bir hata meydana geldi.");
-            }
-            else
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "API tarafından yanıt alınamadı.");
-
-                this.AddToast(
-                    "Güncelleme sırasında bir hata meydana geldi.",
-                    ToastType.Error);
-            }
+            await ApplyApiErrorsAsync(
+                response,
+                "Güncelleme sırasında bir hata meydana geldi.");
 
             SetUpdateFormConfig(UpdateFormConfig(dto.CategoryId));
             return View(dto);

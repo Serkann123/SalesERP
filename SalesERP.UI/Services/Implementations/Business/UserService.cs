@@ -156,8 +156,8 @@ public class UserService : BaseService, IUserService
             }
             catch
             {
-                // Yanıt ValidationProblemDetails değilse
-                // aşağıdaki genel hata kullanılır.
+                // YanÄ±t ValidationProblemDetails deÄŸilse
+                // aÅŸaÄŸÄ±daki genel hata kullanÄ±lÄ±r.
             }
         }
 
@@ -167,23 +167,23 @@ public class UserService : BaseService, IUserService
         var message = response.StatusCode switch
         {
             HttpStatusCode.NotFound =>
-                "Kullanıcı bulunamadı.",
+                "KullanÄ±cÄ± bulunamadÄ±.",
 
             HttpStatusCode.Conflict =>
                 CleanMessage(
                     content,
-                    "Bu işlem gerçekleştirilemedi."),
+                    "Bu iÅŸlem gerÃ§ekleÅŸtirilemedi."),
 
             HttpStatusCode.Forbidden =>
-                "Bu işlem için yetkiniz bulunmuyor.",
+                "Bu iÅŸlem iÃ§in yetkiniz bulunmuyor.",
 
             HttpStatusCode.Unauthorized =>
-                "Oturumunuz sona ermiş olabilir.",
+                "Oturumunuz sona ermiÅŸ olabilir.",
 
             _ =>
                 CleanMessage(
                     content,
-                    "Kullanıcı işlemi sırasında bir hata oluştu.")
+                    "KullanÄ±cÄ± iÅŸlemi sÄ±rasÄ±nda bir hata oluÅŸtu.")
         };
 
         return IdentityResult.Failed(

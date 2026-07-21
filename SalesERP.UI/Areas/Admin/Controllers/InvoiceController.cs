@@ -34,8 +34,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var columnBuilder = new FilterColumnBuilder<Invoice>()
             .Add(x => x.InvoiceNumber, "Fatura No")
-            .Add(x => x.Order.Customer.Name, "Müþteri Adý")
-            .Add(x => x.Order.User.UserName, "Oluþturan Kullanýcý")
+            .Add(x => x.Order.Customer.Name, "MÃ¼ÅŸteri AdÄ±")
+            .Add(x => x.Order.User.UserName, "OluÅŸturan KullanÄ±cÄ±")
             .Add(x => x.InvoiceStatus, "Fatura Durumu")
             .Add(x => x.TotalAmount, "Toplam Tutar");
 
@@ -45,7 +45,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             ViewBag.CurrentRequest = request;
 
-            // 2. Metodumuza gönderiyoruz
+            // 2. Metodumuza gÃ¶nderiyoruz
             SetTableHeader("Fatura Listesi", "Fatura Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
 
             return await ViewOrPartialAsync("_InvoiceTable", pagedList);
@@ -75,12 +75,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Fatura baþarýyla eklendi", ToastType.Success);
+                this.AddToast("Fatura baÅŸarÄ±yla eklendi", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
             await LoadOrdersAsync();
-            await ApplyApiErrorsAsync(response, "Fatura eklenirken bir hata oluþtu!");
+            await ApplyApiErrorsAsync(response, "Fatura eklenirken bir hata oluÅŸtu!");
             SetCreateFormConfig(_createFormConfig);
             return View(createInvoiceDto);
         }
@@ -91,7 +91,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _invoiceService.DeleteAsync(id);
 
-            this.AddToast(result ? "Fatura silme iþlemi baþarýlý" : "Fatura silinemedi!",
+            this.AddToast(result ? "Fatura silme iÅŸlemi baÅŸarÄ±lÄ±" : _invoiceService.LastErrorMessage ?? "Fatura silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -131,7 +131,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Fatura güncellendi.", ToastType.Success);
+                this.AddToast("Fatura gÃ¼ncellendi.", ToastType.Success);
                 if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
 
@@ -139,7 +139,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadOrdersAsync();
-            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            await ApplyApiErrorsAsync(response, "GÃ¼ncelleme sÄ±rasÄ±nda bir hata meydana geldi.");
             SetUpdateFormConfig(UpdateFormConfig(updateInvoiceDto.InvoiceId));
             return View(updateInvoiceDto);
         }
@@ -156,13 +156,13 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         private static readonly CreateFormConfigViewModel _createFormConfig = new()
         {
             Title = "Fatura Ekle",
-            Subtitle = "Fatura bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+            Subtitle = "Fatura bilgilerini girerek yeni kayÄ±t oluÅŸturabilirsiniz."
         };
 
         private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
         {
-            Title = "Fatura Düzenle",
-            Subtitle = "Fatura bilgilerini güncelleyebilirsiniz.",
+            Title = "Fatura DÃ¼zenle",
+            Subtitle = "Fatura bilgilerini gÃ¼ncelleyebilirsiniz.",
             HashedId = entityId,
             IdPropertyName = "InvoiceId"
         };

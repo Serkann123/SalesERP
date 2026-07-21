@@ -795,3 +795,35 @@ html.dark-theme #togglePasswordBtn {
 html.dark-theme .form-control:focus + #togglePasswordBtn {
     color: #60a5fa !important;
 }
+
+
+/* Admin Dashboard - Hızlı İşlemler / Dark Tema */
+html.dark-theme .admin-main .container-fluid > .card {
+    background-color: #172033 !important;
+    border: 1px solid #29364c !important;
+    color: #f8fafc !important;
+}
+
+    /* Başlık */
+    html.dark-theme .admin-main .container-fluid > .card h2 {
+        color: #ffffff !important;
+    }
+
+    /* Açıklama */
+    html.dark-theme .admin-main .container-fluid > .card p {
+        color: #cbd5e1 !important;
+    }
+
+    /* Açık renkli işlem butonları */
+    html.dark-theme .admin-main .container-fluid > .card .btn-light {
+        background-color: #243147 !important;
+        border-color: #3b4a63 !important;
+        color: #ffffff !important;
+    }
+
+        /* Buton hover */
+        html.dark-theme .admin-main .container-fluid > .card .btn-light:hover {
+            background-color: #31415d !important;
+            border-color: #4b5d78 !important;
+            color: #ffffff !important;
+        }

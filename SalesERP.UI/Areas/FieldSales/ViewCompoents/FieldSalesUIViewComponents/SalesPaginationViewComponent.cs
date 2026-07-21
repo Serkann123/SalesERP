@@ -3,6 +3,7 @@ using X.PagedList;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.FieldSalesUIViewComponents
 {
+    [NonViewComponent]
     public class SalesPaginationViewComponent : ViewComponent
     {
         public IViewComponentResult Invoke(IPagedList model)

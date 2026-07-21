@@ -4,11 +4,16 @@
     ViewData["Title"] = "Sepet ve Sipariş Onayı";
 }
 
-<div id="cartPage" class="container-fluid px-3 px-md-5 py-4">
+@Html.AntiForgeryToken()
+
+<div id="cartPage"
+     class="container-fluid px-3 px-md-5 py-4"
+     data-submit-url="@Url.Action("Submit", "Cart", new { area = "FieldSales" })"
+     data-customer-id="@Model.Customer.CustomerId">
 
     @await Html.PartialAsync("_PageHeader", new PageHeaderViewModel
     {
-        Title = "Sepet / Sipariş Oluştur",
+        Title = "Sipariş Oluştur",
         Description = "Ürün miktarlarını kontrol edin, teslimat bilgilerini girin ve siparişi merkeze gönderin",
         Controller = "Catalog",
         Action = "Index",
@@ -61,7 +66,11 @@
                         <span class="fw-bold">Toplam Tutar</span>
                         <strong id="summaryTotal" class="font-monospace fw-extrabold text-primary fs-4">₺0,00</strong>
                     </div>
-                    <button type="button" id="sendOrderButton" class="btn btn-primary w-100 fw-bold rounded-3 mb-2 btn-order">Siparişi Merkeze Gönder</button>
+                    <button type="button"
+                            id="sendOrderButton"
+                            class="btn btn-primary w-100 fw-bold rounded-3 mb-2 btn-order">
+                        Siparişi Merkeze Gönder
+                    </button>
                     <a asp-area="FieldSales" asp-controller="Catalog" asp-action="Index" asp-route-customerId="@Model.Customer.CustomerId" asp-route-customerName="@Model.Customer.Name" class="btn btn-light w-100 fw-medium border rounded-3 text-secondary cart-back-button">Ürün Kataloğuna Dön</a>
                 </div>
             </div>

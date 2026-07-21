@@ -4,6 +4,7 @@ using SalesERP.UI.Services.Interfaces.Business;
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents
     .CatalogViewComponents
 {
+    [NonViewComponent]
     public class CatalogDetailModalViewComponent :
         ViewComponent
     {

@@ -70,7 +70,8 @@ public class PermissionSeed : IEntitySeed
             Create(48, AppPermissions.Installment.Update, "Taksit Güncelleme", "Finans Yönetimi"),
             Create(49, AppPermissions.Installment.Delete, "Taksit Silme", "Finans Yönetimi"),
 
-            Create(50, AppPermissions.FieldSales.Access, "Saha Satış Ekranına Erişim", "Saha Satış Yönetimi")
+            Create(50, AppPermissions.FieldSales.Access, "Saha Satış Ekranına Erişim", "Saha Satış Yönetimi"),
+            Create(51, AppPermissions.Restore.Manage, "Pasif Kayıtları Yönetme", "Sistem Yönetimi")
         );
     }
 

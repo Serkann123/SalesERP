@@ -71,7 +71,7 @@ public class LoginController : Controller
     }
 
     [HttpPost]
-    [Authorize]
+    [AllowAnonymous]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout(
       CancellationToken cancellationToken)

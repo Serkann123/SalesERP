@@ -1,9 +1,11 @@
-﻿@model ResultRolePermissionDto
+﻿@using SalesERP.Shared.Authorization
+@model ResultRolePermissionDto
 
 @{
     ViewData["Title"] = "Rol Yetkileri";
-    var groups = Model.Permissions.GroupBy(x => x.GroupName).OrderBy(x => x.Key).ToList();
-    var selectedCount = Model.Permissions.Count(x => x.IsSelected);
+    var visiblePermissions = Model.Permissions.Where(p => PermissionManagementRules.IsVisible(p.Name)).ToList();
+    var groups = visiblePermissions.GroupBy(p => p.GroupName).OrderBy(g => g.Key).ToList();
+    var selectedCount = visiblePermissions.Count(p => p.IsSelected);
 }
 
 <link rel="stylesheet" href="~/AdminUI/css/role-permissions.css" />
@@ -27,15 +29,24 @@
         <div class="permission-stats">
             <div class="permission-stat">
                 <span class="permission-stat-icon blue"><i class="bi bi-grid"></i></span>
-                <div><span class="permission-stat-value">@Model.Permissions.Count</span><span class="permission-stat-label">Toplam yetki</span></div>
+                <div>
+                    <span class="permission-stat-value">@visiblePermissions.Count</span>
+                    <span class="permission-stat-label">Toplam yetki</span>
+                </div>
             </div>
             <div class="permission-stat">
                 <span class="permission-stat-icon green"><i class="bi bi-check2-circle"></i></span>
-                <div><span id="selectedPermissionCount" class="permission-stat-value">@selectedCount</span><span class="permission-stat-label">Seçili yetki</span></div>
+                <div>
+                    <span id="selectedPermissionCount" class="permission-stat-value">@selectedCount</span>
+                    <span class="permission-stat-label">Seçili yetki</span>
+                </div>
             </div>
             <div class="permission-stat">
                 <span class="permission-stat-icon purple"><i class="bi bi-collection"></i></span>
-                <div><span class="permission-stat-value">@groups.Count</span><span class="permission-stat-label">Yetki grubu</span></div>
+                <div>
+                    <span class="permission-stat-value">@groups.Count</span>
+                    <span class="permission-stat-label">Yetki grubu</span>
+                </div>
             </div>
         </div>
     </section>
@@ -44,7 +55,7 @@
         <div class="permission-actions-bar">
             <div class="permission-actions-info">
                 <i class="bi bi-info-circle"></i>
-                <span>Ekleme, güncelleme veya silme seçildiğinde listeleme yetkisi; saha satış seçildiğinde gerekli saha satış yetkileri otomatik seçilir.</span>
+                <span>Ekleme, güncelleme veya silme seçildiğinde gerekli listeleme yetkisi otomatik eklenir. Saha satış erişimi seçildiğinde gerekli teknik yetkiler sistem tarafından otomatik tanımlanır.</span>
             </div>
             <div class="permission-actions">
                 <button type="button" id="selectAllPermissions" class="permission-action-button"><i class="bi bi-check-all"></i> Tümünü Seç</button>
@@ -57,10 +68,9 @@
             {
                 var group = groups[groupIndex];
                 var isFirst = groupIndex == 0;
-                var groupSelectedCount = group.Count(x => x.IsSelected);
+                var groupSelectedCount = group.Count(p => p.IsSelected);
                 var headingId = $"permissionHeading-{groupIndex}";
                 var collapseId = $"permissionCollapse-{groupIndex}";
-
                 var groupIcon = group.Key switch
                 {
                     var name when name.Contains("Ürün", StringComparison.OrdinalIgnoreCase) => "bi-box-seam",
@@ -78,33 +88,31 @@
                     <h2 class="accordion-header" id="@headingId">
                         <button class="accordion-button permission-group-button @(isFirst ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="@(isFirst ? "true" : "false")" aria-controls="@collapseId">
                             <span class="permission-group-icon"><i class="bi @groupIcon"></i></span>
-                            <span class="permission-group-title"><strong>@group.Key</strong><small>@group.Count() işlem yetkisi</small></span>
-                            <span class="permission-group-count"><span class="selected-group-count">@groupSelectedCount</span><span>/</span><span>@group.Count()</span></span>
+                            <span class="permission-group-title">
+                                <strong>@group.Key</strong>
+                                <small>@group.Count() işlem yetkisi</small>
+                            </span>
+                            <span class="permission-group-count">
+                                <span class="selected-group-count">@groupSelectedCount</span>
+                                <span>/</span>
+                                <span>@group.Count()</span>
+                            </span>
                         </button>
                     </h2>
-
                     <div id="@collapseId" class="accordion-collapse collapse @(isFirst ? "show" : "")" aria-labelledby="@headingId" data-bs-parent="#permissionAccordion">
                         <div class="accordion-body permission-group-body">
                             <div class="permission-group-toolbar">
                                 <span><i class="bi bi-sliders"></i> Grup izinleri</span>
                                 <button type="button" class="group-select-button"><i class="bi bi-check2-square"></i> Grubun Tümünü Seç</button>
                             </div>
-
                             <div class="permission-list">
                                 @foreach (var permission in group)
                                 {
                                     <label class="permission-item" for="permission-@permission.PermissionId">
                                         <span class="permission-checkbox-wrapper">
-                                            <input type="checkbox"
-                                                   class="permission-checkbox"
-                                                   name="PermissionIds"
-                                                   value="@permission.PermissionId"
-                                                   id="permission-@permission.PermissionId"
-                                                   data-permission-name="@permission.Name"
-                                                   @(permission.IsSelected ? "checked" : null) />
+                                            <input type="checkbox" class="permission-checkbox" name="PermissionIds" value="@permission.PermissionId" id="permission-@permission.PermissionId" data-permission-name="@permission.Name" @(permission.IsSelected ? "checked" : null) />
                                             <span class="permission-custom-checkbox"><i class="bi bi-check-lg"></i></span>
                                         </span>
-
                                         <span class="permission-content">
                                             <span class="permission-title">@permission.DisplayName</span>
                                             @if (!string.IsNullOrWhiteSpace(permission.Description))
@@ -112,7 +120,6 @@
                                                 <span class="permission-description">@permission.Description</span>
                                             }
                                         </span>
-
                                         <span class="permission-status"><i class="bi bi-shield-check"></i></span>
                                     </label>
                                 }
@@ -138,123 +145,101 @@
 
 @section Scripts {
     <script>
-        document.addEventListener("DOMContentLoaded",function(){
-            const checkboxes=[...document.querySelectorAll(".permission-checkbox")];
-            const groups=[...document.querySelectorAll(".permission-group")];
-            const permissionByName=new Map(checkboxes.map(x=>[x.dataset.permissionName,x]));
-            const fieldSalesPermissionName="FieldSales.Access";
-            const fieldSalesDependencies=[
-                "Category.Read",
-                "Product.Read",
-                "Customer.Read",
-                "Order.Read",
-                "Order.Create",
-                "OrderDetail.Read",
-                "OrderDetail.Create"
-            ];
+        document.addEventListener("DOMContentLoaded", function () {
+            const checkboxes = [...document.querySelectorAll(".permission-checkbox")];
+            const groups = [...document.querySelectorAll(".permission-group")];
+            const permissionByName = new Map(checkboxes.map(cb => [cb.dataset.permissionName, cb]));
 
-            function getReadPermissionName(name){
-                if(name.endsWith(".Create")||name.endsWith(".Update")||name.endsWith(".Delete"))
-                    return name.substring(0,name.lastIndexOf("."))+".Read";
+            function getReadPermissionName(name) {
+                if (name.endsWith(".Create") || name.endsWith(".Update") || name.endsWith(".Delete")) {
+                    const idx = name.lastIndexOf(".");
+                    return idx <= 0 ? null : name.substring(0, idx) + ".Read";
+                }
                 return null;
             }
 
-            function selectReadDependency(checkbox){
-                if(!checkbox.checked)return;
-                const readName=getReadPermissionName(checkbox.dataset.permissionName);
-                const readCheckbox=readName?permissionByName.get(readName):null;
-                if(readCheckbox)readCheckbox.checked=true;
+            function selectReadDependency(cb) {
+                if (!cb.checked) return;
+                const readName = getReadPermissionName(cb.dataset.permissionName);
+                if (!readName) return;
+                const readCb = permissionByName.get(readName);
+                if (readCb) readCb.checked = true;
             }
 
-            function selectFieldSalesDependencies(){
-                const fieldSalesCheckbox=permissionByName.get(fieldSalesPermissionName);
-                if(!fieldSalesCheckbox?.checked)return;
+            function applyVisibleDependencies() {
+                checkboxes.filter(cb => cb.checked).forEach(selectReadDependency);
+            }
 
-                fieldSalesDependencies.forEach(name=>{
-                    const checkbox=permissionByName.get(name);
-                    if(checkbox)checkbox.checked=true;
+            function hasSelectedOperation(readName) {
+                const idx = readName.lastIndexOf(".");
+                if (idx <= 0) return false;
+                const resName = readName.substring(0, idx);
+                return checkboxes.some(cb => cb.checked && (
+                    cb.dataset.permissionName === resName + ".Create" ||
+                    cb.dataset.permissionName === resName + ".Update" ||
+                    cb.dataset.permissionName === resName + ".Delete"
+                ));
+            }
+
+            function updateCounts() {
+                const selectedCount = checkboxes.filter(cb => cb.checked).length;
+                const el1 = document.getElementById("selectedPermissionCount");
+                const el2 = document.getElementById("footerSelectedCount");
+                if (el1) el1.textContent = selectedCount;
+                if (el2) el2.textContent = selectedCount;
+
+                groups.forEach(group => {
+                    const groupCbs = [...group.querySelectorAll(".permission-checkbox")];
+                    const groupSelectedCount = groupCbs.filter(cb => cb.checked).length;
+                    const countEl = group.querySelector(".selected-group-count");
+                    if (countEl) countEl.textContent = groupSelectedCount;
+
+                    group.classList.toggle("has-selection", groupSelectedCount > 0);
+
+                    const btn = group.querySelector(".group-select-button");
+                    if (!btn) return;
+
+                    const allSelected = groupCbs.length > 0 && groupSelectedCount === groupCbs.length;
+                    btn.innerHTML = allSelected ? '<i class="bi bi-x-square"></i> Grubu Temizle' : '<i class="bi bi-check2-square"></i> Grubun Tümünü Seç';
+                    btn.classList.toggle("selected", allSelected);
                 });
             }
 
-            function applyAllDependencies(){
-                selectFieldSalesDependencies();
-                checkboxes.filter(x=>x.checked).forEach(selectReadDependency);
-            }
-
-            function hasSelectedOperation(readPermissionName){
-                const resourceName=readPermissionName.substring(0,readPermissionName.lastIndexOf("."));
-                return checkboxes.some(x=>{
-                    const name=x.dataset.permissionName;
-                    return x.checked&&(name===resourceName+".Create"||name===resourceName+".Update"||name===resourceName+".Delete");
-                });
-            }
-
-            function isRequiredByFieldSales(permissionName){
-                return permissionByName.get(fieldSalesPermissionName)?.checked&&fieldSalesDependencies.includes(permissionName);
-            }
-
-            function updateCounts(){
-                const selectedCount=checkboxes.filter(x=>x.checked).length;
-                document.getElementById("selectedPermissionCount").textContent=selectedCount;
-                document.getElementById("footerSelectedCount").textContent=selectedCount;
-
-                groups.forEach(group=>{
-                    const groupCheckboxes=[...group.querySelectorAll(".permission-checkbox")];
-                    const groupSelectedCount=groupCheckboxes.filter(x=>x.checked).length;
-                    const countElement=group.querySelector(".selected-group-count");
-                    if(countElement)countElement.textContent=groupSelectedCount;
-
-                    group.classList.toggle("has-selection",groupSelectedCount>0);
-                    const groupButton=group.querySelector(".group-select-button");
-                    if(!groupButton)return;
-
-                    const allSelected=groupCheckboxes.length>0&&groupSelectedCount===groupCheckboxes.length;
-                    groupButton.innerHTML=allSelected
-                        ?'<i class="bi bi-x-square"></i> Grubu Temizle'
-                        :'<i class="bi bi-check2-square"></i> Grubun Tümünü Seç';
-                    groupButton.classList.toggle("selected",allSelected);
-                });
-            }
-
-            checkboxes.forEach(checkbox=>{
-                checkbox.addEventListener("change",function(){
-                    const permissionName=this.dataset.permissionName;
-
-                    if(!this.checked&&permissionName.endsWith(".Read")&&hasSelectedOperation(permissionName))
-                        this.checked=true;
-
-                    if(!this.checked&&isRequiredByFieldSales(permissionName))
-                        this.checked=true;
-
-                    applyAllDependencies();
+            checkboxes.forEach(cb => {
+                cb.addEventListener("change", function () {
+                    const name = this.dataset.permissionName;
+                    if (!this.checked && name.endsWith(".Read") && hasSelectedOperation(name)) {
+                        this.checked = true;
+                    }
+                    applyVisibleDependencies();
                     updateCounts();
                 });
             });
 
-            document.querySelectorAll(".group-select-button").forEach(button=>{
-                button.addEventListener("click",function(){
-                    const group=this.closest(".permission-group");
-                    const groupCheckboxes=[...group.querySelectorAll(".permission-checkbox")];
-                    const allSelected=groupCheckboxes.every(x=>x.checked);
-
-                    groupCheckboxes.forEach(x=>x.checked=!allSelected);
-                    applyAllDependencies();
+            document.querySelectorAll(".group-select-button").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const group = this.closest(".permission-group");
+                    if (!group) return;
+                    const groupCbs = [...group.querySelectorAll(".permission-checkbox")];
+                    const allSelected = groupCbs.length > 0 && groupCbs.every(cb => cb.checked);
+                    groupCbs.forEach(cb => cb.checked = !allSelected);
+                    applyVisibleDependencies();
                     updateCounts();
                 });
             });
 
-            document.getElementById("selectAllPermissions").addEventListener("click",function(){
-                checkboxes.forEach(x=>x.checked=true);
-                applyAllDependencies();
+            document.getElementById("selectAllPermissions")?.addEventListener("click", function () {
+                checkboxes.forEach(cb => cb.checked = true);
+                applyVisibleDependencies();
                 updateCounts();
             });
 
-            document.getElementById("clearAllPermissions").addEventListener("click",function(){
-                checkboxes.forEach(x=>x.checked=false);
+            document.getElementById("clearAllPermissions")?.addEventListener("click", function () {
+                checkboxes.forEach(cb => cb.checked = false);
                 updateCounts();
             });
 
-            applyAllDependencies();
+            applyVisibleDependencies();
             updateCounts();
         });
     </script>

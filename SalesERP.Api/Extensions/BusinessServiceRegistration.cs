@@ -22,6 +22,7 @@ namespace SalesERP.Api.Extensions
             services.AddScoped<IUserManagementService, UserManagementManager>();
             services.AddScoped<IRoleManagementService, RoleManagementManager>();
             services.AddScoped<ILookupService, LookupManager>();
+            services.AddScoped<IInventoryService, InventoryManager>();
         }
     }
 }

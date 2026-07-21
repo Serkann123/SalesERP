@@ -79,13 +79,13 @@ public class CustomerController : BaseCrudController<
             {
                 ModelState.AddModelError(
                     nameof(CreateCustomerDto.Phone),
-                    "Bu telefon numarasý aktif bir müþteride zaten kullanýlýyor.");
+                    "Bu telefon numarasÄ± aktif bir mÃ¼ÅŸteride zaten kullanÄ±lÄ±yor.");
 
                 return ValidationProblem(ModelState);
             }
 
-            // Ayný telefon numarasýna sahip pasif müþteri
-            // yeniden aktif hâle getirilir.
+            // AynÄ± telefon numarasÄ±na sahip pasif mÃ¼ÅŸteri
+            // yeniden aktif hÃ¢le getirilir.
             existingCustomer.Name =
                 createDto.Name.Trim();
 
@@ -110,7 +110,7 @@ public class CustomerController : BaseCrudController<
                 existingCustomer);
 
             return Ok(
-                "Pasif müþteri yeniden aktif hâle getirildi.");
+                "Pasif mÃ¼ÅŸteri yeniden aktif hÃ¢le getirildi.");
         }
 
         createDto.Name =
@@ -146,13 +146,13 @@ public class CustomerController : BaseCrudController<
         if (customer is null)
         {
             return NotFound(
-                "Güncellenecek müþteri bulunamadý.");
+                "GÃ¼ncellenecek mÃ¼ÅŸteri bulunamadÄ±.");
         }
 
         var normalizedPhone =
             NormalizePhone(updateDto.Phone);
 
-        // Kendisini sorgunun dýþýnda býrak.
+        // Kendisini sorgunun dÄ±ÅŸÄ±nda bÄ±rak.
         var duplicateCustomer =
             await _customerDal
                 .GetByPhoneIncludingInactiveAsync(
@@ -165,8 +165,8 @@ public class CustomerController : BaseCrudController<
             ModelState.AddModelError(
                 nameof(UpdateCustomerDto.Phone),
                 duplicateCustomer.Status
-                    ? "Bu telefon numarasý aktif bir müþteride zaten kullanýlýyor."
-                    : "Bu telefon numarasý pasif bir müþteriye aittir. Pasif müþteriyi yeniden aktifleþtirmeniz gerekir.");
+                    ? "Bu telefon numarasÄ± aktif bir mÃ¼ÅŸteride zaten kullanÄ±lÄ±yor."
+                    : "Bu telefon numarasÄ± pasif bir mÃ¼ÅŸteriye aittir. Pasif mÃ¼ÅŸteriyi yeniden aktifleÅŸtirmeniz gerekir.");
 
             return ValidationProblem(ModelState);
         }
@@ -199,7 +199,7 @@ public class CustomerController : BaseCrudController<
             customer);
 
         return Ok(
-            "Müþteri baþarýyla güncellendi.");
+            "MÃ¼ÅŸteri baÅŸarÄ±yla gÃ¼ncellendi.");
     }
 
     [Authorize(

@@ -1,12 +1,12 @@
 @model CreateOrderDetailDto
 
 @{
-    ViewData["Title"] = "Sipariş Detayı Ekle";
+    ViewData["Title"] = "SipariÅŸ DetayÄ± Ekle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="OrderId" class="entity-form-label">Sipariş</label>
-    <select asp-for="OrderId" asp-items="ViewBag.Orders" data-placeholder="Sipariş Seçiniz"
+    <label asp-for="OrderId" class="entity-form-label">SipariÅŸ</label>
+    <select asp-for="OrderId" asp-items="ViewBag.Orders" data-placeholder="SipariÅŸ SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -14,8 +14,8 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
-    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="Ürün Seçiniz"
+    <label asp-for="ProductId" class="entity-form-label">ÃœrÃ¼n</label>
+    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="ÃœrÃ¼n SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>

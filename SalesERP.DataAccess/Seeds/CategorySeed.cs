@@ -8,16 +8,16 @@ namespace SalesERP.DataAccess.Seeds
         public void Seed(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Category>().HasData(
-                new { CategoryId = 1, Name = "Gıda ve Atıştırmalık", Description = "Market, büfe ve bakkallar için hızlı tüketim gıda ürünleri", Status = true },
-                new { CategoryId = 2, Name = "İçecek", Description = "Soğuk dolap ve raf satışına uygun içecek ürünleri", Status = true },
-                new { CategoryId = 3, Name = "Temizlik", Description = "Ev ve işyeri temizliği için deterjan, hijyen ve bakım ürünleri", Status = true },
-                new { CategoryId = 4, Name = "Kırtasiye", Description = "Ofis, okul ve küçük işletmeler için kırtasiye ürünleri", Status = true },
-                new { CategoryId = 5, Name = "Kişisel Bakım", Description = "Kozmetik ve kişisel hijyen ürünleri", Status = true },
-                new { CategoryId = 6, Name = "Kağıt Ürünleri", Description = "Peçete, havlu, tuvalet kağıdı ve tek kullanımlık ürünler", Status = true },
-                new { CategoryId = 7, Name = "Mutfak Sarf", Description = "Kafe, lokanta ve marketler için mutfak sarf malzemeleri", Status = true },
-                new { CategoryId = 8, Name = "Evcil Hayvan", Description = "Petshop ve market kanalı için evcil hayvan ürünleri", Status = false },
-                new { CategoryId = 9, Name = "Elektrik Sarf", Description = "Küçük işletmeler için pil, ampul ve temel elektrik sarf ürünleri", Status = true },
-                new { CategoryId = 10, Name = "Promosyon Ürünleri", Description = "Sezonluk ve kampanyalı satış destek ürünleri", Status = false }
+                new { CategoryId = 1, Name = "GÄ±da ve AtÄ±ÅŸtÄ±rmalÄ±k", Description = "Market, bÃ¼fe ve bakkallar iÃ§in hÄ±zlÄ± tÃ¼ketim gÄ±da Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 2, Name = "Ä°Ã§ecek", Description = "SoÄŸuk dolap ve raf satÄ±ÅŸÄ±na uygun iÃ§ecek Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 3, Name = "Temizlik", Description = "Ev ve iÅŸyeri temizliÄŸi iÃ§in deterjan, hijyen ve bakÄ±m Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 4, Name = "KÄ±rtasiye", Description = "Ofis, okul ve kÃ¼Ã§Ã¼k iÅŸletmeler iÃ§in kÄ±rtasiye Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 5, Name = "KiÅŸisel BakÄ±m", Description = "Kozmetik ve kiÅŸisel hijyen Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 6, Name = "KaÄŸÄ±t ÃœrÃ¼nleri", Description = "PeÃ§ete, havlu, tuvalet kaÄŸÄ±dÄ± ve tek kullanÄ±mlÄ±k Ã¼rÃ¼nler", Status = true },
+                new { CategoryId = 7, Name = "Mutfak Sarf", Description = "Kafe, lokanta ve marketler iÃ§in mutfak sarf malzemeleri", Status = true },
+                new { CategoryId = 8, Name = "Evcil Hayvan", Description = "Petshop ve market kanalÄ± iÃ§in evcil hayvan Ã¼rÃ¼nleri", Status = false },
+                new { CategoryId = 9, Name = "Elektrik Sarf", Description = "KÃ¼Ã§Ã¼k iÅŸletmeler iÃ§in pil, ampul ve temel elektrik sarf Ã¼rÃ¼nleri", Status = true },
+                new { CategoryId = 10, Name = "Promosyon ÃœrÃ¼nleri", Description = "Sezonluk ve kampanyalÄ± satÄ±ÅŸ destek Ã¼rÃ¼nleri", Status = false }
             );
         }
     }

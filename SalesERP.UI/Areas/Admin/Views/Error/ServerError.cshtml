@@ -1,6 +1,6 @@
 @{
     Layout = "_ErrorLayout";
-    ViewData["Title"] = "500 — Beklenmeyen Hata";
+    ViewData["Title"] = "500 â€” Beklenmeyen Hata";
     var homeUrl = User.Identity?.IsAuthenticated == true
         ? Url.Action("Index", "Dashboard", new { area = "Admin" })
         : Url.Action("Index", "Login", new { area = "Admin" });
@@ -9,7 +9,7 @@
 <main class="error-container">
     <div class="error-card">
         <div class="error-brand">
-            <img src="~/images/logo.png" alt="SalesERP Logo" class="error-brand-logo" />
+            <img src="~/images/brand/saleserp-logo.png" alt="SalesERP Logo" class="error-brand-logo" />
             <span class="error-brand-name">SalesERP</span>
         </div>
 
@@ -21,15 +21,15 @@
             <span class="error-code-digit">0</span>
         </div>
 
-        <h1 class="error-title">Beklenmeyen bir hata oluþtu</h1>
+        <h1 class="error-title">Beklenmeyen bir hata oluÅŸtu</h1>
         <p class="error-desc">
-            Ýþleminiz tamamlanamadý. Lütfen tekrar deneyin veya ana sayfaya dönün.
+            Ä°ÅŸleminiz tamamlanamadÄ±. LÃ¼tfen tekrar deneyin veya ana sayfaya dÃ¶nÃ¼n.
         </p>
 
         <div class="error-actions">
             <a href="@homeUrl" class="error-btn error-btn--primary">
                 <i class="bi bi-house-door"></i>
-                Ana Sayfaya Dön
+                Ana Sayfaya DÃ¶n
             </a>
             <button type="button" class="error-btn error-btn--ghost" onclick="history.back()">
                 <i class="bi bi-arrow-left"></i>

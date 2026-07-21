@@ -18,10 +18,17 @@
             <div class="col-12 col-md-6 d-flex align-items-center justify-content-center p-4 border-end border-light-subtle bg-neutral-light h-100"
                  style="background:#fafafa;">
 
-                <img src="@Model.ImageUrl"
-                     alt="@Model.Name"
-                     class="img-fluid object-fit-contain rounded-3"
-                     style="max-height:100%;">
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid object-fit-contain rounded-3" style="max-height:100%;" data-product-image data-fallback-class="product-detail-empty">
+                }
+                else
+                {
+                    <div class="product-detail-empty" aria-label="Görsel yok">
+                        <i class="bi bi-image"></i>
+                        <strong>Ürün görseli belirtilmemiş</strong>
+                    </div>
+                }
             </div>
 
             <div class="col-12 col-md-6 p-4 d-flex flex-column h-100 overflow-y-auto">

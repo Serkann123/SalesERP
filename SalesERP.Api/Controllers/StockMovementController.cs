@@ -2,6 +2,7 @@ using AutoMapper;
 using Gridify;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SalesERP.Api.Extensions;
 using SalesERP.Business.Abstract;
 using SalesERP.DTO.StockMovementDto;
 using SalesERP.Entity.Concrete;
@@ -11,39 +12,44 @@ namespace SalesERP.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class StockMovementController : BaseCrudController<StockMovement, ResultStockMovementDto,
-    CreateStockMovementDto, UpdateStockMovementDto, GetStockMovementDto>
+    [Authorize]
+    public class StockMovementController : ControllerBase
     {
-        private readonly IStockMovementService _stockMovementService;
+        private readonly IStockMovementService _service;
+        private readonly IMapper _mapper;
 
-        public StockMovementController(IStockMovementService stockMovementService, IMapper mapper)
-            : base(stockMovementService, mapper)
+        public StockMovementController(IStockMovementService service, IMapper mapper)
         {
-            _stockMovementService = stockMovementService;
+            _service = service;
+            _mapper = mapper;
         }
 
-        protected override IQueryable<StockMovement> GetQuery()
+        [HttpGet]
+        [Authorize(Policy = AppPermissions.StockMovement.Read)]
+        public async Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
         {
-            return _stockMovementService.TGetQueryable(x => x.Product);
+            var result = await _service
+                .TGetQueryable(x => x.Product)
+                .GridifyToPagedResultAsync<StockMovement, ResultStockMovementDto>(
+                    query,
+                    _mapper,
+                    HttpContext.RequestAborted);
+
+            return Ok(result);
         }
 
+        [HttpGet("{id:int}")]
         [Authorize(Policy = AppPermissions.StockMovement.Read)]
-        public override Task<IActionResult> GetAll([FromQuery] GridifyQuery query) => base.GetAll(query);
+        public async Task<IActionResult> GetById(int id)
+        {
+            if (id <= 0)
+                return BadRequest(new { message = "Geçersiz stok hareketi ID bilgisi." });
 
+            var movement = await _service.TGetByIdAsync(id);
 
-        [Authorize(Policy = AppPermissions.StockMovement.Read)]
-        public override Task<IActionResult> GetById(int id) => base.GetById(id);
-
-
-        [Authorize(Policy = AppPermissions.StockMovement.Create)]
-        public override Task<IActionResult> Create(CreateStockMovementDto createDto) => base.Create(createDto);
-
-
-        [Authorize(Policy = AppPermissions.StockMovement.Update)]
-        public override Task<IActionResult> Update(UpdateStockMovementDto updateDto) => base.Update(updateDto);
-
-
-        [Authorize(Policy = AppPermissions.StockMovement.Delete)]
-        public override Task<IActionResult> Delete(int id) => base.Delete(id);
+            return movement is null
+                ? NotFound(new { message = "Stok hareketi bulunamadı." })
+                : Ok(_mapper.Map<GetStockMovementDto>(movement));
+        }
     }
 }

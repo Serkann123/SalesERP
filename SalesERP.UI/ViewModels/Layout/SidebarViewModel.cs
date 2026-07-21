@@ -18,6 +18,7 @@
 
         public bool CanViewUsers { get; set; }
         public bool CanViewRoles { get; set; }
+        public bool CanManageRestore { get; set; }
 
         public bool ShowSalesSection =>
             CanViewCategories || CanViewProducts || CanViewCustomers || CanAccessFieldSales;
@@ -30,6 +31,6 @@
             CanViewProductEntries || CanViewStockMovements;
 
         public bool ShowSystemSection =>
-            CanViewUsers || CanViewRoles;
+            CanViewUsers || CanViewRoles || CanManageRestore;
     }
 }

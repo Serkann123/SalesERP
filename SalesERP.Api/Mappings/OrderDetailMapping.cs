@@ -22,10 +22,7 @@ namespace SalesERP.Api.Mappings
 
                 .ReverseMap();
 
-            // Diğer standart DTO'lar
             CreateMap<OrderDetail, GetOrderDetailDto>().ReverseMap();
-            CreateMap<OrderDetail, CreateOrderDetailDto>().ReverseMap();
-            CreateMap<OrderDetail, UpdateOrderDetailDto>().ReverseMap();
         }
     }
 }

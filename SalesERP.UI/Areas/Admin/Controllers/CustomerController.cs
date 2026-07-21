@@ -82,7 +82,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _customerService.DeleteAsync(id);
 
-            this.AddToast(result ? "Müşteri silme işlemi başarılı" : "Müşteri silinemedi!",
+            this.AddToast(result ? "Müşteri silme işlemi başarılı" : _customerService.LastErrorMessage ?? "Müşteri silinemedi!",
                result ? ToastType.Success : ToastType.Error);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))

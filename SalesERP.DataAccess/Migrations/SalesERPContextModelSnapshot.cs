@@ -4326,6 +4326,13 @@ namespace SalesERP.DataAccess.Migrations
                             DisplayName = "Saha Satış Ekranına Erişim",
                             GroupName = "Saha Satış Yönetimi",
                             Name = "FieldSales.Access"
+                        },
+                        new
+                        {
+                            PermissionId = 51,
+                            DisplayName = "Pasif Kayıtları Yönetme",
+                            GroupName = "Sistem Yönetimi",
+                            Name = "Restore.Manage"
                         });
                 });
 
@@ -4348,7 +4355,6 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("description");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("image_url");
@@ -4363,13 +4369,6 @@ namespace SalesERP.DataAccess.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)")
                         .HasColumnName("price");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("bytea")
-                        .HasColumnName("row_version");
 
                     b.Property<bool>("Status")
                         .ValueGeneratedOnAdd()
@@ -5512,6 +5511,7 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("replaced_by_token_hash");
 
                     b.Property<DateTime?>("RevokedAtUtc")
+                        .IsConcurrencyToken()
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("revoked_at_utc");
 
@@ -5806,6 +5806,11 @@ namespace SalesERP.DataAccess.Migrations
                         {
                             RoleId = 1,
                             PermissionId = 50
+                        },
+                        new
+                        {
+                            RoleId = 1,
+                            PermissionId = 51
                         });
                 });
 
@@ -5824,13 +5829,23 @@ namespace SalesERP.DataAccess.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
                         .HasColumnName("description");
 
                     b.Property<string>("MovementType")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("movement_type");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("integer")
+                        .HasColumnName("order_id");
+
+                    b.Property<int?>("ProductEntryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("product_entry_id");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("integer")
@@ -5841,14 +5856,22 @@ namespace SalesERP.DataAccess.Migrations
                         .HasColumnName("quantity");
 
                     b.Property<bool>("Status")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
+                        .HasDefaultValue(true)
                         .HasColumnName("status");
 
                     b.HasKey("StockMovementId")
                         .HasName("pk_stock_movements");
 
-                    b.HasIndex("ProductId")
-                        .HasDatabaseName("ix_stock_movements_product_id");
+                    b.HasIndex("OrderId")
+                        .HasDatabaseName("ix_stock_movements_order_id");
+
+                    b.HasIndex("ProductEntryId")
+                        .HasDatabaseName("ix_stock_movements_product_entry_id");
+
+                    b.HasIndex("ProductId", "Date")
+                        .HasDatabaseName("ix_stock_movements_product_id_date");
 
                     b.ToTable("stock_movements", (string)null);
 
@@ -5856,501 +5879,501 @@ namespace SalesERP.DataAccess.Migrations
                         new
                         {
                             StockMovementId = 1,
-                            Date = new DateTime(2025, 1, 9, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Marmara Gross Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 1,
-                            Quantity = 93,
+                            Quantity = 240,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 2,
-                            Date = new DateTime(2025, 1, 15, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Ege Lojistik Gıda giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 2,
-                            Quantity = 106,
+                            Quantity = 180,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 3,
-                            Date = new DateTime(2025, 2, 25, 16, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 22,
-                            Quantity = 12,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 3,
+                            Quantity = 150,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 4,
-                            Date = new DateTime(2025, 1, 27, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Karadeniz Toptan giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 4,
-                            Quantity = 132,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 5,
-                            Date = new DateTime(2025, 2, 2, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Başkent Kırtasiye giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 5,
-                            Quantity = 145,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 6,
-                            Date = new DateTime(2025, 3, 21, 14, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 43,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 7,
-                            Date = new DateTime(2025, 2, 14, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "OfisNet Tedarik giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 7,
-                            Quantity = 171,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 8,
-                            Date = new DateTime(2025, 2, 20, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Doğa Pet Ürünleri giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 8,
-                            Quantity = 184,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 9,
-                            Date = new DateTime(2025, 4, 14, 17, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 14,
-                            Quantity = 12,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 10,
-                            Date = new DateTime(2025, 3, 4, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Anadolu Tedarik A.Ş. giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 10,
-                            Quantity = 210,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 11,
-                            Date = new DateTime(2025, 3, 10, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Marmara Gross Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 11,
-                            Quantity = 223,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 12,
-                            Date = new DateTime(2025, 5, 8, 15, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 35,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 13,
-                            Date = new DateTime(2025, 3, 22, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Akdeniz Sarf Deposu giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 13,
-                            Quantity = 249,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 14,
-                            Date = new DateTime(2025, 3, 28, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Karadeniz Toptan giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 14,
-                            Quantity = 262,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 15,
-                            Date = new DateTime(2025, 6, 1, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 6,
-                            Quantity = 12,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 16,
-                            Date = new DateTime(2025, 4, 9, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Hijyen Plus giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 16,
-                            Quantity = 288,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 17,
-                            Date = new DateTime(2025, 4, 15, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "OfisNet Tedarik giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 17,
-                            Quantity = 81,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 18,
-                            Date = new DateTime(2025, 6, 25, 16, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 27,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 19,
-                            Date = new DateTime(2025, 4, 27, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Mega Market Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 19,
-                            Quantity = 107,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 20,
-                            Date = new DateTime(2025, 5, 3, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Anadolu Tedarik A.Ş. giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 20,
                             Quantity = 120,
                             Status = true
                         },
                         new
                         {
-                            StockMovementId = 21,
-                            Date = new DateTime(2025, 7, 19, 14, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 48,
-                            Quantity = 12,
+                            StockMovementId = 5,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 5,
+                            Quantity = 130,
                             Status = true
                         },
                         new
                         {
-                            StockMovementId = 22,
-                            Date = new DateTime(2025, 5, 15, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Ege Lojistik Gıda giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 22,
-                            Quantity = 146,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 23,
-                            Date = new DateTime(2025, 5, 21, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Akdeniz Sarf Deposu giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 23,
-                            Quantity = 159,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 24,
-                            Date = new DateTime(2025, 8, 12, 17, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 19,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 25,
-                            Date = new DateTime(2025, 6, 2, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Başkent Kırtasiye giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 25,
-                            Quantity = 185,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 26,
-                            Date = new DateTime(2025, 6, 8, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Hijyen Plus giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 26,
-                            Quantity = 198,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 27,
-                            Date = new DateTime(2025, 9, 5, 15, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 40,
-                            Quantity = 12,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 28,
-                            Date = new DateTime(2025, 6, 20, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Doğa Pet Ürünleri giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 28,
-                            Quantity = 224,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 29,
-                            Date = new DateTime(2025, 6, 26, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Mega Market Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 29,
-                            Quantity = 237,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 30,
-                            Date = new DateTime(2025, 9, 29, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 11,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 31,
-                            Date = new DateTime(2025, 7, 8, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Marmara Gross Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 31,
-                            Quantity = 263,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 32,
-                            Date = new DateTime(2025, 7, 14, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Ege Lojistik Gıda giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 32,
-                            Quantity = 276,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 33,
-                            Date = new DateTime(2025, 10, 23, 16, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 32,
-                            Quantity = 12,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 34,
-                            Date = new DateTime(2025, 7, 26, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Karadeniz Toptan giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 34,
-                            Quantity = 82,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 35,
-                            Date = new DateTime(2025, 8, 1, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Başkent Kırtasiye giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 35,
-                            Quantity = 95,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 36,
-                            Date = new DateTime(2025, 11, 16, 14, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 3,
-                            Quantity = 5,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 37,
-                            Date = new DateTime(2025, 8, 13, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "OfisNet Tedarik giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 37,
-                            Quantity = 121,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 38,
-                            Date = new DateTime(2025, 8, 19, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Doğa Pet Ürünleri giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 38,
-                            Quantity = 134,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 39,
-                            Date = new DateTime(2025, 12, 10, 17, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 24,
-                            Quantity = 12,
-                            Status = true
-                        },
-                        new
-                        {
-                            StockMovementId = 40,
-                            Date = new DateTime(2025, 8, 31, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Anadolu Tedarik A.Ş. giriş irsaliyesi",
-                            MovementType = "In",
-                            ProductId = 40,
+                            StockMovementId = 6,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 6,
                             Quantity = 160,
                             Status = true
                         },
                         new
                         {
+                            StockMovementId = 7,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 7,
+                            Quantity = 210,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 8,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 8,
+                            Quantity = 300,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 9,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 9,
+                            Quantity = 95,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 10,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 10,
+                            Quantity = 110,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 11,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 11,
+                            Quantity = 500,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 12,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 12,
+                            Quantity = 260,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 13,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 13,
+                            Quantity = 140,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 14,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 14,
+                            Quantity = 180,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 15,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 15,
+                            Quantity = 125,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 16,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 16,
+                            Quantity = 340,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 17,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 17,
+                            Quantity = 290,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 18,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 18,
+                            Quantity = 260,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 19,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 19,
+                            Quantity = 220,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 20,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 20,
+                            Quantity = 190,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 21,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 21,
+                            Quantity = 170,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 22,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 22,
+                            Quantity = 155,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 23,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 23,
+                            Quantity = 130,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 24,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 24,
+                            Quantity = 145,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 25,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 25,
+                            Quantity = 80,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 26,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 26,
+                            Quantity = 220,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 27,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 27,
+                            Quantity = 160,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 28,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 28,
+                            Quantity = 135,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 29,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 29,
+                            Quantity = 200,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 30,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 30,
+                            Quantity = 190,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 31,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 31,
+                            Quantity = 100,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 32,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 32,
+                            Quantity = 90,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 33,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 33,
+                            Quantity = 210,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 34,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 34,
+                            Quantity = 125,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 35,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 35,
+                            Quantity = 260,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 36,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 36,
+                            Quantity = 140,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 37,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 37,
+                            Quantity = 300,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 38,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 38,
+                            Quantity = 175,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 39,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 39,
+                            Quantity = 400,
+                            Status = true
+                        },
+                        new
+                        {
+                            StockMovementId = 40,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 40,
+                            Quantity = 95,
+                            Status = true
+                        },
+                        new
+                        {
                             StockMovementId = 41,
-                            Date = new DateTime(2025, 9, 6, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Marmara Gross Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 41,
-                            Quantity = 173,
+                            Quantity = 75,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 42,
-                            Date = new DateTime(2026, 1, 3, 15, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 45,
-                            Quantity = 5,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 42,
+                            Quantity = 85,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 43,
-                            Date = new DateTime(2025, 9, 18, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Akdeniz Sarf Deposu giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 43,
-                            Quantity = 199,
+                            Quantity = 160,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 44,
-                            Date = new DateTime(2025, 9, 24, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Karadeniz Toptan giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 44,
-                            Quantity = 212,
+                            Quantity = 150,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 45,
-                            Date = new DateTime(2026, 1, 27, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 16,
-                            Quantity = 12,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 45,
+                            Quantity = 120,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 46,
-                            Date = new DateTime(2025, 10, 6, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Hijyen Plus giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 46,
-                            Quantity = 238,
+                            Quantity = 70,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 47,
-                            Date = new DateTime(2025, 10, 12, 13, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "OfisNet Tedarik giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 47,
-                            Quantity = 251,
+                            Quantity = 90,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 48,
-                            Date = new DateTime(2026, 2, 20, 16, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Sipariş sevkiyatına bağlı stok çıkışı",
-                            MovementType = "Out",
-                            ProductId = 37,
-                            Quantity = 5,
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
+                            ProductId = 48,
+                            Quantity = 60,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 49,
-                            Date = new DateTime(2025, 10, 24, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Mega Market Dağıtım giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 49,
-                            Quantity = 277,
+                            Quantity = 210,
                             Status = true
                         },
                         new
                         {
                             StockMovementId = 50,
-                            Date = new DateTime(2025, 10, 30, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Anadolu Tedarik A.Ş. giriş irsaliyesi",
-                            MovementType = "In",
+                            Date = new DateTime(2026, 7, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stok modülü geçiş açılış bakiyesi",
+                            MovementType = "OpeningBalance",
                             ProductId = 50,
-                            Quantity = 290,
+                            Quantity = 180,
                             Status = true
                         });
                 });
@@ -6549,14 +6572,30 @@ namespace SalesERP.DataAccess.Migrations
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.StockMovement", b =>
                 {
+                    b.HasOne("SalesERP.Entity.Concrete.Order", "Order")
+                        .WithMany("StockMovements")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_stock_movements_orders_order_id");
+
+                    b.HasOne("SalesERP.Entity.Concrete.ProductEntry", "ProductEntry")
+                        .WithMany("StockMovements")
+                        .HasForeignKey("ProductEntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_stock_movements_product_entries_product_entry_id");
+
                     b.HasOne("SalesERP.Entity.Concrete.Product", "Product")
                         .WithMany("StockMovements")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_stock_movements_products_product_id");
 
+                    b.Navigation("Order");
+
                     b.Navigation("Product");
+
+                    b.Navigation("ProductEntry");
                 });
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.AppRole", b =>
@@ -6593,6 +6632,8 @@ namespace SalesERP.DataAccess.Migrations
                     b.Navigation("Invoices");
 
                     b.Navigation("OrderDetails");
+
+                    b.Navigation("StockMovements");
                 });
 
             modelBuilder.Entity("SalesERP.Entity.Concrete.Permission", b =>
@@ -6606,6 +6647,11 @@ namespace SalesERP.DataAccess.Migrations
 
                     b.Navigation("ProductEntries");
 
+                    b.Navigation("StockMovements");
+                });
+
+            modelBuilder.Entity("SalesERP.Entity.Concrete.ProductEntry", b =>
+                {
                     b.Navigation("StockMovements");
                 });
 #pragma warning restore 612, 618

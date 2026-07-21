@@ -47,13 +47,10 @@ public class TableListHeaderViewComponent : ViewComponent
             "category" => AppPermissions.Category.Create,
             "product" => AppPermissions.Product.Create,
             "customer" => AppPermissions.Customer.Create,
-            "order" => AppPermissions.Order.Create,
-            "orderdetail" => AppPermissions.OrderDetail.Create,
             "invoice" => AppPermissions.Invoice.Create,
             "payment" => AppPermissions.Payment.Create,
             "installment" => AppPermissions.Installment.Create,
             "productentry" => AppPermissions.ProductEntry.Create,
-            "stockmovement" => AppPermissions.StockMovement.Create,
             "users" => AppPermissions.User.Create,
             "roles" => AppPermissions.Role.Create,
             _ => null

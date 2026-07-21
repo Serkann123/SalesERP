@@ -89,8 +89,6 @@ public class RolesController : BaseController
         if (role is null)
             return NotFound();
 
-        role.Status = true;
-
         SetUpdateFormConfig(UpdateFormConfig(role.Id));
         return View(role);
     }

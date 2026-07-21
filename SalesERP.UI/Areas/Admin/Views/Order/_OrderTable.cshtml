@@ -49,7 +49,7 @@
                         @{
                             var badgeClass = item.OrderStatus switch
                             {
-                                "Pending" => "bg-warning-subtle text-warning border border-warning-subtle",
+                                "Pending" => "bg-warning-subtle text-dark border border-warning-subtle",
                                 "Confirmed" => "bg-info-subtle text-info border border-info-subtle",
                                 "Shipped" => "bg-primary-subtle text-primary border border-primary-subtle",
                                 "Delivered" => "bg-success-subtle text-success border border-success-subtle",
@@ -72,7 +72,74 @@
                     {
                         <td class="text-end">
                             <div class="d-inline-flex align-items-center gap-1">
-                                @await Component.InvokeAsync("TableAction", new { id = item.OrderId })
+                                @if (item.OrderStatus == "Pending")
+                                {
+                                    <secure-form asp-area="Admin"
+                                                 asp-controller="Order"
+                                                 asp-action="ConfirmOrder"
+                                                 asp-hashed-id="@item.OrderId"
+                                                 method="post"
+                                                 style="display:inline;">
+                                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                        <button type="submit" class="entity-action-btn text-success" title="Siparişi onayla" aria-label="Siparişi onayla">
+                                            <i class="bi bi-check2-circle"></i>
+                                        </button>
+                                    </secure-form>
+
+                                    <secure-form asp-area="Admin"
+                                                 asp-controller="Order"
+                                                 asp-action="CancelOrder"
+                                                 asp-hashed-id="@item.OrderId"
+                                                 method="post"
+                                                 style="display:inline;"
+                                                 onsubmit="return confirm('Bekleyen siparişi iptal etmek istediğinize emin misiniz?');">
+                                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                        <button type="submit" class="entity-action-btn entity-danger" title="Siparişi iptal et" aria-label="Siparişi iptal et">
+                                            <i class="bi bi-x-circle"></i>
+                                        </button>
+                                    </secure-form>
+                                }
+                                else if (item.OrderStatus == "Confirmed")
+                                {
+                                    <secure-form asp-area="Admin"
+                                                 asp-controller="Order"
+                                                 asp-action="ShipOrder"
+                                                 asp-hashed-id="@item.OrderId"
+                                                 method="post"
+                                                 style="display:inline;">
+                                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                        <button type="submit" class="entity-action-btn text-primary" title="Kargoya ver" aria-label="Kargoya ver">
+                                            <i class="bi bi-truck"></i>
+                                        </button>
+                                    </secure-form>
+
+                                    <secure-form asp-area="Admin"
+                                                 asp-controller="Order"
+                                                 asp-action="CancelOrder"
+                                                 asp-hashed-id="@item.OrderId"
+                                                 method="post"
+                                                 style="display:inline;"
+                                                 onsubmit="return confirm('Onaylı sipariş iptal edilince stoklar geri eklenecek. Devam edilsin mi?');">
+                                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                        <button type="submit" class="entity-action-btn entity-danger" title="Siparişi iptal et ve stoğu iade et" aria-label="Siparişi iptal et">
+                                            <i class="bi bi-arrow-counterclockwise"></i>
+                                        </button>
+                                    </secure-form>
+                                }
+                                else if (item.OrderStatus == "Shipped")
+                                {
+                                    <secure-form asp-area="Admin"
+                                                 asp-controller="Order"
+                                                 asp-action="DeliverOrder"
+                                                 asp-hashed-id="@item.OrderId"
+                                                 method="post"
+                                                 style="display:inline;">
+                                        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                        <button type="submit" class="entity-action-btn text-success" title="Teslim edildi olarak işaretle" aria-label="Teslim edildi">
+                                            <i class="bi bi-box-seam"></i>
+                                        </button>
+                                    </secure-form>
+                                }
                             </div>
                         </td>
                     }

@@ -1,12 +1,12 @@
 @model UpdateStockMovementDto
 
 @{
-    ViewData["Title"] = "Stok Hareketi Düzenle";
+    ViewData["Title"] = "Stok Hareketi DÃ¼zenle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
-    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="Ürün Seçiniz"
+    <label asp-for="ProductId" class="entity-form-label">ÃœrÃ¼n</label>
+    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="ÃœrÃ¼n SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -15,12 +15,12 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="MovementType" class="entity-form-label">Hareket Türü</label>
+    <label asp-for="MovementType" class="entity-form-label">Hareket TÃ¼rÃ¼</label>
     <select asp-for="MovementType" class="entity-form-input">
-        <option value="">Seçiniz</option>
-        <option value="Giriþ">Giriþ</option>
-        <option value="Çýkýþ">Çýkýþ</option>
-        <option value="Ýade">Ýade</option>
+        <option value="">SeÃ§iniz</option>
+        <option value="GiriÅŸ">GiriÅŸ</option>
+        <option value="Ã‡Ä±kÄ±ÅŸ">Ã‡Ä±kÄ±ÅŸ</option>
+        <option value="Ä°ade">Ä°ade</option>
         <option value="Transfer">Transfer</option>
     </select>
     <span asp-validation-for="MovementType" class="text-danger"></span>
@@ -39,7 +39,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Description" class="entity-form-label">Açýklama</label>
+    <label asp-for="Description" class="entity-form-label">AÃ§Ä±klama</label>
     <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>

@@ -32,8 +32,8 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         public async Task<IActionResult> Index(GridifyRequest request)
         {
             var columnBuilder = new FilterColumnBuilder<ProductEntry>()
-                .Add(x => x.Product.Name, "Ürün")
-                .Add(x => x.SupplierName, "Tedarikçi")
+                .Add(x => x.Product.Name, "ÃœrÃ¼n")
+                .Add(x => x.SupplierName, "TedarikÃ§i")
                 .Add(x => x.Quantity, "Miktar");
 
             request = columnBuilder.BuildGridifyRequest(request, "EntryDate desc");
@@ -70,12 +70,12 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Stok kabul baþarýyla eklendi", ToastType.Success);
+                this.AddToast("Stok kabul baÅŸarÄ±yla eklendi", ToastType.Success);
                 return RedirectToAction(nameof(Index));
             }
 
             await LoadProductsAsync();
-            await ApplyApiErrorsAsync(response, "Stok kabul eklenirken bir hata oluþtu!");
+            await ApplyApiErrorsAsync(response, "Stok kabul eklenirken bir hata oluÅŸtu!");
             SetCreateFormConfig(_createFormConfig);
             return View(createProductEntryDto);
         }
@@ -86,7 +86,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         {
             var result = await _productEntryService.DeleteAsync(id);
 
-            this.AddToast(result ? "Stok kabul silme iþlemi baþarýlý" : "Stok kabul silinemedi!",
+            this.AddToast(result ? "Stok kabul silme iÅŸlemi baÅŸarÄ±lÄ±" : _productEntryService.LastErrorMessage ?? "Stok kabul silinemedi!",
                 result ? ToastType.Success : ToastType.Error);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
@@ -126,7 +126,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
 
             if (result)
             {
-                this.AddToast("Stok kabul güncellendi.", ToastType.Success);
+                this.AddToast("Stok kabul gÃ¼ncellendi.", ToastType.Success);
                 if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
                     return LocalRedirect(returnUrl);
 
@@ -134,7 +134,7 @@ namespace SalesERP.UI.Areas.Admin.Controllers
             }
 
             await LoadProductsAsync();
-            await ApplyApiErrorsAsync(response, "Güncelleme sýrasýnda bir hata meydana geldi.");
+            await ApplyApiErrorsAsync(response, "GÃ¼ncelleme sÄ±rasÄ±nda bir hata meydana geldi.");
             SetUpdateFormConfig(UpdateFormConfig(updateProductEntryDto.ProductEntryId));
             return View(updateProductEntryDto);
         }
@@ -151,13 +151,13 @@ namespace SalesERP.UI.Areas.Admin.Controllers
         private static readonly CreateFormConfigViewModel _createFormConfig = new()
         {
             Title = "Stok Kabul Ekle",
-            Subtitle = "Stok kabul bilgilerini girerek yeni kayýt oluþturabilirsiniz."
+            Subtitle = "Stok kabul bilgilerini girerek yeni kayÄ±t oluÅŸturabilirsiniz."
         };
 
         private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
         {
-            Title = "Stok Kabul Düzenle",
-            Subtitle = "Stok kabul bilgilerini güncelleyebilirsiniz.",
+            Title = "Stok Kabul DÃ¼zenle",
+            Subtitle = "Stok kabul bilgilerini gÃ¼ncelleyebilirsiniz.",
             HashedId = entityId,
             IdPropertyName = "ProductEntryId"
         };

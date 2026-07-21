@@ -3,12 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 using SalesERP.UI.Builders.Filtering;
-using SalesERP.UI.Dtos.OrderDto;
 using SalesERP.UI.Enums;
 using SalesERP.UI.Extensions;
 using SalesERP.UI.Services.Interfaces.Business;
 using SalesERP.UI.ViewModels.Common;
-using SalesERP.UI.ViewModels.Forms;
 using SalesERP.UI.WebHelpers;
 
 namespace SalesERP.UI.Areas.Admin.Controllers
@@ -18,12 +16,10 @@ namespace SalesERP.UI.Areas.Admin.Controllers
     public class OrderController : BaseController
     {
         private readonly IOrderService _orderService;
-        private readonly ILookupService _lookupService;
 
-        public OrderController(IOrderService orderService, ILookupService lookupService)
+        public OrderController(IOrderService orderService)
         {
             _orderService = orderService;
-            _lookupService = lookupService;
         }
 
         [Authorize(Policy = AppPermissions.Order.Read)]
@@ -35,135 +31,63 @@ namespace SalesERP.UI.Areas.Admin.Controllers
                 .Add(x => x.TotalAmount, "Toplam Tutar");
 
             request = columnBuilder.BuildGridifyRequest(request, "OrderDate desc");
-
             var pagedList = await _orderService.GetAllAsync(request);
 
             ViewBag.CurrentRequest = request;
+            SetTableHeader(
+                "Sipariş Listesi",
+                string.Empty,
+                pagedList.TotalItemCount,
+                columnBuilder.Columns);
 
-            SetTableHeader("Sipariş Listesi", "Sipariş Ekle", pagedList.TotalItemCount, columnBuilder.Columns);
             return await ViewOrPartialAsync("_OrderTable", pagedList);
         }
 
-        [Authorize(Policy = AppPermissions.Order.Create)]
-        [HttpGet]
-        public async Task<IActionResult> CreateOrder()
-        {
-            await LoadSelectListsAsync();
-            SetCreateFormConfig(_createFormConfig);
-            return View();
-        }
-
-        [Authorize(Policy = AppPermissions.Order.Create)]
         [HttpPost]
-        public async Task<IActionResult> CreateOrder(CreateOrderDto createOrderDto)
-        {
-            if (!ModelState.IsValid)
-            {
-                await LoadSelectListsAsync();
-                SetCreateFormConfig(_createFormConfig);
-                return View(createOrderDto);
-            }
-
-            var (result, response) = await _orderService.CreateAsync(createOrderDto);
-
-            if (result)
-            {
-                this.AddToast("Sipariş başarıyla eklendi", ToastType.Success);
-                return RedirectToAction(nameof(Index));
-            }
-
-            await LoadSelectListsAsync();
-            await ApplyApiErrorsAsync(response, "Sipariş eklenirken bir hata oluştu!");
-            SetCreateFormConfig(_createFormConfig);
-            return View(createOrderDto);
-        }
-
-        [Authorize(Policy = AppPermissions.Order.Delete)]
-        [HttpPost]
-        public async Task<IActionResult> DeleteOrder([FromHashids] int id, string? returnUrl)
-        {
-            var result = await _orderService.DeleteAsync(id);
-
-            this.AddToast(result ? "Sipariş silme işlemi başarılı" : "Sipariş silinemedi!",
-                result ? ToastType.Success : ToastType.Error);
-
-            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
-                return LocalRedirect(returnUrl);
-
-            return RedirectToAction(nameof(Index));
-        }
-
+        [ValidateAntiForgeryToken]
         [Authorize(Policy = AppPermissions.Order.Update)]
-        [HttpGet]
-        public async Task<IActionResult> UpdateOrder([FromHashids] int id, string? returnUrl)
+        public async Task<IActionResult> ConfirmOrder([FromHashids] int id, string? returnUrl)
         {
-            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
-            var value = await _orderService.GetByIdAsync(id);
-
-            if (value == null)
-                return RedirectToAction(nameof(Index));
-
-            await LoadSelectListsAsync();
-            SetUpdateFormConfig(UpdateFormConfig(value.OrderId));
-            return View(value);
+            var (ok, message) = await _orderService.ConfirmAsync(id);
+            this.AddToast(message, ok ? ToastType.Success : ToastType.Error);
+            return RedirectBack(returnUrl);
         }
 
-        [Authorize(Policy = AppPermissions.Order.Update)]
         [HttpPost]
-        public async Task<IActionResult> UpdateOrder(UpdateOrderDto updateOrderDto, string? returnUrl)
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPermissions.Order.Update)]
+        public async Task<IActionResult> CancelOrder([FromHashids] int id, string? returnUrl)
         {
-            ViewData["ReturnUrl"] = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
-            if (!ModelState.IsValid)
-            {
-                await LoadSelectListsAsync();
-                SetUpdateFormConfig(UpdateFormConfig(updateOrderDto.OrderId));
-                return View(updateOrderDto);
-            }
-
-            var (result, response) = await _orderService.UpdateAsync(updateOrderDto);
-
-            if (result)
-            {
-                this.AddToast("Sipariş güncellendi.", ToastType.Success);
-                if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
-                    return LocalRedirect(returnUrl);
-
-                return RedirectToAction(nameof(Index));
-            }
-
-            await LoadSelectListsAsync();
-            await ApplyApiErrorsAsync(response, "Güncelleme sırasında bir hata meydana geldi.");
-            SetUpdateFormConfig(UpdateFormConfig(updateOrderDto.OrderId));
-            return View(updateOrderDto);
+            var (ok, message) = await _orderService.CancelAsync(id);
+            this.AddToast(message, ok ? ToastType.Success : ToastType.Error);
+            return RedirectBack(returnUrl);
         }
 
-        private async Task LoadSelectListsAsync()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPermissions.Order.Update)]
+        public async Task<IActionResult> ShipOrder([FromHashids] int id, string? returnUrl)
         {
-            var customers = await _lookupService.GetOrderCustomersAsync();
-
-            ViewBag.Customers = customers.ToSelectList(
-                x => x.Value,
-                x => x.Text);
-
-            var users = await _lookupService.GetOrderUsersAsync();
-
-            ViewBag.Users = users.ToSelectList(
-                x => x.Value,
-                x => x.Text);
+            var (ok, message) = await _orderService.ShipAsync(id);
+            this.AddToast(message, ok ? ToastType.Success : ToastType.Error);
+            return RedirectBack(returnUrl);
         }
 
-        private static readonly CreateFormConfigViewModel _createFormConfig = new()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = AppPermissions.Order.Update)]
+        public async Task<IActionResult> DeliverOrder([FromHashids] int id, string? returnUrl)
         {
-            Title = "Sipariş Ekle",
-            Subtitle = "Sipariş bilgilerini girerek yeni kayıt oluşturabilirsiniz."
-        };
+            var (ok, message) = await _orderService.DeliverAsync(id);
+            this.AddToast(message, ok ? ToastType.Success : ToastType.Error);
+            return RedirectBack(returnUrl);
+        }
 
-        private static UpdateFormConfigViewModel UpdateFormConfig(int entityId) => new()
+        private IActionResult RedirectBack(string? returnUrl)
         {
-            Title = "Sipariş Düzenle",
-            Subtitle = "Sipariş bilgilerini güncelleyebilirsiniz.",
-            HashedId = entityId,
-            IdPropertyName = "OrderId"
-        };
+            return !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                ? LocalRedirect(returnUrl)
+                : RedirectToAction(nameof(Index));
+        }
     }
 }

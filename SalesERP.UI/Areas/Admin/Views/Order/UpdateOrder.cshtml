@@ -1,12 +1,12 @@
 @model UpdateOrderDto
 
 @{
-    ViewData["Title"] = "Sipariþ Düzenle";
+    ViewData["Title"] = "SipariÅŸ DÃ¼zenle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="CustomerId" class="entity-form-label">Müþteri</label>
-    <select asp-for="CustomerId" asp-items="ViewBag.Customers" data-placeholder="Müþteri Seçiniz"
+    <label asp-for="CustomerId" class="entity-form-label">MÃ¼ÅŸteri</label>
+    <select asp-for="CustomerId" asp-items="ViewBag.Customers" data-placeholder="MÃ¼ÅŸteri SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -16,7 +16,7 @@
 
 <div class="entity-form-group">
     <label asp-for="UserId" class="entity-form-label">Sorumlu Personel</label>
-    <select asp-for="UserId" asp-items="ViewBag.Users" data-placeholder="Personel Seçiniz"
+    <select asp-for="UserId" asp-items="ViewBag.Users" data-placeholder="Personel SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -24,7 +24,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="OrderDate" class="entity-form-label">Sipariþ Tarihi</label>
+    <label asp-for="OrderDate" class="entity-form-label">SipariÅŸ Tarihi</label>
     <input asp-for="OrderDate" type="date" class="entity-form-input" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="OrderDate" class="text-danger"></span>
 </div>
@@ -36,13 +36,13 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="OrderStatus" class="entity-form-label">Sipariþ Durumu</label>
+    <label asp-for="OrderStatus" class="entity-form-label">SipariÅŸ Durumu</label>
     <select asp-for="OrderStatus" class="entity-form-input">
         <option value="Pending">Beklemede</option>
-        <option value="Confirmed">Onaylandý</option>
+        <option value="Confirmed">OnaylandÄ±</option>
         <option value="Shipped">Kargoya Verildi</option>
         <option value="Delivered">Teslim Edildi</option>
-        <option value="Cancelled">Ýptal Edildi</option>
+        <option value="Cancelled">Ä°ptal Edildi</option>
     </select>
     <span asp-validation-for="OrderStatus" class="text-danger"></span>
 </div>
@@ -54,7 +54,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Description" class="entity-form-label">Açýklama</label>
+    <label asp-for="Description" class="entity-form-label">AÃ§Ä±klama</label>
     <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>

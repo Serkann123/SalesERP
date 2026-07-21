@@ -8,15 +8,11 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Ürün</th>
-            <th>Hareket Türü</th>
+            <th>ÃœrÃ¼n</th>
+            <th>Hareket TÃ¼rÃ¼</th>
             <th>Miktar</th>
             <th>Tarih</th>
-            <th>Açýklama</th>
-            @if (showActions)
-            {
-                <th class="text-end">Ýþlemler</th>
-            }
+            <th>AÃ§Ä±klama</th>
         </tr>
     </thead>
     <tbody id="tableBody">
@@ -32,7 +28,7 @@
                         </div>
                     </td>
                     <td>
-                        <span class="entity-col-tag">@item.MovementType</span>
+                        <span class="entity-col-tag">@item.MovementType.GetDisplayName()</span>
                     </td>
                     <td>
                         <strong>@item.Quantity adet</strong>
@@ -43,18 +39,12 @@
                     <td>
                         <span class="text-muted small">@item.Description</span>
                     </td>
-                    @if (showActions)
-                    {
-                        <td>
-                            @await Component.InvokeAsync("TableAction", new { id = item.StockMovementId })
-                        </td>
-                    }
                 </tr>
             }
         }
         else
         {
-            <partial name="Tables/_EmptyTableState" model="7" />
+            <partial name="Tables/_EmptyTableState" model="6" />
         }
     </tbody>
 </table>

@@ -8,14 +8,14 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Sipariþ No</th>
-            <th>Ürün</th>
+            <th>SipariÅŸ No</th>
+            <th>ÃœrÃ¼n</th>
             <th>Adet</th>
             <th>Birim Fiyat</th>
             <th>Toplam Fiyat</th>
             @if (showActions)
             {
-                <th class="text-end">Ýþlemler</th>
+                <th class="text-end">Ä°ÅŸlemler</th>
             }
         </tr>
     </thead>
@@ -50,7 +50,7 @@
                         <div class="d-inline-flex align-items-center gap-1">
                             @* <button type="button"
                                     class="entity-action-btn btn-detail"
-                                    title="Detay Göster"
+                                    title="Detay GÃ¶ster"
                                     data-id="@item.OrderDetailId"
                                     data-orderid="@item.OrderId"
                                     data-orderdate="@item.OrderDate.ToString("dd.MM.yyyy HH:mm")"
@@ -72,7 +72,7 @@
 
                             <button type="button"
                                     class="entity-action-btn btn-detail"
-                                    title="Detay Göster"
+                                    title="Detay GÃ¶ster"
                                     data-id="@item.OrderDetailId"
                                     data-orderid="@item.OrderId"
                                     data-orderdate="@item.OrderDate.ToString("dd.MM.yyyy HH:mm")"

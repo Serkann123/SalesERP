@@ -2,6 +2,11 @@
 
 public static class AppPermissions
 {
+    public static class Restore
+    {
+        public const string Manage = "Restore.Manage";
+    }
+
     public static class Category
     {
         public const string Read = "Category.Read";

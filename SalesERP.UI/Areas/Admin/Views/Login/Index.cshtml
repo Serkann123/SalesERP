@@ -19,8 +19,12 @@
     <div class="mb-3">
         <label asp-for="Password" class="form-label">Şifre</label>
         <div class="position-relative">
-            <input asp-for="Password" type="password" class="form-control pe-5" autocomplete="current-password" placeholder="••••••••" value="@Model?.Password" id="loginPasswordInput" />
-            <button type="button" class="btn position-absolute end-0 top-50 translate-middle-y border-0 bg-transparent text-muted" id="togglePasswordBtn" style="z-index: 10;">
+            <input asp-for="Password" type="password" class="form-control pe-5"
+                   autocomplete="current-password" placeholder="••••••••"
+                   id="loginPasswordInput" />
+            <button type="button"
+                    class="btn position-absolute end-0 top-50 translate-middle-y border-0 bg-transparent text-muted"
+                    id="togglePasswordBtn" aria-label="Şifreyi göster veya gizle" style="z-index:10;">
                 <i class="bi bi-eye-slash" id="togglePasswordIcon"></i>
             </button>
         </div>
@@ -43,33 +47,26 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const passwordInput = document.getElementById('loginPasswordInput');
-            const toggleBtn = document.getElementById('togglePasswordBtn');
-            const toggleIcon = document.getElementById('togglePasswordIcon');
+            const passwordInput = document.getElementById("loginPasswordInput");
+            const toggleButton = document.getElementById("togglePasswordBtn");
+            const toggleIcon = document.getElementById("togglePasswordIcon");
 
-            toggleBtn?.addEventListener('click', function () {
-                if (passwordInput.type === 'password') {
-                    passwordInput.type = 'text';
-                    toggleIcon.classList.remove('bi-eye-slash');
-                    toggleIcon.classList.add('bi-eye');
-                } else {
-                    passwordInput.type = 'password';
-                    toggleIcon.classList.remove('bi-eye');
-                    toggleIcon.classList.add('bi-eye-slash');
-                }
+            toggleButton?.addEventListener("click", function () {
+                const showPassword = passwordInput.type === "password";
+                passwordInput.type = showPassword ? "text" : "password";
+                toggleIcon.classList.toggle("bi-eye", showPassword);
+                toggleIcon.classList.toggle("bi-eye-slash", !showPassword);
             });
 
-            document.getElementById('loginForm')?.addEventListener('submit', function () {
+            document.getElementById("loginForm")?.addEventListener("submit", function () {
                 if (window.jQuery) {
-                    const $form = jQuery(this);
-                    if ($form.data('validator') && !$form.valid()) {
-                        return;
-                    }
+                    const form = jQuery(this);
+                    if (form.data("validator") && !form.valid()) return;
                 }
-                const overlay = document.getElementById('authLoadingOverlay');
-                const submitButton = document.getElementById('loginSubmitBtn');
-                overlay?.classList.add('active');
-                if (submitButton) { submitButton.disabled = true; }
+
+                document.getElementById("authLoadingOverlay")?.classList.add("active");
+                const submitButton = document.getElementById("loginSubmitBtn");
+                if (submitButton) submitButton.disabled = true;
             });
         });
     </script>

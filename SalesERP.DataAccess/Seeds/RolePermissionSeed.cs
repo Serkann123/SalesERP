@@ -8,7 +8,7 @@ public class RolePermissionSeed : IEntitySeed
     public void Seed(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<RolePermission>().HasData(
-            Enumerable.Range(1, 50)
+            Enumerable.Range(1, 51)
                 .Select(permissionId => new RolePermission
                 {
                     RoleId = 1,

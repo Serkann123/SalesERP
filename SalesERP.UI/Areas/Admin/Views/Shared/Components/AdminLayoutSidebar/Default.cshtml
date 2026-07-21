@@ -14,7 +14,7 @@
 
     @if (Model.CanAccessFieldSales)
     {
-        <a asp-area="FieldSales" asp-controller="Customer" asp-action="Index"
+        <a asp-area="FieldSales" asp-controller="Dashboard" asp-action="Index"
            class="sidebar-link" title="Saha Ekibi Paneli">
             <i class="bi bi-people"></i>
             <span class="sidebar-link-label">Saha Ekibi Paneli</span>
@@ -141,6 +141,15 @@
            class="sidebar-link" title="Roller">
             <i class="bi bi-shield-lock"></i>
             <span class="sidebar-link-label">Roller</span>
+        </a>
+    }
+
+    @if (Model.CanManageRestore)
+    {
+        <a asp-area="Admin" asp-controller="Restore" asp-action="Index"
+           class="sidebar-link" title="Pasif Kayıtlar">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            <span class="sidebar-link-label">Pasif Kayıtlar</span>
         </a>
     }
 

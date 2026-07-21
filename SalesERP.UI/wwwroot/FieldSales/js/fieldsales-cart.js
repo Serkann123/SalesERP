@@ -1,3 +1,10 @@
+function normalizeCartImage(value) {
+    const image = String(value ?? '').trim();
+    return image && image !== 'null' && image !== 'undefined' && image !== '#'
+        ? image
+        : '';
+}
+
 const CatalogCart = (function () {
     const STORAGE_KEY = 'fieldsales-catalog-cart';
     const STATE_KEY = 'fieldsales-catalog-cart-state';
@@ -113,9 +120,7 @@ const CatalogCart = (function () {
 
         container.innerHTML = items.map(item => `
             <div class="catalog-cart-item">
-                <img class="catalog-cart-item-img"
-                     src="${escapeHtml(item.image)}"
-                     alt="${escapeHtml(item.name)}">
+                ${normalizeCartImage(item.image) ? `<img class="catalog-cart-item-img" src="${escapeHtml(normalizeCartImage(item.image))}" alt="${escapeHtml(item.name)}" data-product-image data-fallback-class="catalog-cart-item-img catalog-cart-item-img-empty">` : '<div class="catalog-cart-item-img catalog-cart-item-img-empty" aria-label="Görsel yok"><i class="bi bi-image"></i></div>'}
                 <div class="catalog-cart-item-body">
                     <div class="catalog-cart-item-name">${escapeHtml(item.name)}</div>
                     <div class="catalog-cart-item-unit">${formatMoney(item.price)} / adet</div>
@@ -155,12 +160,13 @@ const CatalogCart = (function () {
                 name: product.name,
                 price: product.price,
                 quantity: product.quantity,
-                image: product.image,
+                image: normalizeCartImage(product.image),
                 maxStock: product.maxStock ?? 0
             });
         }
 
-        isOpen = true;
+        // Ürün eklenince kullanıcının çalışma akışını bölmeyelim; sepet ikonundan açılabilir.
+        isOpen = false;
         render();
 
         if (typeof showToast === 'function') {
@@ -221,6 +227,18 @@ const CatalogCart = (function () {
         render();
     }
 
+    function clear() {
+        items = [];
+        isOpen = false;
+
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(STATE_KEY);
+        } catch {}
+
+        render();
+    }
+
     function init() {
         load();
 
@@ -261,6 +279,7 @@ const CatalogCart = (function () {
         open,
         close,
         toggle,
+        clear,
         getItems: () => [...items],
         getTotalQuantity,
         getTotalAmount
@@ -296,6 +315,8 @@ function addProductToCartFromModal() {
 
 // Sepet Sayfası Yönetici Modülü
 const CartPageHandler = (function () {
+    let isSubmitting = false;
+
     function renderPageCart() {
         const container = document.getElementById('cartItems');
         const summaryCount = document.getElementById('summaryCount');
@@ -328,9 +349,9 @@ const CartPageHandler = (function () {
 
         // Ürün listesini oluşturuyoruz
         container.innerHTML = items.map(item => `
-            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 gap-3">
+            <div class="cart-product-row d-flex align-items-center justify-content-between pb-3 gap-3">
                 <div class="d-flex align-items-center gap-3">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="rounded-3 object-fit-cover" style="width: 70px; height: 70px; min-width: 70px;" />
+                    ${normalizeCartImage(item.image) ? `<img src="${escapeHtml(normalizeCartImage(item.image))}" alt="${escapeHtml(item.name)}" class="rounded-3 object-fit-cover" style="width:70px;height:70px;min-width:70px" data-product-image data-fallback-class="cart-product-image-empty">` : '<div class="cart-product-image-empty" style="width:70px;height:70px" aria-label="Görsel yok"><i class="bi bi-image fs-4"></i></div>'}
                     <div>
                         <h5 class="mb-1 fs-6 fw-bold text-dark">${escapeHtml(item.name)}</h5>
                         <small class="text-muted">${formatMoney(item.price)} / adet</small>
@@ -364,14 +385,99 @@ const CartPageHandler = (function () {
 
     function init() {
         renderPageCart();
+
+        const sendOrderButton = document.getElementById('sendOrderButton');
+        if (sendOrderButton) {
+            sendOrderButton.addEventListener('click', submitOrder);
+        }
+    }
+
+    async function submitOrder() {
+        if (isSubmitting) return;
+
+        const cartPage = document.getElementById('cartPage');
+        const button = document.getElementById('sendOrderButton');
+        const address = document.getElementById('deliveryAddress');
+        const description = document.getElementById('orderDescription');
+        const token = document.querySelector('input[name="__RequestVerificationToken"]');
+        const items = CatalogCart.getItems();
+
+        if (!cartPage || !button || items.length === 0) return;
+
+        const deliveryAddress = address?.value?.trim() ?? '';
+        if (!deliveryAddress) {
+            if (typeof showToast === 'function') {
+                showToast('Eksik bilgi', 'Teslimat adresini giriniz.', 'error');
+            }
+            address?.focus();
+            return;
+        }
+
+        const payload = {
+            customerId: Number(cartPage.dataset.customerId),
+            deliveryAddress,
+            description: description?.value?.trim() ?? '',
+            items: items.map(item => ({
+                productId: item.id,
+                quantity: item.quantity
+            }))
+        };
+
+        isSubmitting = true;
+        button.disabled = true;
+        const originalText = button.textContent;
+        button.textContent = 'Sipariş gönderiliyor...';
+
+        try {
+            const response = await fetch(cartPage.dataset.submitUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token?.value ?? '',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(result.message || 'Sipariş oluşturulamadı.');
+            }
+
+            CatalogCart.clear();
+            renderPageCart();
+
+            if (typeof showToast === 'function') {
+                showToast(
+                    'Sipariş oluşturuldu',
+                    result.message || `Sipariş #${result.orderId} merkeze gönderildi.`,
+                    'success');
+            }
+
+            button.textContent = 'Sipariş Gönderildi';
+        } catch (error) {
+            if (typeof showToast === 'function') {
+                showToast('Sipariş oluşturulamadı', error.message, 'error');
+            }
+
+            button.disabled = false;
+            button.textContent = originalText;
+        } finally {
+            isSubmitting = false;
+        }
     }
 
     return {
         init: init,
         updateQuantity: updateQuantity,
-        refresh: renderPageCart
+        refresh: renderPageCart,
+        submitOrder
     };
 })();
+
+window.CatalogCart = CatalogCart;
+window.CartPageHandler = CartPageHandler;
 
 function initializeFieldSalesCart() {
     CatalogCart.init();

@@ -623,19 +623,6 @@ body {
     line-height: 1;
 }
 
-/* Telefon Numarası */
-.autocomplete-phone {
-    font-family: var(--bs-font-monospace), SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    letter-spacing: -0.3px;
-}
-
-/* Nokta Ayırıcı */
-.autocomplete-divider {
-    margin: 0 8px;
-    color: #cbd5e1; /* Slate 300 */
-    user-select: none;
-}
-
 /* Ürün Fiyat Alanı */
 .autocomplete-price-wrapper {
     display: flex;

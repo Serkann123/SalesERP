@@ -2,7 +2,8 @@
 @model string
 
 @{
-    var displayPhone = Model?.FormatForDisplay() ?? string.Empty;
+    var formattedPhone = Model?.FormatForDisplay() ?? string.Empty;
+    var displayPhone = string.IsNullOrWhiteSpace(formattedPhone) ? string.Empty : $"0 {formattedPhone}";
     var telHref = Model?.ToTelHref() ?? string.Empty;
 }
 

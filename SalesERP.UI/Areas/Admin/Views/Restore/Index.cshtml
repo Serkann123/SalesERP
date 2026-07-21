@@ -1,0 +1,87 @@
+@using SalesERP.UI.Dtos.RestoreDto
+@model List<InactiveRecordDto>
+@{
+    ViewData["Title"] = "Pasif Kayıtlar";
+    var labels = new Dictionary<string, (string Title, string Icon)>
+    {
+        ["Category"] = ("Kategoriler", "bi-tags"),
+        ["Product"] = ("Ürünler", "bi-box-seam"),
+        ["Customer"] = ("Müşteriler", "bi-people"),
+        ["User"] = ("Kullanıcılar", "bi-person-gear"),
+        ["Role"] = ("Roller", "bi-shield-lock"),
+        ["ProductEntry"] = ("Stok Kabulleri", "bi-box-arrow-in-down"),
+        ["Installment"] = ("Taksitler", "bi-calendar3"),
+        ["Payment"] = ("Ödemeler", "bi-credit-card"),
+        ["Invoice"] = ("Faturalar", "bi-receipt")
+    };
+}
+
+<div class="container-fluid px-3 px-lg-4 py-4 restore-page">
+    <div class="restore-hero mb-4">
+        <div class="restore-hero-icon"><i class="bi bi-arrow-counterclockwise"></i></div>
+        <div>
+            <span class="restore-eyebrow">SİSTEM YÖNETİMİ</span>
+            <h1>Pasif Kayıtlar</h1>
+            <p>Silinmiş olarak işaretlenen kayıtları kontrollü biçimde yeniden aktifleştirin.</p>
+        </div>
+        <span class="restore-total">@Model.Count kayıt</span>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="restore-empty">
+            <i class="bi bi-check2-circle"></i>
+            <h2>Pasif kayıt bulunmuyor</h2>
+            <p>Yönetilmesi gereken pasif bir kayıt yok.</p>
+        </div>
+    }
+    else
+    {
+        <ul class="nav nav-pills restore-tabs mb-4" role="tablist">
+            @{ var first = true; }
+            @foreach (var group in labels.Where(x => Model.Any(r => r.EntityType == x.Key)))
+            {
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(first ? "active" : "")" data-bs-toggle="pill"
+                            data-bs-target="#restore-@group.Key" type="button">
+                        <i class="bi @group.Value.Icon"></i>@group.Value.Title
+                        <span>@Model.Count(x => x.EntityType == group.Key)</span>
+                    </button>
+                </li>
+                first = false;
+            }
+        </ul>
+
+        <div class="tab-content">
+            @{ first = true; }
+            @foreach (var group in labels.Where(x => Model.Any(r => r.EntityType == x.Key)))
+            {
+                <section class="tab-pane fade @(first ? "show active" : "")" id="restore-@group.Key">
+                    <div class="row g-3">
+                        @foreach (var item in Model.Where(x => x.EntityType == group.Key))
+                        {
+                            <div class="col-12 col-xl-6">
+                                <article class="restore-card">
+                                    <div class="restore-card-icon"><i class="bi @group.Value.Icon"></i></div>
+                                    <div class="restore-card-copy">
+                                        <small>@group.Value.Title</small>
+                                        <strong>@item.Title</strong>
+                                        @if (!string.IsNullOrWhiteSpace(item.Detail)) { <span>@item.Detail</span> }
+                                    </div>
+                                    <form asp-action="Activate" method="post">
+                                        <input type="hidden" name="entityType" value="@item.EntityType" />
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button class="btn btn-primary restore-button" type="submit">
+                                            <i class="bi bi-arrow-counterclockwise"></i> Aktifleştir
+                                        </button>
+                                    </form>
+                                </article>
+                            </div>
+                        }
+                    </div>
+                </section>
+                first = false;
+            }
+        </div>
+    }
+</div>

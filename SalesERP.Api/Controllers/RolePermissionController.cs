@@ -26,7 +26,7 @@ public class RolePermissionController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Policy = AppPermissions.Role.Read)]
+    [Authorize(Policy = AppPermissions.Role.ManagePermissions)]
     public async Task<IActionResult> GetAllPermissions()
     {
         var permissions = await _rolePermissionService.TGetAllPermissionsAsync();
@@ -34,7 +34,7 @@ public class RolePermissionController : ControllerBase
     }
 
     [HttpGet("{roleId:int}")]
-    [Authorize(Policy = AppPermissions.Role.Read)]
+    [Authorize(Policy = AppPermissions.Role.ManagePermissions)]
     public async Task<IActionResult> GetRolePermissions(int roleId)
     {
         var role = await _roleManager.FindByIdAsync(roleId.ToString());

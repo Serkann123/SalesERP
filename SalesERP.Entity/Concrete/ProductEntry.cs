@@ -12,5 +12,6 @@ namespace SalesERP.Entity.Concrete
         public string SupplierName { get; set; }
 
         public Product Product { get; set; }
+        public List<StockMovement> StockMovements { get; set; } = [];
     }
 }

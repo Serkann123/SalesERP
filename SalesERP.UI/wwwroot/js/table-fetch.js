@@ -211,12 +211,6 @@ document.addEventListener("submit", async event => {
     const currentParameters = new URLSearchParams(window.location.search);
     const currentSearch = (currentParameters.get("Search") ?? "").trim();
 
-    if (searchValue === "" && currentSearch === "") {
-        if (input) input.value = "";
-        document.getElementById("searchClearBtn")?.classList.add("d-none");
-        return;
-    }
-
     const resolvedUrl = resolveUrl(form);
     if (!resolvedUrl) return;
 

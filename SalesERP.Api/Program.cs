@@ -18,7 +18,7 @@ else
     app.UseHsts();
 }
 
-// API güvenlik baþlýklarý
+// API gÃ¼venlik baÅŸlÄ±klarÄ±
 app.Use(async (context, next) =>
 {
     context.Response.OnStarting(() =>

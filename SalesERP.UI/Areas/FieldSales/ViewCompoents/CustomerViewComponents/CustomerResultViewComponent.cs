@@ -4,6 +4,7 @@ using X.PagedList;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CustomerViewComponents
 {
+    [NonViewComponent]
     public class CustomerResultViewComponent:ViewComponent
     {
         public IViewComponentResult Invoke(IPagedList<ResultCustomerDto> model)

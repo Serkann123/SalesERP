@@ -1,12 +1,12 @@
 @model CreatePaymentDto
 
 @{
-    ViewData["Title"] = "Ödeme Ekle";
+    ViewData["Title"] = "Ã–deme Ekle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="InvoiceId" class="entity-form-label">Ýliþkili Fatura</label>
-    <select asp-for="InvoiceId" asp-items="ViewBag.Invoices" data-placeholder="Fatura Seçiniz"
+    <label asp-for="InvoiceId" class="entity-form-label">Ä°liÅŸkili Fatura</label>
+    <select asp-for="InvoiceId" asp-items="ViewBag.Invoices" data-placeholder="Fatura SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -14,7 +14,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="PaymentDate" class="entity-form-label">Ödeme Tarihi</label>
+    <label asp-for="PaymentDate" class="entity-form-label">Ã–deme Tarihi</label>
     <input asp-for="PaymentDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="PaymentDate" class="text-danger"></span>
 </div>
@@ -26,20 +26,20 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="PaymentType" class="entity-form-label">Ödeme Türü</label>
+    <label asp-for="PaymentType" class="entity-form-label">Ã–deme TÃ¼rÃ¼</label>
     <select asp-for="PaymentType" class="entity-form-input">
-        <option value="">Seçiniz</option>
+        <option value="">SeÃ§iniz</option>
         <option value="Nakit">Nakit</option>
-        <option value="Kredi Kartý">Kredi Kartý</option>
+        <option value="Kredi KartÄ±">Kredi KartÄ±</option>
         <option value="Banka Transferi">Banka Transferi</option>
-        <option value="Çek">Çek</option>
+        <option value="Ã‡ek">Ã‡ek</option>
         <option value="Senet">Senet</option>
     </select>
     <span asp-validation-for="PaymentType" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="Description" class="entity-form-label">Açýklama</label>
+    <label asp-for="Description" class="entity-form-label">AÃ§Ä±klama</label>
     <textarea asp-for="Description" class="entity-form-input" rows="3"></textarea>
     <span asp-validation-for="Description" class="text-danger"></span>
 </div>

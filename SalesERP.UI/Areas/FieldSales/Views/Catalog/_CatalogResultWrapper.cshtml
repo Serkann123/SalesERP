@@ -24,14 +24,21 @@
                          aria-label="@item.Name ürün detayını aç">
 
                     <div class="position-relative w-100 bg-light overflow-hidden" style="height: 280px;">
-                        <img src="@item.ImageUrl" alt="@item.Name" class="w-100 h-100 object-fit-cover">
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.Name" class="w-100 h-100 object-fit-cover" data-product-image>
+                        }
+                        else
+                        {
+                            <div class="product-image-empty" aria-label="Görsel yok"><i class="bi bi-image"></i></div>
+                        }
                         <span class="position-absolute stock-badge @badgeClass" style="top: 10px; left: 10px; right: auto; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; z-index: 2;">
                             @badgeText
                         </span>
                     </div>
 
                     <div class="p-3 d-flex flex-column flex-grow-1">
-                        <div class="fw-bold text-dark text-uppercase mb-1" style="font-size: 0.9rem;">Ürün</div>
+                        <div class="fw-bold text-primary text-uppercase mb-1" style="font-size: 0.75rem;">@item.CategoryName</div>
 
                         <div class="text-secondary mb-2" style="font-size: 0.85rem; height: 36px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
                             @item.Name

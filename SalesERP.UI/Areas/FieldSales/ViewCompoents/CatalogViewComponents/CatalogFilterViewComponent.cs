@@ -4,6 +4,7 @@ using SalesERP.UI.ViewModels.Common;
 
 namespace SalesERP.UI.Areas.FieldSales.ViewCompoents.CatalogViewComponents
 {
+    [NonViewComponent]
     public class CatalogFilterViewComponent : ViewComponent
     {
         public IViewComponentResult Invoke(

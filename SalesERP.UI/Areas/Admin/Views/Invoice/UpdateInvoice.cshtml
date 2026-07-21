@@ -1,18 +1,18 @@
 @model UpdateInvoiceDto
 
 @{
-    ViewData["Title"] = "Fatura Düzenle";
+    ViewData["Title"] = "Fatura DÃ¼zenle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="OrderId" class="entity-form-label">Ýliþkili Sipariþ</label>
+    <label asp-for="OrderId" class="entity-form-label">Ä°liÅŸkili SipariÅŸ</label>
     <select asp-for="OrderId" asp-items="ViewBag.Orders" class="entity-form-input" disabled>
     </select>
     <input type="hidden" asp-for="OrderId" />
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="InvoiceNumber" class="entity-form-label">Fatura Numarasý</label>
+    <label asp-for="InvoiceNumber" class="entity-form-label">Fatura NumarasÄ±</label>
     <input asp-for="InvoiceNumber" class="entity-form-input" />
     <span asp-validation-for="InvoiceNumber" class="text-danger"></span>
 </div>
@@ -30,7 +30,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="TaxAmount" class="entity-form-label">KDV Tutarý</label>
+    <label asp-for="TaxAmount" class="entity-form-label">KDV TutarÄ±</label>
     <input asp-for="TaxAmount" type="number" step="0.01" class="entity-form-input" />
     <span asp-validation-for="TaxAmount" class="text-danger"></span>
 </div>
@@ -45,8 +45,8 @@
     <label asp-for="InvoiceStatus" class="entity-form-label">Fatura Durumu</label>
     <select asp-for="InvoiceStatus" class="entity-form-input">
         <option value="Pending">Beklemede</option>
-        <option value="Paid">Ödendi</option>
-        <option value="Cancelled">Ýptal Edildi</option>
+        <option value="Paid">Ã–dendi</option>
+        <option value="Cancelled">Ä°ptal Edildi</option>
     </select>
     <span asp-validation-for="InvoiceStatus" class="text-danger"></span>
 </div>

@@ -1,18 +1,18 @@
 @model UpdateOrderDetailDto
 
 @{
-    ViewData["Title"] = "Sipariş Detayı Düzenle";
+    ViewData["Title"] = "SipariÅŸ DetayÄ± DÃ¼zenle";
 }
 
 <div class="entity-form-group">
-    <label asp-for="OrderId" class="entity-form-label">Sipariş</label>
+    <label asp-for="OrderId" class="entity-form-label">SipariÅŸ</label>
     <select asp-for="OrderId" asp-items="ViewBag.Orders" class="entity-form-input" disabled>
     </select>
     <input type="hidden" asp-for="OrderId" />
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
+    <label asp-for="ProductId" class="entity-form-label">ÃœrÃ¼n</label>
     <select asp-for="ProductId" asp-items="ViewBag.Products" class="entity-form-input" disabled>
     </select>
     <input type="hidden" asp-for="ProductId" />

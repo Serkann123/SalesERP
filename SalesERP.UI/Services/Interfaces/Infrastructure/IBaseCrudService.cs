@@ -6,6 +6,7 @@ namespace SalesERP.UI.Services.Interfaces.Infrastructure
     public interface IBaseCrudService<TResultDto, TCreateDto, TUpdateDto>
         where TResultDto : class
     {
+        string? LastErrorMessage { get; }
         Task<IPagedList<TResultDto>> GetAllAsync(GridifyRequest request);
         Task<List<TResultDto>> GetAllAsync();
         Task<TUpdateDto?> GetByIdAsync(int id);

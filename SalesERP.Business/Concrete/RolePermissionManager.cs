@@ -6,91 +6,251 @@ namespace SalesERP.Business.Concrete;
 
 public class RolePermissionManager : IRolePermissionService
 {
+    private static readonly string[] OperationSuffixes =
+    {
+        ".Create",
+        ".Update",
+        ".Delete"
+    };
+
     private readonly IRolePermissionDal _rolePermissionDal;
 
-    public RolePermissionManager(IRolePermissionDal rolePermissionDal)
+    public RolePermissionManager(
+        IRolePermissionDal rolePermissionDal)
     {
         _rolePermissionDal = rolePermissionDal;
     }
 
-    public async Task<List<Permission>> TGetAllPermissionsAsync()
+    public async Task<List<Permission>>
+        TGetAllPermissionsAsync()
     {
-        return await _rolePermissionDal.GetAllPermissionsAsync();
+        return await _rolePermissionDal
+            .GetAllPermissionsAsync();
     }
 
-    public async Task<List<int>> TGetPermissionIdsByRoleIdAsync(int roleId)
+    public async Task<List<int>>
+        TGetPermissionIdsByRoleIdAsync(int roleId)
     {
-        return await _rolePermissionDal.GetPermissionIdsByRoleIdAsync(roleId);
+        return await _rolePermissionDal
+            .GetPermissionIdsByRoleIdAsync(roleId);
     }
 
-    public async Task<bool> TUpdateRolePermissionsAsync(int roleId, List<int> permissionIds)
+    public async Task<bool>
+        TUpdateRolePermissionsAsync(
+            int roleId,
+            List<int> permissionIds)
     {
         permissionIds ??= [];
 
-        var allPermissions = await _rolePermissionDal.GetAllPermissionsAsync();
-        var permissionById = allPermissions.ToDictionary(x => x.PermissionId, x => x.Name);
-        var permissionByName = allPermissions.ToDictionary(x => x.Name, x => x.PermissionId,
-            StringComparer.OrdinalIgnoreCase);
-        var selectedIds = permissionIds.Distinct().ToHashSet();
+        var allPermissions =
+            await _rolePermissionDal
+                .GetAllPermissionsAsync();
 
-        if (selectedIds.Any(id => !permissionById.ContainsKey(id)))
+        var permissionById =
+            allPermissions.ToDictionary(
+                permission => permission.PermissionId,
+                permission => permission.Name);
+
+        var permissionByName =
+            allPermissions.ToDictionary(
+                permission => permission.Name,
+                permission => permission.PermissionId,
+                StringComparer.OrdinalIgnoreCase);
+
+        var selectedIds =
+            permissionIds
+                .Distinct()
+                .ToHashSet();
+
+        // İstemciden bilinmeyen permission ID geldiyse
+        // işlemi kabul etme.
+        if (selectedIds.Any(
+                id => !permissionById.ContainsKey(id)))
+        {
             return false;
+        }
 
-        var selectedNames = selectedIds.Select(id => permissionById[id]).
-            ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var selectedNames =
+            selectedIds
+                .Select(id => permissionById[id])
+                .ToHashSet(
+                    StringComparer.OrdinalIgnoreCase);
 
-        AddFieldSalesPermissions(selectedIds, selectedNames, permissionByName);
-        AddRequiredReadPermissions(selectedIds, selectedNames, permissionByName);
+        /*
+         * Gizli permission checkboxları HTML değiştirilerek
+         * gönderilmiş olabilir.
+         *
+         * Önce istemciden gelen bütün gizli permissionları
+         * temizliyoruz. Gerekenler aşağıda yalnızca backend
+         * kuralları tarafından tekrar eklenecek.
+         */
+        RemoveHiddenClientPermissions(
+            selectedIds,
+            selectedNames,
+            permissionById);
 
-        await _rolePermissionDal.ReplaceRolePermissionsAsync(roleId, selectedIds.ToList());
+        /*
+         * FieldSales.Access seçilmişse gerekli bütün teknik
+         * permissionlar backend tarafından eklenir.
+         */
+        AddFieldSalesPermissions(
+            selectedIds,
+            selectedNames,
+            permissionByName);
+
+        /*
+         * Normal Admin işlemlerinde Create, Update veya Delete
+         * yetkisi varsa ilgili Read yetkisi de eklenir.
+         */
+        AddRequiredReadPermissions(
+            selectedIds,
+            selectedNames,
+            permissionByName);
+
+        await _rolePermissionDal
+            .ReplaceRolePermissionsAsync(
+                roleId,
+                selectedIds
+                    .OrderBy(id => id)
+                    .ToList());
+
         return true;
     }
 
-    private static void AddFieldSalesPermissions(HashSet<int> selectedIds, 
-        HashSet<string> selectedNames, IReadOnlyDictionary<string, int> permissionByName)
+    private static void RemoveHiddenClientPermissions(
+        HashSet<int> selectedIds,
+        HashSet<string> selectedNames,
+        IReadOnlyDictionary<int, string> permissionById)
     {
-        if (!selectedNames.Contains(AppPermissions.FieldSales.Access))
-            return;
+        var hiddenIds =
+            selectedIds
+                .Where(id =>
+                    permissionById.TryGetValue(
+                        id,
+                        out var permissionName) &&
+                    PermissionManagementRules
+                        .IsHidden(permissionName))
+                .ToList();
 
-        var requiredPermissions = new[]
+        foreach (var hiddenId in hiddenIds)
         {
-            AppPermissions.Category.Read,
-            AppPermissions.Product.Read,
-            AppPermissions.Customer.Read,
-            AppPermissions.Order.Read,
-            AppPermissions.Order.Create,
-            AppPermissions.OrderDetail.Read,
-            AppPermissions.OrderDetail.Create
-        };
-
-        foreach (var permissionName in requiredPermissions)
-        {
-            if (permissionByName.TryGetValue(permissionName, out var permissionId))
+            if (permissionById.TryGetValue(
+                    hiddenId,
+                    out var permissionName))
             {
-                selectedIds.Add(permissionId);
-                selectedNames.Add(permissionName);
+                selectedNames.Remove(permissionName);
             }
+
+            selectedIds.Remove(hiddenId);
         }
     }
 
-    private static void AddRequiredReadPermissions(HashSet<int> selectedIds,
-        HashSet<string> selectedNames, IReadOnlyDictionary<string, int> permissionByName)
+    private static void AddFieldSalesPermissions(
+        HashSet<int> selectedIds,
+        HashSet<string> selectedNames,
+        IReadOnlyDictionary<string, int> permissionByName)
     {
-        var operationSuffixes = new[] { ".Create", ".Update", ".Delete" };
-
-        var requiredReadNames = selectedNames
-            .Where(name => operationSuffixes.Any(suffix => name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)))
-            .Select(name => $"{name[..name.LastIndexOf('.')]}.Read")
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        foreach (var readName in requiredReadNames)
+        if (!selectedNames.Contains(
+                AppPermissions.FieldSales.Access))
         {
-            if (permissionByName.TryGetValue(readName, out var permissionId))
+            return;
+        }
+
+        AddPermissions(
+            PermissionManagementRules
+                .FieldSalesRequiredPermissions,
+            selectedIds,
+            selectedNames,
+            permissionByName);
+    }
+
+    private static void AddRequiredReadPermissions(
+        HashSet<int> selectedIds,
+        HashSet<string> selectedNames,
+        IReadOnlyDictionary<string, int> permissionByName)
+    {
+        var requiredReadPermissionNames =
+            selectedNames
+                .Where(RequiresReadPermission)
+                .Select(GetReadPermissionName)
+                .Where(name =>
+                    !string.IsNullOrWhiteSpace(name))
+                .Distinct(
+                    StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+        AddPermissions(
+            requiredReadPermissionNames!,
+            selectedIds,
+            selectedNames,
+            permissionByName);
+    }
+
+    private static bool RequiresReadPermission(
+        string permissionName)
+    {
+        /*
+         * Order.Create Admin listeleme sayfasından açılmıyor.
+         * FieldSales sepeti üzerinden kullanıldığı için
+         * Order.Read zorunluluğu bulunmuyor.
+         */
+        if (string.Equals(
+                permissionName,
+                AppPermissions.Order.Create,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        /*
+         * OrderDetail.Create de kullanıcı tarafından ayrı bir
+         * Admin sayfasından çalıştırılmıyor. Sipariş işleminin
+         * teknik parçasıdır.
+         */
+        if (string.Equals(
+                permissionName,
+                AppPermissions.OrderDetail.Create,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return OperationSuffixes.Any(
+            suffix => permissionName.EndsWith(
+                suffix,
+                StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static string? GetReadPermissionName(
+        string permissionName)
+    {
+        var separatorIndex =
+            permissionName.LastIndexOf('.');
+
+        if (separatorIndex <= 0)
+            return null;
+
+        return
+            $"{permissionName[..separatorIndex]}.Read";
+    }
+
+    private static void AddPermissions(
+        IEnumerable<string> permissionNames,
+        HashSet<int> selectedIds,
+        HashSet<string> selectedNames,
+        IReadOnlyDictionary<string, int> permissionByName)
+    {
+        foreach (var permissionName in permissionNames)
+        {
+            if (!permissionByName.TryGetValue(
+                    permissionName,
+                    out var permissionId))
             {
-                selectedIds.Add(permissionId);
-                selectedNames.Add(readName);
+                continue;
             }
+
+            selectedIds.Add(permissionId);
+            selectedNames.Add(permissionName);
         }
     }
 }

@@ -131,7 +131,7 @@ public class RolesService : BaseService, IRoleService
             }
             catch
             {
-                // Genel hata aşağıda oluşturulur.
+                // Genel hata aÅŸaÄŸÄ±da oluÅŸturulur.
             }
         }
 
@@ -140,23 +140,23 @@ public class RolesService : BaseService, IRoleService
         var message = response.StatusCode switch
         {
             HttpStatusCode.NotFound =>
-                "Rol bulunamadı.",
+                "Rol bulunamadÄ±.",
 
             HttpStatusCode.Conflict =>
                 CleanMessage(
                     content,
-                    "Rol işlemi gerçekleştirilemedi."),
+                    "Rol iÅŸlemi gerÃ§ekleÅŸtirilemedi."),
 
             HttpStatusCode.Forbidden =>
-                "Bu işlem için yetkiniz bulunmuyor.",
+                "Bu iÅŸlem iÃ§in yetkiniz bulunmuyor.",
 
             HttpStatusCode.Unauthorized =>
-                "Oturumunuz sona ermiş olabilir.",
+                "Oturumunuz sona ermiÅŸ olabilir.",
 
             _ =>
                 CleanMessage(
                     content,
-                    "Rol işlemi sırasında bir hata oluştu.")
+                    "Rol iÅŸlemi sÄ±rasÄ±nda bir hata oluÅŸtu.")
         };
 
         return IdentityResult.Failed(

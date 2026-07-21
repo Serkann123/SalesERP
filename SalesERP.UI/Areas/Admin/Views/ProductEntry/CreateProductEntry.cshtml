@@ -5,8 +5,8 @@
 }
 
 <div class="entity-form-group">
-    <label asp-for="ProductId" class="entity-form-label">Ürün</label>
-    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="Ürün Seçiniz"
+    <label asp-for="ProductId" class="entity-form-label">ÃœrÃ¼n</label>
+    <select asp-for="ProductId" asp-items="ViewBag.Products" data-placeholder="ÃœrÃ¼n SeÃ§iniz"
             class="entity-form-input select2-searchable" style="width: 100%;">
         <option value=""></option>
     </select>
@@ -14,7 +14,7 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="SupplierName" class="entity-form-label">Tedarikçi Adı</label>
+    <label asp-for="SupplierName" class="entity-form-label">TedarikÃ§i AdÄ±</label>
     <input asp-for="SupplierName" class="entity-form-input" />
     <span asp-validation-for="SupplierName" class="text-danger"></span>
 </div>
@@ -26,13 +26,13 @@
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="PurchasePrice" class="entity-form-label">Alış Fiyatı</label>
+    <label asp-for="PurchasePrice" class="entity-form-label">AlÄ±ÅŸ FiyatÄ±</label>
     <input asp-for="PurchasePrice" type="number" step="0.01" class="entity-form-input" />
     <span asp-validation-for="PurchasePrice" class="text-danger"></span>
 </div>
 
 <div class="entity-form-group">
-    <label asp-for="EntryDate" class="entity-form-label">Giriş Tarihi</label>
+    <label asp-for="EntryDate" class="entity-form-label">GiriÅŸ Tarihi</label>
     <input asp-for="EntryDate" type="date" class="entity-form-input" value="@DateTime.Now.ToString("yyyy-MM-dd")" onclick="this.showPicker()" style="cursor: pointer;" />
     <span asp-validation-for="EntryDate" class="text-danger"></span>
 </div>
