@@ -278,12 +278,19 @@ public class UsersController : BaseController
     }
 
     private async Task LoadUserErrorsAsync<TModel>(
-        IdentityResult result,
-        string toastMessage)
+     IdentityResult result,
+     string defaultToastMessage)
     {
         await LoadRolesAsync();
+
         result.AddToModelState<TModel>(ModelState);
-        this.AddToast(toastMessage, ToastType.Error);
+
+        var apiErrorMessage = result.Errors
+                .Select(x => x.Description)
+                .FirstOrDefault(x =>
+                    !string.IsNullOrWhiteSpace(x));
+
+        this.AddToast(apiErrorMessage ?? defaultToastMessage, ToastType.Error);
     }
 
     private async Task PrepareCreateViewAsync()

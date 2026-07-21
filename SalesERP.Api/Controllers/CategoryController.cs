@@ -11,8 +11,7 @@ namespace SalesERP.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class CategoryController
-    : BaseCrudController<
+public class CategoryController : BaseCrudController<
         Category,
         ResultCategoryDto,
         CreateCategoryDto,
@@ -32,88 +31,177 @@ public class CategoryController
         _categoryDal = categoryDal;
     }
 
-    protected override IQueryable<Category> GetQuery()
+    protected override IQueryable<Category>
+        GetQuery()
     {
         return _categoryService
             .TGetQueryable()
             .OrderBy(x => x.Name);
     }
 
-    [Authorize(Policy = AppPermissions.Category.Read)]
+    [Authorize(
+        Policy = AppPermissions.Category.Read)]
     public override Task<IActionResult> GetAll(
         [FromQuery] GridifyQuery query)
     {
         return base.GetAll(query);
     }
 
-    [Authorize(Policy = AppPermissions.Category.Read)]
-    public override Task<IActionResult> GetById(int id)
+    [Authorize(
+        Policy = AppPermissions.Category.Read)]
+    public override Task<IActionResult> GetById(
+        int id)
     {
         return base.GetById(id);
     }
 
-    [Authorize(Policy = AppPermissions.Category.Create)]
+    [Authorize(
+        Policy = AppPermissions.Category.Create)]
     public override async Task<IActionResult> Create(
         CreateCategoryDto createDto)
     {
-        var exists = await _categoryDal.ExistsByNameAsync(
-            createDto.Name
-        );
+        var cancellationToken =
+            HttpContext.RequestAborted;
 
-        if (exists)
+        var existingCategory =
+            await _categoryDal.GetByNameIncludingInactiveAsync(
+                    createDto.Name,
+                    cancellationToken:
+                        cancellationToken);
+
+        if (existingCategory is not null)
         {
-            ModelState.AddModelError(
-                nameof(CreateCategoryDto.Name),
-                "Bu kategori adı zaten kullanılıyor."
-            );
+            if (existingCategory.Status)
+            {
+                ModelState.AddModelError(
+                    nameof(CreateCategoryDto.Name),
+                    "Bu kategori adı aktif bir kategoride zaten kullanılıyor.");
 
-            return ValidationProblem(ModelState);
+                return ValidationProblem(ModelState);
+            }
+
+            existingCategory.Name = createDto.Name.Trim();
+
+            existingCategory.Description = createDto.Description;
+
+            existingCategory.Status = true;
+
+            await _categoryService.TUpdateAsync(
+                existingCategory);
+
+            return Ok(
+                "Pasif kategori yeniden aktif hâle getirildi.");
         }
+
+        createDto.Name =
+            createDto.Name.Trim();
 
         return await base.Create(createDto);
     }
 
-    [Authorize(Policy = AppPermissions.Category.Update)]
+    [Authorize(
+        Policy = AppPermissions.Category.Update)]
     public override async Task<IActionResult> Update(
         UpdateCategoryDto updateDto)
     {
-        var exists = await _categoryDal.ExistsByNameAsync(
-            updateDto.Name,
-            updateDto.CategoryId
-        );
+        var cancellationToken =
+            HttpContext.RequestAborted;
 
-        if (exists)
+        var category =
+            await _categoryService.TGetByIdAsync(
+                updateDto.CategoryId);
+
+        if (category is null)
+        {
+            return NotFound(
+                "Güncellenecek kategori bulunamadı.");
+        }
+
+        if (category.Status &&
+            updateDto.Status == false)
+        {
+            var canDeactivate =
+                await _categoryService
+                    .TCanDeactivateAsync(
+                        category.CategoryId,
+                        cancellationToken);
+
+            if (!canDeactivate)
+            {
+                ModelState.AddModelError(
+                    nameof(UpdateCategoryDto.Status),
+                    "Bu kategori aktif ürünlerde kullanıldığı için pasif hâle getirilemez.");
+
+                return ValidationProblem(ModelState);
+            }
+        }
+
+        var duplicateCategory =
+            await _categoryDal
+                .GetByNameIncludingInactiveAsync(
+                    updateDto.Name,
+                    updateDto.CategoryId,
+                    cancellationToken);
+
+        if (duplicateCategory is not null)
         {
             ModelState.AddModelError(
                 nameof(UpdateCategoryDto.Name),
-                "Bu kategori adı zaten kullanılıyor."
-            );
+                duplicateCategory.Status
+                    ? "Bu kategori adı aktif bir kategoride zaten kullanılıyor."
+                    : "Bu kategori adı pasif bir kategoriye aittir. Pasif kategoriyi yeniden aktifleştirmeniz gerekir.");
 
             return ValidationProblem(ModelState);
         }
 
-        return await base.Update(updateDto);
+        category.Name =
+            updateDto.Name.Trim();
+
+        category.Description = updateDto.Description;
+
+        if (updateDto.Status.HasValue)
+        {
+            category.Status = updateDto.Status.Value;
+        }
+
+        await _categoryService.TUpdateAsync(
+            category);
+
+        return Ok(
+            "Kategori başarıyla güncellendi.");
     }
 
-    [HttpDelete("{id}")]
-    [Authorize(Policy = AppPermissions.Category.Delete)]
-    public override async Task<IActionResult> Delete(int id)
+    [HttpDelete("{id:int}")]
+    [Authorize(
+        Policy = AppPermissions.Category.Delete)]
+    public override async Task<IActionResult> Delete(
+        int id)
     {
-        var category = await _categoryService.TGetByIdAsync(id);
+        var cancellationToken =
+            HttpContext.RequestAborted;
+
+        var category =
+            await _categoryService.TGetByIdAsync(id);
 
         if (category is null)
-            return NotFound("Silinecek kategori bulunamadı.");
+        {
+            return NotFound(
+                "Silinecek kategori bulunamadı.");
+        }
 
         var deleted =
-            await _categoryService.TDeleteIfUnusedAsync(category);
+            await _categoryService
+                .TDeleteIfUnusedAsync(
+                    category,
+                    cancellationToken);
 
         if (!deleted)
         {
             return Conflict(
-                "Bu kategori aktif ürünlerde kullanıldığı için silinemez."
-            );
+                "Bu kategori aktif ürünlerde kullanıldığı için silinemez.");
         }
 
-        return Ok("Kategori başarıyla silindi.");
+        return Ok(
+            "Kategori başarıyla pasif hâle getirildi.");
     }
 }

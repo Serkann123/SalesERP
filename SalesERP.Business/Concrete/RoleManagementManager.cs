@@ -53,6 +53,36 @@ public class RoleManagementManager : IRoleManagementService
 
     public async Task<IdentityResult> CreateAsync(CreateRoleDto dto)
     {
+        var normalizedName = _roleManager.NormalizeKey(dto.Name);
+
+        // Önce aynı isimde aktif rol var mı kontrol et.
+        var activeRoleExists = await _context.Roles
+            .AnyAsync(
+                x => x.NormalizedName == normalizedName && x.Status);
+
+        if (activeRoleExists)
+        {
+            return Failed("DuplicateRoleName",
+                $"{dto.Name} adında aktif bir rol zaten bulunmaktadır.");
+        }
+
+        // Aktif rol yoksa aynı isimde pasif rolü ara.
+        var inactiveRole = await _context.Roles
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(
+                x => x.NormalizedName == normalizedName &&
+                     !x.Status);
+
+        if (inactiveRole is not null)
+        {
+            inactiveRole.Name = dto.Name;
+            inactiveRole.Description = dto.Description;
+            inactiveRole.Status = true;
+
+            return await _roleManager.UpdateAsync(inactiveRole);
+        }
+
+        // Aktif veya pasif aynı isimde rol yoksa yeni rol oluştur.
         var role = new AppRole
         {
             Name = dto.Name,
@@ -67,10 +97,11 @@ public class RoleManagementManager : IRoleManagementService
       UpdateRoleDto dto,
       CancellationToken cancellationToken)
     {
-        var role = await _context.Roles
-            .FirstOrDefaultAsync(
-                x => x.Id == dto.Id,
-                cancellationToken);
+        var role =
+            await _context.Roles
+                .FirstOrDefaultAsync(
+                    x => x.Id == dto.Id,
+                    cancellationToken);
 
         if (role is null)
         {
@@ -101,26 +132,49 @@ public class RoleManagementManager : IRoleManagementService
                 $"{role.Name} sistem rolü pasif hâle getirilemez.");
         }
 
-        if (dto.Status == false)
+        if (dto.Status == false &&
+            await IsAssignedToActiveUserAsync(
+                role.Id,
+                cancellationToken))
         {
-            var assignedToUser =
-                await _context.UserRoles.AnyAsync(
-                    x => x.RoleId == role.Id,
-                    cancellationToken);
-
-            if (assignedToUser)
-            {
-                return Failed(
-                    "RoleAssignedToUser",
-                    "Kullanıcılara atanmış bir rol pasif hâle getirilemez.");
-            }
+            return Failed(
+                "RoleAssignedToActiveUser",
+                "Aktif kullanıcılara atanmış bir rol pasif hâle getirilemez.");
         }
 
-        role.Name = dto.Name;
-        role.Description = dto.Description;
+        var normalizedName =
+            _roleManager.NormalizeKey(
+                dto.Name);
+
+        // Güncellenen rolün kendisini hariç tut.
+        var duplicateRole =
+            await _context.Roles
+                .IgnoreQueryFilters()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(
+                    x => x.Id != dto.Id &&
+                         x.NormalizedName ==
+                         normalizedName,
+                    cancellationToken);
+
+        if (duplicateRole is not null)
+        {
+            return Failed(
+                "DuplicateRoleName",
+                duplicateRole.Status
+                    ? $"{dto.Name} adında aktif bir rol zaten bulunmaktadır."
+                    : $"{dto.Name} adı pasif bir role aittir. Pasif rolü yeniden aktifleştirmeniz gerekir.");
+        }
+
+        role.Name = dto.Name.Trim();
+        role.Description =
+            dto.Description?.Trim();
 
         if (dto.Status.HasValue)
-            role.Status = dto.Status.Value;
+        {
+            role.Status =
+                dto.Status.Value;
+        }
 
         return await _roleManager.UpdateAsync(role);
     }
@@ -142,16 +196,13 @@ public class RoleManagementManager : IRoleManagementService
                 $"{role.Name} sistem rolü pasif hâle getirilemez.");
         }
 
-        var assignedToUser = await _context.UserRoles
-            .AnyAsync(
-                x => x.RoleId == role.Id,
-                cancellationToken);
-
-        if (assignedToUser)
+        if (await IsAssignedToActiveUserAsync(
+           role.Id,
+           cancellationToken))
         {
             return Failed(
-                "RoleAssignedToUser",
-                "Kullanıcılara atanmış bir rol pasif hâle getirilemez.");
+                "RoleAssignedToActiveUser",
+                "Aktif kullanıcılara atanmış bir rol pasif hâle getirilemez.");
         }
 
         role.Status = false;
@@ -163,6 +214,19 @@ public class RoleManagementManager : IRoleManagementService
     {
         return !string.IsNullOrWhiteSpace(roleName) &&
                ProtectedRoleNames.Contains(roleName);
+    }
+
+    private Task<bool> IsAssignedToActiveUserAsync(int roleId,
+   CancellationToken cancellationToken)
+    {
+        return (
+            from user in _context.Users.AsNoTracking()
+            join userRole in _context.UserRoles
+                on user.Id equals userRole.UserId
+            where userRole.RoleId == roleId
+                  && user.Status
+            select user.Id
+        ).AnyAsync(cancellationToken);
     }
 
     private static IdentityResult Failed(string code, string description)

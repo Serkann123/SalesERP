@@ -6,97 +6,58 @@ using SalesERP.UI.ViewModels.Filters;
 using SalesERP.UI.ViewModels.Forms;
 using SalesERP.UI.ViewModels.Tables;
 
-namespace SalesERP.UI.Areas.Admin.Controllers
+namespace SalesERP.UI.Areas.Admin.Controllers;
+
+public class BaseController : Controller
 {
-    public class BaseController : Controller
+    protected void SetTableHeader(string title, string buttonText, int count, List<FilterColumnViewModel> filters)
     {
-        protected void SetTableHeader(
-            string title,
-            string buttonText,
-            int count,
-            List<FilterColumnViewModel> filters)
+        ViewBag.HeaderConfig = new TableListHeaderViewModel { Title = title, ButtonText = buttonText, Count = count, FilterColumns = filters };
+    }
+
+    protected async Task ApplyApiErrorsAsync(HttpResponseMessage response, string defaultToastMessage)
+    {
+        await this.AddApiErrorsToModelStateAsync(response);
+        var apiErrorMessage = ModelState.Values.SelectMany(x => x.Errors).Select(x => x.ErrorMessage).FirstOrDefault(x => !string.IsNullOrWhiteSpace(x));
+        this.AddToast(apiErrorMessage ?? defaultToastMessage, ToastType.Error);
+    }
+
+    private bool IsAjaxRequest()
+    {
+        return Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    }
+
+    protected async Task<IActionResult> ViewOrPartialAsync<TModel>(string partialViewName, TModel model)
+    {
+        var authorizationService = HttpContext.RequestServices.GetRequiredService<TableActionAuthorizationService>();
+        var controllerName = RouteData.Values["controller"]?.ToString();
+        ViewData["ShowActions"] = !string.IsNullOrWhiteSpace(controllerName) && await authorizationService.CanShowActionsAsync(User, controllerName);
+
+        if (IsAjaxRequest())
         {
-            ViewBag.HeaderConfig = new TableListHeaderViewModel
-            {
-                Title = title,
-                ButtonText = buttonText,
-                Count = count,
-                FilterColumns = filters
-            };
+            var wrapperModel = new TableWrapperViewModel { TableModel = model, TablePartialName = partialViewName };
+            return PartialView("Tables/_GenericTableWrapper", wrapperModel);
         }
 
-        protected async Task ApplyApiErrorsAsync(
-            HttpResponseMessage response,
-            string toastMessage)
-        {
-            await this.AddApiErrorsToModelStateAsync(response);
-            this.AddToast(toastMessage, ToastType.Error);
-        }
+        return View(model);
+    }
 
-        private bool IsAjaxRequest()
-        {
-            return Request.Headers["X-Requested-With"] == "XMLHttpRequest";
-        }
+    protected void SetCreateFormConfig(CreateFormConfigViewModel model)
+    {
+        SetFormConfig(model);
+    }
 
-        protected async Task<IActionResult> ViewOrPartialAsync<TModel>(
-            string partialViewName,
-            TModel model)
-        {
-            var authorizationService = HttpContext.RequestServices
-                .GetRequiredService<TableActionAuthorizationService>();
+    protected void SetUpdateFormConfig(UpdateFormConfigViewModel model)
+    {
+        SetFormConfig(model);
+    }
 
-            var controllerName = RouteData.Values["controller"]?.ToString();
-
-            ViewData["ShowActions"] =
-                !string.IsNullOrWhiteSpace(controllerName) &&
-                await authorizationService.CanShowActionsAsync(
-                    User,
-                    controllerName);
-
-            if (IsAjaxRequest())
-            {
-                var wrapperModel = new TableWrapperViewModel
-                {
-                    TableModel = model,
-                    TablePartialName = partialViewName
-                };
-
-                return PartialView(
-                    "Tables/_GenericTableWrapper",
-                    wrapperModel);
-            }
-
-            return View(model);
-        }
-
-        protected void SetCreateFormConfig(CreateFormConfigViewModel model)
-        {
-            SetFormConfig(model);
-        }
-
-        protected void SetUpdateFormConfig(UpdateFormConfigViewModel model)
-        {
-            SetFormConfig(model);
-        }
-
-        private void SetFormConfig(FormLayoutViewModel config)
-        {
-            config.ControllerName =
-                RouteData.Values["controller"]?.ToString();
-
-            config.FormAction =
-                (config.IsUpdate ? "Update" : "Create") +
-                config.ControllerName;
-
-            config.ButtonText =
-                config.IsUpdate ? "Güncelle" : "Kaydet";
-
-            config.ButtonIcon =
-                config.IsUpdate
-                    ? "bi bi-arrow-repeat"
-                    : "bi bi-check2-circle";
-
-            ViewData["FormConfig"] = config;
-        }
+    private void SetFormConfig(FormLayoutViewModel config)
+    {
+        config.ControllerName = RouteData.Values["controller"]?.ToString();
+        config.FormAction = (config.IsUpdate ? "Update" : "Create") + config.ControllerName;
+        config.ButtonText = config.IsUpdate ? "Güncelle" : "Kaydet";
+        config.ButtonIcon = config.IsUpdate ? "bi bi-arrow-repeat" : "bi bi-check2-circle";
+        ViewData["FormConfig"] = config;
     }
 }

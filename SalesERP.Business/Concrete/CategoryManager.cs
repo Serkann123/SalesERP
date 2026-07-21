@@ -1,30 +1,46 @@
 ﻿using SalesERP.Business.Abstract;
 using SalesERP.Entity.Concrete;
 
-namespace SalesERP.Business.Concrete
+namespace SalesERP.Business.Concrete;
+
+public class CategoryManager : GenericManager<Category>, ICategoryService
 {
-    public class CategoryManager : GenericManager<Category>, ICategoryService
+    private readonly ICategoryDal _categoryDal;
+
+    public CategoryManager(ICategoryDal categoryDal) : base(categoryDal)
     {
-        private readonly ICategoryDal _categoryDal;
+        _categoryDal = categoryDal;
+    }
 
-        public CategoryManager(ICategoryDal categoryDal)
-            : base(categoryDal)
+    public async Task<bool> TCanDeactivateAsync(
+        int categoryId,
+        CancellationToken cancellationToken = default)
+    {
+        var hasActiveProducts =
+            await _categoryDal
+                .HasActiveProductsAsync(
+                    categoryId,
+                    cancellationToken);
+
+        return !hasActiveProducts;
+    }
+
+    public async Task<bool> TDeleteIfUnusedAsync(
+        Category category,
+        CancellationToken cancellationToken = default)
+    {
+        var canDeactivate =
+            await TCanDeactivateAsync(
+                category.CategoryId,
+                cancellationToken);
+
+        if (!canDeactivate)
         {
-            _categoryDal = categoryDal;
+            return false;
         }
 
-        public async Task<bool> TDeleteIfUnusedAsync(Category category)
-        {
-            var hasActiveProducts = await _categoryDal.HasProductsAsync(category.CategoryId);
+        await base.TDeleteAsync(category);
 
-            if (hasActiveProducts)
-            {
-                return false;
-            }
-
-            await base.TDeleteAsync(category);
-
-            return true;
-        }
+        return true;
     }
 }

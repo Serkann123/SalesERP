@@ -1,14 +1,15 @@
 ﻿using SalesERP.Entity.Concrete;
 
-namespace SalesERP.Business.Abstract
-{
-    public interface ICategoryDal : IGenericDal<Category>
-    {
-        // Silme işlemi yapılmadan önce, bu kategoriye ait ürünlerin
-        // olup olmadığını kontrol eder.
-        Task<bool> HasProductsAsync(int categoryId);
+namespace SalesERP.Business.Abstract;
 
-        // Kategori adının benzersiz olup olmadığını kontrol eder.
-        Task<bool> ExistsByNameAsync(string name,int? excludedCategoryId = null);
-    }
+public interface ICategoryDal : IGenericDal<Category>
+{
+    Task<bool> HasActiveProductsAsync(
+        int categoryId,
+        CancellationToken cancellationToken = default);
+
+    Task<Category?> GetByNameIncludingInactiveAsync(
+        string name,
+        int? excludedCategoryId = null,
+        CancellationToken cancellationToken = default);
 }

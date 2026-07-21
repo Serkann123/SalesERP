@@ -27,7 +27,9 @@ public sealed class AuthController : ControllerBase
     public async Task<ActionResult<TokenResponse>> Login(LoginRequest request,
         CancellationToken cancellationToken)
     {
-        var user = await _userManager.FindByNameAsync(request.UserName);
+        var normalizedLogin = request.UserName.Trim();
+
+        var user = await _userManager.FindByNameAsync(normalizedLogin);
 
         if (user is null)
         {
@@ -66,7 +68,7 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("refresh")]
-    [EnableRateLimiting("LoginPolicy")]
+    [EnableRateLimiting("RefreshPolicy")]
     public async Task<ActionResult<TokenResponse>> Refresh(
         RefreshRequest request,
         CancellationToken cancellationToken)

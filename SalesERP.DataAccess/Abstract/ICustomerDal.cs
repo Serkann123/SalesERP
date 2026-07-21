@@ -1,9 +1,11 @@
 using SalesERP.Entity.Concrete;
 
-namespace SalesERP.Business.Abstract
+namespace SalesERP.Business.Abstract;
+
+public interface ICustomerDal : IGenericDal<Customer>
 {
-    public interface ICustomerDal : IGenericDal<Customer>
-    {
-        Task<bool> ExistsByPhoneAsync(string phone, int? excludedCustomerId = null);
-    }
+    Task<Customer?> GetByPhoneIncludingInactiveAsync(
+        string phone,
+        int? excludedCustomerId = null,
+        CancellationToken cancellationToken = default);
 }

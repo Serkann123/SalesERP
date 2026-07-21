@@ -4,39 +4,46 @@ using SalesERP.DataAccess.Concrete;
 using SalesERP.DataAccess.Repositories;
 using SalesERP.Entity.Concrete;
 
-namespace SalesERP.DataAccess.EntityFramework
+namespace SalesERP.DataAccess.EntityFramework;
+
+public class EFCustomerDal : GenericRepository<Customer>, ICustomerDal
 {
-    public class EFCustomerDal
-        : GenericRepository<Customer>, ICustomerDal
+    private readonly SalesERPContext _context;
+
+    public EFCustomerDal(SalesERPContext context) : base(context)
     {
-        private readonly SalesERPContext _context;
+        _context = context;
+    }
 
-        public EFCustomerDal(SalesERPContext context)
-            : base(context)
+    public Task<Customer?>
+        GetByPhoneIncludingInactiveAsync(
+            string phone,
+            int? excludedCustomerId = null,
+            CancellationToken cancellationToken = default)
+    {
+        var normalizedPhone =
+            NormalizePhone(phone);
+
+        var query = _context.Customers
+            .IgnoreQueryFilters()
+            .Where(x =>
+                x.Phone == normalizedPhone);
+
+        if (excludedCustomerId.HasValue)
         {
-            _context = context;
+            query = query.Where(x =>
+                x.CustomerId !=
+                excludedCustomerId.Value);
         }
 
-        public async Task<bool> ExistsByPhoneAsync(string phone,int? excludedCustomerId = null)
-        {
-            var normalizedPhone = NormalizePhone(phone);
+        return query.FirstOrDefaultAsync(
+            cancellationToken);
+    }
 
-            var query = _context.Customers
-                .Where(x => x.Phone == normalizedPhone);
-
-            if (excludedCustomerId.HasValue)
-            {
-                query = query.Where(x =>
-                    x.CustomerId != excludedCustomerId.Value);
-            }
-
-            return await query.AnyAsync();
-        }
-
-        private static string NormalizePhone(string phone)
-        {
-            return new string(
-                phone.Where(char.IsDigit).ToArray());
-        }
+    private static string NormalizePhone(
+        string phone)
+    {
+        return new string(
+            phone.Where(char.IsDigit).ToArray());
     }
 }

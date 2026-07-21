@@ -4,36 +4,65 @@ using SalesERP.DataAccess.Concrete;
 using SalesERP.DataAccess.Repositories;
 using SalesERP.Entity.Concrete;
 
-namespace SalesERP.DataAccess.EntityFramework
+namespace SalesERP.DataAccess.EntityFramework;
+
+public class EFCategoryDal : GenericRepository<Category>, ICategoryDal
 {
-    public class EFCategoryDal : GenericRepository<Category>, ICategoryDal
+    private readonly SalesERPContext _context;
+
+    public EFCategoryDal(SalesERPContext context) : base(context)
     {
-        private readonly SalesERPContext _context;
+        _context = context;
+    }
 
-        public EFCategoryDal(SalesERPContext context) : base(context)
+    public override Task<List<Category>> GetAllAsync()
+    {
+        return _context.Categories
+            .AsNoTracking()
+            .Where(x => x.Status)
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+    }
+
+    public Task<bool> HasActiveProductsAsync(
+        int categoryId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Products
+            .AsNoTracking()
+            .AnyAsync(
+                x => x.CategoryId == categoryId &&
+                     x.Status,
+                cancellationToken);
+    }
+
+    public Task<Category?>
+        GetByNameIncludingInactiveAsync(
+            string name,
+            int? excludedCategoryId = null,
+            CancellationToken cancellationToken = default)
+    {
+        var normalizedName =
+            NormalizeName(name);
+
+        var query = _context.Categories
+            .IgnoreQueryFilters()
+            .Where(x =>
+                x.Name.Trim().ToLower() ==
+                normalizedName);
+
+        if (excludedCategoryId.HasValue)
         {
-            _context = context;
+            query = query.Where(x =>
+                x.CategoryId !=
+                excludedCategoryId.Value);
         }
 
-        public override async Task<List<Category>> GetAllAsync()
-        {
-            return await _context.Categories.OrderBy(x => x.Name)
-                .Where(x => x.Status == true).ToListAsync();
-        }
+        return query.FirstOrDefaultAsync(cancellationToken);
+    }
 
-        public async Task<bool> HasProductsAsync(int categoryId)
-        {
-            return await _context.Products.AnyAsync(x => x.CategoryId == categoryId && x.Status);
-        }
-
-        public async Task<bool> ExistsByNameAsync(string name, int? excludedCategoryId = null)
-        {
-            var normalizedName = name.Trim().ToLower();
-
-            return await _context.Categories.AnyAsync(x =>
-                x.Name.ToLower() == normalizedName &&
-                (!excludedCategoryId.HasValue ||
-                 x.CategoryId != excludedCategoryId.Value));
-        }
+    private static string NormalizeName(string name)
+    {
+        return name.Trim().ToLowerInvariant();
     }
 }

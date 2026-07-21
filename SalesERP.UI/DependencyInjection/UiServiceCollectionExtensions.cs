@@ -96,6 +96,7 @@ public static class UiServiceCollectionExtensions
             EfPermissionChecker>();
 
         services.AddScoped<AuthCookieService>();
+        services.AddSingleton<TokenRefreshCoordinator>();
     }
 
     private static void AddBusinessServices(

@@ -3,7 +3,8 @@ using SalesERP.DataAccess.Concrete;
 
 namespace SalesERP.Api.BackgroundServices;
 
-public sealed class RefreshTokenCleanupService : BackgroundService
+public sealed class RefreshTokenCleanupService
+    : BackgroundService
 {
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<RefreshTokenCleanupService> _logger;
@@ -16,52 +17,59 @@ public sealed class RefreshTokenCleanupService : BackgroundService
         _logger = logger;
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(
+        CancellationToken stoppingToken)
     {
-        // Her 15 günde bir tetiklenir.
-        using var timer = new PeriodicTimer(TimeSpan.FromDays(15));
+        await DeleteOldTokensAsync(stoppingToken);
+
+        using var timer =
+            new PeriodicTimer(TimeSpan.FromDays(1));
 
         try
         {
-            while (await timer.WaitForNextTickAsync(stoppingToken))
+            while (await timer.WaitForNextTickAsync(
+                       stoppingToken))
             {
-                await DeleteExpiredTokensAsync(stoppingToken);
+                await DeleteOldTokensAsync(stoppingToken);
             }
         }
         catch (OperationCanceledException)
+            when (stoppingToken.IsCancellationRequested)
         {
-            // Uygulama kapanırken normal olarak oluşur.
+            // Uygulama normal şekilde kapanıyor.
         }
     }
 
-    private async Task DeleteExpiredTokensAsync(CancellationToken cancellationToken)
+    private async Task DeleteOldTokensAsync(
+        CancellationToken cancellationToken)
     {
         try
         {
             await using var scope = _scopeFactory.CreateAsyncScope();
 
-            var context = scope.ServiceProvider.GetRequiredService<SalesERPContext>();
+            var context =
+                scope.ServiceProvider.GetRequiredService<SalesERPContext>();
 
-            var now = DateTime.UtcNow;
+            var threshold = DateTime.UtcNow.AddDays(-30);
 
             var deletedCount = await context.RefreshTokens
                     .Where(x =>
-                        x.ExpiresAtUtc < now
-                    )
+                        x.ExpiresAtUtc < threshold ||
+                        (x.RevokedAtUtc != null &&
+                         x.RevokedAtUtc < threshold))
                     .ExecuteDeleteAsync(
-                        cancellationToken
-                    );
+                        cancellationToken);
 
-            _logger.LogInformation("{DeletedCount} adet süresi dolmuş refresh token silindi.",
-                deletedCount
-            );
+            _logger.LogInformation(
+                "{DeletedCount} eski refresh token silindi.",
+                deletedCount);
         }
         catch (Exception exception)
+            when (!cancellationToken.IsCancellationRequested)
         {
             _logger.LogError(
                 exception,
-                "Süresi dolmuş refresh tokenlar silinirken hata oluştu."
-            );
+                "Refresh token temizliği sırasında hata oluştu.");
         }
     }
 }

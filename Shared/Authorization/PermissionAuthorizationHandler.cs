@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace SalesERP.Shared.Authorization;
 
-public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionRequirement>
+public sealed class PermissionAuthorizationHandler : AuthorizationHandler<PermissionRequirement>
 {
     private readonly IPermissionChecker _permissionChecker;
 
@@ -12,25 +12,26 @@ public class PermissionAuthorizationHandler : AuthorizationHandler<PermissionReq
         _permissionChecker = permissionChecker;
     }
 
-    protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context,
-      PermissionRequirement requirement)
+    protected override async Task HandleRequirementAsync(
+        AuthorizationHandlerContext context,
+        PermissionRequirement requirement)
     {
-        if (context.User.IsInRole("Admin"))
-        {
-            context.Succeed(requirement);
-            return;
-        }
-
-        var userIdValue = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userIdValue =
+            context.User.FindFirstValue(
+                ClaimTypes.NameIdentifier)
+            ?? context.User.FindFirstValue("sub");
 
         if (!int.TryParse(userIdValue, out var userId))
             return;
 
-        var hasPermission = await _permissionChecker.HasPermissionAsync(
-                    userId,
-                    requirement.PermissionName);
+        var hasPermission =
+            await _permissionChecker.HasPermissionAsync(
+                userId,
+                requirement.PermissionName);
 
         if (hasPermission)
+        {
             context.Succeed(requirement);
+        }
     }
 }

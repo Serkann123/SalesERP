@@ -1,22 +1,26 @@
-﻿using SalesERP.UI.Services.Interfaces.Business;
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
+using SalesERP.UI.Services.Interfaces.Business;
 
 namespace SalesERP.UI.Authentication;
 
 public sealed class TokenRefreshMiddleware
 {
     private readonly RequestDelegate _next;
+    private readonly ILogger<TokenRefreshMiddleware> _logger;
 
     public TokenRefreshMiddleware(
-        RequestDelegate next)
+        RequestDelegate next,
+        ILogger<TokenRefreshMiddleware> logger)
     {
         _next = next;
+        _logger = logger;
     }
 
     public async Task InvokeAsync(
         HttpContext context,
         IAuthApiService authApiService,
-        AuthCookieService authCookieService)
+        AuthCookieService authCookieService,
+        TokenRefreshCoordinator refreshCoordinator)
     {
         if (ShouldSkip(context.Request.Path))
         {
@@ -24,9 +28,13 @@ public sealed class TokenRefreshMiddleware
             return;
         }
 
-        var accessToken = context.Request.Cookies[AuthCookieNames.AccessToken];
+        var accessToken =
+            context.Request.Cookies[
+                AuthCookieNames.AccessToken];
 
-        var refreshToken = context.Request.Cookies[AuthCookieNames.RefreshToken];
+        var refreshToken =
+            context.Request.Cookies[
+                AuthCookieNames.RefreshToken];
 
         if (string.IsNullOrWhiteSpace(refreshToken))
         {
@@ -36,21 +44,42 @@ public sealed class TokenRefreshMiddleware
 
         if (IsExpiredOrNearExpiry(accessToken))
         {
-            var newTokenPair = await authApiService.RefreshAsync(
-                    refreshToken,
-                    context.RequestAborted
-                );
-
-            if (newTokenPair is null)
+            try
             {
-                authCookieService.DeleteTokenCookies();
+                var newTokenPair =
+                    await refreshCoordinator.RefreshAsync(
+                        refreshToken,
+                        () => authApiService.RefreshAsync(
+                            refreshToken,
+                            context.RequestAborted));
+
+                if (newTokenPair is null)
+                {
+                    authCookieService.DeleteTokenCookies();
+                }
+                else
+                {
+                    authCookieService.WriteTokenCookies(
+                        newTokenPair);
+
+                    // JwtBearer aynı request içinde yeni
+                    // access tokenı doğrulayabilsin.
+                    context.Request.Headers.Authorization =
+                        $"Bearer {newTokenPair.AccessToken}";
+                }
             }
-            else
+            catch (OperationCanceledException)
+                when (context.RequestAborted.IsCancellationRequested)
             {
-                authCookieService.WriteTokenCookies(newTokenPair);
-
-                // Aynı request içerisinde JwtBearer yeni tokenı görebilsin.
-                context.Request.Headers.Authorization = $"Bearer {newTokenPair.AccessToken}";
+                return;
+            }
+            catch (HttpRequestException exception)
+            {
+                // API 500, 429 veya bağlantı sorunu nedeniyle
+                // geçerli refresh cookie silinmez.
+                _logger.LogWarning(
+                    exception,
+                    "Access token yenilenemedi.");
             }
         }
 
@@ -67,9 +96,11 @@ public sealed class TokenRefreshMiddleware
         {
             var handler = new JwtSecurityTokenHandler();
 
-            var jwtToken = handler.ReadJwtToken(accessToken);
+            var jwtToken =
+                handler.ReadJwtToken(accessToken);
 
-            return jwtToken.ValidTo <= DateTime.UtcNow.AddSeconds(30);
+            return jwtToken.ValidTo <=
+                   DateTime.UtcNow.AddSeconds(30);
         }
         catch
         {

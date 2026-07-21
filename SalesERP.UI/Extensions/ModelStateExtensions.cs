@@ -1,35 +1,147 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using SalesERP.UI.ViewModels.Common;
 using System.Net;
 
-namespace SalesERP.UI.Extensions
+namespace SalesERP.UI.Extensions;
+
+public static class ModelStateExtensions
 {
-    public static class ModelStateExtensions
+    public static async Task AddApiErrorsToModelStateAsync(
+        this Controller controller,
+        HttpResponseMessage responseMessage)
     {
-        public static async Task AddApiErrorsToModelStateAsync(this Controller controller, HttpResponseMessage responseMessage)
+        var body =
+            await responseMessage.Content
+                .ReadAsStringAsync();
+
+        if (string.IsNullOrWhiteSpace(body))
         {
-            var body = await responseMessage.Content.ReadAsStringAsync();
+            controller.ModelState.AddModelError(
+                string.Empty,
+                $"İşlem başarısız: " +
+                $"{(int)responseMessage.StatusCode} " +
+                $"{responseMessage.ReasonPhrase}");
 
-            if (responseMessage.StatusCode == HttpStatusCode.BadRequest)
+            return;
+        }
+
+        if (TryAddValidationErrors(
+                controller,
+                body))
+        {
+            return;
+        }
+
+        var problemMessage =
+            TryGetProblemMessage(body);
+
+        if (!string.IsNullOrWhiteSpace(
+                problemMessage))
+        {
+            controller.ModelState.AddModelError(
+                string.Empty,
+                problemMessage);
+
+            return;
+        }
+
+        if (IsPlainText(body))
+        {
+            controller.ModelState.AddModelError(
+                string.Empty,
+                CleanApiMessage(body));
+
+            return;
+        }
+
+        controller.ModelState.AddModelError(
+            string.Empty,
+            $"İşlem başarısız: " +
+            $"{(int)responseMessage.StatusCode} " +
+            $"{responseMessage.ReasonPhrase}");
+    }
+
+    private static bool TryAddValidationErrors(
+        Controller controller,
+        string body)
+    {
+        try
+        {
+            var errorResponse =
+                JsonConvert.DeserializeObject<
+                    ApiValidationErrorResponse>(
+                        body);
+
+            if (errorResponse?.Errors is null ||
+                errorResponse.Errors.Count == 0)
             {
-                var errorResponse = JsonConvert.DeserializeObject<ApiValidationErrorResponse>(body);
+                return false;
+            }
 
-                if (errorResponse?.Errors != null)
+            var errorAdded = false;
+
+            foreach (var error in
+                     errorResponse.Errors)
+            {
+                if (error.Value is null)
+                    continue;
+
+                foreach (var message in
+                         error.Value)
                 {
-                    foreach (var error in errorResponse.Errors)
+                    if (string.IsNullOrWhiteSpace(
+                            message))
                     {
-                        foreach (var message in error.Value)
-                        {
-                            controller.ModelState.AddModelError(error.Key, message);
-                        }
+                        continue;
                     }
-                    return;
+
+                    controller.ModelState
+                        .AddModelError(
+                            error.Key,
+                            message);
+
+                    errorAdded = true;
                 }
             }
 
-            controller.ModelState.AddModelError(string.Empty,
-                $"İşlem başarısız: {(int)responseMessage.StatusCode} {responseMessage.ReasonPhrase}");
+            return errorAdded;
         }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static string?
+        TryGetProblemMessage(string body)
+    {
+        try
+        {
+            var json = JObject.Parse(body);
+
+            return json["message"]?.ToString()
+                   ?? json["detail"]?.ToString()
+                   ?? json["title"]?.ToString();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static bool IsPlainText(
+        string body)
+    {
+        var trimmed = body.Trim();
+
+        return !trimmed.StartsWith('{') &&
+               !trimmed.StartsWith('[');
+    }
+
+    private static string CleanApiMessage(string body)
+    {
+        return body.Trim().Trim('"');
     }
 }

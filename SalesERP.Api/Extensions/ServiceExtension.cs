@@ -16,6 +16,8 @@ using SalesERP.DataAccess.Concrete;
 using SalesERP.Entity.Concrete;
 using SalesERP.Shared.Authorization;
 using SalesERP.Shared.Serialization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Threading.RateLimiting;
@@ -98,34 +100,77 @@ namespace SalesERP.Api.Extensions
             })
             .AddJwtBearer(options =>
             {
+                options.MapInboundClaims = false;
+
                 options.TokenValidationParameters =
                     new TokenValidationParameters
                     {
-                        // Token'ı doğru API mi üretmiş?
                         ValidateIssuer = true,
-                        // Token doğru istemciler için mi?
+                        ValidIssuer = jwtOptions.Issuer,
+
                         ValidateAudience = true,
-                        // Token'ın süresi devam ediyor mu?
+                        ValidAudience = jwtOptions.Audience,
+
                         ValidateLifetime = true,
-                        // Token imzası doğru mu?
                         ValidateIssuerSigningKey = true,
-                        ValidIssuer =
-                            jwtOptions.Issuer,
-                        ValidAudience =
-                            jwtOptions.Audience,
 
                         IssuerSigningKey =
                             new SymmetricSecurityKey(
                                 Encoding.UTF8.GetBytes(
-                                    jwtOptions.SigningKey
-                                )
-                            ),
+                                    jwtOptions.SigningKey)),
 
-                        // Token bittiğinde fazladan
-                        // uzun tolerans verilmesin.
-                        ClockSkew =
-                            TimeSpan.FromSeconds(30)
+                        ClockSkew = TimeSpan.FromSeconds(30),
+
+                        NameClaimType = ClaimTypes.Name,
+                        RoleClaimType = ClaimTypes.Role
                     };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = async context =>
+                    {
+                        var principal = context.Principal;
+
+                        var userIdValue =
+                            principal?.FindFirstValue(
+                                ClaimTypes.NameIdentifier)
+                            ?? principal?.FindFirstValue(
+                                JwtRegisteredClaimNames.Sub);
+
+                        if (!int.TryParse(userIdValue, out var userId))
+                        {
+                            context.Fail("Kullanıcı kimliği bulunamadı.");
+                            return;
+                        }
+
+                        var userManager =
+                            context.HttpContext.RequestServices
+                                .GetRequiredService<UserManager<AppUser>>();
+
+                        var user = await userManager.FindByIdAsync(
+                            userId.ToString());
+
+                        if (user is null || !user.Status)
+                        {
+                            context.Fail(
+                                "Kullanıcı bulunamadı veya pasif.");
+                            return;
+                        }
+
+                        var tokenSecurityStamp =
+                            principal?.FindFirstValue("sst");
+
+                        if (string.IsNullOrWhiteSpace(tokenSecurityStamp) ||
+                            !string.Equals(
+                                tokenSecurityStamp,
+                                user.SecurityStamp,
+                                StringComparison.Ordinal))
+                        {
+                            context.Fail(
+                                "Kullanıcı güvenlik bilgisi değişmiş.");
+                        }
+                    }
+                };
             });
 
             // 8. Authorization

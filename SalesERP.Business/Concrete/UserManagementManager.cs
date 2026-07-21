@@ -95,9 +95,9 @@ public class UserManagementManager
     }
 
     public async Task<(IdentityResult Result, int? UserId)>
-        CreateAsync(
-            CreateUserDto dto,
-            CancellationToken cancellationToken)
+     CreateAsync(
+         CreateUserDto dto,
+         CancellationToken cancellationToken)
     {
         var roleValidation =
             await ValidateRoleAsync(dto.RoleName);
@@ -105,16 +105,119 @@ public class UserManagementManager
         if (!roleValidation.Succeeded)
             return (roleValidation, null);
 
+        var normalizedUserName =
+            _userManager.NormalizeName(
+                dto.UserName);
+
+        var existingUser =
+            await _context.Users
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(
+                    x => x.NormalizedUserName ==
+                         normalizedUserName,
+                    cancellationToken);
+
+        if (existingUser is not null &&
+            existingUser.Status)
+        {
+            return (
+                Failed(
+                    "DuplicateUserName",
+                    $"{dto.UserName} kullanıcı adı aktif bir kullanıcı tarafından kullanılıyor."),
+                null);
+        }
+
         await using var transaction =
             await _context.Database
-                .BeginTransactionAsync(cancellationToken);
+                .BeginTransactionAsync(
+                    cancellationToken);
+
+        // Aynı kullanıcı adına sahip pasif kullanıcı varsa
+        // yeni kullanıcı oluşturulmaz.
+        if (existingUser is not null)
+        {
+            existingUser.Name = dto.Name!;
+            existingUser.Surname = dto.Surname!;
+            existingUser.UserName = dto.UserName;
+            existingUser.PhoneNumber =
+                PhoneNumberUtility.Normalize(
+                    dto.PhoneNumber);
+            existingUser.ImageUrl = dto.ImageUrl;
+            existingUser.Email = dto.Email;
+            existingUser.Status = true;
+            existingUser.SecurityStamp =
+                Guid.NewGuid().ToString();
+
+            var updateResult =
+                await _userManager.UpdateAsync(
+                    existingUser);
+
+            if (!updateResult.Succeeded)
+            {
+                await transaction.RollbackAsync(
+                    cancellationToken);
+
+                return (updateResult, null);
+            }
+
+            // Pasif kullanıcının eski parolası yerine
+            // formda girilen parola atanır.
+            var resetToken =
+                await _userManager
+                    .GeneratePasswordResetTokenAsync(
+                        existingUser);
+
+            var passwordResult =
+                await _userManager.ResetPasswordAsync(
+                    existingUser,
+                    resetToken,
+                    dto.Password!);
+
+            if (!passwordResult.Succeeded)
+            {
+                await transaction.RollbackAsync(
+                    cancellationToken);
+
+                return (passwordResult, null);
+            }
+
+            // Eski rol bağlantıları pasif rol filtresinden
+            // etkilenmemesi için doğrudan temizlenir.
+            await _context.UserRoles
+                .Where(x =>
+                    x.UserId == existingUser.Id)
+                .ExecuteDeleteAsync(
+                    cancellationToken);
+
+            var addRoleResult =
+                await _userManager.AddToRoleAsync(
+                    existingUser,
+                    dto.RoleName!);
+
+            if (!addRoleResult.Succeeded)
+            {
+                await transaction.RollbackAsync(
+                    cancellationToken);
+
+                return (addRoleResult, null);
+            }
+
+            await transaction.CommitAsync(
+                cancellationToken);
+
+            return (
+                IdentityResult.Success,
+                existingUser.Id);
+        }
 
         var user = new AppUser
         {
             Name = dto.Name!,
             Surname = dto.Surname!,
             UserName = dto.UserName,
-            PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber),
+            PhoneNumber =
+                PhoneNumberUtility.Normalize(
+                    dto.PhoneNumber),
             ImageUrl = dto.ImageUrl,
             Email = dto.Email,
             Status = true
@@ -149,18 +252,21 @@ public class UserManagementManager
         await transaction.CommitAsync(
             cancellationToken);
 
-        return (IdentityResult.Success, user.Id);
+        return (
+            IdentityResult.Success,
+            user.Id);
     }
 
     public async Task<IdentityResult> UpdateAsync(
-        UpdateUserDto dto,
-        int currentUserId,
-        CancellationToken cancellationToken)
+     UpdateUserDto dto,
+     int currentUserId,
+     CancellationToken cancellationToken)
     {
-        var user = await _context.Users
-            .FirstOrDefaultAsync(
-                x => x.Id == dto.Id,
-                cancellationToken);
+        var user =
+            await _context.Users
+                .FirstOrDefaultAsync(
+                    x => x.Id == dto.Id,
+                    cancellationToken);
 
         if (user is null)
         {
@@ -174,6 +280,31 @@ public class UserManagementManager
 
         if (!roleValidation.Succeeded)
             return roleValidation;
+
+        var normalizedUserName =
+            _userManager.NormalizeName(
+                dto.UserName);
+
+        // Kendi kullanıcısını hariç tutarak
+        // aktif ve pasif bütün kullanıcıları kontrol et.
+        var duplicateUser =
+            await _context.Users
+                .IgnoreQueryFilters()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(
+                    x => x.Id != dto.Id &&
+                         x.NormalizedUserName ==
+                         normalizedUserName,
+                    cancellationToken);
+
+        if (duplicateUser is not null)
+        {
+            return Failed(
+                "DuplicateUserName",
+                duplicateUser.Status
+                    ? $"{dto.UserName} kullanıcı adı aktif bir kullanıcı tarafından kullanılıyor."
+                    : $"{dto.UserName} kullanıcı adı pasif bir kullanıcıya aittir. Pasif kullanıcıyı yeniden aktifleştirmeniz gerekir.");
+        }
 
         var currentRoles =
             await _userManager.GetRolesAsync(user);
@@ -226,17 +357,23 @@ public class UserManagementManager
 
         await using var transaction =
             await _context.Database
-                .BeginTransactionAsync(cancellationToken);
+                .BeginTransactionAsync(
+                    cancellationToken);
 
         user.Name = dto.Name!;
         user.Surname = dto.Surname!;
         user.UserName = dto.UserName;
-        user.PhoneNumber = PhoneNumberUtility.Normalize(dto.PhoneNumber);
+        user.PhoneNumber =
+            PhoneNumberUtility.Normalize(
+                dto.PhoneNumber);
         user.ImageUrl = dto.ImageUrl;
         user.Email = dto.Email;
 
         if (dto.Status.HasValue)
-            user.Status = dto.Status.Value;
+        {
+            user.Status =
+                dto.Status.Value;
+        }
 
         var updateResult =
             await _userManager.UpdateAsync(user);
@@ -249,11 +386,13 @@ public class UserManagementManager
             return updateResult;
         }
 
-        if (!string.IsNullOrWhiteSpace(dto.Password))
+        if (!string.IsNullOrWhiteSpace(
+                dto.Password))
         {
             var resetToken =
                 await _userManager
-                    .GeneratePasswordResetTokenAsync(user);
+                    .GeneratePasswordResetTokenAsync(
+                        user);
 
             var passwordResult =
                 await _userManager.ResetPasswordAsync(
@@ -272,35 +411,31 @@ public class UserManagementManager
 
         if (roleChanged)
         {
-            if (currentRoles.Count > 0)
-            {
-                var removeResult =
-                    await _userManager
-                        .RemoveFromRolesAsync(
-                            user,
-                            currentRoles);
+            // GetRolesAsync pasif rolleri göremeyebilir.
+            // Bu yüzden ilişki doğrudan silinir.
+            await _context.UserRoles
+                .Where(x =>
+                    x.UserId == user.Id)
+                .ExecuteDeleteAsync(
+                    cancellationToken);
 
-                if (!removeResult.Succeeded)
-                {
-                    await transaction.RollbackAsync(
-                        cancellationToken);
-
-                    return removeResult;
-                }
-            }
-
-            var addResult =
+            var addRoleResult =
                 await _userManager.AddToRoleAsync(
                     user,
                     dto.RoleName!);
 
-            if (!addResult.Succeeded)
+            if (!addRoleResult.Succeeded)
             {
                 await transaction.RollbackAsync(
                     cancellationToken);
 
-                return addResult;
+                return addRoleResult;
             }
+
+            // Rol değişikliğinden sonra eski access token
+            // kullanılmaya devam edemesin.
+            await _userManager
+                .UpdateSecurityStampAsync(user);
         }
 
         await transaction.CommitAsync(

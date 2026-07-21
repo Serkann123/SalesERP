@@ -1,10 +1,14 @@
-﻿
-using SalesERP.Entity.Concrete;
+﻿using SalesERP.Entity.Concrete;
 
-namespace SalesERP.Business.Abstract
+namespace SalesERP.Business.Abstract;
+
+public interface ICategoryService : IGenericService<Category>
 {
-    public interface ICategoryService : IGenericService<Category>
-    {
-        Task<bool> TDeleteIfUnusedAsync(Category category);
-    }
+    Task<bool> TCanDeactivateAsync(
+        int categoryId,
+        CancellationToken cancellationToken = default);
+
+    Task<bool> TDeleteIfUnusedAsync(
+        Category category,
+        CancellationToken cancellationToken = default);
 }

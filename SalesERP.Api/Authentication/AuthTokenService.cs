@@ -13,11 +13,15 @@ namespace SalesERP.Api.Authentication;
 
 public sealed class AuthTokenService : IAuthTokenService
 {
+    private const string SecurityStampClaim = "sst";
+
     private readonly SalesERPContext _context;
     private readonly UserManager<AppUser> _userManager;
     private readonly JwtOptions _options;
 
-    public AuthTokenService(SalesERPContext context, UserManager<AppUser> userManager,
+    public AuthTokenService(
+        SalesERPContext context,
+        UserManager<AppUser> userManager,
         IOptions<JwtOptions> options)
     {
         _context = context;
@@ -25,83 +29,112 @@ public sealed class AuthTokenService : IAuthTokenService
         _options = options.Value;
     }
 
-    public async Task<TokenResponse> CreateTokenPairAsync(AppUser user, bool rememberMe,
+    public async Task<TokenResponse> CreateTokenPairAsync(
+        AppUser user,
+        bool rememberMe,
         CancellationToken cancellationToken)
     {
+        if (!user.Status)
+        {
+            throw new InvalidOperationException(
+                "Pasif kullanıcı için token üretilemez.");
+        }
+
         var now = DateTime.UtcNow;
+        var accessExpires =
+            now.AddMinutes(_options.AccessTokenMinutes);
 
-        var accessExpires = now.AddMinutes(_options.AccessTokenMinutes);
-
-        var refreshExpires = now.AddDays(rememberMe ? 30 : _options.RefreshTokenDays);
+        var refreshExpires =
+            now.AddDays(
+                rememberMe
+                    ? 30
+                    : _options.RefreshTokenDays);
 
         var refreshToken = CreateSecureToken();
 
-        var refreshTokenEntity = new RefreshToken
+        _context.RefreshTokens.Add(new RefreshToken
         {
             UserId = user.Id,
             TokenHash = HashToken(refreshToken),
             CreatedAtUtc = now,
             ExpiresAtUtc = refreshExpires
-        };
-
-        _context.RefreshTokens.Add(refreshTokenEntity);
+        });
 
         await _context.SaveChangesAsync(cancellationToken);
 
         var accessToken = await CreateAccessTokenAsync(
             user,
             now,
-            accessExpires
-        );
+            accessExpires);
 
         return new TokenResponse(
             accessToken,
             refreshToken,
             accessExpires,
-            refreshExpires
-        );
+            refreshExpires);
     }
 
-    public async Task<TokenResponse?> RotateAsync(string refreshToken,
+    public async Task<TokenResponse?> RotateAsync(
+        string refreshToken,
         CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(refreshToken))
+            return null;
+
         var tokenHash = HashToken(refreshToken);
+        var now = DateTime.UtcNow;
+
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync(
+                cancellationToken);
 
         var storedToken = await _context.RefreshTokens
             .Include(x => x.User)
             .SingleOrDefaultAsync(
                 x => x.TokenHash == tokenHash,
-                cancellationToken
-            );
+                cancellationToken);
 
         if (storedToken is null)
-            return null;
-
-        if (!storedToken.IsActive)
         {
-            // Daha önce yenilenmiş token tekrar kullanılıyorsa
-            // token çalınmış olabilir.
-            if (storedToken.RevokedAtUtc != null &&
-                storedToken.ReplacedByTokenHash != null)
-            {
-                var activeTokens = await _context.RefreshTokens
-                        .Where(x =>
-                            x.UserId == storedToken.UserId &&
-                            x.RevokedAtUtc == null &&
-                            x.ExpiresAtUtc > DateTime.UtcNow)
-                        .ToListAsync(cancellationToken);
-
-                foreach (var activeToken in activeTokens)
-                {
-                    activeToken.RevokedAtUtc = DateTime.UtcNow;
-                }
-
-                await _context.SaveChangesAsync(cancellationToken);
-            }
+            await transaction.RollbackAsync(cancellationToken);
             return null;
         }
 
-        var now = DateTime.UtcNow;
+        if (!storedToken.User.Status)
+        {
+            await RevokeUserTokensAsync(
+                storedToken.UserId,
+                now,
+                cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
+            return null;
+        }
+
+        if (!storedToken.IsActive)
+        {
+            // Yenilenmiş bir token yeniden kullanıldı.
+            // Token ailesinin tamamını iptal et.
+            if (storedToken.RevokedAtUtc.HasValue &&
+                !string.IsNullOrWhiteSpace(
+                    storedToken.ReplacedByTokenHash))
+            {
+                await RevokeUserTokensAsync(
+                    storedToken.UserId,
+                    now,
+                    cancellationToken);
+
+                await transaction.CommitAsync(
+                    cancellationToken);
+            }
+            else
+            {
+                await transaction.RollbackAsync(
+                    cancellationToken);
+            }
+
+            return null;
+        }
 
         var newRefreshToken = CreateSecureToken();
         var newRefreshHash = HashToken(newRefreshToken);
@@ -109,69 +142,78 @@ public sealed class AuthTokenService : IAuthTokenService
         var accessExpires =
             now.AddMinutes(_options.AccessTokenMinutes);
 
-        // İlk login sırasında belirlenen mutlak
-        // oturum bitiş süresini korur.
-        var refreshExpires =
-            storedToken.ExpiresAtUtc;
+        // İlk oturum açılışındaki mutlak bitiş tarihi korunur.
+        var refreshExpires = storedToken.ExpiresAtUtc;
 
         storedToken.RevokedAtUtc = now;
-        storedToken.ReplacedByTokenHash =
-            newRefreshHash;
+        storedToken.ReplacedByTokenHash = newRefreshHash;
 
-        var newRefreshTokenEntity = new RefreshToken
+        _context.RefreshTokens.Add(new RefreshToken
         {
             UserId = storedToken.UserId,
             TokenHash = newRefreshHash,
             CreatedAtUtc = now,
             ExpiresAtUtc = refreshExpires
-        };
+        });
 
-        _context.RefreshTokens.Add(
-            newRefreshTokenEntity
-        );
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            _context.ChangeTracker.Clear();
 
-        await _context.SaveChangesAsync(cancellationToken );
+            // Başka bir istek bu tokenı önce yenilemiş.
+            return null;
+        }
 
         var accessToken = await CreateAccessTokenAsync(
             storedToken.User,
             now,
-            accessExpires
-        );
+            accessExpires);
 
         return new TokenResponse(
             accessToken,
             newRefreshToken,
             accessExpires,
-            refreshExpires
-        );
+            refreshExpires);
     }
 
     public async Task<bool> RevokeAsync(
         string refreshToken,
         CancellationToken cancellationToken)
     {
+        if (string.IsNullOrWhiteSpace(refreshToken))
+            return false;
+
         var tokenHash = HashToken(refreshToken);
 
         var storedToken = await _context.RefreshTokens
             .SingleOrDefaultAsync(
                 x => x.TokenHash == tokenHash,
-                cancellationToken
-            );
+                cancellationToken);
 
         if (storedToken is null ||
-            storedToken.RevokedAtUtc != null)
+            storedToken.RevokedAtUtc.HasValue)
         {
             return false;
         }
 
-        storedToken.RevokedAtUtc =
-            DateTime.UtcNow;
+        storedToken.RevokedAtUtc = DateTime.UtcNow;
 
-        await _context.SaveChangesAsync(
-            cancellationToken
-        );
-
-        return true;
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            _context.ChangeTracker.Clear();
+            return false;
+        }
     }
 
     private async Task<string> CreateAccessTokenAsync(
@@ -185,43 +227,37 @@ public sealed class AuthTokenService : IAuthTokenService
         {
             new(
                 JwtRegisteredClaimNames.Sub,
-                user.Id.ToString()
-            ),
+                user.Id.ToString()),
 
             new(
                 ClaimTypes.NameIdentifier,
-                user.Id.ToString()
-            ),
+                user.Id.ToString()),
 
             new(
                 ClaimTypes.Name,
-                user.UserName ?? user.Id.ToString()
-            ),
+                user.UserName ?? user.Id.ToString()),
 
             new(
                 JwtRegisteredClaimNames.Jti,
-                Guid.NewGuid().ToString("N")
-            )
+                Guid.NewGuid().ToString("N")),
+
+            new(
+                SecurityStampClaim,
+                user.SecurityStamp ?? string.Empty)
         };
 
         foreach (var role in roles)
         {
-            claims.Add(new Claim(ClaimTypes.Role, role)
-            );
+            claims.Add(
+                new Claim(ClaimTypes.Role, role));
         }
 
-        var signingKey =
-            new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(
-                    _options.SigningKey
-                )
-            );
+        var signingKey = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_options.SigningKey));
 
-        var credentials =
-            new SigningCredentials(
-                signingKey,
-                SecurityAlgorithms.HmacSha256
-            );
+        var credentials = new SigningCredentials(
+            signingKey,
+            SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
             issuer: _options.Issuer,
@@ -229,23 +265,42 @@ public sealed class AuthTokenService : IAuthTokenService
             claims: claims,
             notBefore: now,
             expires: expires,
-            signingCredentials: credentials
-        );
+            signingCredentials: credentials);
 
         return new JwtSecurityTokenHandler()
             .WriteToken(token);
     }
 
+    private async Task RevokeUserTokensAsync(
+        int userId,
+        DateTime revokedAtUtc,
+        CancellationToken cancellationToken)
+    {
+        await _context.RefreshTokens
+            .Where(x =>
+                x.UserId == userId &&
+                x.RevokedAtUtc == null &&
+                x.ExpiresAtUtc > revokedAtUtc)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(
+                    x => x.RevokedAtUtc,
+                    revokedAtUtc),
+                cancellationToken);
+    }
+
     private static string CreateSecureToken()
     {
-        var randomBytes = RandomNumberGenerator.GetBytes(64);
-        return Convert.ToBase64String(randomBytes);
+        var randomBytes =
+            RandomNumberGenerator.GetBytes(64);
+
+        return Base64UrlEncoder.Encode(randomBytes);
     }
 
     private static string HashToken(string token)
     {
         var bytes = Encoding.UTF8.GetBytes(token);
         var hash = SHA256.HashData(bytes);
+
         return Convert.ToHexString(hash);
     }
 }

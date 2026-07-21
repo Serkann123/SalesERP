@@ -73,17 +73,30 @@ public class LoginController : Controller
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Logout(CancellationToken cancellationToken)
+    public async Task<IActionResult> Logout(
+      CancellationToken cancellationToken)
     {
         var refreshToken = _authCookieService.GetRefreshToken();
 
-        if (!string.IsNullOrWhiteSpace(refreshToken))
+        try
         {
-            await _authApiService.RevokeAsync(refreshToken, cancellationToken);
+            if (!string.IsNullOrWhiteSpace(refreshToken))
+            {
+                await _authApiService.RevokeAsync(refreshToken, cancellationToken);
+            }
+        }
+        catch (HttpRequestException)
+        {
+            // API ulaşılamasa bile yerel oturum kapatılır.
+        }
+        finally
+        {
+            _authCookieService.DeleteTokenCookies();
         }
 
-        _authCookieService.DeleteTokenCookies();
-
-        return RedirectToAction("Index", "Login", new { area = "Admin" });
+        return RedirectToAction(
+            "Index",
+            "Login",
+            new { area = "Admin" });
     }
 }
