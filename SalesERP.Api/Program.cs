@@ -54,3 +54,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.Run();
+
+// WebApplicationFactory tabanli entegrasyon testlerinin uygulama giris
+// noktasina guvenli bicimde erisebilmesi icin bilerek bos bir partial sinif.
+public partial class Program;

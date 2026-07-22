@@ -9,11 +9,11 @@
               data-cities-url="@Url.Action("GetCities", "Customer", new { area = "FieldSales" })"
               data-selected-city="@ViewBag.City"
               data-selected-district="@ViewBag.District"
-              class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-3">
+              class="customer-filter-form d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-3">
 
             <input type="hidden" name="Page" value="1" />
 
-            <div class="position-relative flex-grow-1" style="min-width: 240px;">
+            <div class="customer-filter-search position-relative flex-grow-1">
                 <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-muted search-icon-trigger" data-search-focus="searchInput" style="z-index:5;">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="8"></circle>
@@ -30,7 +30,7 @@
 
             <div class="filter-sep-custom"></div>
 
-            <div style="min-width: 180px;">
+            <div class="customer-filter-select">
                 <select name="city"
                         id="cityFilter"
                         class="form-select rounded-3"
@@ -39,7 +39,7 @@
                 </select>
             </div>
 
-            <div style="min-width: 180px;">
+            <div class="customer-filter-select">
                 <select name="district"
                         id="districtFilter"
                         class="form-select rounded-3"

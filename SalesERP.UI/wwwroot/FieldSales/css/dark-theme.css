@@ -521,6 +521,10 @@ html.dark-theme {
         color: #e2e8f0 !important;
     }
 
+    html.dark-theme .customer-phone-desktop {
+        color: #e2e8f0 !important;
+    }
+
         html.dark-theme .customer-phone-link:hover {
             background-color: #334155 !important;
             border-color: #475569 !important;

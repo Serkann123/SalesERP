@@ -139,15 +139,16 @@ function clearFilters() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("[data-layout-view]").forEach(button => {
-        button.addEventListener("click", () => {
-            toggleLayoutView(button.dataset.layoutView);
-        });
-    });
+// Sonuç alanı AJAX ile yenilendiği için olayları document üzerinden dinle.
+// Böylece yeni oluşturulan Grid/Liste ve Temizle düğmeleri de çalışır.
+document.addEventListener("click", function (event) {
+    const layoutButton = event.target.closest("[data-layout-view]");
+    if (layoutButton) {
+        toggleLayoutView(layoutButton.dataset.layoutView);
+        return;
+    }
 
-    document.getElementById("clearFiltersButton")?.addEventListener(
-        "click",
-        clearFilters
-    );
+    if (event.target.closest("#clearFiltersButton")) {
+        clearFilters();
+    }
 });

@@ -140,7 +140,7 @@ body {
 }
 
 .customer-phone-link {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 8px;
     padding: 7px 12px;
@@ -153,6 +153,44 @@ body {
     font-weight: 600;
     letter-spacing: 0.01em;
     transition: var(--transition);
+}
+
+.customer-phone-desktop {
+    display: inline-block;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.customer-filter-search {
+    min-width: 240px;
+}
+
+.customer-filter-select {
+    min-width: 180px;
+}
+
+@media (max-width: 991.98px) {
+    .customer-filter-search,
+    .customer-filter-select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .customer-filter-form > .d-flex:last-child {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .customer-phone-desktop {
+        display: none;
+    }
+
+    .customer-phone-link {
+        display: inline-flex;
+    }
 }
 
     .customer-phone-link:hover {

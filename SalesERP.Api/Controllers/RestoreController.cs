@@ -6,6 +6,7 @@ using SalesERP.DTO.RestoreDto;
 using SalesERP.Entity.Concrete;
 using SalesERP.Entity.Enum;
 using SalesERP.Shared.Authorization;
+using System.Globalization;
 
 namespace SalesERP.Api.Controllers;
 
@@ -123,12 +124,28 @@ public sealed class RestoreController : ControllerBase
     {
         var item = await _context.Categories.IgnoreQueryFilters()
             .SingleOrDefaultAsync(x => x.CategoryId == id && !x.Status, token);
-        if (item is null) return NotFound(new { message = "Pasif kategori bulunamadı." });
-        if (await _context.Categories.IgnoreQueryFilters().AnyAsync(
-                x => x.CategoryId != id && x.Status && x.Name.ToLower() == item.Name.ToLower(), token))
-            return Conflict(new { message = "Bu kategori adı başka bir aktif kategoride kullanılıyor." });
+
+        if (item is null)
+            return NotFound(new { message = "Pasif kategori bulunamadı." });
+
+        var activeNames = await _context.Categories.IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(x => x.CategoryId != id && x.Status)
+            .Select(x => x.Name.Trim())
+            .ToListAsync(token);
+
+        var comparer = StringComparer.Create(
+            CultureInfo.GetCultureInfo("tr-TR"), true);
+
+        if (activeNames.Any(name => comparer.Equals(name, item.Name.Trim())))
+            return Conflict(new
+            {
+                message = "Bu kategori adı başka bir aktif kategoride kullanılıyor."
+            });
+
         item.Status = true;
         await _context.SaveChangesAsync(token);
+
         return Ok(new { message = "Kategori yeniden aktifleştirildi." });
     }
 

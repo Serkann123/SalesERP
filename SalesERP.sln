@@ -19,6 +19,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.Shared", "Shared\S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.InventoryTests", "SalesERP.InventoryTests\SalesERP.InventoryTests.csproj", "{D2413498-172D-47D4-93A3-803168039D95}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.Api.Tests", "SalesERP.Api.Tests\SalesERP.Api.Tests.csproj", "{A8E405C1-98C7-4B8A-92B9-3B6C28D42834}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesERP.UI.E2ETests", "SalesERP.UI.E2ETests\SalesERP.UI.E2ETests.csproj", "{C3F96A59-84E0-4D7B-9F21-624CD04168B2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,6 +61,14 @@ Global
 		{D2413498-172D-47D4-93A3-803168039D95}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D2413498-172D-47D4-93A3-803168039D95}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D2413498-172D-47D4-93A3-803168039D95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8E405C1-98C7-4B8A-92B9-3B6C28D42834}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8E405C1-98C7-4B8A-92B9-3B6C28D42834}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8E405C1-98C7-4B8A-92B9-3B6C28D42834}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8E405C1-98C7-4B8A-92B9-3B6C28D42834}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3F96A59-84E0-4D7B-9F21-624CD04168B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3F96A59-84E0-4D7B-9F21-624CD04168B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3F96A59-84E0-4D7B-9F21-624CD04168B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3F96A59-84E0-4D7B-9F21-624CD04168B2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -33,13 +33,24 @@ namespace SalesERP.Api.Controllers
         [HttpGet]
         public virtual async Task<IActionResult> GetAll([FromQuery] GridifyQuery query)
         {
-            var result = await GetQuery()
-            .GridifyToPagedResultAsync<TEntity, TResultDto>(
-                query,
-                _mapper,
-                HttpContext.RequestAborted);
+            try
+            {
+                var result = await GetQuery()
+                    .GridifyToPagedResultAsync<TEntity, TResultDto>(
+                        query,
+                        _mapper,
+                        HttpContext.RequestAborted);
 
-            return Ok(result);
+                return Ok(result);
+            }
+            catch (GridifyMapperException)
+            {
+                return BadRequest(new
+                {
+                    message =
+                        "Geçersiz filtre veya sıralama alanı gönderildi."
+                });
+            }
         }
 
         [HttpGet("{id}")]
