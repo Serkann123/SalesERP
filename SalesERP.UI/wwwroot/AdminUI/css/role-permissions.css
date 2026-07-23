@@ -174,61 +174,6 @@
     font-size: 12px;
 }
 
-.permission-search {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: min(360px, 100%);
-    padding: 0 14px;
-    border: 1px solid var(--permission-border);
-    border-radius: 14px;
-    background: var(--permission-surface);
-    box-shadow: var(--permission-shadow);
-}
-
-    .permission-search > i {
-        color: var(--permission-muted);
-        font-size: 16px;
-    }
-
-    .permission-search input {
-        width: 100%;
-        height: 100%;
-        min-height: 76px;
-        padding: 0 34px 0 12px;
-        color: var(--permission-text);
-        border: 0;
-        outline: none;
-        background: transparent;
-    }
-
-        .permission-search input::placeholder {
-            color: var(--permission-muted);
-        }
-
-    .permission-search button {
-        position: absolute;
-        right: 13px;
-        display: none;
-        width: 28px;
-        height: 28px;
-        padding: 0;
-        color: var(--permission-muted);
-        border: 0;
-        border-radius: 8px;
-        background: transparent;
-    }
-
-        .permission-search button.show {
-            display: grid;
-            place-items: center;
-        }
-
-        .permission-search button:hover {
-            color: var(--permission-text);
-            background: var(--permission-surface-soft);
-        }
-
 .permission-actions-bar {
     display: flex;
     align-items: center;
@@ -496,18 +441,6 @@
     font-weight: 700;
 }
 
-.permission-code {
-    display: inline-flex;
-    width: fit-content;
-    padding: 3px 7px;
-    margin-top: 6px;
-    color: var(--permission-primary);
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: 10px;
-    border-radius: 6px;
-    background: var(--permission-primary-soft);
-}
-
 .permission-description {
     margin-top: 7px;
     color: var(--permission-muted);
@@ -528,48 +461,6 @@
 
 .permission-item:has(.permission-checkbox:checked) {
     background: linear-gradient( 90deg, rgba(37, 99, 235, 0.055), var(--permission-surface) );
-}
-
-.permission-hidden {
-    display: none !important;
-}
-
-.permission-empty-search {
-    display: none;
-    padding: 55px 20px;
-    margin-top: 15px;
-    text-align: center;
-    border: 1px dashed var(--permission-border);
-    border-radius: 16px;
-    background: var(--permission-surface);
-}
-
-    .permission-empty-search.show {
-        display: block;
-    }
-
-.permission-empty-icon {
-    display: grid;
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 13px;
-    place-items: center;
-    color: var(--permission-muted);
-    font-size: 22px;
-    border-radius: 16px;
-    background: var(--permission-surface-soft);
-}
-
-.permission-empty-search h3 {
-    margin-bottom: 5px;
-    color: var(--permission-text);
-    font-size: 16px;
-}
-
-.permission-empty-search p {
-    margin: 0;
-    color: var(--permission-muted);
-    font-size: 13px;
 }
 
 .permission-save-bar {
@@ -771,44 +662,6 @@ html.dark-theme .permission-stat-icon.purple {
 }
 
 /* =========================================================
-   ARAMA ALANI
-   ========================================================= */
-
-html.dark-theme .permission-search {
-    border-color: var(--permission-border-soft);
-    background: #1b2a40;
-    box-shadow: 0 10px 24px rgba(3, 10, 24, 0.22);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-    html.dark-theme .permission-search:focus-within {
-        border-color: #5184ad;
-        box-shadow: 0 0 0 3px rgba(91, 157, 207, 0.1), 0 10px 24px rgba(3, 10, 24, 0.22);
-    }
-
-    html.dark-theme .permission-search > i {
-        color: #79a9d0;
-    }
-
-    html.dark-theme .permission-search input {
-        color: #e1eaf3;
-        background: transparent;
-    }
-
-        html.dark-theme .permission-search input::placeholder {
-            color: #718ba7;
-        }
-
-    html.dark-theme .permission-search button {
-        color: #829db9;
-    }
-
-        html.dark-theme .permission-search button:hover {
-            color: #e8f1f9;
-            background: #24364e;
-        }
-
-/* =========================================================
    TOPLU İŞLEM ALANI
    ========================================================= */
 
@@ -978,13 +831,6 @@ html.dark-theme .permission-title {
     color: #e2eaf3;
 }
 
-/* Permission teknik adı */
-html.dark-theme .permission-code {
-    color: #79b9e7;
-    border: 1px solid rgba(76, 148, 201, 0.14);
-    background: rgba(67, 137, 189, 0.12);
-}
-
 /* Açıklama */
 html.dark-theme .permission-description {
     color: #899fb7;
@@ -1025,28 +871,6 @@ html.dark-theme
 .permission-checkbox:focus-visible +
 .permission-custom-checkbox {
     outline-color: #69afe3;
-}
-
-/* =========================================================
-   ARAMADA SONUÇ YOK
-   ========================================================= */
-
-html.dark-theme .permission-empty-search {
-    border-color: #345571;
-    background: #1b2a40;
-}
-
-html.dark-theme .permission-empty-icon {
-    color: #78add3;
-    background: #152239;
-}
-
-html.dark-theme .permission-empty-search h3 {
-    color: #dfe8f2;
-}
-
-html.dark-theme .permission-empty-search p {
-    color: #899fb7;
 }
 
 /* =========================================================

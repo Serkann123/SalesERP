@@ -36,11 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return desktopMedia.matches;
     }
 
-    function openSidebar() {
-        document.body.classList.add("sidebar-collapsed");
-        sidebarToggle.setAttribute("aria-expanded", "true");
-    }
-
     function closeSidebar() {
         document.body.classList.remove("sidebar-collapsed");
         sidebarToggle.setAttribute("aria-expanded", "false");

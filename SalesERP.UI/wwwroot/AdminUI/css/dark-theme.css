@@ -782,18 +782,18 @@ html.dark-theme .entity-page button.entity-danger {
 
 
 html.dark-theme #togglePasswordBtn {
-    color: #60a5fa !important;
-    opacity: 0.85;
+    color: #cbd5e1 !important;
+    opacity: 0.9;
     transition: opacity 0.15s ease, color 0.15s ease;
 }
 
     html.dark-theme #togglePasswordBtn:hover {
-        color: #93c5fd !important;
+        color: #ffffff !important;
         opacity: 1;
     }
 
 html.dark-theme .form-control:focus + #togglePasswordBtn {
-    color: #60a5fa !important;
+    color: #e2e8f0 !important;
 }
 
 

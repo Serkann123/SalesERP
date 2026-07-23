@@ -1,4 +1,3 @@
 .toast-container#toastContainer{position:fixed!important;right:20px!important;bottom:20px!important;z-index:11050!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;pointer-events:none}.toast-container#toastContainer .fs-toast{pointer-events:auto}
 .product-image-placeholder.rounded.me-2{width:35px;height:35px}.catalog-cart-item-img-empty span,.cart-product-image-empty span{display:none}
-html.dark-theme .field-dashboard-panel{background:#172033!important;border-color:#29364c!important;color:#f1f5f9!important}html.dark-theme .field-dashboard-panel .text-dark{color:#f1f5f9!important}html.dark-theme .field-dashboard-panel .text-secondary,html.dark-theme .field-dashboard-panel .text-muted{color:#9fb0c8!important}
 @media(max-width:575.98px){.toast-container#toastContainer{left:12px!important;right:12px!important;bottom:12px!important}.toast-container#toastContainer .fs-toast{min-width:0;width:100%;max-width:none}}
