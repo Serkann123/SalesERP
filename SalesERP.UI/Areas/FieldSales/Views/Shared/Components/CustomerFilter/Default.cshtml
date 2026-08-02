@@ -1,4 +1,4 @@
-﻿@model GridifyRequest
+@model GridifyRequest
 
 <div class="search-filter-container">
     <div class="toolbar-custom mb-4">
@@ -30,20 +30,22 @@
 
             <div class="filter-sep-custom"></div>
 
-            <div class="customer-filter-select">
+            <div class="customer-filter-select position-relative">
+                <i class="bi bi-geo-alt-fill position-absolute top-50 translate-middle-y" style="left:13px; font-size:13px; color:#6366f1; pointer-events:none; z-index:5;"></i>
                 <select name="city"
                         id="cityFilter"
                         class="form-select rounded-3"
-                        style="height: 44px; font-size: 13.5px; cursor: pointer;">
+                        style="height:44px; font-size:13.5px; cursor:pointer; padding-left:34px;">
                     <option value="">Tüm şehirler</option>
                 </select>
             </div>
 
-            <div class="customer-filter-select">
+            <div class="customer-filter-select position-relative">
+                <i class="bi bi-pin-map-fill position-absolute top-50 translate-middle-y" style="left:13px; font-size:13px; color:#6366f1; pointer-events:none; z-index:5;"></i>
                 <select name="district"
                         id="districtFilter"
                         class="form-select rounded-3"
-                        style="height: 44px; font-size: 13.5px; cursor: pointer;">
+                        style="height:44px; font-size:13.5px; cursor:pointer; padding-left:34px;">
                     <option value="">Tüm ilçeler</option>
                 </select>
             </div>

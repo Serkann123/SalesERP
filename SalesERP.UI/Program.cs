@@ -1,5 +1,6 @@
 using SalesERP.UI.Authentication;
 using SalesERP.UI.DependencyInjection;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,12 @@ builder.Services.AddUiLayerServices(builder.Configuration);
 
 
 var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                       ForwardedHeaders.XForwardedProto
+});
 
 if (!app.Environment.IsDevelopment())
 {
@@ -64,7 +71,10 @@ app.Use(async (context, next) =>
 
     await next();
 });
-app.UseHttpsRedirection();
+if (app.Configuration.GetValue("Deployment:UseHttpsRedirection", true))
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -81,6 +91,9 @@ app.UseAuthentication();
 // Kullanıcının rol ve yetkilerini kontrol eder.
 app.UseAuthorization();
 
+app.MapGet("/", () =>
+    Results.Redirect("/Admin/Login/Index"));
+
 app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
@@ -88,5 +101,8 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }))
+    .AllowAnonymous();
 
 app.Run();

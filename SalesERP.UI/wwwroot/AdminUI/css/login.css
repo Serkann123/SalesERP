@@ -75,6 +75,12 @@
         box-shadow: none !important;
     }
 
+
+#loginPasswordInput::-ms-reveal,
+#loginPasswordInput::-ms-clear {
+    display: none;
+}
+
 .btn-register {
     width: 100%;
     background: linear-gradient(135deg, #1c5fa8, #0b63ce) !important;

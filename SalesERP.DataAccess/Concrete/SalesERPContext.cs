@@ -35,8 +35,17 @@ namespace SalesERP.DataAccess.Concrete
             );
 
             // SEEDS
-            var seedTypes = typeof(SalesERPContext).Assembly.GetTypes()
-                 .Where(t => typeof(IEntitySeed).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract);
+            // Canlı ortamda yalnızca giriş ve yetkilendirme için zorunlu
+            // sistem kayıtları oluşturulur. Örnek ERP verileri seed edilmez.
+            var allowedSeedTypes = new[]
+            {
+                typeof(ErpSeedData),
+                typeof(PermissionSeed),
+                typeof(RolePermissionSeed)
+            };
+
+            var seedTypes = allowedSeedTypes
+                .Where(t => typeof(IEntitySeed).IsAssignableFrom(t));
 
             foreach (var type in seedTypes)
             {

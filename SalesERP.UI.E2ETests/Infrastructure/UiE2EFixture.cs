@@ -151,6 +151,7 @@ public sealed class UiE2EFixture : IAsyncLifetime
         admin.Status = true;
 
         await db.SaveChangesAsync();
+        await UiE2ETestDataSeeder.SeedAsync(db);
     }
 
     private Process Start(

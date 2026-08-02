@@ -5,11 +5,14 @@ namespace SalesERP.UI.Authentication;
 public sealed class AuthCookieService
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IConfiguration _configuration;
 
     public AuthCookieService(
-        IHttpContextAccessor httpContextAccessor)
+        IHttpContextAccessor httpContextAccessor,
+        IConfiguration configuration)
     {
         _httpContextAccessor = httpContextAccessor;
+        _configuration = configuration;
     }
 
     public void WriteTokenCookies(TokenResponse tokenResponse)
@@ -64,13 +67,14 @@ public sealed class AuthCookieService
         );
     }
 
-    private static CookieOptions CreateCookieOptions(
+    private CookieOptions CreateCookieOptions(
         DateTime expiresAtUtc)
     {
         return new CookieOptions
         {
             HttpOnly = true,
-            Secure = true,
+            Secure = _configuration.GetValue(
+                "Deployment:SecureCookies", true),
             SameSite = SameSiteMode.Strict,
             Expires = new DateTimeOffset(expiresAtUtc),
             IsEssential = true,

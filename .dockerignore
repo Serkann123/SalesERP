@@ -1,0 +1,15 @@
+.git
+.github
+.vs
+**/bin
+**/obj
+**/TestResults
+**/*.user
+**/*.suo
+.env
+.env.*
+!.env.example
+SalesERP.Api.Tests
+SalesERP.UI.E2ETests
+SalesERP.InventoryTests
+*.zip

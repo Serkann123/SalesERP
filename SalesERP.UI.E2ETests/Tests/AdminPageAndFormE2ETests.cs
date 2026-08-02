@@ -110,7 +110,9 @@ public sealed class AdminPageAndFormE2ETests
         await using var browser = await _fixture.NewAuthenticatedPageAsync();
         var page = browser.Page;
         await page.GotoAsync("/Admin/Roles/Index", new() { WaitUntil = Microsoft.Playwright.WaitUntilState.NetworkIdle });
-        var link = page.Locator("a[href*='ManagePermissions']").First;
+        var link = page
+            .Locator("tbody tr:not(:has-text('Admin')) a[href*='ManagePermissions']")
+            .First;
         (await link.CountAsync()).Should().Be(1);
         await link.ClickAsync();
         await page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);

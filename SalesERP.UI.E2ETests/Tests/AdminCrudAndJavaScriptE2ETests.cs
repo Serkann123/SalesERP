@@ -77,7 +77,7 @@ public sealed class AdminCrudAndJavaScriptE2ETests
     private static async Task Search(IPage page, string value)
     {
         await page.Locator("#searchInput").FillAsync(value);
-        await page.Locator("#searchForm button[type='submit']").ClickAsync();
+        await page.Locator("#searchForm button[aria-label='Ara']").ClickAsync();
         await page.WaitForURLAsync(url => new Uri(url).Query.Contains("Search=", StringComparison.OrdinalIgnoreCase));
         await page.WaitForFunctionAsync("() => document.querySelector('#tableAjaxContent')?.getAttribute('aria-busy') !== 'true'");
     }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using SalesERP.Api.Authentication;
@@ -51,8 +52,9 @@ namespace SalesERP.Api.Extensions
 
             // 3. AutoMapper
             services.AddAutoMapper(
-                typeof(CategoryMapping).Assembly
-            );
+                 cfg => { },
+                 typeof(CategoryMapping).Assembly
+             );
 
             // 4. FluentValidation
             services.AddFluentValidationAutoValidation();
@@ -338,8 +340,13 @@ namespace SalesERP.Api.Extensions
             {
                 options.AddPolicy("UiCorsPolicy", policy =>
                 {
+                    var allowedOrigins = configuration
+                        .GetSection("Cors:AllowedOrigins")
+                        .Get<string[]>()
+                        ?? ["https://localhost:7153"];
+
                     policy
-                        .WithOrigins("https://localhost:7153")
+                        .WithOrigins(allowedOrigins)
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();

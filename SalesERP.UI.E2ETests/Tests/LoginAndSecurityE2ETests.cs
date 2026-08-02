@@ -55,8 +55,11 @@ public sealed class LoginAndSecurityE2ETests
         var page = browser.Page;
         await page.GotoAsync("/Admin/Dashboard/Index");
         await page.Locator("#userMenuToggle").ClickAsync();
+        var loginRedirect = page.WaitForURLAsync(
+            url => url.Contains("/Admin/Login", StringComparison.OrdinalIgnoreCase),
+            new() { WaitUntil = WaitUntilState.DOMContentLoaded });
         await page.Locator("#userDropdown button[type='submit']").ClickAsync();
-        await page.WaitForURLAsync("**/Admin/Login/**", new() { WaitUntil = WaitUntilState.DOMContentLoaded });
+        await loginRedirect;
         await page.GotoAsync("/Admin/Dashboard/Index");
         page.Url.Should().Contain("/Admin/Login/Index");
     }

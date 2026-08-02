@@ -1,4 +1,7 @@
 using SalesERP.Api.Extensions;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
+using SalesERP.DataAccess.Concrete;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +9,12 @@ builder.Services.AddApiServices(builder.Configuration);
 
 
 var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor |
+                       ForwardedHeaders.XForwardedProto
+});
 
 if (app.Environment.IsDevelopment())
 {
@@ -44,7 +53,10 @@ app.Use(async (context, next) =>
 });
 
 
-app.UseHttpsRedirection();
+if (app.Configuration.GetValue("Deployment:UseHttpsRedirection", true))
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("UiCorsPolicy");
 app.UseRateLimiter();
@@ -53,6 +65,16 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }))
+    .AllowAnonymous();
+
+if (app.Configuration.GetValue("Deployment:ApplyMigrations", false))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<SalesERPContext>();
+    await db.Database.MigrateAsync();
+}
+
 app.Run();
 
 // WebApplicationFactory tabanli entegrasyon testlerinin uygulama giris
