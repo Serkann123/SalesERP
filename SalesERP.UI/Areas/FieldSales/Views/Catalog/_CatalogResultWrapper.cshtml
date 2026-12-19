@@ -8,7 +8,7 @@
 
 @if (Model.Any())
 {
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4" id="productsGrid">
+    <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 mb-4" id="productsGrid">
         @foreach (var item in Model)
         {
             var isOut = item.StockQuantity <= 0;
@@ -16,14 +16,14 @@
             var badgeText = isOut ? "Stok Yok" : "Stokta";
 
             <div class="col">
-                <article class="product-card js-product-detail h-100 d-flex flex-column border border-light-subtle overflow-hidden rounded-4 shadow-sm"
+                <article class="product-card js-product-detail h-100 d-flex flex-column border border-light-subtle overflow-hidden rounded-3 shadow-sm"
                          style="cursor: pointer; background: #ffffff; transition: transform .18s ease, box-shadow .18s ease;"
                          data-product-id="@item.ProductId"
                          role="button"
                          tabindex="0"
                          aria-label="@item.Name ürün detayını aç">
 
-                    <div class="position-relative w-100 bg-light overflow-hidden" style="height: 280px;">
+                    <div class="position-relative w-100 bg-light overflow-hidden" style="height: 185px;">
                         @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                         {
                             <img src="@item.ImageUrl" alt="@item.Name" class="w-100 h-100 object-fit-cover" data-product-image>
@@ -32,19 +32,19 @@
                         {
                             <div class="product-image-empty" aria-label="Görsel yok"><i class="bi bi-image"></i></div>
                         }
-                        <span class="position-absolute stock-badge @badgeClass" style="top: 10px; left: 10px; right: auto; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; z-index: 2;">
+                        <span class="position-absolute stock-badge @badgeClass" style="top: 8px; left: 8px; right: auto; padding: 3px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; z-index: 2;">
                             @badgeText
                         </span>
                     </div>
 
                     <div class="p-3 d-flex flex-column flex-grow-1">
-                        <div class="fw-bold text-primary text-uppercase mb-1" style="font-size: 0.75rem;">@item.CategoryName</div>
+                        <div class="fw-bold text-primary text-uppercase mb-1 text-truncate" style="font-size: 0.72rem;">@item.CategoryName</div>
 
-                        <div class="text-secondary mb-2" style="font-size: 0.85rem; height: 36px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                        <div class="text-secondary mb-2" style="font-size: 0.86rem; min-height: 36px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
                             @item.Name
                         </div>
 
-                        <div class="fw-bold mt-auto" style="font-size: 1.1rem; color: #1c5fa8;">
+                        <div class="fw-bold mt-auto" style="font-size: 1.05rem; color: #1c5fa8;">
                             @item.Price.ToString("C2")
                         </div>
                     </div>
