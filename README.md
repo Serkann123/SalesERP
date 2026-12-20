@@ -1,6 +1,6 @@
-# SalesERP — Saha Satış, Sipariş ve Stok Yönetim Platformu
+<h1 align="center">🚀 SalesERP</h1>
 
-**SalesERP**, ürün satan bir işletmenin saha ekibi ile merkez ofis arasındaki işleri yönetmek için geliştirdiğim web uygulamasıdır. Saha çalışanı müşteriyi seçer, ürünleri ve stok durumunu görür, ardından siparişi oluşturur. Merkez ekibi ise siparişleri, stok girişlerini, faturaları ve ödemeleri aynı sistemden takip eder.
+**SalesERP**, tedarik ve dağıtım sektöründe faaliyet gösteren işletmelerin saha satış, sipariş ve stok yönetimi süreçlerini tek bir merkezden yönetebilmesi için geliştirdiğim bir web uygulamasıdır. Saha çalışanı müşteriyi seçer, ürünleri ve stok durumunu görür, ardından siparişi oluşturur. Merkez ekibi ise siparişleri, stok girişlerini, faturaları ve ödemeleri aynı sistemden takip eder.
 
 Bir ürünün **stoğa girişinden müşteriye satışına ve ödemesinin alınmasına kadar** uzanan süreç, SalesERP'de bir araya gelir.
 
@@ -27,30 +27,37 @@ SalesERP.Api             Arayüzün kullandığı REST API
 SalesERP.UI              Yönetim ve saha satış ekranları
 ```
 
-Örneğin saha çalışanı sipariş oluşturduğunda ekran isteği API'ye iletir. İş kuralları siparişi değerlendirir; veritabanı işlemleri kaydı PostgreSQL'e yazar. Bu ayrım, kodun düzenli kalmasını ve özelliklerin ayrı ayrı test edilmesini kolaylaştırır.
-
 ## 🛠️ Kullanılan Teknolojiler ve Tasarım Yaklaşımları
 
-| Alan | Teknolojiler ve yaklaşımlar |
+### Kullanılan Teknolojiler
+
+| Alan | Teknolojiler |
 | :--- | :--- |
-| **Uygulama** | C#, .NET 8, Web API |
+| **Uygulama** | C#, .NET 8, ASP.NET Core MVC, ASP.NET Core Web API |
 | **Veritabanı** | PostgreSQL, Entity Framework Core, Npgsql |
-| **Arayüz** | Razor Views, Bootstrap, jQuery |
+| **Arayüz** | HTML, CSS, JavaScript, Razor Views, Bootstrap, jQuery |
 | **Kimlik ve güvenlik** | ASP.NET Core Identity, JWT, Hashids |
 | **Doğrulama ve veri dönüşümü** | FluentValidation, AutoMapper |
 | **Arama ve listeleme** | Gridify, X.PagedList |
 | **Geliştirme araçları** | Docker Compose, Swagger |
 | **Test altyapısı** | xUnit, Moq, FluentAssertions, Playwright, Testcontainers |
 
-Projede **çok katmanlı mimari** kullanılır. Veri erişimi için **Repository**, iş kuralları için **Service/Manager** yaklaşımı uygulanır. Yönetim ve saha satış ekranları **MVC Areas** ile ayrılır; ortak arayüz parçaları **ViewComponents** ile yeniden kullanılır. Servislerin otomatik kaydında **Scrutor** kullanılır.
+### Mimari ve Tasarım Yaklaşımları
+
+| Alan | Kullanılan yaklaşım |
+| :--- | :--- |
+| **Yazılım mimarisi** | N-Tier Architecture |
+| **Veri erişimi** | Repository Pattern |
+| **İş mantığı** | Service Layer (Manager) |
+| **Bağımlılık yönetimi** | Dependency Injection |
+| **Arayüz mimarisi** | MVC Areas, ViewComponents |
+
 
 ## 📸 Ekran Görüntüleri
 
-Ekranlar, saha çalışanının müşteriyi seçmesinden siparişi merkeze göndermesine kadar izlediği sırayla gösterilmiştir. Son bölümde yönetim paneli yer alır.
-
 ### 1. Müşteri seçimi
 
-Saha çalışanı müşterileri arayabilir, şehir ve ilçeye göre filtreleyebilir ve siparişi başlatacağı müşteriyi seçebilir.
+Saha çalışanı, kayıtlı müşterileri görüntüleyebilir, arama yapabilir, şehir ve ilçeye göre filtreleyebilir ve ilgili müşteriyi seçerek sipariş oluşturma sürecini başlatabilir.
 
 ![Saha satış müşteri seçimi](docs/images/screenshots/Customer-1.png)
 
@@ -58,7 +65,7 @@ Saha çalışanı müşterileri arayabilir, şehir ve ilçeye göre filtreleyebi
 
 ### 2. Ürün kataloğu
 
-Seçilen müşteri için ürünler, görselleri, fiyatları ve stok durumlarıyla listelenir.
+Saha çalışanı, ürünleri görselleri, fiyatları ve güncel stok bilgileriyle birlikte görüntüleyebilir ve ihtiyaç duyulan ürünleri sepete ekleyebilir.
 
 ![Saha satış ürün kataloğu](docs/images/screenshots/Product-1.png)
 
@@ -66,13 +73,13 @@ Seçilen müşteri için ürünler, görselleri, fiyatları ve stok durumlarıyl
 
 ### 3. Sepet
 
-Saha çalışanı seçtiği ürünlerin miktarlarını ve toplam tutarı sepetten kontrol eder.
+Saha çalışanı, sepete eklediği ürünleri, ürün miktarlarını ve toplam sipariş tutarını görüntüleyebilir.
 
 ![Ürün sepeti](docs/images/screenshots/Product-3.png)
 
 ### 4. Sipariş oluşturma
 
-Teslimat adresi ve sipariş notu girilir; ürünler ve toplam tutar kontrol edilerek sipariş merkeze gönderilir.
+Saha çalışanı, teslimat adresini ve sipariş notunu girerek ürünleri ve toplam tutarı kontrol edebilir, ardından siparişi merkeze iletebilir.
 
 ![Sipariş oluşturma ekranı](docs/images/screenshots/Sipariş-1.png)
 
@@ -80,7 +87,7 @@ Teslimat adresi ve sipariş notu girilir; ürünler ve toplam tutar kontrol edil
 
 ### 5. Yönetim paneli
 
-Merkez ekibi günlük operasyonları, son siparişleri ve stok durumunu yönetim panelinden izler.
+Merkez ekibi, yönetim paneli üzerinden günlük operasyonları, son siparişleri ve güncel stok durumunu takip edebilir.
 
 ![Yönetim paneli özeti](docs/images/screenshots/Admin-Dashboard.png)
 
