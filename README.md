@@ -99,6 +99,10 @@ Müşteri listesinde sektör, bölge ve iletişim bilgileri görüntülenir; kay
 
 ![Yönetim paneli müşteri listesi](docs/images/screenshots/Admin-Customer.png)
 
+Merkez ekibi, ürünlerin stok girişlerini, tedarikçi bilgilerini, miktarlarını ve alış fiyatlarını takip edebilir.
+
+![Yönetim paneli stok kabul listesi](https://github.com/user-attachments/assets/774521c7-123b-4cce-b959-05ed26a3d4a1)
+
 Yeni müşteriler iletişim, sektör ve adres bilgileriyle kaydedilebilir.
 
 ![Yönetim paneli müşteri ekleme](docs/images/screenshots/Customer-Ekleme%20sayfası.png)
